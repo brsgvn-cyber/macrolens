@@ -1,93 +1,117 @@
 // api/market.js
-// Vercel Serverless Function
-// Yahoo Finance'dan FX ve emtia verilerini çeker
-// Cache: 5 dakika (300 saniye)
+// Kur ve emtia fiyatları. Birincil kaynak: Yahoo Finance grafik uç noktası (anahtarsız).
+// Yahoo yanıt vermezse kurlar için yedek: Frankfurter (ECB referans kurları, günlük).
+// Yalnız gerçekleşmiş fiyatlar döner; ileriye dönük değer üretilmez. Veri gelmezse alan null kalır.
+// Önbellek: 5 dakika.
 
-const SYMBOLS = {
-  fx: [
-    { key: 'USDTRY', symbol: 'USDTRY=X', label: 'USD/TRY' },
-    { key: 'EURTRY', symbol: 'EURTRY=X', label: 'EUR/TRY' },
-    { key: 'EURUSD', symbol: 'EURUSD=X', label: 'EUR/USD' },
-  ],
-  bonds: [
-    { key: 'TR2Y',   symbol: 'TR2YT=RR', label: 'TL 2Y Bono' },
-    { key: 'US10Y',  symbol: '^TNX',      label: 'ABD 10Y' },
-    { key: 'US2Y',   symbol: '^IRX',      label: 'ABD 2Y (13W proxy)' },
-  ],
-  commodities: [
-    { key: 'GOLD',   symbol: 'GC=F',  label: 'Altın (XAU/USD)' },
-    { key: 'BRENT',  symbol: 'BZ=F',  label: 'Brent Ham Petrol' },
-    { key: 'WTI',    symbol: 'CL=F',  label: 'WTI Ham Petrol' },
-    { key: 'NATGAS', symbol: 'NG=F',  label: 'Doğalgaz' },
-    { key: 'SILVER', symbol: 'SI=F',  label: 'Gümüş' },
-  ]
-};
+const SYMBOLS = [
+  { key: 'USDTL',  symbol: 'USDTRY=X', label: 'USD/TL',   group: 'fx' },
+  { key: 'EURTL',  symbol: 'EURTRY=X', label: 'EUR/TL',   group: 'fx' },
+  { key: 'EURUSD', symbol: 'EURUSD=X', label: 'EUR/USD',  group: 'fx' },
+  { key: 'GOLD',   symbol: 'GC=F',     label: 'Ons altın', group: 'commodities', unit: 'dolar' },
+  { key: 'SILVER', symbol: 'SI=F',     label: 'Gümüş',    group: 'commodities', unit: 'dolar' },
+  { key: 'BRENT',  symbol: 'BZ=F',     label: 'Brent petrol', group: 'commodities', unit: 'dolar' },
+  { key: 'WTI',    symbol: 'CL=F',     label: 'WTI petrol', group: 'commodities', unit: 'dolar' },
+  { key: 'NATGAS', symbol: 'NG=F',     label: 'Doğal gaz (Henry Hub)', group: 'commodities', unit: 'dolar' },
+];
 
-async function fetchYahoo(symbols) {
-  const joined = symbols.join(',');
-  
-  const headers = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-    'Accept': 'application/json',
-    'Accept-Language': 'en-US,en;q=0.9',
-    'Referer': 'https://finance.yahoo.com/',
-  };
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 
-  // query2 dene
-  const res = await fetch(
-    `https://query2.finance.yahoo.com/v8/finance/quote?symbols=${joined}&fields=regularMarketPrice,regularMarketChangePercent,regularMarketChange,regularMarketPreviousClose`,
-    { headers }
-  );
-
-  if (!res.ok) throw new Error(`Yahoo Finance HTTP ${res.status}`);
-  const data = await res.json();
-  return data?.quoteResponse?.result || [];
+async function yahooChart(symbol, range = '5d', interval = '1d') {
+  const hosts = ['query1.finance.yahoo.com', 'query2.finance.yahoo.com'];
+  let lastErr;
+  for (const h of hosts) {
+    try {
+      const r = await fetch(`https://${h}/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=${interval}`,
+        { headers: { 'User-Agent': UA, 'Accept': 'application/json' } });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const j = await r.json();
+      const res = j?.chart?.result?.[0];
+      if (!res?.meta) throw new Error('boş yanıt');
+      return res;
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr;
 }
+
+function quoteFromChart(res) {
+  const m = res.meta;
+  const price = m.regularMarketPrice ?? null;
+  // Önceki kapanış: günlük kapanış serisinin sondan bir önceki değeri; yoksa meta alanları.
+  const closes = (res.indicators?.quote?.[0]?.close || []).filter(v => v != null);
+  const prev = closes.length >= 2 ? closes[closes.length - 2] : (m.chartPreviousClose ?? m.previousClose ?? null);
+  return {
+    price,
+    prevClose: prev,
+    changePct: price != null && prev ? (price - prev) / prev * 100 : null,
+    time: m.regularMarketTime ? new Date(m.regularMarketTime * 1000).toISOString() : null,
+    source: 'Yahoo Finance',
+  };
+}
+
+async function frankfurter() {
+  // ECB referans kurları: USD/TL, EUR/TL, EUR/USD son iki iş günü
+  const end = new Date();
+  const start = new Date(end.getTime() - 10 * 86400000);
+  const d = x => x.toISOString().slice(0, 10);
+  const r = await fetch(`https://api.frankfurter.app/${d(start)}..${d(end)}?from=EUR&to=TRY,USD`);
+  if (!r.ok) throw new Error(`Frankfurter HTTP ${r.status}`);
+  const j = await r.json();
+  const dates = Object.keys(j.rates).sort();
+  const last = j.rates[dates[dates.length - 1]];
+  const prev = j.rates[dates[dates.length - 2]];
+  const mk = (p, q, date) => ({ price: p, prevClose: q, changePct: q ? (p - q) / q * 100 : null,
+    time: date, source: 'ECB referans kuru (Frankfurter)' });
+  const date = dates[dates.length - 1];
+  return {
+    EURTL: mk(last.TRY, prev?.TRY, date),
+    EURUSD: mk(last.USD, prev?.USD, date),
+    USDTL: mk(last.TRY / last.USD, prev ? prev.TRY / prev.USD : null, date),
+  };
+}
+
+async function usdtlHistory() {
+  try {
+    const res = await yahooChart('USDTRY=X', '1y', '1d');
+    const ts = res.timestamp || [];
+    const cl = res.indicators?.quote?.[0]?.close || [];
+    const seri = ts.map((t, i) => ({ t: new Date(t * 1000).toISOString().slice(0, 10), v: cl[i] }))
+      .filter(p => p.v != null);
+    if (seri.length > 20) return { seri, source: 'Yahoo Finance' };
+  } catch (e) { /* yedeğe geç */ }
+  const end = new Date();
+  const start = new Date(end.getTime() - 365 * 86400000);
+  const d = x => x.toISOString().slice(0, 10);
+  const r = await fetch(`https://api.frankfurter.app/${d(start)}..${d(end)}?from=USD&to=TRY`);
+  if (!r.ok) return null;
+  const j = await r.json();
+  const seri = Object.keys(j.rates).sort().map(t => ({ t, v: j.rates[t].TRY }));
+  return { seri, source: 'ECB referans kuru (Frankfurter)' };
+}
+
 export default async function handler(req, res) {
-  // CORS
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   if (req.method === 'OPTIONS') return res.status(200).end();
 
-  try {
-    const allSymbols = [
-      ...SYMBOLS.fx.map(s => s.symbol),
-      ...SYMBOLS.bonds.map(s => s.symbol),
-      ...SYMBOLS.commodities.map(s => s.symbol),
-    ];
+  const results = await Promise.allSettled(SYMBOLS.map(s => yahooChart(s.symbol)));
+  const items = {};
+  SYMBOLS.forEach((s, i) => {
+    const q = results[i].status === 'fulfilled' ? quoteFromChart(results[i].value) : null;
+    items[s.key] = { key: s.key, label: s.label, group: s.group, unit: s.unit || null,
+      ...(q || { price: null, prevClose: null, changePct: null, time: null, source: null }) };
+  });
 
-    const quotes = await fetchYahoo(allSymbols);
-    const quoteMap = {};
-    quotes.forEach(q => { quoteMap[q.symbol] = q; });
-
-    const buildGroup = (group) => {
-      return group.map(item => {
-        const q = quoteMap[item.symbol];
-        return {
-          key: item.key,
-          label: item.label,
-          symbol: item.symbol,
-          price: q?.regularMarketPrice ?? null,
-          change: q?.regularMarketChange ?? null,
-          changePct: q?.regularMarketChangePercent ?? null,
-          prevClose: q?.regularMarketPreviousClose ?? null,
-        };
-      });
-    };
-
-    const payload = {
-      timestamp: new Date().toISOString(),
-      fx: buildGroup(SYMBOLS.fx),
-      bonds: buildGroup(SYMBOLS.bonds),
-      commodities: buildGroup(SYMBOLS.commodities),
-    };
-
-    // Cache 5 dakika
-    res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=60');
-    return res.status(200).json(payload);
-
-  } catch (err) {
-    console.error('market.js error:', err.message);
-    return res.status(500).json({ error: err.message, timestamp: new Date().toISOString() });
+  const fxMissing = ['USDTL', 'EURTL', 'EURUSD'].some(k => items[k].price == null);
+  if (fxMissing) {
+    try {
+      const f = await frankfurter();
+      for (const k of Object.keys(f)) if (items[k].price == null) Object.assign(items[k], f[k]);
+    } catch (e) { /* kur verisi yok: alanlar null kalır */ }
   }
+
+  let history = null;
+  try { history = await usdtlHistory(); } catch (e) { history = null; }
+
+  res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
+  return res.status(200).json({ timestamp: new Date().toISOString(), items, usdtl_history: history });
 }
