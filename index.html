@@ -62,7 +62,8 @@
   .kpi[hidden] { display: none; }
   .kpi-lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 600; }
   .kpi-val { font-family: var(--font-m); font-size: 25px; color: var(--navy); margin: 6px 0 2px; }
-  .kpi-chg { font-family: var(--font-m); font-size: 13px; }
+  .kpi-chg { font-size: 13px; }
+  .kpi-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-left: 4px; }
   .kpi-src { font-size: 11px; color: var(--dim); margin-top: 6px; }
   .pos { color: var(--up); }
   .neg { color: var(--down); }
@@ -204,7 +205,7 @@ const cls = v => v > 0 ? 'pos' : v < 0 ? 'neg' : '';
 function setKpi(id, val, chgHtml, src, dir) {
   const el = document.getElementById('kpi-' + id);
   if (!el || val == null) return;
-  el.querySelector('.kpi-val').textContent = val;
+  el.querySelector('.kpi-val').innerHTML = val;
   el.querySelector('.kpi-chg').innerHTML = chgHtml || '';
   el.querySelector('.kpi-src').innerHTML = src || '';
   el.className = 'kpi' + (dir > 0 ? ' up' : dir < 0 ? ' down' : '');
@@ -251,7 +252,7 @@ function render() {
   }
   if (tr.cds_5y) {
     const c = tr.cds_5y, ch = c.onceki != null ? c.deger - c.onceki : null;
-    setKpi('cds', `${num(c.deger)} baz puan`, ch != null ? `<span class="${cls(-ch)}">Önceki güne göre ${sgnNum(ch)} baz puan</span>` : '',
+    setKpi('cds', `${num(c.deger)}<small>baz puan</small>`, ch != null ? `<span class="${cls(-ch)}">Önceki güne göre ${sgnNum(ch)} baz puan</span>` : '',
       link(c.kaynak, c.url) + ` &middot; ${trDate(c.tarih)}`, ch == null ? 0 : -ch);
   }
 
@@ -265,7 +266,7 @@ function render() {
 
   // ABD
   if (fd.fed_ust && fd.fed_alt) {
-    setKpi('fed', `%${num(fd.fed_alt.value)}-${num(fd.fed_ust.value)}`, `Son gözlem ${trDate(fd.fed_ust.date)}`, link('FRED, DFEDTARU/DFEDTARL', fd.fed_ust.url), 0);
+    setKpi('fed', `%${num(fd.fed_alt.value)}-%${num(fd.fed_ust.value)}`, `Son gözlem ${trDate(fd.fed_ust.date)}`, link('FRED, DFEDTARU/DFEDTARL', fd.fed_ust.url), 0);
   }
   if (fd.issizlik) {
     const d = fd.issizlik.prevValue != null ? fd.issizlik.value - fd.issizlik.prevValue : null;
