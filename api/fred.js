@@ -59,15 +59,20 @@ async function build(s) {
   const son = obs[obs.length - 1];
   const out = { key: s.key, id: s.id, label: s.label, url: `https://fred.stlouisfed.org/series/${s.id}` };
   if (s.tip === 'yillik') {
-    const d = new Date(son.t); d.setFullYear(d.getFullYear() - 1);
-    const yilOnce = obs.find(o => o.t === d.toISOString().slice(0, 10));
-    if (!yilOnce) throw new Error('12 ay önceki gözlem yok');
-    out.value = (son.v / yilOnce.v - 1) * 100;
-    out.date = son.t;
-    const onceki = obs[obs.length - 2];
-    const d2 = new Date(onceki.t); d2.setFullYear(d2.getFullYear() - 1);
-    const yilOnce2 = obs.find(o => o.t === d2.toISOString().slice(0, 10));
-    out.prevValue = yilOnce2 ? (onceki.v / yilOnce2.v - 1) * 100 : null;
+    // Yıllık değişim, 12 ay önceki gözlemi bulunan en yeni ay için hesaplanır.
+    // (ABD'de Ekim 2025 TÜFE'si yayımlanmadığı için bazı aylarda 12 ay önceki gözlem yoktur.)
+    const yoy = o => {
+      const d = o.t.split('-').map(Number);
+      const t = `${d[0] - 1}-${String(d[1]).padStart(2, '0')}-${String(d[2]).padStart(2, '0')}`;
+      const y = obs.find(x => x.t === t);
+      return y ? (o.v / y.v - 1) * 100 : null;
+    };
+    let i = obs.length - 1;
+    while (i >= 0 && yoy(obs[i]) == null) i--;
+    if (i < 0) throw new Error('12 ay önceki gözlem yok');
+    out.value = yoy(obs[i]);
+    out.date = obs[i].t;
+    out.prevValue = i > 0 ? yoy(obs[i - 1]) : null;
   } else {
     out.value = son.v;
     out.date = son.t;
