@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://www.macrolenzresearch.com/">
+<meta property="og:url" content="https://www.macrolenzresearch.com/">
+<meta property="og:site_name" content="MacroLenz Research">
 <title>MacroLens — Ekonomik İstihbarat Paneli</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Mono:wght@300;400;500&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
@@ -758,10 +761,12 @@
 <script>
 // ============================================================
 // MACROLENS — VERİ KATMANI
-// Vercel'e deploy edildikten sonra BASE_URL kendi URL'inle değişir
+// API çağrıları sayfanın açıldığı adrese gider (göreli yol). Böylece site
+// www.macrolenzresearch.com, macrolenzresearch.com veya vercel.app
+// adresinden açılsa da veriler aynı Vercel projesinden gelir.
 // ============================================================
 
-const BASE_URL = 'https://macrolens-gamma.vercel.app';
+const BASE_URL = '';
 const REFRESH_INTERVAL = 5 * 60 * 1000; // 5 dakika
 let countdownSeconds = 300;
 let marketData = {};
