@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """MacroLenz Research web sitesi için Türkiye veri dosyasını (data/site.json) üretir.
 
-Kaynak: macrolenz-os deposunun günlük ve haftalık çıktıları. Ağ bağlantısı gerekmez;
-yalnızca depoda zaten bulunan, kaynaklı ve tarihli veriler kullanılır.
+Kaynak: macrolenz-os deposunun günlük ve haftalık çıktıları; ek olarak TCMB EVDS'den
+TP.KTF17.USD (USD ticari kredi faizi, son 3 yıl). EVDS anahtarını bulut ortamının network secret
+ayarı ekler; çekim başarısız olursa mevcut data/site.json'daki son seri korunur.
 
 Kullanım:
     python3 scripts/build_site_data.py --os ../macrolenz-os [--cikti data/site.json]
@@ -16,7 +17,8 @@ import argparse
 import csv
 import json
 import re
-from datetime import datetime, timezone
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 
@@ -112,6 +114,40 @@ def seri_csv(yol, gun=260):
     return [{"t": t, "v": v} for t, v in satirlar[-gun:]]
 
 
+EVDS = "https://evds3.tcmb.gov.tr/igmevdsms-dis/series={s}&startDate={a}&endDate={b}&type=json"
+USD_KREDI = {
+    "kod": "TP.KTF17.USD",
+    "ad": "Türkiye USD ticari kredi faizi (ağırlıklı ortalama, akım, haftalık)",
+    "kaynak": "TCMB EVDS (TP.KTF17.USD)",
+    "url": "https://evds3.tcmb.gov.tr",
+}
+
+
+def evds_seri(kod, gun):
+    """EVDS'den seri çeker; [{t: YYYY-MM-DD, v}] döndürür. Hata olursa None."""
+    a = (date.today() - timedelta(days=gun)).strftime("%d-%m-%Y")
+    b = date.today().strftime("%d-%m-%Y")
+    try:
+        req = urllib.request.Request(EVDS.format(s=kod, a=a, b=b), headers={"User-Agent": "Mozilla/5.0 MacroLenzFetcher/1.0"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            d = json.loads(r.read().decode("utf-8-sig"))
+    except Exception as e:
+        print(f"EVDS {kod} alınamadı: {e}")
+        return None
+    alan = kod.replace(".", "_")
+    seri = []
+    for it in d.get("items", []):
+        v = it.get(alan)
+        if v in (None, "", "null"):
+            continue
+        try:
+            seri.append({"t": datetime.strptime(it["Tarih"], "%d-%m-%Y").date().isoformat(), "v": float(v)})
+        except (KeyError, ValueError):
+            continue
+    seri.sort(key=lambda p: p["t"])
+    return seri or None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--os", required=True, help="macrolenz-os deposunun yolu")
@@ -168,6 +204,16 @@ def main():
     if gecmis:
         tr["tr_2y_gecmis"] = {"seri": gecmis, "kaynak": "doviz.com",
                               "url": "https://www.doviz.com/tahvil/tr-2-yillik-tahvil/tarihsel-veri"}
+
+    seri = evds_seri(USD_KREDI["kod"], 3 * 365 + 7)
+    if seri:
+        tr["usd_kredi"] = {"seri": seri, "deger": seri[-1]["v"], "tarih": seri[-1]["t"],
+                           "ad": USD_KREDI["ad"], "kaynak": USD_KREDI["kaynak"], "url": USD_KREDI["url"]}
+    else:
+        eski = (oku_json(a.cikti) or {}).get("turkiye", {}).get("usd_kredi")
+        if eski:
+            tr["usd_kredi"] = eski
+            print("USD kredi faizi: önceki site.json serisi korundu")
 
     Path(a.cikti).parent.mkdir(parents=True, exist_ok=True)
     Path(a.cikti).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
