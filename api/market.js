@@ -12,6 +12,7 @@ const SYMBOLS = [
   { key: 'SILVER', symbol: 'SI=F',     label: 'Gümüş',    group: 'commodities', unit: 'dolar' },
   { key: 'BRENT',  symbol: 'BZ=F',     label: 'Brent petrol', group: 'commodities', unit: 'dolar' },
   { key: 'WTI',    symbol: 'CL=F',     label: 'WTI petrol', group: 'commodities', unit: 'dolar' },
+  { key: 'VIX',    symbol: '^VIX',     label: 'VIX (S&P 500 oynaklık endeksi)', group: 'risk' },
   { key: 'NATGAS', symbol: 'NG=F',     label: 'Doğal gaz (Henry Hub)', group: 'commodities', unit: 'dolar' },
 ];
 
@@ -89,6 +90,14 @@ async function usdtlHistory() {
   return { seri, source: 'ECB referans kuru (Frankfurter)' };
 }
 
+async function vixHistory() {
+  const res = await yahooChart('^VIX', '1y', '1d');
+  const ts = res.timestamp || [];
+  const cl = res.indicators?.quote?.[0]?.close || [];
+  const seri = ts.map((t, i) => ({ t: new Date(t * 1000).toISOString().slice(0, 10), v: cl[i] })).filter(p => p.v != null);
+  return seri.length > 20 ? { seri, source: 'Yahoo Finance (^VIX, Cboe)' } : null;
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   if (req.method === 'OPTIONS') return res.status(200).end();
@@ -109,9 +118,10 @@ export default async function handler(req, res) {
     } catch (e) { /* kur verisi yok: alanlar null kalır */ }
   }
 
-  let history = null;
-  try { history = await usdtlHistory(); } catch (e) { history = null; }
+  const [h1, h2] = await Promise.allSettled([usdtlHistory(), vixHistory()]);
+  const history = h1.status === 'fulfilled' ? h1.value : null;
+  const vix = h2.status === 'fulfilled' ? h2.value : null;
 
   res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
-  return res.status(200).json({ timestamp: new Date().toISOString(), items, usdtl_history: history });
+  return res.status(200).json({ timestamp: new Date().toISOString(), items, usdtl_history: history, vix_history: vix });
 }
