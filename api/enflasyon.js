@@ -9,7 +9,7 @@ const UA = 'Mozilla/5.0 (X11; Linux x86_64) MacroLenzFetcher/1.0';
 async function ingiltere() {
   const start = new Date(Date.now() - 400 * 86400000).toISOString().slice(0, 7);
   const url = `https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/GBR.M.N.CPI.PA._T.N.GY?startPeriod=${start}&dimensionAtObservation=AllDimensions&format=jsondata`;
-  const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
+  const r = await fetch(url, { headers: { 'User-Agent': UA } });
   if (!r.ok) throw new Error(`OECD HTTP ${r.status}`);
   const j = await r.json();
   const st = (j.data.structures || [j.data.structure])[0];
@@ -21,6 +21,20 @@ async function ingiltere() {
   if (!obs.length) throw new Error('gözlem yok');
   const son = obs[obs.length - 1];
   return { value: son.v, date: son.t, kaynak: 'OECD (İngiltere TÜFE, yıllık)', url: 'https://data-explorer.oecd.org/' };
+}
+
+// Yedek: İngiltere İstatistik Ofisi (ONS), D7G7 (CPI yıllık oran)
+async function ingiltereOns() {
+  const url = 'https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/data';
+  const r = await fetch(url, { headers: { 'User-Agent': UA } });
+  if (!r.ok) throw new Error(`ONS HTTP ${r.status}`);
+  const j = await r.json();
+  const AY = { JAN: 1, FEB: 2, MAR: 3, APR: 4, MAY: 5, JUN: 6, JUL: 7, AUG: 8, SEP: 9, OCT: 10, NOV: 11, DEC: 12 };
+  const m = (j.months || []).map(o => ({ t: `${o.year}-${String(AY[String(o.month).slice(0, 3).toUpperCase()]).padStart(2, '0')}`, v: Number(o.value) }))
+    .filter(o => !isNaN(o.v) && !o.t.includes('undefined')).sort((a, b) => a.t < b.t ? -1 : 1);
+  if (!m.length) throw new Error('gözlem yok');
+  const son = m[m.length - 1];
+  return { value: son.v, date: son.t, kaynak: 'ONS (İngiltere TÜFE, yıllık)', url: 'https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23' };
 }
 
 async function japonya() {
@@ -37,7 +51,7 @@ async function japonya() {
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  const [uk, jp] = await Promise.allSettled([ingiltere(), japonya()]);
+  const [uk, jp] = await Promise.allSettled([ingiltere().catch(() => ingiltereOns()), japonya()]);
   const data = {};
   if (uk.status === 'fulfilled') data.ingiltere = uk.value; else data.ingiltere_hata = String(uk.reason?.message || uk.reason);
   if (jp.status === 'fulfilled') data.japonya = jp.value; else data.japonya_hata = String(jp.reason?.message || jp.reason);
