@@ -115,6 +115,13 @@ def seri_csv(yol, gun=260):
 
 
 EVDS = "https://evds3.tcmb.gov.tr/igmevdsms-dis/series={s}&startDate={a}&endDate={b}&type=json"
+GECMIS = Path(__file__).resolve().parent.parent / "data" / "gecmis"
+KTF18 = {
+    "kod": "TP.KTF18",
+    "ad": "Türkiye ticari TL kredi faizi (KMH ve kart hariç, akım, haftalık)",
+    "kaynak": "TCMB EVDS (TP.KTF18)",
+    "url": "https://evds3.tcmb.gov.tr",
+}
 USD_KREDI = {
     "kod": "TP.KTF17.USD",
     "ad": "Türkiye USD ticari kredi faizi (ağırlıklı ortalama, akım, haftalık)",
@@ -146,6 +153,42 @@ def evds_seri(kod, gun):
             continue
     seri.sort(key=lambda p: p["t"])
     return seri or None
+
+
+def hafta(t):
+    d = date.fromisoformat(t)
+    return (d - timedelta(days=d.weekday())).isoformat()
+
+
+def haftalik(noktalar, gun=3 * 365 + 7):
+    """[(tarih, deger)] -> her haftanın son gözlemi, son `gun` gün. Sonraki kaynak öncekini ezer."""
+    sinir = (date.today() - timedelta(days=gun)).isoformat()
+    h = {}
+    for t, v in sorted(noktalar):
+        if t >= sinir:
+            h[hafta(t)] = (t, v)
+    return [{"t": t, "v": v} for t, v in sorted(h.values())]
+
+
+def csv_noktalar(yol):
+    try:
+        with Path(yol).open(encoding="utf-8") as f:
+            r = csv.reader(f, delimiter=";")
+            next(r)
+            return [(a, float(b)) for a, b in r if a and b]
+    except (OSError, ValueError, StopIteration):
+        return []
+
+
+def evds_veya_eski(tanim, gun, eski_tr, anahtar):
+    seri = evds_seri(tanim["kod"], gun)
+    if seri:
+        return {"seri": seri, "deger": seri[-1]["v"], "tarih": seri[-1]["t"],
+                "ad": tanim["ad"], "kaynak": tanim["kaynak"], "url": tanim["url"]}
+    if eski_tr.get(anahtar):
+        print(f"{tanim['kod']}: önceki site.json serisi korundu")
+        return eski_tr[anahtar]
+    return None
 
 
 def main():
@@ -205,15 +248,43 @@ def main():
         tr["tr_2y_gecmis"] = {"seri": gecmis, "kaynak": "doviz.com",
                               "url": "https://www.doviz.com/tahvil/tr-2-yillik-tahvil/tarihsel-veri"}
 
-    seri = evds_seri(USD_KREDI["kod"], 3 * 365 + 7)
-    if seri:
-        tr["usd_kredi"] = {"seri": seri, "deger": seri[-1]["v"], "tarih": seri[-1]["t"],
-                           "ad": USD_KREDI["ad"], "kaynak": USD_KREDI["kaynak"], "url": USD_KREDI["url"]}
-    else:
-        eski = (oku_json(a.cikti) or {}).get("turkiye", {}).get("usd_kredi")
-        if eski:
-            tr["usd_kredi"] = eski
-            print("USD kredi faizi: önceki site.json serisi korundu")
+    eski_tr = (oku_json(a.cikti) or {}).get("turkiye", {})
+    for anahtar, tanim in (("usd_kredi", USD_KREDI), ("tl_kredi", KTF18)):
+        v = evds_veya_eski(tanim, 3 * 365 + 7, eski_tr, anahtar)
+        if v:
+            tr[anahtar] = v
+
+    # Türkiye 2 yıllık tahvil, haftalık 3 yıl: doviz.com başlangıç verisi + macrolenz-os günlük kaydı
+    t2 = haftalik(csv_noktalar(GECMIS / "tr_2y_haftalik.csv") + csv_noktalar(os_kok / "data" / "tahvil" / "tr_2y.csv"))
+    if t2:
+        tr["tr_2y_haftalik"] = {"seri": t2, "kaynak": "doviz.com",
+                                "url": "https://www.doviz.com/tahvil/tr-2-yillik-tahvil/tarihsel-veri"}
+
+    # Türkiye 5 yıllık CDS, haftalık 3 yıl: worldgovernmentbonds.com başlangıç verisi + günlük cds.json kayıtları
+    cds_n = csv_noktalar(GECMIS / "cds_5y_haftalik.csv")
+    for k in sorted(klasorler, key=lambda p: p.name):
+        d = oku_json(k / "raw" / "cds.json")
+        v = (d or {}).get("veri") or {}
+        if d and d.get("durum") == "tamam" and v.get("son_tarih"):
+            cds_n.append((v["son_tarih"], float(v["son_deger"])))
+            if v.get("onceki_tarih"):
+                cds_n.append((v["onceki_tarih"], float(v["onceki_deger"])))
+    cs = haftalik(cds_n)
+    if cs:
+        tr["cds_5y_haftalik"] = {"seri": cs, "kaynak": "worldgovernmentbonds.com",
+                                 "url": "https://www.worldgovernmentbonds.com/cds-historical-data/turkey/5-year/"}
+
+    # TCMB politika faizi (bir hafta repo) yürürlük tarihleri: TCMB sayfası + yeni PPK kararları
+    pol = csv_noktalar(GECMIS / "tcmb_politika_faizi.csv")
+    if "TCMB" in kararlar and kararlar["TCMB"]["deger"] is not None:
+        k = kararlar["TCMB"]
+        yururluk = (date.fromisoformat(k["karar_tarihi"]) + timedelta(days=1)).isoformat()
+        if not pol or yururluk > pol[-1][0]:
+            pol.append((yururluk, k["deger"]))
+    if pol:
+        tr["politika_faizi_gecmis"] = {"degisimler": [{"t": t, "v": v} for t, v in sorted(pol)],
+                                       "kaynak": "TCMB (bir hafta vadeli repo)",
+                                       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Temel+Faaliyetler/Para+Politikasi/Merkez+Bankasi+Faiz+Oranlari/1+Hafta+Repo"}
 
     Path(a.cikti).parent.mkdir(parents=True, exist_ok=True)
     Path(a.cikti).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

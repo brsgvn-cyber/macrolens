@@ -128,6 +128,8 @@
     <div class="kpi" id="kpi-cds" hidden><div class="kpi-lbl">Türkiye 5 yıllık CDS</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
     <div class="kpi" id="kpi-fed" hidden><div class="kpi-lbl">Fed hedef aralığı</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
     <div class="kpi" id="kpi-issizlik" hidden><div class="kpi-lbl">ABD işsizlik oranı</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+    <div class="kpi" id="kpi-abdtufe" hidden><div class="kpi-lbl">ABD yıllık TÜFE</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+    <div class="kpi" id="kpi-ecb" hidden><div class="kpi-lbl">ECB mevduat faizi</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
   </div>
 
   <div class="sec-head"><span class="sec-title">Türkiye Hesaplamaları</span><span class="sec-line"></span><span class="sec-meta">Gerçekleşmiş verilerden otomatik hesaplanır</span></div>
@@ -141,9 +143,9 @@
   <div class="sec-head"><span class="sec-title">Grafikler</span><span class="sec-line"></span></div>
   <div class="grid3">
     <div class="card" id="card-usdtl" hidden><div class="card-title">USD/TL, son 12 ay</div><div class="card-sub" id="sub-usdtl"></div><div class="chart-wrap"><canvas id="chartUsdtl"></canvas></div></div>
-    <div class="card" id="card-tr2y" hidden><div class="card-title">Türkiye 2 yıllık tahvil faizi</div><div class="card-sub" id="sub-tr2y"></div><div class="chart-wrap"><canvas id="chartTr2y"></canvas></div></div>
-    <div class="card" id="card-mb" hidden><div class="card-title">Fed ve ECB politika faizleri</div><div class="card-sub" id="sub-mb"></div><div class="chart-wrap"><canvas id="chartMb"></canvas></div></div>
+    <div class="card" id="card-cds" hidden><div class="card-title">Türkiye 5 yıllık CDS, son 3 yıl</div><div class="card-sub" id="sub-cds"></div><div class="chart-wrap"><canvas id="chartCds"></canvas></div></div>
   </div>
+  <div class="card" id="card-trfaiz" hidden style="margin-top:12px;"><div class="card-title" id="title-trfaiz">Türkiye: politika faizi, 2 yıllık tahvil faizi ve ticari TL kredi faizi, son 3 yıl</div><div class="card-sub" id="sub-trfaiz"></div><div class="chart-wrap" style="height:280px;"><canvas id="chartTrfaiz"></canvas></div><div class="card-sub" id="not-trfaiz" style="margin-top:8px;"></div></div>
   <div class="card" id="card-prime" hidden style="margin-top:12px;"><div class="card-title" id="title-prime">Fed fonlama faizi hedef aralığı ve ABD Prime Rate, son 3 yıl</div><div class="card-sub" id="sub-prime"></div><div class="chart-wrap" style="height:280px;"><canvas id="chartPrime"></canvas></div><div class="card-sub" id="not-prime" style="margin-top:8px;"></div></div>
 
   <div class="sec-head"><span class="sec-title">Küresel Görünüm</span><span class="sec-line"></span></div>
@@ -187,7 +189,7 @@
 
 const AYLAR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const AY_KISA = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
-let site = null, market = null, fred = null;
+let site = null, market = null, fred = null, enfl = null;
 const charts = {};
 
 // Biçimlendirme: Türkçe ondalık virgül, yüzde işareti rakamın solunda (%3,2)
@@ -229,7 +231,8 @@ async function getJson(url) {
 
 async function fetchAll() {
   document.getElementById('updateTime').textContent = new Date().toLocaleString('tr-TR', { day: '2-digit', month: 'long', hour: '2-digit', minute: '2-digit' });
-  const [s, m, f] = await Promise.allSettled([getJson('/data/site.json'), getJson('/api/market'), getJson('/api/fred')]);
+  const [s, m, f, e] = await Promise.allSettled([getJson('/data/site.json'), getJson('/api/market'), getJson('/api/fred'), getJson('/api/enflasyon')]);
+  if (e.status === 'fulfilled') enfl = e.value;
   if (s.status === 'fulfilled') site = s.value;
   if (m.status === 'fulfilled') market = m.value;
   if (f.status === 'fulfilled') fred = f.value;
@@ -274,6 +277,14 @@ function render() {
     setKpi('issizlik', pct(fd.issizlik.value, 1), d != null ? `Önceki aya göre ${sgnNum(d, 1)} puan` : '', link('FRED, UNRATE', fd.issizlik.url) + ` &middot; ${trDate(fd.issizlik.date.slice(0, 7))}`, 0);
   }
 
+  if (fd.tufe) {
+    const d = fd.tufe.prevValue != null ? fd.tufe.value - fd.tufe.prevValue : null;
+    setKpi('abdtufe', pct(fd.tufe.value, 1), d != null ? `Önceki aya göre ${sgnNum(d, 1)} puan` : '', link('FRED, CPIAUCSL', fd.tufe.url) + ` &middot; ${trDate(fd.tufe.date.slice(0, 7))}`, 0);
+  }
+  if (fd.ecb_mevduat) {
+    setKpi('ecb', pct(fd.ecb_mevduat.value), `Son gözlem ${trDate(fd.ecb_mevduat.date)}`, link('FRED, ECBDFR', fd.ecb_mevduat.url), 0);
+  }
+
   // Hesaplamalar
   if (tr.politika_faizi && tr.tufe_yillik) {
     const r = tr.politika_faizi.deger - tr.tufe_yillik.deger;
@@ -310,6 +321,8 @@ function renderTables(tr, it, fd) {
     'TCMB': tr.tufe_yillik ? { v: tr.tufe_yillik.deger, t: tr.tufe_yillik.tarih } : null,
     'Fed': fd.tufe ? { v: fd.tufe.value, t: fd.tufe.date } : null,
     'ECB': fd.euro_tufe ? { v: fd.euro_tufe.value, t: fd.euro_tufe.date } : null,
+    'İngiltere Merkez Bankası': enfl?.data?.ingiltere ? { v: enfl.data.ingiltere.value, t: enfl.data.ingiltere.date } : null,
+    'Japonya Merkez Bankası': enfl?.data?.japonya ? { v: enfl.data.japonya.value, t: enfl.data.japonya.date } : null,
   };
   const rows = [];
   for (const [banka, k] of Object.entries(mb)) {
@@ -322,7 +335,7 @@ function renderTables(tr, it, fd) {
       `<td class="num ${real != null ? cls(real) : ''}">${real != null ? sgnNum(real, 1) + ' puan' : ''}</td></tr>`);
   }
   document.querySelector('#tbl-mb tbody').innerHTML = rows.join('');
-  document.getElementById('src-mb').textContent = 'Kaynak: merkez bankalarının karar metinleri; enflasyon TÜİK, FRED (ABD TÜFE CPIAUCSL, Euro Bölgesi HICP). Reel faiz, politika faizi (aralıkta üst sınır) eksi yıllık enflasyondur.';
+  document.getElementById('src-mb').textContent = 'Kaynak: merkez bankalarının karar metinleri; enflasyon TÜİK, FRED (ABD TÜFE CPIAUCSL, Euro Bölgesi HICP), OECD (İngiltere TÜFE), Japonya İstatistik Bürosu (ulusal TÜFE). Reel faiz, politika faizi (aralıkta üst sınır) eksi yıllık enflasyondur.';
 
   const vadeler = ['y3a', 'y6a', 'y1', 'y2', 'y5', 'y10', 'y30'].filter(k => fd[k]);
   if (vadeler.length) {
@@ -366,26 +379,47 @@ function renderCharts(tr, fd) {
     document.getElementById('sub-usdtl').textContent = `Günlük kapanış, ${trDate(h.seri[0].t)} ile ${trDate(h.seri[h.seri.length - 1].t)} arası. Kaynak: ${h.source}`;
     document.getElementById('card-usdtl').hidden = false;
   }
-  const g = tr.tr_2y_gecmis;
-  if (g?.seri?.length) {
-    lineChart('chartTr2y', g.seri.map(p => etiket(p.t)), [{ label: '2 yıllık faiz', data: g.seri.map(p => p.v), borderColor: '#C9A84C', borderWidth: 2, pointRadius: 0, tension: 0.2 }], v => '%' + num(v, 1));
-    document.getElementById('sub-tr2y').textContent = `Günlük, ${trDate(g.seri[0].t)} ile ${trDate(g.seri[g.seri.length - 1].t)} arası. Kaynak: ${g.kaynak}`;
-    document.getElementById('card-tr2y').hidden = false;
+  const hafta = t => { const d = new Date(t + 'T00:00:00Z'); return new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * 86400000).toISOString().slice(0, 10); };
+  const haftaHarita = seri => { const h = {}; for (const p of seri || []) h[hafta(p.t)] = p.v; return h; };
+  const a = (href, text) => Object.assign(document.createElement('a'), { href, target: '_blank', rel: 'noopener', textContent: text });
+
+  const cd = tr.cds_5y_haftalik;
+  if (cd?.seri?.length) {
+    lineChart('chartCds', cd.seri.map(p => etiket(p.t)), [{ label: '5 yıllık CDS', data: cd.seri.map(p => p.v), borderColor: '#B0413E', backgroundColor: 'rgba(176,65,62,0.08)', fill: true, borderWidth: 2, pointRadius: 0, tension: 0.2 }], v => num(v, 0) + ' bp');
+    const son = cd.seri[cd.seri.length - 1];
+    document.getElementById('sub-cds').textContent = `Haftalık, baz puan. Son gözlem ${num(son.v)} (${trDate(son.t)}). Kaynak: ${cd.kaynak}`;
+    document.getElementById('card-cds').hidden = false;
   }
-  if (fd.fed_ust?.history && fd.ecb_mevduat?.history) {
-    const aylar = [...new Set([...fd.fed_ust.history, ...fd.ecb_mevduat.history].map(p => p.t))].sort();
-    const val = (hist, t) => hist.find(p => p.t === t)?.v ?? null;
-    lineChart('chartMb', aylar.map(t => etiket(t + '-01')), [
-      { label: 'Fed üst sınır', data: aylar.map(t => val(fd.fed_ust.history, t)), borderColor: '#0B1C3F', borderWidth: 2, stepped: true, pointRadius: 0 },
-      { label: 'ECB mevduat', data: aylar.map(t => val(fd.ecb_mevduat.history, t)), borderColor: '#C9A84C', borderWidth: 2, stepped: true, pointRadius: 0 },
-    ], v => '%' + num(v, 2));
-    document.getElementById('sub-mb').textContent = 'Ay sonu değerleri. Kaynak: FRED (DFEDTARU, ECBDFR)';
-    document.getElementById('card-mb').hidden = false;
+
+  const t2 = tr.tr_2y_haftalik;
+  if (t2?.seri?.length) {
+    const s = t2.seri;
+    const pg = tr.politika_faizi_gecmis?.degisimler || [];
+    const polVal = t => { let v = null; for (const d of pg) if (d.t <= t) v = d.v; return v; };
+    const kr = haftaHarita(tr.tl_kredi?.seri);
+    const ds = [];
+    if (pg.length) ds.push({ label: 'TCMB politika faizi', data: s.map(p => polVal(p.t)), borderColor: '#0B1C3F', borderWidth: 2.5, stepped: true, pointRadius: 0, fill: false });
+    ds.push({ label: '2 yıllık tahvil faizi', data: s.map(p => p.v), borderColor: '#C9A84C', borderWidth: 2, pointRadius: 0, tension: 0.2, fill: false });
+    const krVar = Object.keys(kr).length > 0;
+    if (krVar) ds.push({ label: 'Ticari TL kredi faizi', data: s.map(p => kr[hafta(p.t)] ?? null), borderColor: '#B0413E', borderWidth: 2, pointRadius: 0, tension: 0.2, spanGaps: true, fill: false });
+    lineChart('chartTrfaiz', s.map(p => etiket(p.t)), ds, v => '%' + num(v, 2));
+    const son = s[s.length - 1];
+    let alt = `Haftalık, ${trDate(s[0].t)} ile ${trDate(son.t)} arası. Son gözlem: 2 yıllık tahvil %${num(son.v)} (${trDate(son.t)})`;
+    if (pg.length) alt += `, politika faizi %${num(pg[pg.length - 1].v)}`;
+    if (krVar) alt += `, ticari TL kredi faizi %${num(tr.tl_kredi.deger)} (${trDate(tr.tl_kredi.tarih)} haftası)`;
+    document.getElementById('sub-trfaiz').textContent = alt + '.';
+    if (!krVar) document.getElementById('title-trfaiz').textContent = 'Türkiye: politika faizi ve 2 yıllık tahvil faizi, son 3 yıl';
+    const not = document.getElementById('not-trfaiz');
+    not.textContent = 'Kaynak: ';
+    if (pg.length) { not.appendChild(a(tr.politika_faizi_gecmis.url, tr.politika_faizi_gecmis.kaynak)); not.append('; '); }
+    not.appendChild(a(t2.url, t2.kaynak));
+    if (krVar) { not.append('; '); not.appendChild(a(tr.tl_kredi.url, tr.tl_kredi.kaynak)); }
+    not.append('. Politika faizi TCMB\'nin bir hafta vadeli repo faizidir. 2 yıllık tahvil faizi piyasanın kısa ve orta vadeli faiz fiyatlamasını, ticari TL kredi faizi ise bankaların o hafta şirketlere verdiği yeni TL kredilerdeki ortalama maliyeti gösterir; üçü birlikte para politikasının piyasaya ve krediye ne ölçüde aktarıldığını izlemeye yarar.');
+    document.getElementById('card-trfaiz').hidden = false;
   }
   const fp = fd.fed_prime;
   if (fp?.seri?.length) {
     const s = fp.seri;
-    const hafta = t => { const d = new Date(t + 'T00:00:00Z'); return new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * 86400000).toISOString().slice(0, 10); };
     const uk = tr.usd_kredi;
     const ukHafta = {};
     if (uk?.seri?.length) for (const p of uk.seri) ukHafta[hafta(p.t)] = p.v;
@@ -405,7 +439,6 @@ function renderCharts(tr, fd) {
     }
     document.getElementById('sub-prime').textContent = alt + '.';
     const not = document.getElementById('not-prime');
-    const a = (href, text) => Object.assign(document.createElement('a'), { href, target: '_blank', rel: 'noopener', textContent: text });
     not.textContent = 'Kaynak: ';
     not.appendChild(a(fp.url, fp.kaynak));
     if (ukVar) { not.append('; '); not.appendChild(a(uk.url, uk.kaynak)); }
