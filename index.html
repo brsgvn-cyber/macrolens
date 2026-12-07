@@ -425,7 +425,9 @@ function renderCharts(tr, fd) {
     if (pg.length) { not.appendChild(a(tr.politika_faizi_gecmis.url, tr.politika_faizi_gecmis.kaynak)); not.append('; '); }
     not.appendChild(a(t2.url, t2.kaynak));
     if (krVar) { not.append('; '); not.appendChild(a(tr.tl_kredi.url, tr.tl_kredi.kaynak)); }
-    not.append('. Politika faizi TCMB\'nin bir hafta vadeli repo faizidir. 2 yıllık tahvil faizi piyasanın kısa ve orta vadeli faiz fiyatlamasını, ticari TL kredi faizi ise bankaların o hafta şirketlere verdiği yeni TL kredilerdeki ortalama maliyeti gösterir; üçü birlikte para politikasının piyasaya ve krediye ne ölçüde aktarıldığını izlemeye yarar.');
+    not.append(krVar
+      ? '. Politika faizi TCMB\'nin bir hafta vadeli repo faizidir. 2 yıllık tahvil faizi piyasanın kısa ve orta vadeli faiz fiyatlamasını, ticari TL kredi faizi ise bankaların o hafta şirketlere verdiği yeni TL kredilerdeki ortalama maliyeti gösterir; üçü birlikte para politikasının piyasaya ve krediye ne ölçüde aktarıldığını izlemeye yarar.'
+      : '. Politika faizi TCMB\'nin bir hafta vadeli repo faizidir. 2 yıllık tahvil faizi piyasanın kısa ve orta vadeli faiz fiyatlamasını gösterir; ikisi arasındaki fark para politikasının piyasaya ne ölçüde aktarıldığını izlemeye yarar.');
     document.getElementById('card-trfaiz').hidden = false;
   }
   const fp = fd.fed_prime;
