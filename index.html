@@ -143,6 +143,7 @@
   <div class="sec-head"><span class="sec-title">Grafikler</span><span class="sec-line"></span></div>
   <div class="grid3">
     <div class="card" id="card-usdtl" hidden><div class="card-title">USD/TL, son 12 ay</div><div class="card-sub" id="sub-usdtl"></div><div class="chart-wrap"><canvas id="chartUsdtl"></canvas></div></div>
+    <div class="card" id="card-vix" hidden><div class="card-title">VIX oynaklık endeksi, son 12 ay</div><div class="card-sub" id="sub-vix"></div><div class="chart-wrap"><canvas id="chartVix"></canvas></div><div class="card-sub" id="not-vix" style="margin-top:6px;"></div></div>
     <div class="card" id="card-cds" hidden><div class="card-title">Türkiye 5 yıllık CDS, son 3 yıl</div><div class="card-sub" id="sub-cds"></div><div class="chart-wrap"><canvas id="chartCds"></canvas></div></div>
   </div>
   <div class="card" id="card-trfaiz" hidden style="margin-top:12px;"><div class="card-title" id="title-trfaiz">Türkiye: politika faizi, 2 yıllık tahvil faizi ve ticari TL kredi faizi, son 3 yıl</div><div class="card-sub" id="sub-trfaiz"></div><div class="chart-wrap" style="height:280px;"><canvas id="chartTrfaiz"></canvas></div><div class="card-sub" id="not-trfaiz" style="margin-top:8px;"></div></div>
@@ -389,6 +390,16 @@ function renderCharts(tr, fd) {
     const son = cd.seri[cd.seri.length - 1];
     document.getElementById('sub-cds').textContent = `Haftalık, baz puan. Son gözlem ${num(son.v)} (${trDate(son.t)}). Kaynak: ${cd.kaynak}`;
     document.getElementById('card-cds').hidden = false;
+  }
+
+  const vx = market?.vix_history;
+  if (vx?.seri?.length) {
+    const sv = vx.seri, son = sv[sv.length - 1], q = market?.items?.VIX;
+    lineChart('chartVix', sv.map(p => etiket(p.t)), [{ label: 'VIX', data: sv.map(p => p.v), borderColor: '#5E6678', backgroundColor: 'rgba(94,102,120,0.10)', fill: true, borderWidth: 2, pointRadius: 0, tension: 0.2 }], v => num(v, 1));
+    const deger = q?.price ?? son.v;
+    document.getElementById('sub-vix').innerHTML = `Son değer <strong>${num(deger, 2)}</strong>` + (q?.changePct != null ? ` (<span class="${cls(-q.changePct)}">${sgnPct(q.changePct)}</span> önceki kapanışa göre)` : '') + `. Günlük kapanış. Kaynak: ${vx.source}`;
+    document.getElementById('not-vix').textContent = 'VIX, S&P 500 opsiyon fiyatlarından hesaplanan ve önümüzdeki 30 güne ilişkin beklenen oynaklığı gösteren endekstir; yükselmesi küresel piyasalarda kaygının arttığına işaret eder.';
+    document.getElementById('card-vix').hidden = false;
   }
 
   const t2 = tr.tr_2y_haftalik;
