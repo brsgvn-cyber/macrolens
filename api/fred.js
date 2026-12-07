@@ -92,14 +92,38 @@ async function build(s) {
   return out;
 }
 
+// Fed hedef aralığı ve ABD Prime Rate, son 3 yıl, haftalık örneklenmiş (grafik için)
+async function fedPrime() {
+  const days = 3 * 365 + 7;
+  const [ust, alt, prime] = await Promise.all(['DFEDTARU', 'DFEDTARL', 'DPRIME'].map(id => fetchObs(id, days)));
+  if (!ust.length || !alt.length || !prime.length) throw new Error('gözlem yok');
+  const tarihler = [...new Set([...ust, ...alt, ...prime].map(o => o.t))].sort();
+  const haftalik = {};
+  for (const t of tarihler) {
+    const d = new Date(t + 'T00:00:00Z');
+    const pazartesi = new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * 86400000).toISOString().slice(0, 10);
+    const u = sonra(ust, t), a = sonra(alt, t), p = sonra(prime, t);
+    if (u && a && p) haftalik[pazartesi] = { t, ust: u.v, alt: a.v, prime: p.v };
+  }
+  const seri = Object.keys(haftalik).sort().map(k => haftalik[k]);
+  const son = { ust: ust[ust.length - 1], alt: alt[alt.length - 1], prime: prime[prime.length - 1] };
+  return {
+    seri,
+    son: { ust: son.ust.v, alt: son.alt.v, prime: son.prime.v, fedTarih: son.ust.t, primeTarih: son.prime.t },
+    kaynak: 'FRED, St. Louis Fed (DFEDTARL, DFEDTARU, DPRIME)',
+    url: 'https://fred.stlouisfed.org/series/DPRIME',
+  };
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   if (req.method === 'OPTIONS') return res.status(200).end();
-  const results = await Promise.allSettled(SERIES.map(build));
+  const [results, fp] = await Promise.all([Promise.allSettled(SERIES.map(build)), Promise.allSettled([fedPrime()])]);
   const data = {};
   SERIES.forEach((s, i) => {
     if (results[i].status === 'fulfilled') data[s.key] = results[i].value;
   });
+  if (fp[0].status === 'fulfilled') data.fed_prime = fp[0].value;
   res.setHeader('Cache-Control', 's-maxage=21600, stale-while-revalidate=3600');
   return res.status(200).json({ timestamp: new Date().toISOString(), source: 'FRED, St. Louis Fed', data });
 }
