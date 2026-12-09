@@ -54,36 +54,32 @@
   .summary { background: var(--card); border-left: 4px solid var(--gold); border-radius: 4px; padding: 16px 20px; box-shadow: 0 1px 2px rgba(11,28,63,0.06); font-size: 16px; }
   .summary strong { color: var(--navy); }
 
-  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .kpi-grup { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); font-weight: 700; margin: 16px 0 8px; }
-  .kpi-grup:first-of-type { margin-top: 0; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
   .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid2 { grid-template-columns: 1fr; } }
-  @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
-  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; position: relative; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card-son { text-align: right; white-space: nowrap; }
+  .card-son-val { font-family: var(--font-m); font-size: 26px; color: var(--navy); line-height: 1.1; }
+  .card-son-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-left: 4px; }
+  .card-son-dt { font-size: 11px; color: var(--dim); margin-top: 2px; }
+  @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; position: relative; min-width: 0; }
   .kpi::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 6px 0 0 6px; background: var(--gold); }
   .kpi.up::before { background: var(--up); }
   .kpi.down::before { background: var(--down); }
   .kpi[hidden] { display: none; }
-  .kpi-lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 600; }
-  .kpi-val { font-family: var(--font-m); font-size: 25px; color: var(--navy); margin: 6px 0 2px; }
+  .kpi-lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-val { font-family: var(--font-m); font-size: 24px; color: var(--navy); margin: 6px 0 2px; white-space: nowrap; }
   .kpi-chg { font-size: 13px; }
   .kpi-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-left: 4px; }
   .kpi-src { font-size: 11px; color: var(--dim); margin-top: 6px; }
   .pos { color: var(--up); }
   .neg { color: var(--down); }
 
-  .calc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
   .card + .card { margin-top: 12px; }
   .grid2 + .card, .card + .grid2 { margin-top: 12px; }
   .grid2 > .card { margin-top: 0; }
-  .calc-val small { font-family: var(--font-b); font-size: 14px; color: var(--muted); margin-left: 4px; }
-  .calc { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
-  .calc[hidden] { display: none; }
-  .calc-name { font-weight: 700; color: var(--navy); font-size: 15px; }
-  .calc-val { font-family: var(--font-m); font-size: 26px; margin: 8px 0; color: var(--navy); }
-  .calc-note { font-size: 13px; color: var(--muted); }
-  .calc-note b { color: var(--text); font-weight: 600; }
 
   .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
@@ -128,36 +124,24 @@
   <div class="summary" id="summary">Veriler yükleniyor.</div>
 
   <div class="sec-head"><span class="sec-title">Temel Göstergeler</span><span class="sec-line"></span><span class="sec-meta">Kur ve emtia 5 dakikada bir yenilenir</span></div>
-  <div class="kpi-grup">Türkiye faiz ve enflasyon</div>
   <div class="kpi-grid">
     <div class="kpi" id="kpi-policy" hidden><div class="kpi-lbl">TCMB politika faizi</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-    <div class="kpi" id="kpi-tufe" hidden><div class="kpi-lbl">Türkiye yıllık TÜFE</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-    <div class="kpi" id="kpi-tr2y" hidden><div class="kpi-lbl">Türkiye 2 yıllık tahvil</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-    <div class="kpi" id="kpi-tr10y" hidden><div class="kpi-lbl">Türkiye 10 yıllık tahvil</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-  </div>
-  <div class="kpi-grup">Kurlar</div>
-  <div class="kpi-grid">
+    <div class="kpi" id="kpi-tufe" hidden><div class="kpi-lbl">Yıllık TÜFE</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+    <div class="kpi" id="kpi-tr2y" hidden><div class="kpi-lbl">TR 2 yıllık tahvil</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+    <div class="kpi" id="kpi-tr10y" hidden><div class="kpi-lbl">TR 10 yıllık tahvil</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+    <div class="kpi" id="kpi-reel" hidden><div class="kpi-lbl">Reel faiz (TÜFE)</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+    <div class="kpi" id="kpi-reel-bkl" hidden><div class="kpi-lbl">Reel faiz (beklenti)</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
     <div class="kpi" id="kpi-USDTL" hidden><div class="kpi-lbl">USD/TL</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
     <div class="kpi" id="kpi-EURTL" hidden><div class="kpi-lbl">EUR/TL</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-    <div class="kpi" id="kpi-EURUSD" hidden><div class="kpi-lbl">EUR/USD</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-  </div>
-  <div class="kpi-grup">Emtia</div>
-  <div class="kpi-grid">
     <div class="kpi" id="kpi-BRENT" hidden><div class="kpi-lbl">Brent petrol</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-  </div>
-
-  <div class="sec-head"><span class="sec-title">Türkiye Hesaplamaları</span><span class="sec-line"></span><span class="sec-meta">Gerçekleşmiş verilerden otomatik hesaplanır</span></div>
-  <div class="calc-grid">
-    <div class="calc" id="calc-reel" hidden><div class="calc-name">Reel politika faizi (gerçekleşen enflasyona göre)</div><div class="calc-val"></div><div class="calc-note"></div></div>
-    <div class="calc" id="calc-reel-bkl" hidden><div class="calc-name">Reel politika faizi (12 ay sonrası beklentiye göre)</div><div class="calc-val"></div><div class="calc-note"></div></div>
-    <div class="calc" id="calc-brut" hidden><div class="calc-name">TCMB brüt rezervleri</div><div class="calc-val"></div><div class="calc-note"></div></div>
-    <div class="calc" id="calc-net" hidden><div class="calc-name">TCMB net rezervleri</div><div class="calc-val"></div><div class="calc-note"></div></div>
+    <div class="kpi" id="kpi-brut" hidden><div class="kpi-lbl">TCMB brüt rezerv</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+    <div class="kpi" id="kpi-net" hidden><div class="kpi-lbl">TCMB net rezerv</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
   </div>
 
   <div class="sec-head"><span class="sec-title">Grafikler</span><span class="sec-line"></span></div>
   <div class="grid2">
-    <div class="card" id="card-vix" hidden><div class="card-title">VIX oynaklık endeksi, Aralık 2023'ten bugüne</div><div class="card-sub" id="sub-vix"></div><div class="chart-wrap" style="height:260px;"><canvas id="chartVix"></canvas></div><div class="card-sub" id="not-vix" style="margin-top:6px;"></div></div>
-    <div class="card" id="card-cds" hidden><div class="card-title">Türkiye 5 yıllık CDS, Aralık 2023'ten bugüne</div><div class="card-sub" id="sub-cds"></div><div class="chart-wrap" style="height:260px;"><canvas id="chartCds"></canvas></div><div class="card-sub" id="not-cds" style="margin-top:6px;"></div></div>
+    <div class="card" id="card-vix" hidden><div class="card-head"><div><div class="card-title">VIX oynaklık endeksi, Aralık 2023'ten bugüne</div><div class="card-sub" id="sub-vix"></div></div><div class="card-son" id="son-vix"></div></div><div class="chart-wrap" style="height:260px;"><canvas id="chartVix"></canvas></div><div class="card-sub" id="not-vix" style="margin-top:6px;"></div></div>
+    <div class="card" id="card-cds" hidden><div class="card-head"><div><div class="card-title">Türkiye 5 yıllık CDS, Aralık 2023'ten bugüne</div><div class="card-sub" id="sub-cds"></div></div><div class="card-son" id="son-cds"></div></div><div class="chart-wrap" style="height:260px;"><canvas id="chartCds"></canvas></div><div class="card-sub" id="not-cds" style="margin-top:6px;"></div></div>
   </div>
   <div class="card" id="card-trfaiz" hidden><div class="card-title" id="title-trfaiz">Türkiye: politika faizi, 2 yıllık tahvil faizi ve ticari TL kredi faizi, son 3 yıl</div><div class="card-sub" id="sub-trfaiz"></div><div class="chart-wrap" style="height:280px;"><canvas id="chartTrfaiz"></canvas></div><div class="card-sub" id="not-trfaiz" style="margin-top:8px;"></div></div>
   <div class="card" id="card-prime" hidden><div class="card-title" id="title-prime">Fed fonlama faizi hedef aralığı ve ABD Prime Rate, son 3 yıl</div><div class="card-sub" id="sub-prime"></div><div class="chart-wrap" style="height:280px;"><canvas id="chartPrime"></canvas></div><div class="card-sub" id="not-prime" style="margin-top:8px;"></div></div>
@@ -229,13 +213,6 @@ function setKpi(id, val, chgHtml, src, dir) {
   el.className = 'kpi' + (dir > 0 ? ' up' : dir < 0 ? ' down' : '');
   el.hidden = false;
 }
-function setCalc(id, val, note) {
-  const el = document.getElementById('calc-' + id);
-  if (!el || val == null) return;
-  el.querySelector('.calc-val').innerHTML = val;
-  el.querySelector('.calc-note').innerHTML = note;
-  el.hidden = false;
-}
 const link = (txt, url) => url ? `<a href="${url}" target="_blank" rel="noopener">${txt}</a>` : txt;
 
 async function getJson(url) {
@@ -285,7 +262,7 @@ function render() {
   }
 
   // Kurlar ve Brent
-  for (const k of ['USDTL', 'EURTL', 'EURUSD', 'BRENT']) {
+  for (const k of ['USDTL', 'EURTL', 'BRENT']) {
     const q = it[k];
     if (!q || q.price == null) continue;
     const deger = k === 'BRENT' ? `${num(q.price)}<small>dolar/varil</small>` : num(q.price, 4);
@@ -293,25 +270,25 @@ function render() {
       `${q.source === 'Yahoo Finance' ? link('Yahoo Finance', yahooUrl(q.symbol || YAHOO[k])) : q.source}${q.time ? ' &middot; ' + saatMetni(q.time) : ''}`, 0);
   }
 
-  // Hesaplamalar
+  // Hesaplamalar (gösterge kutularında)
   if (tr.politika_faizi && tr.tufe_yillik) {
     const r = tr.politika_faizi.deger - tr.tufe_yillik.deger;
-    setCalc('reel', `${sgnNum(r)} puan`, `<b>Politika faizi</b> ${pct(tr.politika_faizi.deger)} eksi <b>yıllık TÜFE</b> ${pct(tr.tufe_yillik.deger)}. Politika faizi gerçekleşen enflasyonun ${r < 0 ? 'altında' : 'üstünde'}.`);
+    setKpi('reel', `${sgnNum(r)}<small>puan</small>`, 'Politika faizi eksi yıllık TÜFE', `Gerçekleşen enflasyona göre &middot; ${tr.tufe_yillik.donem || trDate(tr.tufe_yillik.tarih)}`, 0);
   }
   if (tr.politika_faizi && tr.tufe_beklenti_12ay) {
     const b = tr.tufe_beklenti_12ay, r = tr.politika_faizi.deger - b.deger;
-    setCalc('reel-bkl', `${sgnNum(r)} puan`, `<b>Politika faizi</b> ${pct(tr.politika_faizi.deger)} eksi <b>12 ay sonrası TÜFE beklentisi</b> ${pct(b.deger)} (${link('Piyasa Katılımcıları Anketi', b.url)}, ${trDate(b.tarih.slice(0, 7))}).`);
+    setKpi('reel-bkl', `${sgnNum(r)}<small>puan</small>`, `Politika faizi eksi 12 ay sonrası TÜFE beklentisi (${pct(b.deger)})`, `${link('Piyasa Katılımcıları Anketi', b.url)} &middot; ${trDate(b.tarih.slice(0, 7))}`, 0);
   }
   if (tr.brut_rezerv) {
     const b = tr.brut_rezerv, d = b.onceki != null ? b.deger - b.onceki : null;
-    setCalc('brut', `${num(b.deger, 1)}<small>milyar dolar</small>`, `Resmi brüt rezervler, ${trDate(b.tarih)} haftası.` +
-      (d != null ? ` Önceki haftaya göre <b class="${cls(d)}">${sgnNum(d, 1)} milyar dolar</b>.` : '') + ` Kaynak: ${link(b.kaynak, b.url)}.`);
+    setKpi('brut', `${num(b.deger, 1)}<small>milyar $</small>`, d != null ? `<span class="${cls(d)}">${sgnNum(d, 1)} milyar $</span> önceki haftaya göre` : 'Resmi brüt rezervler',
+      `${link('TCMB EVDS', b.url)} &middot; ${trDate(b.tarih)}`, 0);
   }
   if (tr.net_rezerv) {
     const n = tr.net_rezerv, d = n.onceki != null ? n.deger - n.onceki : null;
-    setCalc('net', `${num(n.deger, 1)}<small>milyar dolar</small>`, `${trDate(n.tarih)} itibarıyla. <b>Swap hariç net rezerv</b> ${num(n.swap_haric, 1)} milyar dolar.` +
-      (d != null ? ` Net rezerv önceki iş gününe göre <b class="${cls(d)}">${sgnNum(d, 1)} milyar dolar</b>.` : '') +
-      ` MacroLenz hesaplaması: TCMB analitik bilançosundaki dış varlıklardan dış yükümlülükler ve bankaların döviz ve altın mevduatı düşülür, ${trDate(n.kalibrasyon_tarihi)} referans noktasına göre ölçeklenir (${link('TCMB EVDS', n.url)}).`);
+    setKpi('net', `${num(n.deger, 1)}<small>milyar $</small>`, `Swap hariç ${num(n.swap_haric, 1)} milyar $` + (d != null ? `, <span class="${cls(d)}">${sgnNum(d, 1)}</span> önceki güne göre` : ''),
+      `MacroLenz hesaplaması (${link('TCMB EVDS', n.url)}) &middot; ${trDate(n.tarih)}`, 0);
+    document.getElementById('kpi-net').title = `TCMB analitik bilançosundaki dış varlıklardan dış yükümlülükler ve bankaların döviz ve altın mevduatı düşülür; seviye ${trDate(n.kalibrasyon_tarihi)} referans noktasına göre ölçeklenir.`;
   }
 
   // Özet
@@ -400,7 +377,9 @@ function renderCharts(tr, fd) {
     const s = cd.seri.filter(p => p.t >= BASLANGIC);
     cizim('chartCds', s.map(p => etiket(p.t)), [{ label: '5 yıllık CDS', data: s.map(p => p.v), borderColor: '#B0413E', backgroundColor: 'rgba(176,65,62,0.08)', fill: true, borderWidth: 2, pointRadius: 0, tension: 0.2 }], v => num(v, 0) + ' bp');
     const son = s[s.length - 1];
-    document.getElementById('sub-cds').innerHTML = `Haftalık, baz puan. Son gözlem <strong>${num(son.v)}</strong> (${trDate(son.t)}).`;
+    const sonC = tr.cds_5y && tr.cds_5y.tarih >= son.t ? { v: tr.cds_5y.deger, t: tr.cds_5y.tarih } : son;
+    document.getElementById('sub-cds').textContent = 'Haftalık, baz puan.';
+    document.getElementById('son-cds').innerHTML = `<div class="card-son-val">${num(sonC.v)}<small>bp</small></div><div class="card-son-dt">${trDate(sonC.t)}</div>`;
     const not = document.getElementById('not-cds');
     not.textContent = 'Kaynak: '; not.appendChild(a(cd.url, cd.kaynak));
     not.append('. CDS, Türkiye\'nin dış borcuna karşı sigorta maliyetidir; yükselmesi ülke risk algısının arttığına işaret eder.');
@@ -412,7 +391,8 @@ function renderCharts(tr, fd) {
     const sv = haftalikSon(vx.seri.filter(p => p.t >= BASLANGIC)), q = market?.items?.VIX;
     cizim('chartVix', sv.map(p => etiket(p.t)), [{ label: 'VIX', data: sv.map(p => p.v), borderColor: '#5E6678', backgroundColor: 'rgba(94,102,120,0.10)', fill: true, borderWidth: 2, pointRadius: 0, tension: 0.2 }], v => num(v, 1));
     const deger = q?.price ?? sv[sv.length - 1].v;
-    document.getElementById('sub-vix').innerHTML = `Haftalık kapanış. Son değer <strong>${num(deger, 2)}</strong>` + (q?.changePct != null ? ` (<span class="${cls(-q.changePct)}">${sgnPct(q.changePct)}</span> önceki kapanışa göre)` : '') + '.';
+    document.getElementById('sub-vix').textContent = 'Haftalık kapanış.';
+    document.getElementById('son-vix').innerHTML = `<div class="card-son-val">${num(deger, 2)}</div><div class="card-son-dt">${q?.time ? saatMetni(q.time) : trDate(sv[sv.length - 1].t)}</div>`;
     const not = document.getElementById('not-vix');
     not.textContent = 'Kaynak: '; not.appendChild(a(yahooUrl('^VIX'), vx.source));
     not.append('. VIX, S&P 500 opsiyon fiyatlarından hesaplanan ve önümüzdeki 30 güne ilişkin beklenen oynaklığı gösteren endekstir; yükselmesi küresel piyasalarda kaygının arttığına işaret eder.');
