@@ -1,6 +1,6 @@
 {
- "olusturma_zamani": "2026-12-08T05:48:35+00:00",
- "kaynak_donem": "2026-12-08",
+ "olusturma_zamani": "2026-12-09T05:50:46+00:00",
+ "kaynak_donem": "2026-12-09",
  "turkiye": {
   "politika_faizi": {
    "deger": 36.0,
@@ -28,25 +28,25 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "cds_5y": {
-   "deger": 288.31,
-   "tarih": "2026-12-07",
-   "onceki": 280.34,
+   "deger": 291.95,
+   "tarih": "2026-12-08",
+   "onceki": 288.31,
    "kaynak": "worldgovernmentbonds.com",
    "url": "https://www.worldgovernmentbonds.com/cds-historical-data/turkey/5-year/",
-   "degisim_1_hafta": 13.96
+   "degisim_1_hafta": 25.93
   },
   "tr_2y": {
-   "deger": 41.82,
-   "tarih": "2026-12-07",
-   "onceki": 41.94,
+   "deger": 41.93,
+   "tarih": "2026-12-08",
+   "onceki": 41.82,
    "ad": "Türkiye 2 Yıllık Tahvil Faizi",
    "kaynak": "doviz.com",
    "url": "https://www.doviz.com/tahvil/tr-2-yillik-tahvil/tarihsel-veri"
   },
   "tr_10y": {
-   "deger": 37.87,
-   "tarih": "2026-12-07",
-   "onceki": 37.78,
+   "deger": 37.49,
+   "tarih": "2026-12-08",
+   "onceki": 37.87,
    "ad": "Türkiye 10 Yıllık Tahvil Faizi",
    "kaynak": "doviz.com",
    "url": "https://www.doviz.com/tahvil/tr-10-yillik-tahvil/tarihsel-veri"
@@ -928,6 +928,10 @@
     {
      "t": "2026-12-07",
      "v": 41.82
+    },
+    {
+     "t": "2026-12-08",
+     "v": 41.93
     }
    ],
    "kaynak": "doviz.com",
@@ -2830,8 +2834,8 @@
      "v": 41.94
     },
     {
-     "t": "2026-12-07",
-     "v": 41.82
+     "t": "2026-12-08",
+     "v": 41.93
     }
    ],
    "kaynak": "doviz.com",
@@ -3468,8 +3472,8 @@
      "v": 280.34
     },
     {
-     "t": "2026-12-07",
-     "v": 288.31
+     "t": "2026-12-08",
+     "v": 291.95
     }
    ],
    "kaynak": "worldgovernmentbonds.com",
