@@ -8,20 +8,9 @@ const UA = 'Mozilla/5.0 (X11; Linux x86_64) MacroLenzFetcher/1.0';
 
 // tip: 'seviye' son gözlem; 'yillik' 12 ay önceye göre yüzde değişim (endeks serileri)
 const SERIES = [
-  { key: 'fed_ust',      id: 'DFEDTARU', label: 'Fed hedef aralığı üst sınırı', tip: 'seviye' },
-  { key: 'fed_alt',      id: 'DFEDTARL', label: 'Fed hedef aralığı alt sınırı', tip: 'seviye' },
-  { key: 'issizlik',     id: 'UNRATE',   label: 'ABD işsizlik oranı', tip: 'seviye' },
   { key: 'tufe',         id: 'CPIAUCSL', label: 'ABD TÜFE (yıllık)', tip: 'yillik' },
-  { key: 'buyume',       id: 'A191RL1Q225SBEA', label: 'ABD GSYH büyümesi (çeyreklik, yıllıklandırılmış)', tip: 'seviye' },
   { key: 'ecb_mevduat',  id: 'ECBDFR',   label: 'ECB mevduat faizi', tip: 'seviye' },
   { key: 'euro_tufe',    id: 'CP0000EZ19M086NEST', label: 'Euro Bölgesi TÜFE (yıllık)', tip: 'yillik' },
-  { key: 'y3a',  id: 'DGS3MO', label: '3 ay',  tip: 'seviye', egri: true },
-  { key: 'y6a',  id: 'DGS6MO', label: '6 ay',  tip: 'seviye', egri: true },
-  { key: 'y1',   id: 'DGS1',   label: '1 yıl', tip: 'seviye', egri: true },
-  { key: 'y2',   id: 'DGS2',   label: '2 yıl', tip: 'seviye', egri: true },
-  { key: 'y5',   id: 'DGS5',   label: '5 yıl', tip: 'seviye', egri: true },
-  { key: 'y10',  id: 'DGS10',  label: '10 yıl', tip: 'seviye', egri: true },
-  { key: 'y30',  id: 'DGS30',  label: '30 yıl', tip: 'seviye', egri: true },
 ];
 
 function startDate(days) {
@@ -53,7 +42,7 @@ function sonra(obs, t) {
 }
 
 async function build(s) {
-  const days = s.tip === 'yillik' ? 500 : (s.key.startsWith('fed') || s.key === 'ecb_mevduat') ? 420 : 120;
+  const days = s.tip === 'yillik' ? 500 : 120;
   const obs = await fetchObs(s.id, days);
   if (!obs.length) throw new Error('gözlem yok');
   const son = obs[obs.length - 1];
@@ -77,17 +66,6 @@ async function build(s) {
     out.value = son.v;
     out.date = son.t;
     out.prevValue = obs.length > 1 ? obs[obs.length - 2].v : null;
-    if (s.egri) {
-      const ayOnce = new Date(son.t); ayOnce.setMonth(ayOnce.getMonth() - 1);
-      const o = sonra(obs, ayOnce.toISOString().slice(0, 10));
-      out.monthAgo = o ? o.v : null;
-    }
-    if (s.key === 'fed_ust' || s.key === 'ecb_mevduat') {
-      // Aylık örneklenmiş 12 aylık geçmiş (grafik için)
-      const ay = {};
-      for (const o of obs) ay[o.t.slice(0, 7)] = o.v;
-      out.history = Object.keys(ay).sort().slice(-13).map(k => ({ t: k, v: ay[k] }));
-    }
   }
   return out;
 }
@@ -115,15 +93,54 @@ async function fedPrime() {
   };
 }
 
+// ECB mevduat faizi (FRED ECBDFR, haftalık) ve Euro Bölgesi şirket kredisi bileşik maliyeti
+// (ECB Data Portal, MIR.M.U2.B.A2I.AM.R.A.2240.EUR.N, aylık), son 3 yıl
+const MIR_SERI = 'MIR.M.U2.B.A2I.AM.R.A.2240.EUR.N';
+async function ecbMir(baslangicAy) {
+  const r = await fetch(`https://data-api.ecb.europa.eu/service/data/MIR/${MIR_SERI.slice(4)}?format=csvdata&detail=dataonly&startPeriod=${baslangicAy}`,
+    { headers: { 'User-Agent': UA, 'Accept': 'text/csv' } });
+  if (!r.ok) throw new Error(`ECB HTTP ${r.status}`);
+  const satirlar = (await r.text()).trim().split(/\r?\n/);
+  const bas = satirlar[0].split(',');
+  const it = bas.indexOf('TIME_PERIOD'), iv = bas.indexOf('OBS_VALUE');
+  if (it < 0 || iv < 0) throw new Error('ECB CSV biçimi tanınmadı');
+  return satirlar.slice(1).map(l => l.split(',')).map(p => ({ t: p[it], v: parseFloat(p[iv]) }))
+    .filter(o => /^\d{4}-\d{2}$/.test(o.t) && !isNaN(o.v)).sort((a, b) => a.t < b.t ? -1 : 1);
+}
+
+async function euroFaiz() {
+  const days = 3 * 365 + 7;
+  const [ecb, mir] = await Promise.allSettled([fetchObs('ECBDFR', days), ecbMir(startDate(days).slice(0, 7))]);
+  const e = ecb.status === 'fulfilled' ? ecb.value : [];
+  const m = mir.status === 'fulfilled' ? mir.value : [];
+  if (!e.length && !m.length) throw new Error('gözlem yok');
+  const haftalik = {};
+  for (const o of e) {
+    const d = new Date(o.t + 'T00:00:00Z');
+    const pazartesi = new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * 86400000).toISOString().slice(0, 10);
+    haftalik[pazartesi] = { t: o.t, ecb: o.v };
+  }
+  const seri = Object.keys(haftalik).sort().map(k => haftalik[k]);
+  return {
+    seri, mir: m,
+    son: { ecb: e.length ? e[e.length - 1].v : null, ecbTarih: e.length ? e[e.length - 1].t : null,
+      mir: m.length ? m[m.length - 1].v : null, mirAy: m.length ? m[m.length - 1].t : null },
+    kaynak_ecb: 'FRED, St. Louis Fed (ECBDFR)', url_ecb: 'https://fred.stlouisfed.org/series/ECBDFR',
+    kaynak_mir: 'ECB Data Portal (MIR, şirket kredileri bileşik maliyet göstergesi)',
+    url_mir: `https://data.ecb.europa.eu/data/datasets/MIR/${MIR_SERI}`,
+  };
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   if (req.method === 'OPTIONS') return res.status(200).end();
-  const [results, fp] = await Promise.all([Promise.allSettled(SERIES.map(build)), Promise.allSettled([fedPrime()])]);
+  const [results, fp] = await Promise.all([Promise.allSettled(SERIES.map(build)), Promise.allSettled([fedPrime(), euroFaiz()])]);
   const data = {};
   SERIES.forEach((s, i) => {
     if (results[i].status === 'fulfilled') data[s.key] = results[i].value;
   });
   if (fp[0].status === 'fulfilled') data.fed_prime = fp[0].value;
+  if (fp[1].status === 'fulfilled') data.euro_faiz = fp[1].value;
   res.setHeader('Cache-Control', 's-maxage=21600, stale-while-revalidate=3600');
   return res.status(200).json({ timestamp: new Date().toISOString(), source: 'FRED, St. Louis Fed', data });
 }

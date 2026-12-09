@@ -71,30 +71,14 @@ async function frankfurter() {
   };
 }
 
-async function usdtlHistory() {
-  try {
-    const res = await yahooChart('USDTRY=X', '1y', '1d');
-    const ts = res.timestamp || [];
-    const cl = res.indicators?.quote?.[0]?.close || [];
-    const seri = ts.map((t, i) => ({ t: new Date(t * 1000).toISOString().slice(0, 10), v: cl[i] }))
-      .filter(p => p.v != null);
-    if (seri.length > 20) return { seri, source: 'Yahoo Finance' };
-  } catch (e) { /* yedeğe geç */ }
-  const end = new Date();
-  const start = new Date(end.getTime() - 365 * 86400000);
-  const d = x => x.toISOString().slice(0, 10);
-  const r = await fetch(`https://api.frankfurter.app/${d(start)}..${d(end)}?from=USD&to=TRY`);
-  if (!r.ok) return null;
-  const j = await r.json();
-  const seri = Object.keys(j.rates).sort().map(t => ({ t, v: j.rates[t].TRY }));
-  return { seri, source: 'ECB referans kuru (Frankfurter)' };
-}
-
+// VIX günlük kapanış, Aralık 2023'ten bugüne (CDS grafiğiyle aynı dönem)
+const VIX_BASLANGIC = '2023-12-01';
 async function vixHistory() {
-  const res = await yahooChart('^VIX', '1y', '1d');
+  const res = await yahooChart('^VIX', '5y', '1d');
   const ts = res.timestamp || [];
   const cl = res.indicators?.quote?.[0]?.close || [];
-  const seri = ts.map((t, i) => ({ t: new Date(t * 1000).toISOString().slice(0, 10), v: cl[i] })).filter(p => p.v != null);
+  const seri = ts.map((t, i) => ({ t: new Date(t * 1000).toISOString().slice(0, 10), v: cl[i] }))
+    .filter(p => p.v != null && p.t >= VIX_BASLANGIC);
   return seri.length > 20 ? { seri, source: 'Yahoo Finance (^VIX, Cboe)' } : null;
 }
 
@@ -106,7 +90,7 @@ export default async function handler(req, res) {
   const items = {};
   SYMBOLS.forEach((s, i) => {
     const q = results[i].status === 'fulfilled' ? quoteFromChart(results[i].value) : null;
-    items[s.key] = { key: s.key, label: s.label, group: s.group, unit: s.unit || null,
+    items[s.key] = { key: s.key, symbol: s.symbol, label: s.label, group: s.group, unit: s.unit || null,
       ...(q || { price: null, prevClose: null, changePct: null, time: null, source: null }) };
   });
 
@@ -118,10 +102,9 @@ export default async function handler(req, res) {
     } catch (e) { /* kur verisi yok: alanlar null kalır */ }
   }
 
-  const [h1, h2] = await Promise.allSettled([usdtlHistory(), vixHistory()]);
-  const history = h1.status === 'fulfilled' ? h1.value : null;
+  const [h2] = await Promise.allSettled([vixHistory()]);
   const vix = h2.status === 'fulfilled' ? h2.value : null;
 
   res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
-  return res.status(200).json({ timestamp: new Date().toISOString(), items, usdtl_history: history, vix_history: vix });
+  return res.status(200).json({ timestamp: new Date().toISOString(), items, vix_history: vix });
 }
