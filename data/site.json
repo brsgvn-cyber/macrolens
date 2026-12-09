@@ -1,5 +1,5 @@
 {
- "olusturma_zamani": "2026-12-09T05:50:46+00:00",
+ "olusturma_zamani": "2026-12-09T20:17:42+00:00",
  "kaynak_donem": "2026-12-09",
  "turkiye": {
   "politika_faizi": {
@@ -33,7 +33,9 @@
    "onceki": 288.31,
    "kaynak": "worldgovernmentbonds.com",
    "url": "https://www.worldgovernmentbonds.com/cds-historical-data/turkey/5-year/",
-   "degisim_1_hafta": 25.93
+   "degisim_1_hafta": 25.93,
+   "hafta_once_tarih": "2026-12-01",
+   "hafta_once_deger": 266.02
   },
   "tr_2y": {
    "deger": 41.93,
@@ -3560,6 +3562,734 @@
    ],
    "kaynak": "TCMB (bir hafta vadeli repo)",
    "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Temel+Faaliyetler/Para+Politikasi/Merkez+Bankasi+Faiz+Oranlari/1+Hafta+Repo"
+  },
+  "tahvil10_tufe": {
+   "seri": [
+    {
+     "t": "2015-01",
+     "tahvil": 7.1,
+     "tufe": null
+    },
+    {
+     "t": "2015-02",
+     "tahvil": 8.38,
+     "tufe": null
+    },
+    {
+     "t": "2015-03",
+     "tahvil": 8.36,
+     "tufe": null
+    },
+    {
+     "t": "2015-04",
+     "tahvil": 9.34,
+     "tufe": null
+    },
+    {
+     "t": "2015-05",
+     "tahvil": 9.14,
+     "tufe": null
+    },
+    {
+     "t": "2015-06",
+     "tahvil": 9.36,
+     "tufe": null
+    },
+    {
+     "t": "2015-07",
+     "tahvil": 9.56,
+     "tufe": null
+    },
+    {
+     "t": "2015-08",
+     "tahvil": 10.18,
+     "tufe": null
+    },
+    {
+     "t": "2015-09",
+     "tahvil": 11.03,
+     "tufe": null
+    },
+    {
+     "t": "2015-10",
+     "tahvil": 9.77,
+     "tufe": null
+    },
+    {
+     "t": "2015-11",
+     "tahvil": 10.16,
+     "tufe": null
+    },
+    {
+     "t": "2015-12",
+     "tahvil": 10.74,
+     "tufe": null
+    },
+    {
+     "t": "2016-01",
+     "tahvil": 10.82,
+     "tufe": null
+    },
+    {
+     "t": "2016-02",
+     "tahvil": 10.63,
+     "tufe": null
+    },
+    {
+     "t": "2016-03",
+     "tahvil": 9.94,
+     "tufe": null
+    },
+    {
+     "t": "2016-04",
+     "tahvil": 9.24,
+     "tufe": null
+    },
+    {
+     "t": "2016-05",
+     "tahvil": 9.92,
+     "tufe": null
+    },
+    {
+     "t": "2016-06",
+     "tahvil": 9.22,
+     "tufe": null
+    },
+    {
+     "t": "2016-07",
+     "tahvil": 9.67,
+     "tufe": null
+    },
+    {
+     "t": "2016-08",
+     "tahvil": 9.82,
+     "tufe": null
+    },
+    {
+     "t": "2016-09",
+     "tahvil": 9.72,
+     "tufe": null
+    },
+    {
+     "t": "2016-10",
+     "tahvil": 10.05,
+     "tufe": null
+    },
+    {
+     "t": "2016-11",
+     "tahvil": 11.13,
+     "tufe": null
+    },
+    {
+     "t": "2016-12",
+     "tahvil": 11.42,
+     "tufe": null
+    },
+    {
+     "t": "2017-01",
+     "tahvil": 10.98,
+     "tufe": null
+    },
+    {
+     "t": "2017-02",
+     "tahvil": 10.88,
+     "tufe": null
+    },
+    {
+     "t": "2017-03",
+     "tahvil": 10.93,
+     "tufe": null
+    },
+    {
+     "t": "2017-04",
+     "tahvil": 10.49,
+     "tufe": null
+    },
+    {
+     "t": "2017-05",
+     "tahvil": 10.45,
+     "tufe": null
+    },
+    {
+     "t": "2017-06",
+     "tahvil": 10.53,
+     "tufe": null
+    },
+    {
+     "t": "2017-07",
+     "tahvil": 10.62,
+     "tufe": null
+    },
+    {
+     "t": "2017-08",
+     "tahvil": 10.62,
+     "tufe": null
+    },
+    {
+     "t": "2017-09",
+     "tahvil": 10.97,
+     "tufe": null
+    },
+    {
+     "t": "2017-10",
+     "tahvil": 11.83,
+     "tufe": null
+    },
+    {
+     "t": "2017-11",
+     "tahvil": 12.36,
+     "tufe": null
+    },
+    {
+     "t": "2017-12",
+     "tahvil": 11.74,
+     "tufe": null
+    },
+    {
+     "t": "2018-01",
+     "tahvil": 11.71,
+     "tufe": null
+    },
+    {
+     "t": "2018-02",
+     "tahvil": 11.92,
+     "tufe": null
+    },
+    {
+     "t": "2018-03",
+     "tahvil": 12.49,
+     "tufe": null
+    },
+    {
+     "t": "2018-04",
+     "tahvil": 12.6,
+     "tufe": null
+    },
+    {
+     "t": "2018-05",
+     "tahvil": 14.31,
+     "tufe": null
+    },
+    {
+     "t": "2018-06",
+     "tahvil": 16.77,
+     "tufe": null
+    },
+    {
+     "t": "2018-07",
+     "tahvil": 18.81,
+     "tufe": null
+    },
+    {
+     "t": "2018-08",
+     "tahvil": 21.8,
+     "tufe": null
+    },
+    {
+     "t": "2018-09",
+     "tahvil": 17.92,
+     "tufe": null
+    },
+    {
+     "t": "2018-10",
+     "tahvil": 18.46,
+     "tufe": null
+    },
+    {
+     "t": "2018-11",
+     "tahvil": 16.81,
+     "tufe": null
+    },
+    {
+     "t": "2018-12",
+     "tahvil": 16.48,
+     "tufe": null
+    },
+    {
+     "t": "2019-01",
+     "tahvil": 14.3,
+     "tufe": null
+    },
+    {
+     "t": "2019-02",
+     "tahvil": 14.97,
+     "tufe": null
+    },
+    {
+     "t": "2019-03",
+     "tahvil": 17.92,
+     "tufe": null
+    },
+    {
+     "t": "2019-04",
+     "tahvil": 19.95,
+     "tufe": null
+    },
+    {
+     "t": "2019-05",
+     "tahvil": 18.85,
+     "tufe": null
+    },
+    {
+     "t": "2019-06",
+     "tahvil": 16.73,
+     "tufe": null
+    },
+    {
+     "t": "2019-07",
+     "tahvil": 15.47,
+     "tufe": null
+    },
+    {
+     "t": "2019-08",
+     "tahvil": 16.26,
+     "tufe": null
+    },
+    {
+     "t": "2019-09",
+     "tahvil": 13.58,
+     "tufe": null
+    },
+    {
+     "t": "2019-10",
+     "tahvil": 12.84,
+     "tufe": null
+    },
+    {
+     "t": "2019-11",
+     "tahvil": 12.44,
+     "tufe": null
+    },
+    {
+     "t": "2019-12",
+     "tahvil": 12.21,
+     "tufe": null
+    },
+    {
+     "t": "2020-01",
+     "tahvil": 10.23,
+     "tufe": null
+    },
+    {
+     "t": "2020-02",
+     "tahvil": 13.0,
+     "tufe": null
+    },
+    {
+     "t": "2020-03",
+     "tahvil": 13.55,
+     "tufe": null
+    },
+    {
+     "t": "2020-04",
+     "tahvil": 11.79,
+     "tufe": null
+    },
+    {
+     "t": "2020-05",
+     "tahvil": 12.56,
+     "tufe": null
+    },
+    {
+     "t": "2020-06",
+     "tahvil": 11.83,
+     "tufe": null
+    },
+    {
+     "t": "2020-07",
+     "tahvil": 12.9,
+     "tufe": null
+    },
+    {
+     "t": "2020-08",
+     "tahvil": 13.98,
+     "tufe": null
+    },
+    {
+     "t": "2020-09",
+     "tahvil": 13.23,
+     "tufe": null
+    },
+    {
+     "t": "2020-10",
+     "tahvil": 14.6,
+     "tufe": null
+    },
+    {
+     "t": "2020-11",
+     "tahvil": 12.26,
+     "tufe": null
+    },
+    {
+     "t": "2020-12",
+     "tahvil": 12.94,
+     "tufe": null
+    },
+    {
+     "t": "2021-01",
+     "tahvil": 12.93,
+     "tufe": null
+    },
+    {
+     "t": "2021-02",
+     "tahvil": 13.39,
+     "tufe": null
+    },
+    {
+     "t": "2021-03",
+     "tahvil": 18.86,
+     "tufe": null
+    },
+    {
+     "t": "2021-04",
+     "tahvil": 18.49,
+     "tufe": null
+    },
+    {
+     "t": "2021-05",
+     "tahvil": 18.6,
+     "tufe": null
+    },
+    {
+     "t": "2021-06",
+     "tahvil": 17.38,
+     "tufe": null
+    },
+    {
+     "t": "2021-07",
+     "tahvil": 17.19,
+     "tufe": null
+    },
+    {
+     "t": "2021-08",
+     "tahvil": 17.15,
+     "tufe": null
+    },
+    {
+     "t": "2021-09",
+     "tahvil": 18.49,
+     "tufe": null
+    },
+    {
+     "t": "2021-10",
+     "tahvil": 19.96,
+     "tufe": null
+    },
+    {
+     "t": "2021-11",
+     "tahvil": 21.2,
+     "tufe": null
+    },
+    {
+     "t": "2021-12",
+     "tahvil": 24.32,
+     "tufe": null
+    },
+    {
+     "t": "2022-01",
+     "tahvil": 23.67,
+     "tufe": null
+    },
+    {
+     "t": "2022-02",
+     "tahvil": 24.4,
+     "tufe": null
+    },
+    {
+     "t": "2022-03",
+     "tahvil": 25.36,
+     "tufe": null
+    },
+    {
+     "t": "2022-04",
+     "tahvil": 21.29,
+     "tufe": null
+    },
+    {
+     "t": "2022-05",
+     "tahvil": 20.99,
+     "tufe": null
+    },
+    {
+     "t": "2022-06",
+     "tahvil": 19.66,
+     "tufe": null
+    },
+    {
+     "t": "2022-07",
+     "tahvil": 17.18,
+     "tufe": null
+    },
+    {
+     "t": "2022-08",
+     "tahvil": 12.99,
+     "tufe": null
+    },
+    {
+     "t": "2022-09",
+     "tahvil": 11.99,
+     "tufe": null
+    },
+    {
+     "t": "2022-10",
+     "tahvil": 12.06,
+     "tufe": null
+    },
+    {
+     "t": "2022-11",
+     "tahvil": 11.47,
+     "tufe": null
+    },
+    {
+     "t": "2022-12",
+     "tahvil": 8.86,
+     "tufe": null
+    },
+    {
+     "t": "2023-01",
+     "tahvil": 9.82,
+     "tufe": null
+    },
+    {
+     "t": "2023-02",
+     "tahvil": 10.16,
+     "tufe": null
+    },
+    {
+     "t": "2023-03",
+     "tahvil": 10.49,
+     "tufe": null
+    },
+    {
+     "t": "2023-04",
+     "tahvil": 12.89,
+     "tufe": null
+    },
+    {
+     "t": "2023-05",
+     "tahvil": 9.09,
+     "tufe": null
+    },
+    {
+     "t": "2023-06",
+     "tahvil": 16.87,
+     "tufe": null
+    },
+    {
+     "t": "2023-07",
+     "tahvil": 18.76,
+     "tufe": null
+    },
+    {
+     "t": "2023-08",
+     "tahvil": 19.3,
+     "tufe": null
+    },
+    {
+     "t": "2023-09",
+     "tahvil": 27.15,
+     "tufe": null
+    },
+    {
+     "t": "2023-10",
+     "tahvil": 28.11,
+     "tufe": null
+    },
+    {
+     "t": "2023-11",
+     "tahvil": 25.77,
+     "tufe": null
+    },
+    {
+     "t": "2023-12",
+     "tahvil": 25.06,
+     "tufe": null
+    },
+    {
+     "t": "2024-01",
+     "tahvil": 26.51,
+     "tufe": null
+    },
+    {
+     "t": "2024-02",
+     "tahvil": 26.83,
+     "tufe": null
+    },
+    {
+     "t": "2024-03",
+     "tahvil": 26.82,
+     "tufe": null
+    },
+    {
+     "t": "2024-04",
+     "tahvil": 28.26,
+     "tufe": null
+    },
+    {
+     "t": "2024-05",
+     "tahvil": 27.62,
+     "tufe": null
+    },
+    {
+     "t": "2024-06",
+     "tahvil": 28.28,
+     "tufe": null
+    },
+    {
+     "t": "2024-07",
+     "tahvil": 28.35,
+     "tufe": null
+    },
+    {
+     "t": "2024-08",
+     "tahvil": 28.52,
+     "tufe": null
+    },
+    {
+     "t": "2024-09",
+     "tahvil": 28.4,
+     "tufe": null
+    },
+    {
+     "t": "2024-10",
+     "tahvil": 30.5,
+     "tufe": null
+    },
+    {
+     "t": "2024-11",
+     "tahvil": 29.22,
+     "tufe": null
+    },
+    {
+     "t": "2024-12",
+     "tahvil": 29.04,
+     "tufe": null
+    },
+    {
+     "t": "2025-01",
+     "tahvil": 26.7,
+     "tufe": null
+    },
+    {
+     "t": "2025-02",
+     "tahvil": 27.62,
+     "tufe": null
+    },
+    {
+     "t": "2025-03",
+     "tahvil": 33.58,
+     "tufe": null
+    },
+    {
+     "t": "2025-04",
+     "tahvil": 34.97,
+     "tufe": null
+    },
+    {
+     "t": "2025-05",
+     "tahvil": 33.52,
+     "tufe": null
+    },
+    {
+     "t": "2025-06",
+     "tahvil": 30.93,
+     "tufe": null
+    },
+    {
+     "t": "2025-07",
+     "tahvil": 31.62,
+     "tufe": null
+    },
+    {
+     "t": "2025-08",
+     "tahvil": 31.23,
+     "tufe": null
+    },
+    {
+     "t": "2025-09",
+     "tahvil": 31.29,
+     "tufe": null
+    },
+    {
+     "t": "2025-10",
+     "tahvil": 31.85,
+     "tufe": null
+    },
+    {
+     "t": "2025-11",
+     "tahvil": 31.41,
+     "tufe": null
+    },
+    {
+     "t": "2025-12",
+     "tahvil": 28.96,
+     "tufe": null
+    },
+    {
+     "t": "2026-01",
+     "tahvil": 29.5,
+     "tufe": null
+    },
+    {
+     "t": "2026-02",
+     "tahvil": 30.12,
+     "tufe": null
+    },
+    {
+     "t": "2026-03",
+     "tahvil": 33.52,
+     "tufe": null
+    },
+    {
+     "t": "2026-04",
+     "tahvil": 33.89,
+     "tufe": null
+    },
+    {
+     "t": "2026-05",
+     "tahvil": 35.65,
+     "tufe": null
+    },
+    {
+     "t": "2026-06",
+     "tahvil": 33.17,
+     "tufe": null
+    },
+    {
+     "t": "2026-07",
+     "tahvil": 34.93,
+     "tufe": null
+    },
+    {
+     "t": "2026-08",
+     "tahvil": 34.37,
+     "tufe": null
+    },
+    {
+     "t": "2026-09",
+     "tahvil": 35.51,
+     "tufe": null
+    },
+    {
+     "t": "2026-10",
+     "tahvil": 35.71,
+     "tufe": null
+    },
+    {
+     "t": "2026-11",
+     "tahvil": 37.87,
+     "tufe": null
+    },
+    {
+     "t": "2026-12",
+     "tahvil": 37.49,
+     "tufe": null
+    }
+   ],
+   "kaynak_tahvil": "doviz.com (ay sonu)",
+   "url_tahvil": "https://www.doviz.com/tahvil/tr-10-yillik-tahvil/tarihsel-veri",
+   "kaynak_tufe": "TÜİK (TCMB EVDS, TP.FG.J0 ve TP.TUKFIY2025.GENEL)",
+   "url_tufe": "https://evds3.tcmb.gov.tr"
   }
  },
  "merkez_bankalari": {
@@ -3572,7 +4302,15 @@
    "aciklama": "Politika faizi (bir hafta vadeli repo) %37'den %36'ya indirildi, gecelik borç verme %39, gecelik borçlanma %34,5.",
    "sonraki_toplanti": "2026-12-10",
    "kaynak": "TCMB PPK karar metni (Alomaliye aktarımı)",
-   "url": "https://www.alomaliye.com/2026/10/22/tcmb-politika-faizini-yuzde-36ya-indirdi/amp/"
+   "url": "https://www.alomaliye.com/2026/10/22/tcmb-politika-faizini-yuzde-36ya-indirdi/amp/",
+   "toplantilar": [
+    "2026-12-10",
+    "2027-01-21",
+    "2027-03-18",
+    "2027-04-22",
+    "2027-06-10"
+   ],
+   "takvim_url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Duyurular/Takvim"
   },
   "Fed": {
    "ulke": "ABD",
@@ -3583,7 +4321,18 @@
    "aciklama": "Federal fon oranı hedef aralığı %3,75-%4,00'te sabit tutuldu, iki üye artış yönünde oy kullandı.",
    "sonraki_toplanti": "2026-12-09",
    "kaynak": "Federal Reserve, FOMC basın açıklaması",
-   "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+   "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+   "toplantilar": [
+    "2026-12-09",
+    "2027-01-27",
+    "2027-03-17",
+    "2027-04-28",
+    "2027-06-09",
+    "2027-07-28",
+    "2027-09-15",
+    "2027-11-17"
+   ],
+   "takvim_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
   },
   "ECB": {
    "ulke": "Euro Bölgesi",
@@ -3592,9 +4341,21 @@
    "karar_tarihi": "2026-10-29",
    "karar": "sabit",
    "aciklama": "Mevduat faizi %2,50, ana refinansman %2,65, marjinal borç verme %2,90'da sabit tutuldu.",
-   "sonraki_toplanti": null,
+   "sonraki_toplanti": "2026-12-17",
    "kaynak": "XTB piyasa analizi (ECB kararı)",
-   "url": "https://www.xtb.com/en/market-analysis/ecb-holds-rates-unchanged-eurusd-down"
+   "url": "https://www.xtb.com/en/market-analysis/ecb-holds-rates-unchanged-eurusd-down",
+   "toplantilar": [
+    "2026-12-17",
+    "2027-02-04",
+    "2027-03-18",
+    "2027-04-29",
+    "2027-06-10",
+    "2027-07-22",
+    "2027-09-09",
+    "2027-10-28",
+    "2027-12-16"
+   ],
+   "takvim_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
   },
   "İngiltere Merkez Bankası": {
    "ulke": "İngiltere",
@@ -3603,9 +4364,21 @@
    "karar_tarihi": "2026-11-05",
    "karar": "artırım",
    "aciklama": "Politika faizi %3,75'ten %4,00'e yükseltildi.",
-   "sonraki_toplanti": null,
+   "sonraki_toplanti": "2026-12-17",
    "kaynak": "MoneyWeek (İngiltere Merkez Bankası kararı)",
-   "url": "https://moneyweek.com/economy/news/live/uk-interest-rates-november-bank-of-england"
+   "url": "https://moneyweek.com/economy/news/live/uk-interest-rates-november-bank-of-england",
+   "toplantilar": [
+    "2026-12-17",
+    "2027-02-04",
+    "2027-03-18",
+    "2027-04-29",
+    "2027-06-17",
+    "2027-07-29",
+    "2027-09-16",
+    "2027-11-04",
+    "2027-12-16"
+   ],
+   "takvim_url": "https://www.bankofengland.co.uk/news/2024/december/mpc-dates-for-2026"
   },
   "Japonya Merkez Bankası": {
    "ulke": "Japonya",
@@ -3614,9 +4387,21 @@
    "karar_tarihi": "2026-10-30",
    "karar": "sabit",
    "aciklama": "Gecelik faiz yönlendirmesi %1,25 civarında sabit tutuldu.",
-   "sonraki_toplanti": null,
+   "sonraki_toplanti": "2026-12-18",
    "kaynak": "Bank of Japan, Statement on Monetary Policy",
-   "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf"
+   "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf",
+   "toplantilar": [
+    "2026-12-18",
+    "2027-01-22",
+    "2027-03-18",
+    "2027-04-28",
+    "2027-06-11",
+    "2027-07-22",
+    "2027-09-22",
+    "2027-10-29",
+    "2027-12-17"
+   ],
+   "takvim_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
   }
  }
 }
