@@ -148,8 +148,8 @@ const bolgePlugin = {
     poly([[0, 0], [0, L], [L, L]], 'rgba(46,125,91,0.07)');
     const [x0, y0] = P(0, 0), [x1, y1] = P(L, L);
     ctx.setLineDash([6, 5]); ctx.strokeStyle = '#9AA0AE'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.setLineDash([]);
-    ctx.font = '700 40px "Source Sans 3", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(46,125,91,0.16)'; ctx.fillText('Reel faiz +', ca.left + ca.width * 0.14, ca.top + ca.height * 0.12);
+    ctx.font = `700 ${Math.round(Math.max(16, Math.min(40, ca.width / 22)))}px "Source Sans 3", Arial, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(46,125,91,0.16)'; ctx.fillText('Reel faiz +', ca.left + ca.width * 0.16, ca.top + ca.height * 0.12);
     ctx.fillStyle = 'rgba(176,65,62,0.16)'; ctx.fillText('Reel faiz −', ca.left + ca.width * 0.84, ca.top + ca.height * 0.90);
     ctx.restore();
   },
@@ -158,8 +158,9 @@ const bolgePlugin = {
     ctx.save(); ctx.font = '700 13px "Source Sans 3", Arial, sans-serif'; ctx.textBaseline = 'middle';
     for (const e of o.etiketler || []) {
       const px = chart.scales.x.getPixelForValue(e.x), py = chart.scales.y.getPixelForValue(e.y);
-      ctx.fillStyle = e.renk; ctx.textAlign = e.dx < 0 ? 'right' : 'left';
-      ctx.fillText(e.metin, px + (e.dx ?? 8), py + (e.dy ?? 0));
+      const sag = px + 8 + ctx.measureText(e.metin).width > chart.chartArea.right;
+      ctx.fillStyle = e.renk; ctx.textAlign = sag ? 'right' : 'left';
+      ctx.fillText(e.metin, px + (sag ? -8 : 8), py + (e.dy ?? 0));
     }
     const s = o.son;
     if (s) {
