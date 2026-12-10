@@ -1,0 +1,721 @@
+{
+ "toplam_grup": 702,
+ "eslesen": [
+  {
+   "grup": "bie_rktufey",
+   "grup_adi": "Reel Efektif Döviz Kuru - TÜFE Bazlı",
+   "frekans": "AYLIK",
+   "baslangic": "01-01-1994",
+   "bitis": "01-11-2026",
+   "seriler": [
+    {
+     "kod": "TP.RK.T1.Y",
+     "ad": "TÜFE Bazlı Reel Efektif Döviz Kuru (2025=100)",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1994",
+     "bitis": "01-11-2026"
+    },
+    {
+     "kod": "TP.RK.T2.Y",
+     "ad": "TÜFE Gelişmekte Olan Ülkeler Bazlı Reel Efektif Döviz Kuru (2025=100)",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1994",
+     "bitis": "01-11-2026"
+    },
+    {
+     "kod": "TP.RK.T3.Y",
+     "ad": "TÜFE Gelişmiş Ülkeler Bazlı Reel Efektif Döviz Kuru (2025=100)",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1994",
+     "bitis": "01-11-2026"
+    }
+   ]
+  },
+  {
+   "grup": "bie_rkufey",
+   "grup_adi": "Reel Efektif Döviz Kuru - Yİ - ÜFE Bazlı",
+   "frekans": "AYLIK",
+   "baslangic": "01-01-1994",
+   "bitis": "01-11-2026",
+   "seriler": [
+    {
+     "kod": "TP.RK.U01.Y",
+     "ad": "Yİ-ÜFE Bazlı Reel Efektif Döviz Kuru (2025=100)",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1994",
+     "bitis": "01-11-2026"
+    }
+   ]
+  },
+  {
+   "grup": "bie_redkurigm",
+   "grup_adi": "Reel Efektif Döviz Kuru-Birim İş Gücü Maliyeti Bazlı",
+   "frekans": "YILLIK",
+   "baslangic": "01-01-2003",
+   "bitis": "01-01-2025",
+   "seriler": [
+    {
+     "kod": "TP.REDKURIGM.K1",
+     "ad": "Birim İş Gücü Maliyeti Bazlı Reel Efektif Döviz Kuru (2003=100)",
+     "frekans": "YILLIK",
+     "baslangic": "01-01-2003",
+     "bitis": "01-01-2025"
+    },
+    {
+     "kod": "TP.REDKURIGM.K2",
+     "ad": "Birim İş Gücü Maliyeti Gelişmekte Olan Ülkeler Bazlı Reel Efektif Döviz Kuru (2003=100)",
+     "frekans": "YILLIK",
+     "baslangic": "01-01-2003",
+     "bitis": "01-01-2025"
+    },
+    {
+     "kod": "TP.REDKURIGM.K3",
+     "ad": "Birim İş Gücü Maliyeti Gelişmiş Ülkeler Bazlı Reel Efektif Döviz Kuru (2003=100)",
+     "frekans": "YILLIK",
+     "baslangic": "01-01-2003",
+     "bitis": "01-01-2025"
+    }
+   ]
+  },
+  {
+   "grup": "bie_apifon",
+   "grup_adi": "TCMB Net Fonlaması ve TCMB Ağırlıklı Ortalama Fonlama Maliyeti",
+   "frekans": "İŞ GÜNÜ",
+   "baslangic": "03-01-2011",
+   "bitis": "10-12-2026",
+   "seriler": [
+    {
+     "kod": "TP.APIFON1.TOP",
+     "ad": "A.Toplam Fonlama (A1+A2)",
+     "frekans": "İŞ GÜNÜ",
+     "baslangic": "03-01-2011",
+     "bitis": "10-12-2026"
+    },
+    {
+     "kod": "TP.APIFON1.IHA",
+     "ad": "A1.İhale Yoluyla Fonlama",
+     "frekans": "İŞ GÜNÜ",
+     "baslangic": "03-01-2011",
+     "bitis": "10-12-2026"
+    },
+    {
+     "kod": "TP.APIFON1.KOT.T",
+     "ad": "A2.Toplam Kotasyon Yoluyla Fonlama",
+     "frekans": "İŞ GÜNÜ",
+     "baslangic": "08-04-2011",
+     "bitis": "10-12-2026"
+    },
+    {
+     "kod": "TP.APIFON1.KOT.A",
+     "ad": "A2a.BİST O/N Repo, Kotasyon Repo, Piyasa Yapıcı Repo",
+     "frekans": "İŞ GÜNÜ",
+     "baslangic": "08-04-2011",
+     "bitis": "10-12-2026"
+    },
+    {
+     "kod": "TP.APIFON1.KOT.B",
+     "ad": "A2b.TL Depo",
+     "frekans": "İŞ GÜNÜ",
+     "baslangic": "26-10-2011",
+     "bitis": "10-12-2026"
+    },
+    {
+     "kod": "TP.APIFON1.KOT.C",
+     "ad": "A2c.GLP Depo, GLP Repo",
+     "frekans": "İŞ GÜNÜ",
+     "baslangic": "31-03-2015",
+     "bitis": "10-12-2026"
+    },
+    {
+     "kod": "TP.APIFON2.TOP",
+     "ad": "B.Toplam Sterilizasyon (B1+B2+B3)",
+     "frekans": "İŞ GÜNÜ",
+     "baslangic": "03-01-2011",
+     "bitis": "10-12-2026"
+    },
+    {
+     "kod": "TP.APIFON2.IHA",
+     "ad": "B1.İhale Yoluyla Sterilizasyon",
+     "frekans": "İŞ GÜNÜ",
+     "baslangic": "08-01-2018",
+     "bitis": "10-12-2026"
+    },
+    {
+     "kod": "TP.APIFON2.KOT",
+     "ad": "B2.Kotasyon Yoluyla Sterilizasyon",
+     "frekans": "İŞ GÜNÜ",
+     "baslangic": "03-01-2011",
+     "bitis": "10-12-2026"
+    },
+    {
+     "kod": "TP.APIFON2.LIK",
+     "ad": "B3.Likidite Senedi Yoluyla Sterilizasyon",
+     "frekans": "İŞ GÜNÜ",
+     "baslangic": "14-03-2025",
+     "bitis": "10-12-2026"
+    },
+    {
+     "kod": "TP.APIFON3",
+     "ad": "TCMB Net Fonlama (A-B)",
+     "frekans": "İŞ GÜNÜ",
+     "baslangic": "03-01-2011",
+     "bitis": "10-12-2026"
+    },
+    {
+     "kod": "TP.APIFON4",
+     "ad": "TCMB Ağırlıklı Ortalama Fonlama Maliyeti",
+     "frekans": "İŞ GÜNÜ",
+     "baslangic": "03-01-2011",
+     "bitis": "10-12-2026"
+    }
+   ]
+  },
+  {
+   "grup": "bie_refkure",
+   "grup_adi": "Kurlar-Reel Efektif Döviz Kuru Endeksleri (1995=100) (Arşiv)",
+   "frekans": "AYLIK",
+   "baslangic": "01-01-1980",
+   "bitis": "01-05-2010",
+   "seriler": [
+    {
+     "kod": "TP.DK.REER3",
+     "ad": "TÜFE Bazlı Reel Efektif Kur Endeksi (1995=100) (Arşiv)",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1980",
+     "bitis": "01-05-2010"
+    },
+    {
+     "kod": "TP.DK.REER4",
+     "ad": "ÜFE Bazlı Reel Efektif Kur Endeksi (1995=100) (Arşiv)",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1980",
+     "bitis": "01-05-2010"
+    }
+   ]
+  },
+  {
+   "grup": "bie_rkbigmy",
+   "grup_adi": "Kurlar-Reel Efektif Döviz Kuru-Gelişmiş Ülkeler Birim İş Gücü Maliyeti Bazlı (2003=100) (Arşiv)",
+   "frekans": "ÜÇ AYLIK",
+   "baslangic": "01-01-2003",
+   "bitis": "01-04-2017",
+   "seriler": [
+    {
+     "kod": "TP.RK.BIGM.Y",
+     "ad": "Gelişmiş Ülkeler Birim İş Gücü Maliyeti Bazlı Reel Efektif Döviz Kuru (2003=100) (Arşiv)",
+     "frekans": "ÜÇ AYLIK",
+     "baslangic": "01-01-2003",
+     "bitis": "01-04-2017"
+    }
+   ]
+  },
+  {
+   "grup": "bie_rkbigm",
+   "grup_adi": "Kurlar- (Eski) Reel Efektif Döviz Kuru-Birim İş Gücü Maliyeti Bazlı (2003=100) (Arşiv)",
+   "frekans": "ÜÇ AYLIK",
+   "baslangic": "01-01-2003",
+   "bitis": "01-01-2012",
+   "seriler": [
+    {
+     "kod": "TP.RK.BIGM",
+     "ad": "Birim Is Gucu Maliyeti Bazli Reel Efektif Döviz Kuru (2003=100) (Arşiv)",
+     "frekans": "ÜÇ AYLIK",
+     "baslangic": "01-01-2003",
+     "bitis": "01-01-2012"
+    }
+   ]
+  },
+  {
+   "grup": "bie_ulgrkur",
+   "grup_adi": "Kurlar-Ülke Gruplarına Göre Reel Efektif Döviz Kuru-TÜFE Bazlı (2003=100) (Arşiv)",
+   "frekans": "AYLIK",
+   "baslangic": "01-01-2003",
+   "bitis": "01-02-2015",
+   "seriler": [
+    {
+     "kod": "TP.REK.TB01",
+     "ad": "TÜFE Bazlı (Arşiv)",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-2003",
+     "bitis": "01-02-2015"
+    },
+    {
+     "kod": "TP.REK.TB02",
+     "ad": "TÜFE Bazlı Gelişmiş Ülkeler (Arşiv)",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-2003",
+     "bitis": "01-02-2015"
+    },
+    {
+     "kod": "TP.REK.TB03",
+     "ad": "TÜFE Bazlı Gelişmekte Olan Ülkeler (Arşiv)",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-2003",
+     "bitis": "01-02-2015"
+    },
+    {
+     "kod": "TP.REK.TB04",
+     "ad": "TÜFE Bazlı Avrupa (Arşiv)",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-2003",
+     "bitis": "01-02-2015"
+    },
+    {
+     "kod": "TP.REK.TB05",
+     "ad": "TÜFE Bazlı Avrupa Birliği (Arşiv)",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-2003",
+     "bitis": "01-02-2015"
+    },
+    {
+     "kod": "TP.REK.TB06",
+     "ad": "TÜFE Bazlı Avrupa Parasal Birlik (Arşiv)",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-2003",
+     "bitis": "01-02-2015"
+    },
+    {
+     "kod": "TP.REK.TB07",
+     "ad": "TÜFE Bazlı Asya (Arşiv)",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-2003",
+     "bitis": "01-02-2015"
+    },
+    {
+     "kod": "TP.REK.TB08",
+     "ad": "TÜFE Bazlı Kuzey Afrika (Arşiv)",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-2003",
+     "bitis": "01-02-2015"
+    },
+    {
+     "kod": "TP.REK.TB09",
+     "ad": "TÜFE Bazlı Amerika (Arşiv)",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-2003",
+     "bitis": "01-02-2015"
+    },
+    {
+     "kod": "TP.REK.TB10",
+     "ad": "TÜFE Bazlı Ortadoğu ve Kuzey Afrika Ülkeleri (MENA) (Arşiv)",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-2003",
+     "bitis": "01-02-2015"
+    },
+    {
+     "kod": "TP.REK.TB11",
+     "ad": "TÜFE Bazlı OECD (Arşiv)",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-2003",
+     "bitis": "01-02-2015"
+    }
+   ]
+  },
+  {
+   "grup": "bie_bispolfaiz",
+   "grup_adi": "Merkez Bankaları Politika Faiz Oranı",
+   "frekans": "AYLIK",
+   "baslangic": "01-01-1945",
+   "bitis": "01-10-2026",
+   "seriler": [
+    {
+     "kod": "TP.BISPOLFAIZ.DEU",
+     "ad": "Almanya (DEU) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-07-1948",
+     "bitis": "01-12-1998"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.USA",
+     "ad": "Amerika Birleşik Devletleri (USA) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-07-1954",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.ARG",
+     "ad": "Arjantin (ARG) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-04-1993",
+     "bitis": "01-06-2025"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.AUT",
+     "ad": "Avusturya (AUT) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1945",
+     "bitis": "01-12-1998"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.AUS",
+     "ad": "Avustralya (AUS) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-04-1976",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.GBR",
+     "ad": "Birleşik Krallık (GBR) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1946",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.BEL",
+     "ad": "Belçika (BEL) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1945",
+     "bitis": "01-12-1998"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.BRA",
+     "ad": "Brezilya (BRA) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-06-1986",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.CZE",
+     "ad": "Çekya (CZE) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-12-1995",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.CHN",
+     "ad": "Çin (CHN) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1996",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.DNK",
+     "ad": "Danimarka (DNK) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1946",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.IDN",
+     "ad": "Endonezya (IDN) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-07-2005",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.XM",
+     "ad": "Euro Bölgesi (XM) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1999",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.FRA",
+     "ad": "Fransa (FRA) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1945",
+     "bitis": "01-12-1998"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.MAR",
+     "ad": "Fas (MAR) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-2001",
+     "bitis": "01-08-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.PHL",
+     "ad": "Filipinler (PHL) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1986",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.ZAF",
+     "ad": "Güney Afrika (ZAF) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-12-1980",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.KOR",
+     "ad": "Güney Kore (KOR) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-05-1999",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.HRV",
+     "ad": "Hırvatistan (HRV) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1993",
+     "bitis": "01-12-2022"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.IND",
+     "ad": "Hindistan (IND) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1946",
+     "bitis": "01-09-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.NLD",
+     "ad": "Hollanda (NLD) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1945",
+     "bitis": "01-12-1998"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.HKG",
+     "ad": "Hong Kong (HKG) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-09-1998",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.ISR",
+     "ad": "İsrail (ISR) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-07-1993",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.ESP",
+     "ad": "İspanya (ESP) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1945",
+     "bitis": "01-12-1998"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.SWE",
+     "ad": "İsveç (SWE) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1946",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.CHE",
+     "ad": "İsviçre (CHE) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1946",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.ITA",
+     "ad": "İtalya (ITA) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1945",
+     "bitis": "01-12-1998"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.ISL",
+     "ad": "İzlanda (ISL) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-03-1998",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.JPN",
+     "ad": "Japonya (JPN) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1946",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.CAN",
+     "ad": "Kanada (CAN) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-07-1960",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.COL",
+     "ad": "Kolombiya (COL) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-04-1995",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.KWT",
+     "ad": "Kuveyt (KWT) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-06-2002",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.MKD",
+     "ad": "Kuzey Makedonya (MKD) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-2000",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.HUN",
+     "ad": "Macaristan (HUN) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1987",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.MYS",
+     "ad": "Malezya (MYS) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-11-1995",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.MEX",
+     "ad": "Meksika (MEX) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-11-1998",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.NOR",
+     "ad": "Norveç (NOR) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-03-1986",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.PER",
+     "ad": "Peru (PER) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-09-2003",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.POL",
+     "ad": "Polonya (POL) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1993",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.PRT",
+     "ad": "Portekiz (PRT) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1945",
+     "bitis": "01-12-1998"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.ROU",
+     "ad": "Romanya (ROU) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-2003",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.RUS",
+     "ad": "Rusya (RUS) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1992",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.SRB",
+     "ad": "Sırbistan (SRB) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1997",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.SAU",
+     "ad": "Suudi Arabistan (SAU) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-2000",
+     "bitis": "01-09-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.CHL",
+     "ad": "Şili (CHL) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-02-1997",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.THA",
+     "ad": "Tayland (THA) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-05-2000",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.TUR",
+     "ad": "Türkiye (TUR) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-02-2002",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.NZL",
+     "ad": "Yeni Zelanda (NZL) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-01-1985",
+     "bitis": "01-10-2026"
+    },
+    {
+     "kod": "TP.BISPOLFAIZ.GRC",
+     "ad": "Yunanistan (GRC) Merkez Bankası Politika Faiz Oranı",
+     "frekans": "AYLIK",
+     "baslangic": "01-05-1956",
+     "bitis": "01-12-2000"
+    }
+   ]
+  },
+  {
+   "grup": "bie_rkyiufey",
+   "grup_adi": "(tahmini grup kodu)",
+   "frekans": null,
+   "baslangic": null,
+   "bitis": null,
+   "seriler": []
+  }
+ ],
+ "denemeler": [
+  {
+   "url": "https://evds3.tcmb.gov.tr/igmevdsms-dis/datagroups/mode=0&type=json",
+   "durum": "tamam"
+  },
+  {
+   "url": "https://evds3.tcmb.gov.tr/igmevdsms-dis/serieList/type=json&code=bie_rktufey",
+   "durum": "tamam"
+  },
+  {
+   "url": "https://evds3.tcmb.gov.tr/igmevdsms-dis/serieList/type=json&code=bie_rkufey",
+   "durum": "tamam"
+  },
+  {
+   "url": "https://evds3.tcmb.gov.tr/igmevdsms-dis/serieList/type=json&code=bie_redkurigm",
+   "durum": "tamam"
+  },
+  {
+   "url": "https://evds3.tcmb.gov.tr/igmevdsms-dis/serieList/type=json&code=bie_apifon",
+   "durum": "tamam"
+  },
+  {
+   "url": "https://evds3.tcmb.gov.tr/igmevdsms-dis/serieList/type=json&code=bie_refkure",
+   "durum": "tamam"
+  },
+  {
+   "url": "https://evds3.tcmb.gov.tr/igmevdsms-dis/serieList/type=json&code=bie_rkbigmy",
+   "durum": "tamam"
+  },
+  {
+   "url": "https://evds3.tcmb.gov.tr/igmevdsms-dis/serieList/type=json&code=bie_rkbigm",
+   "durum": "tamam"
+  },
+  {
+   "url": "https://evds3.tcmb.gov.tr/igmevdsms-dis/serieList/type=json&code=bie_ulgrkur",
+   "durum": "tamam"
+  },
+  {
+   "url": "https://evds3.tcmb.gov.tr/igmevdsms-dis/serieList/type=json&code=bie_bispolfaiz",
+   "durum": "tamam"
+  },
+  {
+   "url": "https://evds3.tcmb.gov.tr/igmevdsms-dis/serieList/type=json&code=bie_rkyiufey",
+   "durum": "tamam"
+  }
+ ]
+}
