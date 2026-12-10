@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>MacroLenz Research | Örnek Grafikler (önizleme)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root {
+    --navy: #0B1C3F;
+    --navy2: #1A2E57;
+    --gold: #C9A84C;
+    --gold2: #E3CB82;
+    --cream: #FAFAF7;
+    --card: #FFFFFF;
+    --line: #E4E1D8;
+    --text: #1B2333;
+    --muted: #5E6678;
+    --dim: #9AA0AE;
+    --up: #2E7D5B;
+    --down: #B3403A;
+    --font-h: 'Playfair Display', Georgia, serif;
+    --font-b: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+    --font-m: 'JetBrains Mono', Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--cream); color: var(--text); font-family: var(--font-b); font-size: 15px; line-height: 1.5; }
+  a { color: var(--navy2); }
+
+  header { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
+  .head-in { max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .logo { display: flex; flex-direction: column; }
+  .logo-mark { font-family: var(--font-h); font-size: 26px; font-weight: 700; letter-spacing: 0.3px; }
+  .logo-mark span { color: var(--gold); }
+  .logo-sub { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold2); }
+  .head-right { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #D5DAE5; }
+  .refresh-btn { background: transparent; border: 1px solid var(--gold); color: var(--gold2); padding: 6px 12px; border-radius: 4px; cursor: pointer; font-family: var(--font-b); font-size: 13px; }
+  .refresh-btn:hover { background: var(--gold); color: var(--navy); }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 24px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin: 34px 0 14px; }
+  .sec-head:first-child { margin-top: 0; }
+  .sec-title { font-family: var(--font-h); font-size: 21px; color: var(--navy); }
+  .sec-line { flex: 1; height: 1px; background: var(--line); }
+  .sec-meta { font-size: 12px; color: var(--muted); }
+
+  .summary { background: var(--card); border-left: 4px solid var(--gold); border-radius: 4px; padding: 16px 20px; box-shadow: 0 1px 2px rgba(11,28,63,0.06); font-size: 16px; }
+  .summary strong { color: var(--navy); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card-son { text-align: right; white-space: nowrap; }
+  .card-son-val { font-family: var(--font-m); font-size: 26px; color: var(--navy); line-height: 1.1; }
+  .card-son-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-left: 4px; }
+  .card-son-dt { font-size: 11px; color: var(--dim); margin-top: 2px; }
+  @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; position: relative; min-width: 0; }
+  .kpi::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 6px 0 0 6px; background: var(--gold); }
+  .kpi.up::before { background: var(--up); }
+  .kpi.down::before { background: var(--down); }
+  .kpi[hidden] { display: none; }
+  .kpi-lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-val { font-family: var(--font-m); font-size: 24px; color: var(--navy); margin: 6px 0 2px; white-space: nowrap; }
+  .kpi-chg { font-size: 13px; }
+  .kpi-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-left: 4px; }
+  .kpi-src { font-size: 11px; color: var(--dim); margin-top: 6px; }
+  .pos { color: var(--up); }
+  .neg { color: var(--down); }
+
+  .card + .card { margin-top: 12px; }
+  .grid2 + .card, .card + .grid2 { margin-top: 12px; }
+  .grid2 > .card { margin-top: 0; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+  .card[hidden] { display: none; }
+  .card-title { font-weight: 700; color: var(--navy); }
+  .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .chart-wrap { position: relative; height: 210px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); border-bottom: 2px solid var(--gold); padding: 6px 8px; }
+  td { padding: 8px; border-bottom: 1px solid var(--line); }
+  td.num, th.num { text-align: right; font-family: var(--font-m); }
+  tr:last-child td { border-bottom: none; }
+
+  .src { font-size: 11px; color: var(--dim); margin-top: 10px; }
+
+  footer { background: var(--navy); color: #C9CFDC; margin-top: 40px; border-top: 3px solid var(--gold); }
+  .foot-in { max-width: 1240px; margin: 0 auto; padding: 26px 24px; font-size: 13px; }
+  .foot-in h3 { font-family: var(--font-h); color: var(--gold2); font-size: 16px; margin-bottom: 8px; }
+  .foot-in p { margin-bottom: 8px; }
+  .foot-in a { color: var(--gold2); }
+  .foot-brand { margin-top: 14px; color: var(--gold2); }
+  .bos { color: var(--muted); font-size: 14px; }
+  .bos[hidden] { display: none; }
+  .redk-esd { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; }
+  .redk-esd:empty { display: none; }
+  .esd-title { font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .esd-not { font-size: 12px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div class="logo">
+      <div class="logo-mark">MacroLenz <span>Research</span></div>
+      <div class="logo-sub">Örnek Grafikler (önizleme, yayında değil)</div>
+    </div>
+    <div class="head-right"><a href="/" style="color:var(--gold2)">Ana sayfa</a></div>
+  </div>
+</header>
+
+<main>
+  <div class="summary">Bu sayfa siteye eklenmesi önerilen dört grafiğin önizlemesidir. Ana sayfada henüz yer almaz ve arama motorlarına kapalıdır. Tüm değerler gerçekleşmiş, kaynaklı ve tarihlidir.</div>
+
+  <div class="sec-head"><span class="sec-title">1. Reel Efektif Döviz Kuru</span><span class="sec-line"></span></div>
+  <div class="card" id="card-redk" hidden>
+    <div class="card-head"><div><div class="card-title">TÜFE ve ÜFE bazlı reel efektif döviz kuru, Ocak 2016'dan bugüne</div><div class="card-sub" id="sub-redk"></div></div><div class="card-son" id="son-redk"></div></div>
+    <div class="chart-wrap" style="height:300px;"><canvas id="chartRedk"></canvas></div>
+    <div class="redk-esd" id="esd-redk"></div>
+    <div class="card-sub" id="not-redk" style="margin-top:8px;"></div>
+  </div>
+  <div class="card bos" id="bos-redk">Reel efektif döviz kuru verisi TCMB EVDS'den bekleniyor.</div>
+
+  <div class="sec-head"><span class="sec-title">2. TCMB Rezervleri</span><span class="sec-line"></span></div>
+  <div class="card" id="card-rezerv" hidden>
+    <div class="card-head"><div><div class="card-title">TCMB brüt rezervleri: altın, döviz ve toplam, Ocak 2022'den bugüne</div><div class="card-sub" id="sub-rezerv"></div></div><div class="card-son" id="son-rezerv"></div></div>
+    <div class="chart-wrap" style="height:300px;"><canvas id="chartRezerv"></canvas></div>
+    <div class="card-sub" id="not-rezerv" style="margin-top:8px;"></div>
+  </div>
+  <div class="card bos" id="bos-rezerv">Rezerv verisi TCMB EVDS'den bekleniyor.</div>
+
+  <div class="sec-head"><span class="sec-title">3. Politika Faizi ve Yıllık TÜFE</span><span class="sec-line"></span></div>
+  <div class="card" id="card-poltufe" hidden>
+    <div class="card-head"><div><div class="card-title">TCMB politika faizi ve yıllık TÜFE, Ocak 2019'dan bugüne</div><div class="card-sub" id="sub-poltufe"></div></div><div class="card-son" id="son-poltufe"></div></div>
+    <div class="chart-wrap" style="height:300px;"><canvas id="chartPolTufe"></canvas></div>
+    <div class="card-sub" id="not-poltufe" style="margin-top:8px;"></div>
+  </div>
+  <div class="card bos" id="bos-poltufe">Politika faizi ve TÜFE verisi yüklenemedi.</div>
+
+  <div class="sec-head"><span class="sec-title">4. Ağırlıklı Ortalama Fonlama Maliyeti</span><span class="sec-line"></span></div>
+  <div class="card" id="card-aofm" hidden>
+    <div class="card-head"><div><div class="card-title">TCMB ağırlıklı ortalama fonlama maliyeti (AOFM) ve politika faizi, 2021'den bugüne</div><div class="card-sub" id="sub-aofm"></div></div><div class="card-son" id="son-aofm"></div></div>
+    <div class="chart-wrap" style="height:300px;"><canvas id="chartAofm"></canvas></div>
+    <div class="card-sub" id="not-aofm" style="margin-top:8px;"></div>
+  </div>
+  <div class="card bos" id="bos-aofm">AOFM verisi TCMB EVDS'den bekleniyor.</div>
+</main>
+
+<footer><div class="foot-in">
+  <h3>Yasal Uyarı</h3>
+  <p>Bu sayfa, MacroLenz Research tarafından genel bilgilendirme amacıyla hazırlanmıştır; yatırım danışmanlığı niteliğinde değildir ve finansal varlık veya ürünlerin alım, satım ya da elde tutulmasına yönelik tavsiye içermez. Veriler belirtilen gözlem tarihleri itibarıyla geçerlidir.</p>
+  <p class="foot-brand">MacroLenz Research</p>
+</div></footer>
+
+<script>
+const AYLAR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const AY_KISA = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const num = (v, d = 2) => (v == null || isNaN(v)) ? null : Number(v).toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const trDate = s => { if (!s) return ''; const p = s.slice(0, 10).split('-').map(Number); return (p.length === 2 || isNaN(p[2])) ? `${AYLAR[p[1] - 1]} ${p[0]}` : `${p[2]} ${AYLAR[p[1] - 1]} ${p[0]}`; };
+const etiket = t => { const p = t.split('-').map(Number); return `${AY_KISA[p[1] - 1]} ${String(p[0]).slice(2)}`; };
+const getJson = async u => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
+const getText = async u => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); };
+const EVDS = 'https://evds3.tcmb.gov.tr';
+const charts = {};
+
+// Zirve işareti: belirtilen veri setinin en yüksek noktasına daire ve etiket
+const zirvePlugin = {
+  id: 'zirve',
+  afterDatasetsDraw(chart, args, o) {
+    if (!o || o.index == null) return;
+    const meta = chart.getDatasetMeta(o.ds || 0), p = meta.data[o.index];
+    if (!p) return;
+    const c = chart.ctx; c.save();
+    c.beginPath(); c.arc(p.x, p.y, 5, 0, 2 * Math.PI); c.fillStyle = '#C9A84C'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#0B1C3F'; c.stroke();
+    c.font = '600 12px "Source Sans 3", Arial, sans-serif';
+    const w = Math.max(...o.metin.map(m => c.measureText(m).width)) + 14, h = o.metin.length * 16 + 8;
+    let x = p.x - w / 2, y = p.y - h - 12;
+    x = Math.max(chart.chartArea.left, Math.min(x, chart.chartArea.right - w));
+    if (y < chart.chartArea.top) y = p.y + 12;
+    c.fillStyle = '#0B1C3F'; c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, 4) : c.rect(x, y, w, h); c.fill();
+    c.fillStyle = '#FFFFFF'; c.textBaseline = 'top';
+    o.metin.forEach((m, i) => c.fillText(m, x + 7, y + 5 + i * 16));
+    c.restore();
+  }
+};
+
+function cizim(id, labels, datasets, yfmt, ekstra = {}) {
+  if (charts[id]) charts[id].destroy();
+  charts[id] = new Chart(document.getElementById(id), {
+    type: 'line', data: { labels, datasets }, plugins: [zirvePlugin],
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: true, labels: { boxWidth: 12, color: '#5E6678', filter: (l, d) => !d.datasets[l.datasetIndex].gizliEtiket } },
+        tooltip: { filter: c => !c.dataset.gizliEtiket && c.parsed.y != null, callbacks: { label: c => `${c.dataset.label}: ${yfmt(c.parsed.y)}` } },
+        zirve: ekstra.zirve || {}
+      },
+      scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxTicksLimit: ekstra.xTick || 10, maxRotation: 0 } },
+        y: { grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => yfmt(v) }, ...(ekstra.y || {}) } }
+    }
+  });
+}
+function kaynakNot(id, parcalar, metin) {
+  const el = document.getElementById(id); el.textContent = 'Kaynak: ';
+  parcalar.forEach(([ad, url], i) => { if (i) el.append('; '); const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = ad; el.appendChild(a); });
+  el.append('. ' + metin);
+}
+function goster(k) { document.getElementById('card-' + k).hidden = false; document.getElementById('bos-' + k).hidden = true; }
+const sonDeger = (id, html) => { document.getElementById('son-' + id).innerHTML = html; };
+
+// Politika faizi: yürürlük tarihli değişimler -> verilen tarihteki değer
+let polDeg = [];
+const polVal = t => { let v = null; for (const d of polDeg) if (d.t <= t) v = d.v; return v; };
+
+function redk(o) {
+  const r = o?.redk;
+  if (!r?.tufe?.seri?.length && !r?.ufe?.seri?.length) return;
+  const aylar = [...new Set([...(r.tufe?.seri || []), ...(r.ufe?.seri || [])].map(p => p.t))].filter(t => t >= '2016-01').sort();
+  const h = s => Object.fromEntries((s || []).map(p => [p.t, p.v]));
+  const T = h(r.tufe?.seri), U = h(r.ufe?.seri), K = h(r.usdtl_aylik_ort?.seri);
+  const ds = [];
+  if (r.tufe) ds.push({ label: 'TÜFE bazlı REDK', data: aylar.map(m => T[m] ?? null), borderColor: '#0B1C3F', borderWidth: 2.2, pointRadius: 0, tension: 0.15, fill: false });
+  if (r.ufe) ds.push({ label: 'ÜFE bazlı REDK', data: aylar.map(m => U[m] ?? null), borderColor: '#C9A84C', borderWidth: 2.2, pointRadius: 0, tension: 0.15, fill: false });
+  ds.push({ label: 'Endeks 100', data: aylar.map(() => 100), borderColor: '#9AA0AE', borderWidth: 1.2, borderDash: [5, 4], pointRadius: 0, fill: false, gizliEtiket: true });
+  cizim('chartRedk', aylar.map(etiket), ds, v => num(v, 1), { xTick: 11 });
+  const son = s => s?.length ? s[s.length - 1] : null;
+  const st = son(r.tufe?.seri), su = son(r.ufe?.seri);
+  const taban = r.taban || ((r.tufe?.ad || r.ufe?.ad || '').match(/\((\d{4})=100\)/) || [])[1] || '';
+  const tabanMetin = taban ? taban + '=100' : '';
+  document.getElementById('sub-redk').textContent = `Aylık endeks${tabanMetin ? ' (' + tabanMetin + ')' : ''}. Son gözlem: ` +
+    [st && `TÜFE bazlı ${num(st.v)} (${trDate(st.t)})`, su && `ÜFE bazlı ${num(su.v)} (${trDate(su.t)})`].filter(Boolean).join(', ') + '.';
+  sonDeger('redk', [st && `<div class="card-son-val">${num(st.v, 1)}<small>TÜFE</small></div>`, su && `<div class="card-son-val" style="font-size:20px;color:#8C7330">${num(su.v, 1)}<small>ÜFE</small></div>`].filter(Boolean).join('') + `<div class="card-son-dt">${trDate((st || su).t)}</div>`);
+
+  // REDK 100 eşdeğeri: aynı ayın ortalama USD/TL kuru x (REDK / 100). Gerçekleşmiş veriden hesaplama.
+  const satir = (ad, p) => { if (!p || K[p.t] == null) return ''; const e = K[p.t] * p.v / 100;
+    return `<tr><td>${ad}</td><td class="num">${num(p.v, 1)}</td><td class="num">${num(K[p.t], 4)}</td><td class="num"><strong>${num(e, 2)}</strong></td><td>${trDate(p.t)}</td></tr>`; };
+  const satirlar = satir('TÜFE bazlı', st) + satir('ÜFE bazlı', su);
+  if (satirlar) document.getElementById('esd-redk').innerHTML =
+    `<div class="esd-title">REDK 100 eşdeğeri USD/TL (gerçekleşmiş veriden hesaplama)</div>` +
+    `<table><thead><tr><th>Endeks</th><th class="num">REDK</th><th class="num">Aylık ort. USD/TL</th><th class="num">REDK 100 eşdeğeri</th><th>Dönem</th></tr></thead><tbody>${satirlar}</tbody></table>` +
+    `<div class="esd-not">Hesaplama: aynı ayın ortalama USD/TL kuru çarpı REDK bölü 100. Soru şudur: o ay fiyatlar aynı kalıp endeks 100'e${taban ? ', yani ' + taban + ' ortalamasındaki reel düzeye,' : ''} eşit olsaydı, dolar kuru hangi düzeyde gerçekleşmiş olurdu? Endeks dolar yerine Türkiye'nin dış ticaret ortaklarının para sepetini ölçtüğü için sonuç yaklaşık bir karşılaştırmadır. Bu bir tahmin, hedef ya da olması gereken kur değildir; ileriye dönük bir seviye ifade etmez.</div>`;
+  kaynakNot('not-redk', [['TCMB, Reel Efektif Döviz Kuru', 'https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/istatistikler/doviz+kurlari/reel+efektif+doviz+kuruu'], ['TCMB EVDS', EVDS]],
+    'Reel efektif döviz kuru, TL\'nin dış ticaret ortaklarının paralarına karşı değerini iki taraftaki fiyat gelişmelerini de hesaba katarak ölçer. Endeksin yükselmesi TL\'nin reel olarak değer kazandığını, düşmesi reel olarak değer kaybettiğini gösterir. ' + (taban ? `TCMB endeksi ${taban} ortalaması 100 olacak şekilde hesaplar; 100\'ün üzerindeki değerler TL\'nin ${taban} ortalamasına göre reel olarak daha değerli olduğuna işaret eder.` : '100\'ün üzerindeki değerler TL\'nin baz döneme göre reel olarak daha değerli olduğuna işaret eder.') + ' TÜFE bazlı endeks tüketici fiyatlarını, ÜFE bazlı endeks üretici fiyatlarını kullanır; ÜFE bazlı endeks ihracatçıların maliyet rekabetini izlemeye daha yakındır.');
+  goster('redk');
+}
+
+function rezerv(o) {
+  const r = o?.rezerv;
+  if (!r?.toplam?.length) return;
+  const s = r.toplam.filter(p => p.t >= '2022-01-01');
+  const h = x => Object.fromEntries((x || []).map(p => [p.t, p.v / 1000]));
+  const A = h(r.altin), D = h(r.doviz);
+  const top = s.map(p => p.v / 1000);
+  let zi = 0; top.forEach((v, i) => { if (v > top[zi]) zi = i; });
+  cizim('chartRezerv', s.map(p => etiket(p.t)), [
+    { label: 'Toplam rezerv', data: top, borderColor: '#0B1C3F', borderWidth: 2.6, pointRadius: 0, tension: 0.15, fill: false },
+    { label: 'Döviz rezervi', data: s.map(p => D[p.t] ?? null), borderColor: '#5E6678', borderWidth: 2, pointRadius: 0, tension: 0.15, fill: false },
+    { label: 'Altın rezervi', data: s.map(p => A[p.t] ?? null), borderColor: '#C9A84C', borderWidth: 2, pointRadius: 0, tension: 0.15, fill: false },
+  ], v => num(v, 0) + ' mlr $', { xTick: 10, zirve: { ds: 0, index: zi, metin: [`Zirve: ${num(top[zi], 1)} milyar $`, trDate(s[zi].t)] } });
+  const son = s[s.length - 1], sv = son.v / 1000;
+  document.getElementById('sub-rezerv').textContent = `Haftalık, milyar ABD doları. Son gözlem (${trDate(son.t)}): toplam ${num(sv, 1)}, döviz ${num(D[son.t], 1)}, altın ${num(A[son.t], 1)} milyar $. Toplam rezerv zirveye göre ${num(top[zi] - sv, 1)} milyar $ aşağıda.`;
+  sonDeger('rezerv', `<div class="card-son-val">${num(sv, 1)}<small>milyar $</small></div><div class="card-son-dt">${trDate(son.t)}</div>`);
+  kaynakNot('not-rezerv', [['TCMB EVDS (TP.AB.TOPLAM, TP.AB.C1, TP.AB.C2)', EVDS]],
+    'Brüt rezerv, TCMB\'nin elindeki döviz ve altın varlıklarının toplamıdır; swap ve yükümlülükler düşülmeden hesaplanır. Altın rezervi değeri hem altın miktarından hem ons fiyatından etkilenir.');
+  goster('rezerv');
+}
+
+function polTufe(site, o) {
+  let tufe = (o?.tufe_yillik?.length ? o.tufe_yillik : (site?.turkiye?.tahvil10_tufe?.seri || []).map(p => ({ t: p.t, v: p.tufe })))
+    .filter(p => p.v != null && p.t >= '2019-01');
+  if (!tufe.length || !polDeg.length) return;
+  const sonGun = t => { const [y, m] = t.split('-').map(Number); return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); };
+  const pol = tufe.map(p => polVal(sonGun(p.t)));
+  cizim('chartPolTufe', tufe.map(p => etiket(p.t)), [
+    { label: 'Politika faizi (ay sonu)', data: pol, borderColor: '#0B1C3F', borderWidth: 2.4, pointRadius: 0, stepped: true, fill: false },
+    { label: 'Yıllık TÜFE', data: tufe.map(p => p.v), borderColor: '#B0413E', borderWidth: 2.2, pointRadius: 0, tension: 0.15,
+      fill: { target: 0, above: 'rgba(176,65,62,0.14)', below: 'rgba(46,125,91,0.12)' } },
+  ], v => '%' + num(v, 0), { xTick: 12 });
+  const s = tufe[tufe.length - 1], ps = polVal(new Date().toISOString().slice(0, 10));
+  document.getElementById('sub-poltufe').textContent = `Aylık. Son gözlem: yıllık TÜFE %${num(s.v)} (${trDate(s.t)}), politika faizi %${num(ps)} (bugün itibarıyla).`;
+  sonDeger('poltufe', `<div class="card-son-val">${(ps - s.v >= 0 ? '+' : '-') + num(Math.abs(ps - s.v))}<small>puan</small></div><div class="card-son-dt">reel politika faizi, ${trDate(s.t)}</div>`);
+  kaynakNot('not-poltufe', [['TCMB, bir hafta vadeli repo faizi', site?.turkiye?.politika_faizi_gecmis?.url || 'https://www.tcmb.gov.tr'], ['TÜİK (TCMB EVDS, TP.FG.J0 ve TP.TUKFIY2025.GENEL)', EVDS]],
+    'Kırmızı alan yıllık enflasyonun politika faizinin üzerinde olduğu, yani reel politika faizinin negatif olduğu dönemleri; yeşil alan politika faizinin enflasyonun üzerinde kaldığı, yani para politikasının reel olarak sıkı olduğu dönemleri gösterir.');
+  goster('poltufe');
+}
+
+function aofm(o) {
+  const a = o?.aofm?.seri;
+  if (!a?.length || !polDeg.length) return;
+  const s = a.filter(p => p.t >= '2021-01-01');
+  cizim('chartAofm', s.map(p => etiket(p.t)), [
+    { label: 'AOFM', data: s.map(p => p.v), borderColor: '#C9A84C', borderWidth: 2, pointRadius: 0, tension: 0, fill: false },
+    { label: 'Politika faizi', data: s.map(p => polVal(p.t)), borderColor: '#0B1C3F', borderWidth: 2.2, pointRadius: 0, stepped: true, fill: false },
+  ], v => '%' + num(v, 0), { xTick: 12 });
+  const son = s[s.length - 1], pv = polVal(son.t), fark = son.v - pv;
+  document.getElementById('sub-aofm').textContent = `Günlük. Son gözlem (${trDate(son.t)}): AOFM %${num(son.v)}, politika faizi %${num(pv)}; fark ${fark >= 0 ? '+' : '-'}${num(Math.abs(fark))} puan.`;
+  sonDeger('aofm', `<div class="card-son-val">%${num(son.v)}<small>AOFM</small></div><div class="card-son-dt">${trDate(son.t)}</div>`);
+  kaynakNot('not-aofm', [['TCMB EVDS (TP.APIFON4)', EVDS], ['TCMB, bir hafta vadeli repo faizi', 'https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Temel+Faaliyetler/Para+Politikasi/Merkez+Bankasi+Faiz+Oranlari/1+Hafta+Repo']],
+    'AOFM, TCMB\'nin bankalara farklı kanallardan (bir hafta vadeli repo, gecelik borç verme, diğer araçlar) sağladığı fonlamanın ağırlıklı ortalama maliyetidir. AOFM\'nin politika faizinin üzerine çıkması, TCMB\'nin fonlamayı daha pahalı kanallardan vererek parasal koşulları politika faizinin ima ettiğinden daha sıkı tuttuğuna işaret eder; altında kalması ise tersini gösterir.');
+  goster('aofm');
+}
+
+(async () => {
+  const [s, o, p] = await Promise.allSettled([getJson('/data/site.json'), getJson('/data/ornek/ornek_grafik.json'), getText('/data/gecmis/tcmb_politika_faizi.csv')]);
+  const site = s.value, orn = o.value;
+  if (p.value) polDeg = p.value.trim().split('\n').slice(1).map(l => l.split(';')).filter(x => x[0] && x[1]).map(([t, v]) => ({ t, v: parseFloat(v) }));
+  const k = site?.merkez_bankalari?.TCMB;
+  if (k?.karar_tarihi && k.deger != null) { const y = new Date(Date.parse(k.karar_tarihi + 'T00:00:00Z') + 86400000).toISOString().slice(0, 10); if (!polDeg.length || y > polDeg[polDeg.length - 1].t) polDeg.push({ t: y, v: k.deger }); }
+  for (const f of [() => redk(orn), () => rezerv(orn), () => polTufe(site, orn), () => aofm(orn)]) { try { f(); } catch (e) { console.error(e); } }
+})();
+</script>
+</body>
+</html>

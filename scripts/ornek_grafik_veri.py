@@ -105,6 +105,24 @@ def cek(kodlar, bas, frekans=None, toplama=None):
     return b.evds_cek(kodlar, bas, frekans=frekans)
 
 
+def cek_parcali(kod, bas, yil_adim=1):
+    """EVDS tek istekte yaklaşık 1000 gözlem döndürüyor; günlük seriyi yıllık parçalarla çeker."""
+    tum = {}
+    y = bas.year
+    while y <= date.today().year:
+        a = max(bas, date(y, 1, 1)); z = min(date.today(), date(y + yil_adim - 1, 12, 31))
+        url = b.EVDS.format(s=kod, a=a.strftime("%d-%m-%Y"), b=z.strftime("%d-%m-%Y"))
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
+                d = json.loads(r.read().decode("utf-8-sig"))
+            for t, v in b.evds_ayikla(d, [kod])[kod]:
+                tum[t] = v
+        except Exception as e:  # noqa: BLE001
+            print(f"EVDS {kod} {y} alınamadı: {e}")
+        y += yil_adim
+    return sorted(tum.items())
+
+
 def main():
     CIKTI.mkdir(parents=True, exist_ok=True)
     katalog = kesif()
@@ -149,9 +167,9 @@ def main():
             sonuc["politika_faizi"] = {"kod": pkod, "ad": pad, "seri": nokta(p[pkod], True)}
     if "politika_faizi" not in sonuc:
         sonuc["notlar"].append("Politika faizi serisi EVDS'de bulunamadı; data/gecmis kararlarından kurulacak")
-    a = cek(["TP.APIFON4"], date(2021, 1, 1))
+    a = cek_parcali("TP.APIFON4", date(2021, 1, 1))
     if a:
-        sonuc["aofm"] = {"kod": "TP.APIFON4", "seri": nokta(a["TP.APIFON4"], True)}
+        sonuc["aofm"] = {"kod": "TP.APIFON4", "seri": nokta(a, True)}
     t = b.evds_cek(["TP.FG.J0"], date(2018, 1, 1), formul=3)
     t2 = b.evds_cek(["TP.TUKFIY2025.GENEL"], date(2025, 1, 1), formul=3)
     tufe = {}
