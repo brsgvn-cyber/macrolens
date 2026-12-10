@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>MacroLenz Research | Örnek grafik (önizleme)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root {
+    --navy: #0B1C3F;
+    --navy2: #1A2E57;
+    --gold: #C9A84C;
+    --gold2: #E3CB82;
+    --cream: #FAFAF7;
+    --card: #FFFFFF;
+    --line: #E4E1D8;
+    --text: #1B2333;
+    --muted: #5E6678;
+    --dim: #9AA0AE;
+    --up: #2E7D5B;
+    --down: #B3403A;
+    --font-h: 'Playfair Display', Georgia, serif;
+    --font-b: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+    --font-m: 'JetBrains Mono', Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--cream); color: var(--text); font-family: var(--font-b); font-size: 15px; line-height: 1.5; }
+  a { color: var(--navy2); }
+
+  header { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
+  .head-in { max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .logo { display: flex; flex-direction: column; }
+  .logo-mark { font-family: var(--font-h); font-size: 26px; font-weight: 700; letter-spacing: 0.3px; }
+  .logo-mark span { color: var(--gold); }
+  .logo-sub { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold2); }
+  .head-right { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #D5DAE5; }
+  .refresh-btn { background: transparent; border: 1px solid var(--gold); color: var(--gold2); padding: 6px 12px; border-radius: 4px; cursor: pointer; font-family: var(--font-b); font-size: 13px; }
+  .refresh-btn:hover { background: var(--gold); color: var(--navy); }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 24px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin: 34px 0 14px; }
+  .sec-head:first-child { margin-top: 0; }
+  .sec-title { font-family: var(--font-h); font-size: 21px; color: var(--navy); }
+  .sec-line { flex: 1; height: 1px; background: var(--line); }
+  .sec-meta { font-size: 12px; color: var(--muted); }
+  .sec-titles { display: flex; flex-direction: column; }
+  .sec-subtitle { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .redk-esd { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; }
+  .redk-esd:empty { display: none; }
+  .esd-title { font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .esd-tablo { overflow-x: auto; }
+  .esd-not { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  @media (max-width: 520px) { .redk-esd .donem { display: none; } .redk-esd td, .redk-esd th { padding: 6px 4px; } }
+
+  .summary { background: var(--card); border-left: 4px solid var(--gold); border-radius: 4px; padding: 16px 20px; box-shadow: 0 1px 2px rgba(11,28,63,0.06); font-size: 16px; }
+  .summary strong { color: var(--navy); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card-son { text-align: right; white-space: nowrap; }
+  .card-son-val { font-family: var(--font-m); font-size: 26px; color: var(--navy); line-height: 1.1; }
+  .card-son-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-left: 4px; }
+  .card-son-dt { font-size: 11px; color: var(--dim); margin-top: 2px; }
+  @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; position: relative; min-width: 0; }
+  .kpi::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 6px 0 0 6px; background: var(--gold); }
+  .kpi.up::before { background: var(--up); }
+  .kpi.down::before { background: var(--down); }
+  .kpi[hidden] { display: none; }
+  .kpi-lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-val { font-family: var(--font-m); font-size: 24px; color: var(--navy); margin: 6px 0 2px; white-space: nowrap; }
+  .kpi-chg { font-size: 13px; }
+  .kpi-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-left: 4px; }
+  .kpi-src { font-size: 11px; color: var(--dim); margin-top: 6px; }
+  .pos { color: var(--up); }
+  .neg { color: var(--down); }
+
+  .card + .card { margin-top: 12px; }
+  .grid2 + .card, .card + .grid2 { margin-top: 12px; }
+  .grid2 > .card { margin-top: 0; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+  .card[hidden] { display: none; }
+  .card-title { font-weight: 700; color: var(--navy); }
+  .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .chart-wrap { position: relative; height: 210px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); border-bottom: 2px solid var(--gold); padding: 6px 8px; }
+  td { padding: 8px; border-bottom: 1px solid var(--line); }
+  td.num, th.num { text-align: right; font-family: var(--font-m); }
+  tr:last-child td { border-bottom: none; }
+
+  .src { font-size: 11px; color: var(--dim); margin-top: 10px; }
+
+  footer { background: var(--navy); color: #C9CFDC; margin-top: 40px; border-top: 3px solid var(--gold); }
+  .foot-in { max-width: 1240px; margin: 0 auto; padding: 26px 24px; font-size: 13px; }
+  .foot-in h3 { font-family: var(--font-h); color: var(--gold2); font-size: 16px; margin-bottom: 8px; }
+  .foot-in p { margin-bottom: 8px; }
+  .foot-in a { color: var(--gold2); }
+  .foot-brand { margin-top: 14px; color: var(--gold2); }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div class="logo">
+      <div class="logo-mark">MacroLenz <span>Research</span></div>
+      <div class="logo-sub">Örnek grafik (önizleme, yayında değil)</div>
+    </div>
+    <div class="head-right"><a href="/" style="color:var(--gold2)">Ana sayfa</a></div>
+  </div>
+</header>
+<main>
+  <div class="sec-head"><span class="sec-title">Türkiye Makro Görünüm</span><span class="sec-line"></span></div>
+  <div class="card" id="card-patika" hidden>
+    <div class="card-head"><div><div class="card-title">10 yıllık tahvil faizi ve yıllık TÜFE: reel getiri patikası, 2015'ten bugüne</div><div class="card-sub" id="sub-patika"></div></div><div class="card-son" id="son-patika"></div></div>
+    <div class="chart-wrap" style="height:520px;"><canvas id="chartPatika"></canvas></div>
+    <div class="card-sub" id="not-patika" style="margin-top:8px;"></div>
+  </div>
+</main>
+<script>
+const AYLAR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const num = (v, d = 2) => (v == null || isNaN(v)) ? null : Number(v).toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const ayEtiket = t => { const p = t.split('-').map(Number); return `${AYLAR[p[1] - 1]} ${p[0]}`; };
+const a = (href, text) => Object.assign(document.createElement('a'), { href, target: '_blank', rel: 'noopener', textContent: text });
+
+// Yıllara göre renk: eski yıllar soluk, son yıllar belirgin; son yıl marka laciverti
+const YIL_RENK = { 2015: '#C4BDB0', 2016: '#A9A294', 2017: '#8E9AA0', 2018: '#B0413E', 2019: '#D2875A', 2020: '#9AAFCF', 2021: '#A49C8A', 2022: '#C9A84C', 2023: '#7A6548', 2024: '#4F93A3', 2025: '#7F95CC', 2026: '#0B1C3F' };
+
+// Arka plan: kesikli 45 derece çizgi (tahvil faizi = TÜFE), üstü reel faiz pozitif, altı negatif
+const bolgePlugin = {
+  id: 'bolge',
+  beforeDatasetsDraw(chart) {
+    const { ctx, chartArea: ca, scales: { x, y } } = chart;
+    const L = Math.max(x.max, y.max);
+    const P = (vx, vy) => [x.getPixelForValue(vx), y.getPixelForValue(vy)];
+    ctx.save(); ctx.beginPath(); ctx.rect(ca.left, ca.top, ca.width, ca.height); ctx.clip();
+    const poly = (pts, renk) => { ctx.beginPath(); pts.forEach((p, i) => { const [px, py] = P(...p); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }); ctx.closePath(); ctx.fillStyle = renk; ctx.fill(); };
+    poly([[0, 0], [L, L], [L, 0]], 'rgba(176,65,62,0.07)');
+    poly([[0, 0], [0, L], [L, L]], 'rgba(46,125,91,0.07)');
+    const [x0, y0] = P(0, 0), [x1, y1] = P(L, L);
+    ctx.setLineDash([6, 5]); ctx.strokeStyle = '#9AA0AE'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = '700 40px "Source Sans 3", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(46,125,91,0.16)'; ctx.fillText('Reel faiz +', ca.left + ca.width * 0.14, ca.top + ca.height * 0.12);
+    ctx.fillStyle = 'rgba(176,65,62,0.16)'; ctx.fillText('Reel faiz −', ca.left + ca.width * 0.84, ca.top + ca.height * 0.90);
+    ctx.restore();
+  },
+  afterDatasetsDraw(chart, args, o) {
+    const { ctx } = chart;
+    ctx.save(); ctx.font = '700 13px "Source Sans 3", Arial, sans-serif'; ctx.textBaseline = 'middle';
+    for (const e of o.etiketler || []) {
+      const px = chart.scales.x.getPixelForValue(e.x), py = chart.scales.y.getPixelForValue(e.y);
+      ctx.fillStyle = e.renk; ctx.textAlign = e.dx < 0 ? 'right' : 'left';
+      ctx.fillText(e.metin, px + (e.dx ?? 8), py + (e.dy ?? 0));
+    }
+    const s = o.son;
+    if (s) {
+      const px = chart.scales.x.getPixelForValue(s.x), py = chart.scales.y.getPixelForValue(s.y);
+      ctx.beginPath(); ctx.arc(px, py, 6, 0, 2 * Math.PI); ctx.fillStyle = '#0B1C3F'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#C9A84C'; ctx.stroke();
+      ctx.fillStyle = '#0B1C3F'; ctx.textAlign = 'right'; ctx.font = '700 14px "Source Sans 3", Arial, sans-serif'; ctx.fillText(s.metin, px - 12, py);
+    }
+    ctx.restore();
+  }
+};
+
+function patika(tr) {
+  const tt = tr?.tahvil10_tufe;
+  const s = (tt?.seri || []).filter(p => p.tahvil != null && p.tufe != null);
+  if (!s.length) return;
+  const yillar = [...new Set(s.map(p => p.t.slice(0, 4)))];
+  const ds = yillar.map((y, i) => {
+    const pts = s.filter(p => p.t.startsWith(y));
+    const sonraki = s.find(p => p.t > pts[pts.length - 1].t);
+    const veri = [...pts, ...(sonraki ? [sonraki] : [])].map(p => ({ x: p.tufe, y: p.tahvil, t: p.t }));
+    return { label: y, data: veri, showLine: true, borderColor: YIL_RENK[y] || '#5E6678', backgroundColor: YIL_RENK[y] || '#5E6678',
+      borderWidth: y === yillar[yillar.length - 1] ? 3.2 : 2.4, pointRadius: 0, pointHoverRadius: 4, tension: 0 };
+  });
+  // Yıl etiketi: o yılın en yüksek TÜFE noktasının yanında (son yıl hariç; ona "son gözlem" etiketi konur)
+  const etiketler = yillar.slice(0, -1).filter(y => +y >= 2018 && y !== '2019' && y !== '2020').map(y => {
+    const pts = s.filter(p => p.t.startsWith(y));
+    const e = pts.reduce((m, p) => p.tufe > m.tufe ? p : m, pts[0]);
+    return { x: e.tufe, y: e.tahvil, metin: y, renk: YIL_RENK[y], dx: 8, dy: -10 };
+  });
+  const son = s[s.length - 1];
+  const xMax = Math.ceil(Math.max(...s.map(p => p.tufe)) / 10) * 10, yMax = Math.ceil(Math.max(...s.map(p => p.tahvil)) / 10) * 10;
+  new Chart(document.getElementById('chartPatika'), {
+    type: 'scatter', data: { datasets: ds }, plugins: [bolgePlugin],
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: 'nearest', intersect: false },
+      plugins: {
+        legend: { display: true, position: 'top', labels: { boxWidth: 14, boxHeight: 3, color: '#5E6678' } },
+        tooltip: { callbacks: { title: c => ayEtiket(c[0].raw.t), label: c => [`10 yıllık tahvil: %${num(c.raw.y)}`, `Yıllık TÜFE: %${num(c.raw.x)}`, `Fark: ${c.raw.y - c.raw.x >= 0 ? '+' : '-'}${num(Math.abs(c.raw.y - c.raw.x))} puan`] } },
+        bolge: { etiketler, son: { x: son.tufe, y: son.tahvil, metin: ayEtiket(son.t) } }
+      },
+      scales: {
+        x: { min: 0, max: xMax, title: { display: true, text: 'Yıllık TÜFE (%)', color: '#5E6678' }, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', stepSize: 10, callback: v => '%' + v } },
+        y: { min: 0, max: yMax, title: { display: true, text: '10 yıllık tahvil faizi (%)', color: '#5E6678' }, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', stepSize: 10, callback: v => '%' + v } }
+      }
+    }
+  });
+  const fark = son.tahvil - son.tufe;
+  document.getElementById('sub-patika').textContent = `Aylık, her nokta bir ay. Son gözlem (${ayEtiket(son.t)}): 10 yıllık tahvil %${num(son.tahvil)}, yıllık TÜFE %${num(son.tufe)}.`;
+  document.getElementById('son-patika').innerHTML = `<div class="card-son-val">${fark >= 0 ? '+' : '-'}${num(Math.abs(fark))}<small>puan</small></div><div class="card-son-dt">reel tahvil getirisi, ${ayEtiket(son.t)}</div>`;
+  const not = document.getElementById('not-patika');
+  not.textContent = 'Kaynak: '; not.appendChild(a(tt.url_tahvil, tt.kaynak_tahvil)); not.append('; '); not.appendChild(a(tt.url_tufe, tt.kaynak_tufe));
+  not.append(". Yatay eksen yıllık TÜFE'yi, dikey eksen 10 yıllık tahvil faizini gösterir. Kesikli çizgi iki oranın eşit olduğu noktalardır. Çizginin üstünde kalan aylarda tahvil faizi enflasyonun üzerindedir, yani reel getiri pozitiftir (yeşil bölge). Altında kalan aylarda enflasyon tahvil faizini aşmıştır, reel getiri negatiftir (kırmızı bölge). Renkler yılları ayırır; çizginin izlediği yol, reel faizin hangi dönemde hangi bölgede kaldığını ve bölgeler arasındaki geçişleri gösterir.");
+  document.getElementById('card-patika').hidden = false;
+}
+
+Chart.defaults.font.family = "'Source Sans 3', Arial, sans-serif";
+fetch('/data/site.json', { cache: 'no-store' }).then(r => r.json()).then(d => patika(d.turkiye)).catch(e => console.error(e));
+</script>
+</body>
+</html>
