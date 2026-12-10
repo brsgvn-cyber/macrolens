@@ -359,6 +359,7 @@ function renderTables(tr, it, fd) {
     : '<tr><td colspan="4" style="color:var(--muted)">Emtia fiyatları şu an alınamıyor.</td></tr>';
 }
 
+const KESKINLIK = Math.max(2, Math.ceil(window.devicePixelRatio || 1));
 // Zirve işareti: verilen veri setinin belirtilen noktasına daire ve etiket
 const zirvePlugin = {
   id: 'zirve',
@@ -386,7 +387,7 @@ function cizim(id, labels, datasets, yfmt, tip = 'line', ekstra = {}) {
     data: { labels, datasets },
     plugins: ekstra.zirve ? [zirvePlugin] : [],
     options: {
-      responsive: true, maintainAspectRatio: false, animation: false,
+      responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK,
       interaction: { mode: 'index', intersect: false },
       plugins: { legend: { display: datasets.filter(d => !d.gizliEtiket).length > 1, labels: { boxWidth: 12, color: '#5E6678', filter: (l, d) => !d.datasets[l.datasetIndex].gizliEtiket } },
         tooltip: { filter: c => !c.dataset.gizliEtiket && c.parsed.y != null, callbacks: { label: c => `${c.dataset.label}: ${yfmt(c.parsed.y)}` } },
@@ -464,7 +465,7 @@ function patika(tr, a) {
   charts.chartTahvilTufe = new Chart(document.getElementById('chartTahvilTufe'), {
     type: 'scatter', data: { datasets: ds }, plugins: [bolgePlugin],
     options: {
-      responsive: true, maintainAspectRatio: false, animation: false,
+      responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK,
       interaction: { mode: 'nearest', intersect: false },
       plugins: {
         legend: { display: false },
@@ -768,6 +769,8 @@ function renderCharts(tr, fd) {
 }
 
 Chart.defaults.font.family = "'Source Sans 3', Arial, sans-serif";
+// Grafik yazılarının keskin görünmesi için tuval en az 2 kat çözünürlükte çizilir (ekran ölçeği %100 veya %125 olsa da)
+Chart.defaults.devicePixelRatio = KESKINLIK;
 document.addEventListener('DOMContentLoaded', () => {
   fetchAll();
   setInterval(fetchAll, 5 * 60 * 1000);
