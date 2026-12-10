@@ -234,13 +234,15 @@ def evds_ayikla(d, kodlar):
     return {k: sorted(v) for k, v in out.items()}
 
 
-def evds_cek(kodlar, bas, frekans=None, formul=None):
+def evds_cek(kodlar, bas, frekans=None, formul=None, toplama=None, bit=None):
     """Bir veya birkaç EVDS serisi. Hata olursa None (çağıran önceki site.json değerini korur)."""
-    url = EVDS.format(s="-".join(kodlar), a=bas.strftime("%d-%m-%Y"), b=date.today().strftime("%d-%m-%Y"))
+    url = EVDS.format(s="-".join(kodlar), a=bas.strftime("%d-%m-%Y"), b=(bit or date.today()).strftime("%d-%m-%Y"))
     if frekans:
         url += f"&frequency={frekans}"
     if formul:
         url += "&formulas=" + "-".join([str(formul)] * len(kodlar))
+    if toplama:
+        url += "&aggregationTypes=" + "-".join([toplama] * len(kodlar))
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 MacroLenzFetcher/1.0"})
         with urllib.request.urlopen(req, timeout=90) as r:
@@ -253,6 +255,48 @@ def evds_cek(kodlar, bas, frekans=None, formul=None):
         print(f"EVDS {'-'.join(kodlar)}: boş yanıt")
         return None
     return sonuc
+
+
+def evds_parcali(kod, bas):
+    """EVDS tek istekte yaklaşık 1000 gözlem döndürür; günlük seri yıllık parçalarla çekilir. Bir yıl bile alınamazsa None."""
+    tum = {}
+    for y in range(bas.year, date.today().year + 1):
+        d = evds_cek([kod], max(bas, date(y, 1, 1)), bit=min(date.today(), date(y, 12, 31)))
+        if d is None:
+            return None
+        tum.update(dict(d[kod]))
+    return sorted(tum.items()) or None
+
+
+def ek_grafikler(eski_tr):
+    """Reel efektif döviz kuru, haftalık brüt rezerv bileşenleri ve AOFM (ana sayfa grafikleri, 2026-12-10)."""
+    g = {}
+    nk = lambda s, gun=False: [{"t": t.isoformat() if gun else ay(t), "v": round(v, 4)} for t, v in s]
+    # REDK (TCMB, 2025=100) ve aynı ayın ortalama USD/TL kuru (REDK 100 eşdeğeri hesabı için)
+    r = evds_cek(["TP.RK.T1.Y", "TP.RK.U01.Y"], date(2016, 1, 1), frekans=5)
+    k = evds_cek(["TP.DK.USD.A.YTL"], date(2016, 1, 1), frekans=5, toplama="avg")
+    if r and r["TP.RK.T1.Y"] and r["TP.RK.U01.Y"] and k:
+        g["redk"] = {"taban": "2025", "tufe": {"kod": "TP.RK.T1.Y", "seri": nk(r["TP.RK.T1.Y"])},
+                     "ufe": {"kod": "TP.RK.U01.Y", "seri": nk(r["TP.RK.U01.Y"])},
+                     "usdtl_aylik_ort": {"kod": "TP.DK.USD.A.YTL", "seri": nk(k["TP.DK.USD.A.YTL"])},
+                     "kaynak": "TCMB EVDS (TP.RK.T1.Y, TP.RK.U01.Y, TP.DK.USD.A.YTL)",
+                     "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/istatistikler/doviz+kurlari/reel+efektif+doviz+kuruu"}
+    elif eski_tr.get("redk"):
+        g["redk"] = eski_tr["redk"]
+    # Brüt rezerv: altın, döviz, toplam (haftalık, milyon ABD doları), Ocak 2022'den
+    rz = evds_cek(["TP.AB.C1", "TP.AB.C2", "TP.AB.TOPLAM"], date(2022, 1, 1))
+    if rz and rz["TP.AB.TOPLAM"]:
+        g["rezerv_haftalik"] = {"birim": "milyon ABD doları", "altin": nk(rz["TP.AB.C1"], True), "doviz": nk(rz["TP.AB.C2"], True),
+                                "toplam": nk(rz["TP.AB.TOPLAM"], True), "kaynak": "TCMB EVDS (TP.AB.TOPLAM, TP.AB.C1, TP.AB.C2)", "url": EVDS_SAYFA}
+    elif eski_tr.get("rezerv_haftalik"):
+        g["rezerv_haftalik"] = eski_tr["rezerv_haftalik"]
+    # TCMB ağırlıklı ortalama fonlama maliyeti (günlük), 2021'den
+    a = evds_parcali("TP.APIFON4", date(2021, 1, 1))
+    if a:
+        g["aofm"] = {"seri": nk(a, True), "kaynak": "TCMB EVDS (TP.APIFON4)", "url": EVDS_SAYFA}
+    elif eski_tr.get("aofm"):
+        g["aofm"] = eski_tr["aofm"]
+    return g
 
 
 def ay(t):
@@ -521,6 +565,7 @@ def main():
         tr["turev_pozisyon"] = eski_tr["turev_pozisyon"]
 
     tr.update(rezerv_hesaplari(eski_tr))
+    tr.update(ek_grafikler(eski_tr))
 
     Path(a.cikti).parent.mkdir(parents=True, exist_ok=True)
     Path(a.cikti).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
