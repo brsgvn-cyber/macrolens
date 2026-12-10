@@ -1,5 +1,5 @@
 {
- "olusturma_zamani": "2026-12-09T20:32:37+00:00",
+ "olusturma_zamani": "2026-12-10T05:08:17+00:00",
  "kaynak_donem": "2026-12-09",
  "turkiye": {
   "politika_faizi": {
@@ -8267,16 +8267,15 @@
   },
   "Fed": {
    "ulke": "ABD",
-   "deger": 4.0,
-   "metin": "3,75-4,00",
-   "karar_tarihi": "2026-10-28",
-   "karar": "sabit",
-   "aciklama": "Federal fon oranı hedef aralığı %3,75-%4,00'te sabit tutuldu, iki üye artış yönünde oy kullandı.",
-   "sonraki_toplanti": "2026-12-09",
+   "deger": 4.25,
+   "metin": "4,00-4,25",
+   "karar_tarihi": "2026-12-09",
+   "karar": "artırım",
+   "aciklama": "Federal fon oranı hedef aralığı 25 baz puan artırılarak %4,00-%4,25 aralığına yükseltildi, karar oybirliğiyle (12-0) alındı ve 10 Aralık 2026 itibarıyla geçerli.",
+   "sonraki_toplanti": "2027-01-27",
    "kaynak": "Federal Reserve, FOMC basın açıklaması",
-   "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
    "toplantilar": [
-    "2026-12-09",
     "2027-01-27",
     "2027-03-17",
     "2027-04-28",

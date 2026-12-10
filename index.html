@@ -430,7 +430,19 @@ function renderCharts(tr, fd) {
 
   const fp = fd.fed_prime;
   if (fp?.seri?.length) {
-    const s = fp.seri;
+    const s = [...fp.seri];
+    // FRED, Fed kararını yürürlük gününden sonra yayımlar. Daha yeni bir FOMC kararı varsa (karar metninden) eklenir.
+    const fk = site?.merkez_bankalari?.Fed;
+    let fedKarar = null;
+    if (fk?.metin && fk.karar_tarihi) {
+      const yur = gunEkle(fk.karar_tarihi, 1);
+      const sinir = String(fk.metin).split('-').map(x => parseFloat(x.replace(',', '.')));
+      if (yur > fp.son.fedTarih && sinir.length === 2 && !sinir.some(isNaN)) {
+        fedKarar = { t: yur, alt: sinir[0], ust: sinir[1], url: fk.url };
+        if (hafta(yur) === hafta(s[s.length - 1].t)) s.pop();
+        s.push({ t: yur, alt: sinir[0], ust: sinir[1], prime: null });
+      }
+    }
     const uk = tr.usd_kredi;
     const ukHafta = haftaHarita(uk?.seri);
     const ds = [
@@ -442,7 +454,9 @@ function renderCharts(tr, fd) {
     if (ukVar) ds.push({ label: 'Türkiye USD ticari kredi faizi', data: s.map(p => ukHafta[hafta(p.t)] ?? null), borderColor: '#B0413E', borderWidth: 2, pointRadius: 0, tension: 0.2, spanGaps: true, fill: false });
     lineChart('chartPrime', s.map(p => etiket(p.t)), ds, v => '%' + num(v, 2));
     const o = fp.son;
-    let alt = `Haftalık, ${trDate(s[0].t)} ile ${trDate(s[s.length - 1].t)} arası. Son gözlem: Fed hedef aralığı %${num(o.alt)}-%${num(o.ust)} (${trDate(o.fedTarih)}), Prime Rate %${num(o.prime)} (${trDate(o.primeTarih)})`;
+    let alt = `Haftalık, ${trDate(s[0].t)} ile ${trDate(s[s.length - 1].t)} arası. Son gözlem: Fed hedef aralığı ` + (fedKarar
+      ? `%${num(fedKarar.alt)}-%${num(fedKarar.ust)} (FOMC kararı, ${trDate(fedKarar.t)} itibarıyla)`
+      : `%${num(o.alt)}-%${num(o.ust)} (${trDate(o.fedTarih)})`) + `, Prime Rate %${num(o.prime)} (${trDate(o.primeTarih)})`;
     if (ukVar) {
       alt += `, Türkiye USD ticari kredi faizi %${num(uk.deger)} (${trDate(uk.tarih)} haftası)`;
       document.getElementById('title-prime').textContent = 'Fed hedef aralığı, ABD Prime Rate ve Türkiye USD ticari kredi faizi, son 3 yıl';
@@ -451,6 +465,7 @@ function renderCharts(tr, fd) {
     const not = document.getElementById('not-prime');
     not.textContent = 'Kaynak: ';
     not.appendChild(a(fp.url, fp.kaynak));
+    if (fedKarar) { not.append('; son Fed kararı: '); not.appendChild(a(fedKarar.url, 'FOMC basın açıklaması')); }
     if (ukVar) { not.append('; '); not.appendChild(a(uk.url, uk.kaynak)); }
     not.append('. Prime Rate, ABD bankalarının en iyi kredi notlu müşterilerine uyguladığı taban kredi faizidir ve geleneksel olarak Fed üst sınırının 3 puan üzerinde izler.');
     if (ukVar) not.append(' Türkiye USD ticari kredi faizi, bankaların o hafta şirketlere ABD doları cinsinden verdiği yeni kredilerde uyguladığı ağırlıklı ortalama faizdir; Fed faizlerindeki değişimin Türkiye\'deki döviz kredi maliyetine ne ölçüde yansıdığını izlemeye yarar.');
