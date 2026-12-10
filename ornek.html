@@ -103,6 +103,8 @@
   .redk-esd { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; }
   .redk-esd:empty { display: none; }
   .esd-title { font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .esd-tablo { overflow-x: auto; }
+  @media (max-width: 520px) { .redk-esd .donem { display: none; } .redk-esd td, .redk-esd th { padding: 6px 4px; } }
   .esd-not { font-size: 12px; color: var(--muted); margin-top: 8px; }
 </style>
 </head>
@@ -242,11 +244,11 @@ function redk(o) {
 
   // REDK 100 eşdeğeri: aynı ayın ortalama USD/TL kuru x (REDK / 100). Gerçekleşmiş veriden hesaplama.
   const satir = (ad, p) => { if (!p || K[p.t] == null) return ''; const e = K[p.t] * p.v / 100;
-    return `<tr><td>${ad}</td><td class="num">${num(p.v, 1)}</td><td class="num">${num(K[p.t], 4)}</td><td class="num"><strong>${num(e, 2)}</strong></td><td>${trDate(p.t)}</td></tr>`; };
+    return `<tr><td>${ad}</td><td class="num">${num(p.v, 1)}</td><td class="num">${num(K[p.t], 4)}</td><td class="num"><strong>${num(e, 2)}</strong></td><td class="donem">${trDate(p.t)}</td></tr>`; };
   const satirlar = satir('TÜFE bazlı', st) + satir('ÜFE bazlı', su);
   if (satirlar) document.getElementById('esd-redk').innerHTML =
     `<div class="esd-title">REDK 100 eşdeğeri USD/TL (gerçekleşmiş veriden hesaplama)</div>` +
-    `<table><thead><tr><th>Endeks</th><th class="num">REDK</th><th class="num">Aylık ort. USD/TL</th><th class="num">REDK 100 eşdeğeri</th><th>Dönem</th></tr></thead><tbody>${satirlar}</tbody></table>` +
+    `<div class="esd-tablo"><table><thead><tr><th>Endeks</th><th class="num">REDK</th><th class="num">Aylık ort. USD/TL</th><th class="num">REDK 100 eşdeğeri</th><th class="donem">Dönem</th></tr></thead><tbody>${satirlar}</tbody></table></div>` +
     `<div class="esd-not">Hesaplama: aynı ayın ortalama USD/TL kuru çarpı REDK bölü 100. Soru şudur: o ay fiyatlar aynı kalıp endeks 100'e${taban ? ', yani ' + taban + ' ortalamasındaki reel düzeye,' : ''} eşit olsaydı, dolar kuru hangi düzeyde gerçekleşmiş olurdu? Endeks dolar yerine Türkiye'nin dış ticaret ortaklarının para sepetini ölçtüğü için sonuç yaklaşık bir karşılaştırmadır. Bu bir tahmin, hedef ya da olması gereken kur değildir; ileriye dönük bir seviye ifade etmez.</div>`;
   kaynakNot('not-redk', [['TCMB, Reel Efektif Döviz Kuru', 'https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/istatistikler/doviz+kurlari/reel+efektif+doviz+kuruu'], ['TCMB EVDS', EVDS]],
     'Reel efektif döviz kuru, TL\'nin dış ticaret ortaklarının paralarına karşı değerini iki taraftaki fiyat gelişmelerini de hesaba katarak ölçer. Endeksin yükselmesi TL\'nin reel olarak değer kazandığını, düşmesi reel olarak değer kaybettiğini gösterir. ' + (taban ? `TCMB endeksi ${taban} ortalaması 100 olacak şekilde hesaplar; 100\'ün üzerindeki değerler TL\'nin ${taban} ortalamasına göre reel olarak daha değerli olduğuna işaret eder.` : '100\'ün üzerindeki değerler TL\'nin baz döneme göre reel olarak daha değerli olduğuna işaret eder.') + ' TÜFE bazlı endeks tüketici fiyatlarını, ÜFE bazlı endeks üretici fiyatlarını kullanır; ÜFE bazlı endeks ihracatçıların maliyet rekabetini izlemeye daha yakındır.');
