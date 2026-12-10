@@ -1,16 +1,16 @@
 {
- "olusturma_zamani": "2026-12-10T05:51:19+00:00",
+ "olusturma_zamani": "2026-12-10T11:06:48+00:00",
  "kaynak_donem": "2026-12-10",
  "turkiye": {
   "politika_faizi": {
    "deger": 36.0,
    "metin": "36,00",
-   "karar_tarihi": "2026-10-22",
-   "karar": "indirim",
-   "aciklama": "Politika faizi (bir hafta vadeli repo) %37'den %36'ya indirildi, gecelik borç verme %39, gecelik borçlanma %34,5.",
-   "sonraki_toplanti": "2026-12-10",
-   "kaynak": "TCMB PPK karar metni (Alomaliye aktarımı)",
-   "url": "https://www.alomaliye.com/2026/10/22/tcmb-politika-faizini-yuzde-36ya-indirdi/amp/"
+   "karar_tarihi": "2026-12-10",
+   "karar": "sabit",
+   "aciklama": "Politika faizi (bir hafta vadeli repo) %36'da sabit tutuldu, gecelik borç verme %39, gecelik borçlanma %34,5.",
+   "sonraki_toplanti": "2027-01-21",
+   "kaynak": "TCMB PPK kararı (Manşet Haber aktarımı)",
+   "url": "https://mansethaber.com/haber/faizde-yilin-son-karari-indirim-gelmedi"
   },
   "tufe_yillik": {
    "deger": 30.08,
@@ -4195,6 +4195,10 @@
     {
      "t": "2026-10-23",
      "v": 36.0
+    },
+    {
+     "t": "2026-12-11",
+     "v": 36.0
     }
    ],
    "kaynak": "TCMB (bir hafta vadeli repo)",
@@ -8254,12 +8258,12 @@
    "ulke": "Türkiye",
    "deger": 36.0,
    "metin": "36,00",
-   "karar_tarihi": "2026-10-22",
-   "karar": "indirim",
-   "aciklama": "Politika faizi (bir hafta vadeli repo) %37'den %36'ya indirildi, gecelik borç verme %39, gecelik borçlanma %34,5.",
-   "sonraki_toplanti": "2026-12-10",
-   "kaynak": "TCMB PPK karar metni (Alomaliye aktarımı)",
-   "url": "https://www.alomaliye.com/2026/10/22/tcmb-politika-faizini-yuzde-36ya-indirdi/amp/",
+   "karar_tarihi": "2026-12-10",
+   "karar": "sabit",
+   "aciklama": "Politika faizi (bir hafta vadeli repo) %36'da sabit tutuldu, gecelik borç verme %39, gecelik borçlanma %34,5.",
+   "sonraki_toplanti": "2027-01-21",
+   "kaynak": "TCMB PPK kararı (Manşet Haber aktarımı)",
+   "url": "https://mansethaber.com/haber/faizde-yilin-son-karari-indirim-gelmedi",
    "toplantilar": [
     "2026-12-10",
     "2027-01-21",
