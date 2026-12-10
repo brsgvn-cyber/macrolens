@@ -8,6 +8,7 @@ const SYMBOLS = [
   { key: 'USDTL',  symbol: 'USDTRY=X', label: 'USD/TL',   group: 'fx' },
   { key: 'EURTL',  symbol: 'EURTRY=X', label: 'EUR/TL',   group: 'fx' },
   { key: 'EURUSD', symbol: 'EURUSD=X', label: 'EUR/USD',  group: 'fx' },
+  { key: 'DXY',    symbol: 'DX-Y.NYB', label: 'Dolar endeksi (DXY)', group: 'fx' },
   { key: 'GOLD',   symbol: 'GC=F',     label: 'Ons altın', group: 'commodities', unit: 'dolar' },
   { key: 'SILVER', symbol: 'SI=F',     label: 'Gümüş',    group: 'commodities', unit: 'dolar' },
   { key: 'BRENT',  symbol: 'BZ=F',     label: 'Brent petrol', group: 'commodities', unit: 'dolar' },

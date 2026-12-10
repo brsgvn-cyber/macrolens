@@ -136,6 +136,7 @@
     <div class="kpi" id="kpi-BRENT" hidden><div class="kpi-lbl">Brent petrol</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
     <div class="kpi" id="kpi-brut" hidden><div class="kpi-lbl">TCMB brüt rezerv</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
     <div class="kpi" id="kpi-net" hidden><div class="kpi-lbl">TCMB net rezerv</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+    <div class="kpi" id="kpi-DXY" hidden><div class="kpi-lbl">Dolar endeksi (DXY)</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
   </div>
 
   <div class="sec-head"><span class="sec-title">Grafikler</span><span class="sec-line"></span></div>
@@ -237,7 +238,7 @@ const gunEkle = (t, g) => new Date(Date.parse(t + 'T00:00:00Z') + g * 86400000).
 const yon = (a, b) => b > a ? 'yükseldi' : b < a ? 'düştü' : 'değişmedi';
 const saatMetni = t => new Date(t).toLocaleString('tr-TR', { day: '2-digit', month: 'long', hour: '2-digit', minute: '2-digit' });
 const yahooUrl = sym => sym ? `https://finance.yahoo.com/quote/${encodeURIComponent(sym)}` : null;
-const YAHOO = { USDTL: 'USDTRY=X', EURTL: 'EURTRY=X', EURUSD: 'EURUSD=X', GOLD: 'GC=F', SILVER: 'SI=F', BRENT: 'BZ=F', WTI: 'CL=F', NATGAS: 'NG=F', VIX: '^VIX' };
+const YAHOO = { USDTL: 'USDTRY=X', EURTL: 'EURTRY=X', EURUSD: 'EURUSD=X', GOLD: 'GC=F', SILVER: 'SI=F', BRENT: 'BZ=F', WTI: 'CL=F', NATGAS: 'NG=F', VIX: '^VIX', DXY: 'DX-Y.NYB' };
 
 function render() {
   const tr = site?.turkiye || {};
@@ -261,11 +262,11 @@ function render() {
     setKpi(id, pct(t.deger), ch != null ? `Önceki güne göre ${sgnNum(ch, 0)} baz puan` : '', link(t.kaynak, t.url) + ` &middot; ${trDate(t.tarih)}`, 0);
   }
 
-  // Kurlar ve Brent
-  for (const k of ['USDTL', 'EURTL', 'BRENT']) {
+  // Kurlar, Brent ve dolar endeksi
+  for (const k of ['USDTL', 'EURTL', 'BRENT', 'DXY']) {
     const q = it[k];
     if (!q || q.price == null) continue;
-    const deger = k === 'BRENT' ? `${num(q.price)}<small>dolar/varil</small>` : num(q.price, 4);
+    const deger = k === 'BRENT' ? `${num(q.price)}<small>dolar/varil</small>` : k === 'DXY' ? num(q.price, 2) : num(q.price, 4);
     setKpi(k, deger, q.changePct != null ? `<span class="${cls(q.changePct)}">${sgnPct(q.changePct)}</span> önceki kapanışa göre` : '',
       `${q.source === 'Yahoo Finance' ? link('Yahoo Finance', yahooUrl(q.symbol || YAHOO[k])) : q.source}${q.time ? ' &middot; ' + saatMetni(q.time) : ''}`, 0);
   }
