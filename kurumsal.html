@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>MacroLenz Research | Kurumsal Bankacılık Radarı (önizleme)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root {
+    --navy: #0B1C3F;
+    --navy2: #1A2E57;
+    --gold: #C9A84C;
+    --gold2: #E3CB82;
+    --cream: #FAFAF7;
+    --card: #FFFFFF;
+    --line: #E4E1D8;
+    --text: #1B2333;
+    --muted: #5E6678;
+    --dim: #9AA0AE;
+    --up: #2E7D5B;
+    --down: #B3403A;
+    --font-h: 'Playfair Display', Georgia, serif;
+    --font-b: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+    --font-m: 'JetBrains Mono', Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--cream); color: var(--text); font-family: var(--font-b); font-size: 15px; line-height: 1.5; }
+  a { color: var(--navy2); }
+
+  header { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
+  .head-in { max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .logo { display: flex; flex-direction: column; }
+  .logo-mark { font-family: var(--font-h); font-size: 26px; font-weight: 700; letter-spacing: 0.3px; }
+  .logo-mark span { color: var(--gold); }
+  .logo-sub { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold2); }
+  .head-right { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #D5DAE5; }
+  .refresh-btn { background: transparent; border: 1px solid var(--gold); color: var(--gold2); padding: 6px 12px; border-radius: 4px; cursor: pointer; font-family: var(--font-b); font-size: 13px; }
+  .refresh-btn:hover { background: var(--gold); color: var(--navy); }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 24px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin: 34px 0 14px; }
+  .sec-head:first-child { margin-top: 0; }
+  .sec-title { font-family: var(--font-h); font-size: 21px; color: var(--navy); }
+  .sec-line { flex: 1; height: 1px; background: var(--line); }
+  .sec-meta { font-size: 12px; color: var(--muted); }
+  .sec-titles { display: flex; flex-direction: column; }
+  .sec-subtitle { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .redk-esd { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; }
+  .redk-esd:empty { display: none; }
+  .esd-title { font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .esd-tablo { overflow-x: auto; }
+  .esd-not { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  @media (max-width: 520px) { .redk-esd .donem { display: none; } .redk-esd td, .redk-esd th { padding: 6px 4px; } }
+
+  .summary { background: var(--card); border-left: 4px solid var(--gold); border-radius: 4px; padding: 16px 20px; box-shadow: 0 1px 2px rgba(11,28,63,0.06); font-size: 16px; }
+  .summary strong { color: var(--navy); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card-son { text-align: right; white-space: nowrap; }
+  .card-son-val { font-family: var(--font-m); font-size: 26px; color: var(--navy); line-height: 1.1; }
+  .card-son-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-left: 4px; }
+  .card-son-dt { font-size: 11px; color: var(--dim); margin-top: 2px; }
+  @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; position: relative; min-width: 0; }
+  .kpi::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 6px 0 0 6px; background: var(--gold); }
+  .kpi.up::before { background: var(--up); }
+  .kpi.down::before { background: var(--down); }
+  .kpi[hidden] { display: none; }
+  .kpi-lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-val { font-family: var(--font-m); font-size: 24px; color: var(--navy); margin: 6px 0 2px; white-space: nowrap; }
+  .kpi-chg { font-size: 13px; }
+  .kpi-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-left: 4px; }
+  .kpi-src { font-size: 11px; color: var(--dim); margin-top: 6px; }
+  .pos { color: var(--up); }
+  .neg { color: var(--down); }
+
+  .card + .card { margin-top: 12px; }
+  .grid2 + .card, .card + .grid2 { margin-top: 12px; }
+  .grid2 > .card { margin-top: 0; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+  .card[hidden] { display: none; }
+  .card-title { font-weight: 700; color: var(--navy); }
+  .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .chart-wrap { position: relative; height: 210px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); border-bottom: 2px solid var(--gold); padding: 6px 8px; }
+  td { padding: 8px; border-bottom: 1px solid var(--line); }
+  td.num, th.num { text-align: right; font-family: var(--font-m); }
+  tr:last-child td { border-bottom: none; }
+
+  .src { font-size: 11px; color: var(--dim); margin-top: 10px; }
+
+  footer { background: var(--navy); color: #C9CFDC; margin-top: 40px; border-top: 3px solid var(--gold); }
+  .foot-in { max-width: 1240px; margin: 0 auto; padding: 26px 24px; font-size: 13px; }
+  .foot-in h3 { font-family: var(--font-h); color: var(--gold2); font-size: 16px; margin-bottom: 8px; }
+  .foot-in p { margin-bottom: 8px; }
+  .foot-in a { color: var(--gold2); }
+  .foot-brand { margin-top: 14px; color: var(--gold2); }
+
+  .nav { display: flex; gap: 18px; font-size: 14px; }
+  .nav a { color: #D5DAE5; text-decoration: none; padding-bottom: 3px; border-bottom: 2px solid transparent; }
+  .nav a:hover, .nav a.aktif { color: var(--gold2); border-bottom-color: var(--gold); }
+  .onz-not { background: #FFF6DD; border: 1px solid var(--gold2); border-radius: 4px; padding: 8px 12px; font-size: 13px; color: var(--navy); margin-bottom: 18px; }
+  .secici { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+  .secici button { background: #fff; border: none; padding: 6px 12px; font-family: var(--font-b); font-size: 13px; color: var(--muted); cursor: pointer; }
+  .secici button + button { border-left: 1px solid var(--line); }
+  .secici button.on { background: var(--navy); color: #fff; }
+  .toplamlar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .top-kutu { border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 4px; padding: 10px 12px; background: var(--cream); }
+  .top-ad { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; }
+  .top-val { font-family: var(--font-m); font-size: 22px; margin-top: 2px; }
+  .top-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); }
+  .top-alt { font-size: 12px; color: var(--muted); }
+  .yorum { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; font-size: 14px; }
+  .pka-tablo { overflow-x: auto; }
+  #tbl-pka { font-size: 13px; }
+  #tbl-pka th, #tbl-pka td { padding: 6px 6px; white-space: nowrap; }
+  #tbl-pka tr.grup-ilk td { border-top: 2px solid var(--line); }
+  #tbl-pka td.g-ad { font-weight: 700; color: var(--navy); white-space: normal; min-width: 150px; }
+  #tbl-pka td.g-dnm { color: var(--muted); }
+  #tbl-pka td.son { background: #F3EEDD; font-weight: 600; color: var(--navy); }
+  #tbl-pka td.fark { color: var(--muted); }
+  #tbl-gelir { font-size: 13px; }
+  #tbl-gelir td, #tbl-gelir th { padding: 5px 8px; white-space: nowrap; }
+  @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head { flex-direction: column; } #tbl-pka .eski { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div class="logo">
+      <div class="logo-mark">MacroLenz <span>Research</span></div>
+      <div class="logo-sub">Önizleme: Kurumsal Bankacılık Radarı</div>
+    </div>
+    <nav class="nav"><a href="/">Ana sayfa</a><a href="/turkiye.html">Türkiye Detay</a><a href="/kurumsal.html" class="aktif">Kurumsal Radar</a></nav>
+  </div>
+</header>
+<main>
+  <div class="onz-not">Önizleme: bu sayfa onay içindir, arama motorlarına kapalıdır ve ana siteden bağlantı verilmez.</div>
+
+  <div class="sec-head"><span class="sec-titles"><span class="sec-title">Kredi Kalitesi Alarmı</span><span class="sec-subtitle">Takipteki kredilerin toplam krediye oranı, haftalık</span></span><span class="sec-line"></span></div>
+  <div class="card">
+    <div class="card-head"><div><div class="card-title">Takipteki kredi oranı (%)</div><div class="card-sub" id="npl-sub"></div></div><div class="card-son" id="npl-son"></div></div>
+    <div class="chart-wrap" style="height:320px"><canvas id="ch-npl"></canvas></div>
+    <div class="yorum" id="npl-yorum"></div>
+    <div class="src">Kaynak: TCMB EVDS, Bankacılık Sektörü Seçilmiş Kredi Büyüklükleri (yurt içi şubeler, haftalık). Ticari: takipteki ticari ve diğer krediler ile kurumsal kredi kartları (TP.HPBITABLO6.55) bölü finansal kesim dışı kuruluşlara krediler ile takiptekilerin toplamı (TP.HPBITABLO6.19 + .55). Bireysel: takipteki tüketici kredileri ve bireysel kartlar (TP.HPBITABLO6.50) bölü tüketici kredileri ile takiptekilerin toplamı (TP.HPBITABLO6.2 + .50). Oran MacroLenz hesaplamasıdır; BDDK'nın yayımladığı oranla tanım farkı olabilir.</div>
+  </div>
+
+  <div class="sec-head"><span class="sec-titles"><span class="sec-title">Firmaların Döviz Açığı</span><span class="sec-subtitle">Finansal kesim dışındaki firmaların döviz varlık ve yükümlülükleri, aylık</span></span><span class="sec-line"></span></div>
+  <div class="card">
+    <div class="card-head"><div><div class="card-title">Net döviz pozisyonu ve kısa vadeli net pozisyon (milyar $)</div><div class="card-sub" id="fd-sub"></div></div><div class="card-son" id="fd-son"></div></div>
+    <div class="chart-wrap" style="height:340px"><canvas id="ch-fd"></canvas></div>
+    <div class="yorum" id="fd-yorum"></div>
+    <div class="src">Kaynak: TCMB EVDS, Finansal Kesim Dışındaki Firmaların Döviz Varlık ve Yükümlülükleri (TP.FDVY37 net döviz pozisyonu, TP.FDVY40 kısa vadeli net döviz pozisyonu, TP.FDVY01 varlıklar, TP.FDVY12 yükümlülükler), milyon ABD dolarından milyar dolara çevrildi. Veri yaklaşık iki ay gecikmeyle yayımlanır.</div>
+  </div>
+
+  <div class="sec-head"><span class="sec-titles"><span class="sec-title">TL mi Döviz mi? Borçlanmanın Gerçekleşen Maliyeti</span><span class="sec-subtitle">12 ay önce alınan bir yıllık ticari kredinin, kur değişimi dahil TL cinsinden maliyeti</span></span><span class="sec-line"></span></div>
+  <div class="card">
+    <div class="card-head"><div><div class="card-title">Kredi alındığı ay ve bir yıllık gerçekleşen maliyet (%)</div><div class="card-sub" id="ml-sub"></div></div><div class="card-son" id="ml-son"></div></div>
+    <div class="chart-wrap" style="height:360px"><canvas id="ch-ml"></canvas></div>
+    <div class="yorum" id="ml-yorum"></div>
+    <div class="src">Kaynak: TCMB EVDS, ticari kredi faizleri (akım): TL (TP.KTF18, tüzel kişi KMH ve kurumsal kartlar hariç) ve ABD doları (TP.KTF17.USD), haftalık verilerin aylık ortalaması; USD/TL aylık ortalama (TP.DK.USD.A.YTL). Döviz kredisinin TL maliyeti = (1 + dolar faizi) x (12 ay sonraki kur / kredi ayındaki kur) - 1. Basit faiz ve aylık ortalama kur varsayımıyla MacroLenz hesaplamasıdır; geçmişe dönüktür, ileriye dönük bir karşılaştırma değildir. Son noktanın kuru içinde bulunulan ayın şu ana kadarki ortalamasıdır.</div>
+  </div>
+
+  <div class="sec-head"><span class="sec-titles"><span class="sec-title">Firmaların Mevduatı: TL mi Döviz mi?</span><span class="sec-subtitle">Yurt içi yerleşik firmaların TL ve döviz mevduatı, haftalık</span></span><span class="sec-line"></span></div>
+  <div class="card">
+    <div class="card-head"><div><div class="card-title">TL ve döviz mevduatı (milyar $) ve döviz payı (%)</div><div class="card-sub" id="mv-sub"></div></div><div class="card-son" id="mv-son"></div></div>
+    <div class="chart-wrap" style="height:320px"><canvas id="ch-mv"></canvas></div>
+    <div class="yorum" id="mv-yorum"></div>
+    <div class="src">Kaynak: TCMB EVDS, Bankacılık Sektörü TL Mevduatı (ticari kuruluşlar, TP.HPBITABLO3.6) ve Yabancı Para Mevduatı (tüzel kişiler, TP.HPBITABLO4.8, kıymetli maden dahil). TL mevduat ilgili ayın ortalama USD/TL kuruyla dolara çevrildi. TL tarafında "ticari kuruluşlar", döviz tarafında "tüzel kişiler" kalemi kullanıldığı için kapsamlar birebir aynı değildir.</div>
+  </div>
+</main>
+
+<script>
+const KESKINLIK = Math.max(2, Math.ceil(window.devicePixelRatio || 1));
+const AY_KISA = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const AY_UZUN = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const sayi = (v, d = 1) => v == null ? '' : v.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const ayEt = t => { const p = t.split('-').map(Number); return `${AY_KISA[p[1]-1]} ${String(p[0]).slice(2)}`; };
+const ayUzun = t => `${AY_UZUN[+t.slice(5, 7) - 1]} ${t.slice(0, 4)}`;
+const gunMetni = t => { const p = t.split('-').map(Number); return `${p[2]} ${AY_UZUN[p[1]-1]} ${p[0]}`; };
+const eksenX = (fmt, n = 9) => ({ grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: true, maxTicksLimit: n, callback: function (v) { return fmt(this.getLabelForValue(v)); } } });
+const eksenY = (cb, ek = {}) => ({ grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: cb }, ...ek });
+const temel = o => ({ responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, interaction: { mode: 'index', intersect: false }, ...o });
+const lejant = { labels: { boxWidth: 12, color: '#5E6678' } };
+const sonKutu = (id, deger, alt) => document.getElementById(id).innerHTML = `<div class="card-son-val">${deger}</div><div class="card-son-dt">${alt}</div>`;
+
+function npl(s) {
+  const ilk = s[0], son = s[s.length - 1];
+  document.getElementById('npl-sub').textContent = `${gunMetni(ilk.t)} ile ${gunMetni(son.t)} arası`;
+  sonKutu('npl-son', `%${sayi(son.ticari, 2)}<small>ticari</small>`, `${gunMetni(son.t)}`);
+  new Chart(document.getElementById('ch-npl'), { type: 'line',
+    data: { labels: s.map(p => p.t), datasets: [
+      { label: 'Ticari krediler', data: s.map(p => p.ticari), borderColor: '#0B1C3F', backgroundColor: '#0B1C3F', borderWidth: 2.6, pointRadius: 0, tension: 0.2 },
+      { label: 'Bireysel krediler (karşılaştırma)', data: s.map(p => p.bireysel), borderColor: '#C9A84C', backgroundColor: '#C9A84C', borderWidth: 2, borderDash: [5, 4], pointRadius: 0, tension: 0.2 } ] },
+    options: temel({ plugins: { legend: lejant, tooltip: { callbacks: { title: c => gunMetni(c[0].label), label: c => `${c.dataset.label}: %${sayi(c.parsed.y, 2)}` } } },
+      scales: { x: eksenX(ayEt), y: eksenY(v => '%' + sayi(v, 1), { min: 0 }) } }) });
+  const kat = son.ticari / ilk.ticari;
+  document.getElementById('npl-yorum').innerHTML = `<b>Ne anlatıyor:</b> Ticari kredilerde takipteki oran ${gunMetni(ilk.t)} haftasında %${sayi(ilk.ticari, 2)} iken ${gunMetni(son.t)} haftasında %${sayi(son.ticari, 2)} oldu; yaklaşık ${sayi(kat, 1)} kat artış. Takipteki ticari kredi tutarı aynı dönemde ${sayi(ilk.ticari_takip_mlr, 1)} milyar TL düzeyinden ${sayi(son.ticari_takip_mlr, 1)} milyar TL düzeyine çıktı. Bireysel tarafta bozulma daha hızlı olsa da ticari tarafta yön aynı.<br><b>Kurumsal bankacılık için:</b> Sıkı para politikasının gecikmeli etkisi firma bilançolarında görünmeye başladı. Risk tarafı: tahsilat ve yapılandırma talepleri artabilir, sektör ve firma bazında erken uyarı sinyalleri daha yakından izlenmeli. Fırsat tarafı: nakit akışı güçlü ve döviz geliri olan firmalar, bankalar arasında daha yoğun rekabet konusu olabilir.`;
+}
+
+function dovizPoz(s) {
+  const ilk = s[0], son = s[s.length - 1];
+  const zk = s.reduce((m, p) => p.kisa > m.kisa ? p : m, s[0]);
+  document.getElementById('fd-sub').textContent = `${ayUzun(ilk.t)} ile ${ayUzun(son.t)} arası; çubuk net pozisyon, çizgi bir yıl içinde vadesi gelen varlık ve yükümlülüklerin farkı`;
+  sonKutu('fd-son', `${sayi(son.net, 1)}<small>milyar $</small>`, `net pozisyon, ${ayUzun(son.t)}`);
+  new Chart(document.getElementById('ch-fd'), {
+    data: { labels: s.map(p => p.t), datasets: [
+      { type: 'bar', label: 'Net döviz pozisyonu', data: s.map(p => p.net), backgroundColor: 'rgba(11,28,63,0.78)', borderWidth: 0, barPercentage: 1, categoryPercentage: 0.9, order: 2 },
+      { type: 'line', label: 'Kısa vadeli net döviz pozisyonu', data: s.map(p => p.kisa), borderColor: '#C9A84C', backgroundColor: '#C9A84C', borderWidth: 2.8, pointRadius: 0, tension: 0.2, order: 1 } ] },
+    options: temel({ plugins: { legend: lejant, tooltip: { callbacks: { title: c => ayUzun(c[0].label), label: c => `${c.dataset.label}: ${sayi(c.parsed.y, 1)} milyar $`,
+      afterBody: c => { const p = s[c[0].dataIndex]; return [`Varlıklar: ${sayi(p.varlik, 1)} milyar $`, `Yükümlülükler: ${sayi(p.yukumluluk, 1)} milyar $`, `Türev net: ${sayi(p.turev_net, 1)} milyar $`]; } } } },
+      scales: { x: eksenX(ayEt, 10), y: eksenY(v => sayi(v, 0)) } }) });
+  document.getElementById('fd-yorum').innerHTML = `<b>Ne anlatıyor:</b> Firmaların döviz yükümlülükleri döviz varlıklarını ${ayUzun(son.t)} itibarıyla ${sayi(-son.net, 1)} milyar $ aşıyor (${ayUzun(ilk.t)}: ${sayi(-ilk.net, 1)} milyar $). Açığın büyük kısmı uzun vadeli kredilerden oluştuğu için kısa vadeli pozisyon hâlâ artıda; ancak bu tampon ${ayUzun(zk.t)} itibarıyla ${sayi(zk.kisa, 1)} milyar $ ile dönemin en yüksek düzeyindeyken ${ayUzun(son.t)} itibarıyla ${sayi(son.kisa, 1)} milyar $ düzeyine indi.<br><b>Kurumsal bankacılık için:</b> Kısa vadeli tamponun incelmesi, kur oynaklığı dönemlerinde nakit akışı baskısının daha hızlı hissedilebileceğine işaret ediyor. Risk tarafı: döviz geliri olmayan ve döviz borcu yüksek firmalar. Fırsat tarafı: kur riskinden korunma (vadeli işlem, opsiyon) ve ihracat finansmanı ihtiyacı belirginleşiyor.`;
+}
+
+function maliyet(s) {
+  const son = s[s.length - 1];
+  const ucuz = s.filter(p => p.fark > 0), pahali = s.filter(p => p.fark < 0);
+  const ilkUcuz = s.findIndex((p, i) => s.slice(i).every(q => q.fark > 0));
+  document.getElementById('ml-sub').textContent = `Kredi alınma ayı: ${ayUzun(s[0].t)} ile ${ayUzun(son.t)} arası. Altın dolgu döviz kredisinin daha ucuza geldiği, kırmızı dolgu daha pahalıya geldiği dönemleri gösterir.`;
+  sonKutu('ml-son', `${sayi(son.fark, 1)}<small>puan</small>`, `${ayUzun(son.t)} kredisinde TL ile döviz maliyeti farkı`);
+  new Chart(document.getElementById('ch-ml'), { type: 'line',
+    data: { labels: s.map(p => p.t), datasets: [
+      { label: 'TL ticari kredi faizi', data: s.map(p => p.tl), borderColor: '#0B1C3F', backgroundColor: '#0B1C3F', borderWidth: 2.6, pointRadius: 0, tension: 0.2 },
+      { label: 'Dolar kredisinin TL maliyeti (faiz + kur değişimi)', data: s.map(p => p.doviz_tl), borderColor: '#B3403A', backgroundColor: '#B3403A', borderWidth: 2.2, pointRadius: 0, tension: 0.2,
+        fill: { target: 0, above: 'rgba(179,64,58,0.13)', below: 'rgba(201,168,76,0.22)' } } ] },
+    options: temel({ plugins: { legend: lejant, tooltip: { callbacks: { title: c => `Kredi ayı: ${ayUzun(c[0].label)}`, label: c => `${c.dataset.label}: %${sayi(c.parsed.y, 1)}`,
+      afterBody: c => { const p = s[c[0].dataIndex]; return [`Dolar faizi %${sayi(p.usd_faiz, 2)}, 12 aylık kur değişimi %${sayi(p.kur_degisim, 1)}`]; } } } },
+      scales: { x: eksenX(ayEt, 10), y: eksenY(v => '%' + v, { min: 0 }) } }) });
+  document.getElementById('ml-yorum').innerHTML = `<b>Ne anlatıyor:</b> İncelenen ${s.length} ayın ${pahali.length}'inde dolarla borçlanan firma, kur artışı nedeniyle TL ile borçlanandan daha yüksek maliyete katlandı; özellikle 2021 sonundaki kur şokunda fark çok büyüdü. ${ilkUcuz >= 0 ? `${ayUzun(s[ilkUcuz].t)} ve sonrasında alınan kredilerin tamamında ise döviz kredisi geriye dönük olarak daha ucuza geldi. ` : ''}${ayUzun(son.t)} kredisinde TL faizi %${sayi(son.tl, 1)}, dolar kredisinin kur dahil maliyeti %${sayi(son.doviz_tl, 1)} oldu.<br><b>Kurumsal bankacılık için:</b> Uzun süre döviz borçlanmasının ucuz kalması firmaları dövize yöneltiyor (yukarıdaki döviz açığı grafiği). Risk tarafı: bu üstünlük tamamen kurun faiz farkından yavaş artmasına bağlı; kur oynaklığı arttığında tablo 2021'deki gibi hızla tersine dönebiliyor. Fırsat tarafı: döviz geliri olan firmalar için doğal korumalı döviz finansmanı, olmayanlar için korunma ürünleri.`;
+}
+
+function mevduat(s) {
+  const ilk = s[0], son = s[s.length - 1];
+  document.getElementById('mv-sub').textContent = `${gunMetni(ilk.t)} ile ${gunMetni(son.t)} arası`;
+  sonKutu('mv-son', `%${sayi(son.yp_pay, 1)}<small>döviz payı</small>`, gunMetni(son.t));
+  new Chart(document.getElementById('ch-mv'), { type: 'line',
+    data: { labels: s.map(p => p.t), datasets: [
+      { label: 'TL mevduat (dolar karşılığı)', data: s.map(p => p.tl_mlr_usd), borderColor: '#0B1C3F', backgroundColor: '#0B1C3F', borderWidth: 2.4, pointRadius: 0, tension: 0.2, yAxisID: 'y' },
+      { label: 'Döviz mevduatı', data: s.map(p => p.yp_mlr_usd), borderColor: '#C9A84C', backgroundColor: '#C9A84C', borderWidth: 2.4, pointRadius: 0, tension: 0.2, yAxisID: 'y' },
+      { label: 'Döviz payı (sağ eksen)', data: s.map(p => p.yp_pay), borderColor: '#B3403A', backgroundColor: '#B3403A', borderWidth: 1.8, borderDash: [5, 4], pointRadius: 0, tension: 0.2, yAxisID: 'y2' } ] },
+    options: temel({ plugins: { legend: lejant, tooltip: { callbacks: { title: c => gunMetni(c[0].label), label: c => c.datasetIndex === 2 ? `${c.dataset.label.replace(' (sağ eksen)', '')}: %${sayi(c.parsed.y, 1)}` : `${c.dataset.label}: ${sayi(c.parsed.y, 1)} milyar $` } } },
+      scales: { x: eksenX(ayEt), y: eksenY(v => sayi(v, 0)), y2: { position: 'right', grid: { display: false }, ticks: { color: '#B3403A', callback: v => '%' + v } } } }) });
+  document.getElementById('mv-yorum').innerHTML = `<b>Ne anlatıyor:</b> Firmaların döviz mevduatı ${gunMetni(ilk.t)} haftasında ${sayi(ilk.yp_mlr_usd, 1)} milyar $ iken ${gunMetni(son.t)} haftasında ${sayi(son.yp_mlr_usd, 1)} milyar $ oldu; toplam içindeki döviz payı aynı dönemde %${sayi(ilk.yp_pay, 1)} düzeyinden %${sayi(son.yp_pay, 1)} düzeyine yükseldi. TL mevduat dolar karşılığı olarak daha yavaş arttı.<br><b>Kurumsal bankacılık için:</b> Firmaların döviz tutma eğilimi güçleniyor. Risk tarafı: TL fonlama maliyeti ve kur beklentilerine duyarlılık artıyor. Fırsat tarafı: döviz mevduatı olan firmaların döviz kredisi ile eşleştirilmesi (doğal koruma) ve TL'ye geçişi teşvik edecek nakit yönetimi ürünleri.`;
+}
+
+fetch('/data/ornek/kurumsal.json').then(r => r.json()).then(d => { npl(d.npl); dovizPoz(d.doviz_poz); maliyet(d.maliyet); mevduat(d.mevduat); });
+
+</script>
+</body>
+</html>
