@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://www.macrolenzresearch.com/turkiye.html">
+<meta name="description" content="MacroLenz Research: Piyasa Katılımcıları Anketi beklentileri, açlık sınırı, asgari ücret, emekli ve memur maaşları.">
+<meta property="og:site_name" content="MacroLenz Research">
+<title>MacroLenz Research | Türkiye Detay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root {
+    --navy: #0B1C3F;
+    --navy2: #1A2E57;
+    --gold: #C9A84C;
+    --gold2: #E3CB82;
+    --cream: #FAFAF7;
+    --card: #FFFFFF;
+    --line: #E4E1D8;
+    --text: #1B2333;
+    --muted: #5E6678;
+    --dim: #9AA0AE;
+    --up: #2E7D5B;
+    --down: #B3403A;
+    --font-h: 'Playfair Display', Georgia, serif;
+    --font-b: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+    --font-m: 'JetBrains Mono', Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--cream); color: var(--text); font-family: var(--font-b); font-size: 15px; line-height: 1.5; }
+  a { color: var(--navy2); }
+
+  header { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
+  .head-in { max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .logo { display: flex; flex-direction: column; }
+  .logo-mark { font-family: var(--font-h); font-size: 26px; font-weight: 700; letter-spacing: 0.3px; }
+  .logo-mark span { color: var(--gold); }
+  .logo-sub { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold2); }
+  .head-right { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #D5DAE5; }
+  .refresh-btn { background: transparent; border: 1px solid var(--gold); color: var(--gold2); padding: 6px 12px; border-radius: 4px; cursor: pointer; font-family: var(--font-b); font-size: 13px; }
+  .refresh-btn:hover { background: var(--gold); color: var(--navy); }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 24px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin: 34px 0 14px; }
+  .sec-head:first-child { margin-top: 0; }
+  .sec-title { font-family: var(--font-h); font-size: 21px; color: var(--navy); }
+  .sec-line { flex: 1; height: 1px; background: var(--line); }
+  .sec-meta { font-size: 12px; color: var(--muted); }
+  .sec-titles { display: flex; flex-direction: column; }
+  .sec-subtitle { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .redk-esd { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; }
+  .redk-esd:empty { display: none; }
+  .esd-title { font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .esd-tablo { overflow-x: auto; }
+  .esd-not { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  @media (max-width: 520px) { .redk-esd .donem { display: none; } .redk-esd td, .redk-esd th { padding: 6px 4px; } }
+
+  .summary { background: var(--card); border-left: 4px solid var(--gold); border-radius: 4px; padding: 16px 20px; box-shadow: 0 1px 2px rgba(11,28,63,0.06); font-size: 16px; }
+  .summary strong { color: var(--navy); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card-son { text-align: right; white-space: nowrap; }
+  .card-son-val { font-family: var(--font-m); font-size: 26px; color: var(--navy); line-height: 1.1; }
+  .card-son-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-left: 4px; }
+  .card-son-dt { font-size: 11px; color: var(--dim); margin-top: 2px; }
+  @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; position: relative; min-width: 0; }
+  .kpi::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 6px 0 0 6px; background: var(--gold); }
+  .kpi.up::before { background: var(--up); }
+  .kpi.down::before { background: var(--down); }
+  .kpi[hidden] { display: none; }
+  .kpi-lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-val { font-family: var(--font-m); font-size: 24px; color: var(--navy); margin: 6px 0 2px; white-space: nowrap; }
+  .kpi-chg { font-size: 13px; }
+  .kpi-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-left: 4px; }
+  .kpi-src { font-size: 11px; color: var(--dim); margin-top: 6px; }
+  .pos { color: var(--up); }
+  .neg { color: var(--down); }
+
+  .card + .card { margin-top: 12px; }
+  .grid2 + .card, .card + .grid2 { margin-top: 12px; }
+  .grid2 > .card { margin-top: 0; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+  .card[hidden] { display: none; }
+  .card-title { font-weight: 700; color: var(--navy); }
+  .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .chart-wrap { position: relative; height: 210px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); border-bottom: 2px solid var(--gold); padding: 6px 8px; }
+  td { padding: 8px; border-bottom: 1px solid var(--line); }
+  td.num, th.num { text-align: right; font-family: var(--font-m); }
+  tr:last-child td { border-bottom: none; }
+
+  .src { font-size: 11px; color: var(--dim); margin-top: 10px; }
+
+  footer { background: var(--navy); color: #C9CFDC; margin-top: 40px; border-top: 3px solid var(--gold); }
+  .foot-in { max-width: 1240px; margin: 0 auto; padding: 26px 24px; font-size: 13px; }
+  .foot-in h3 { font-family: var(--font-h); color: var(--gold2); font-size: 16px; margin-bottom: 8px; }
+  .foot-in p { margin-bottom: 8px; }
+  .foot-in a { color: var(--gold2); }
+  .foot-brand { margin-top: 14px; color: var(--gold2); }
+
+  .nav { display: flex; gap: 18px; font-size: 14px; }
+  .nav a { color: #D5DAE5; text-decoration: none; padding-bottom: 3px; border-bottom: 2px solid transparent; }
+  .nav a:hover, .nav a.aktif { color: var(--gold2); border-bottom-color: var(--gold); }
+  .secici { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+  .secici button { background: #fff; border: none; padding: 6px 12px; font-family: var(--font-b); font-size: 13px; color: var(--muted); cursor: pointer; }
+  .secici button + button { border-left: 1px solid var(--line); }
+  .secici button.on { background: var(--navy); color: #fff; }
+  .toplamlar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .top-kutu { border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 4px; padding: 10px 12px; background: var(--cream); }
+  .top-ad { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; }
+  .top-val { font-family: var(--font-m); font-size: 22px; margin-top: 2px; }
+  .top-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); }
+  .top-alt { font-size: 12px; color: var(--muted); }
+  .yorum { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; font-size: 14px; }
+  .pka-tablo { overflow-x: auto; }
+  #tbl-pka { font-size: 13px; }
+  #tbl-pka th, #tbl-pka td { padding: 6px 6px; white-space: nowrap; }
+  #tbl-pka tr.grup-ilk td { border-top: 2px solid var(--line); }
+  #tbl-pka td.g-ad { font-weight: 700; color: var(--navy); white-space: normal; min-width: 150px; }
+  #tbl-pka td.g-dnm { color: var(--muted); }
+  #tbl-pka td.son { background: #F3EEDD; font-weight: 600; color: var(--navy); }
+  #tbl-pka td.fark { color: var(--muted); }
+  @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head { flex-direction: column; } #tbl-pka .eski { display: none; } #tbl-pka td.g-ad { min-width: 90px; } #tbl-pka svg { width: 70px; } #tbl-pka th, #tbl-pka td { padding: 6px 4px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div class="logo">
+      <div class="logo-mark">MacroLenz <span>Research</span></div>
+      <div class="logo-sub">Türkiye Detay</div>
+    </div>
+    <nav class="nav"><a href="/">Ana sayfa</a><a href="/turkiye.html" class="aktif">Türkiye Detay</a><a href="/kurumsal.html">Kurumsal Radar</a></nav>
+  </div>
+</header>
+<main>
+
+  <div class="sec-head"><span class="sec-titles"><span class="sec-title">Piyasa Katılımcıları Anketi</span><span class="sec-subtitle">TCMB anketinde katılımcıların beklentileri, son 12 ay</span></span><span class="sec-line"></span><span class="sec-meta" id="pka-meta"></span></div>
+  <div class="card" id="card-pka">
+    <div class="pka-tablo"><table id="tbl-pka"><thead></thead><tbody></tbody></table></div>
+    <div class="esd-not">Kaynak: TCMB Piyasa Katılımcıları Anketi (EVDS, bie_pkauo, uygun ortalamalar). Tablodaki tüm rakamlar anket katılımcılarının beklentileridir; <b>TCMB anketi sonucudur, MacroLenz tahmini değildir.</b> Cari işlemler dengesi milyon dolardan milyar dolara çevrilmiştir. Eğilim sütunu aynı 12 ayın seyrini gösterir.</div>
+  </div>
+
+  <div class="sec-head"><span class="sec-titles"><span class="sec-title">Gelirler ve Açlık Sınırı</span><span class="sec-subtitle">Açlık sınırı, net asgari ücret, en düşük emekli aylığı ve memur maaşı, 2017-2026</span></span><span class="sec-line"></span></div>
+  <div class="card" id="card-gelir">
+    <div class="card-head">
+      <div><div class="card-title">Aylık net tutarlar (TL)</div>
+      <div class="card-sub">Her yıl Ocak ve Temmuz dönemi; ara zam olmayan yıllarda Temmuz değeri Ocak ile aynıdır. Seriyi gizlemek için gösterge adına tıklayın.</div></div>
+      <div class="secici" id="gelir-sec"><button data-k="linear" class="on">Lineer</button><button data-k="logarithmic">Logaritmik</button></div>
+    </div>
+    <div class="chart-wrap" style="height:460px"><canvas id="ch-gelir"></canvas></div>
+    <div class="yorum" id="gelir-yorum"></div>
+    <div class="src" id="gelir-kaynak"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <h3>Kaynaklar</h3>
+    <p>TCMB, TÜİK, TCMB EVDS, FRED (St. Louis Fed), ECB Data Portal, Yahoo Finance, ECB referans kurları (Frankfurter), worldgovernmentbonds.com, doviz.com ve merkez bankalarının karar metinleri ve toplantı takvimleri. Her değerin yanında gözlem tarihi ve kaynağı yer alır.</p>
+    <h3>Yasal Uyarı</h3>
+    <p>Bu rapor, MacroLenz Research tarafından genel bilgilendirme amacıyla hazırlanmıştır; kişisel mali durum, yatırım hedefi veya risk ve getiri tercihlerini dikkate almaz. Yatırım danışmanlığı niteliğinde değildir; finansal varlık veya ürünlerin alım, satım ya da elde tutulmasına yönelik tavsiye, teklif veya işlem çağrısı içermez.</p>
+    <p>Bilgiler, güvenilir kabul edilen kamuya açık kaynaklardan derlenmiştir. Her raporun kaynak dökümü saklanır ve talep üzerine paylaşılabilir. Doğruluk, eksiksizlik ve güncellik garanti edilmez; kaynaklar bilgileri güncelleyebilir veya düzeltebilir. Aktarılan beklenti ve tahminler ilgili kaynaklara aittir, gerçekleşmeleri garanti edilmez.</p>
+    <p>Veriler belirtilen gözlem tarihleri; görüş ve değerlendirmeler yayımlanma tarihleri itibarıyla geçerlidir ve değişebilir. MacroLenz Research güncelleme yükümlülüğü üstlenmez. Rapordaki bilgiler tek başına yatırım kararına dayanak olmamalıdır. Raporun hazırlanması ve kullanımına ilişkin mevzuattan doğan sorumluluklar saklıdır.</p>
+    <p class="foot-brand">MacroLenz Research &middot; <a href="mailto:info@macrolenzresearch.com">info@macrolenzresearch.com</a></p>
+  </div>
+</footer>
+
+<script>
+const KESKINLIK = Math.max(2, Math.ceil(window.devicePixelRatio || 1));
+const AY_KISA = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const AY_UZUN = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const sayi = (v, d = 1) => v == null ? '' : v.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const ayEt = t => { const p = t.split('-').map(Number); return `${AY_KISA[p[1]-1]} ${String(p[0]).slice(2)}`; };
+
+// ---------- Piyasa Katılımcıları Anketi ----------
+function spark(v, renk = '#0B1C3F') {
+  const w = 110, h = 30, p = 3, a = v.filter(x => x != null);
+  if (a.length < 2) return '';
+  const mn = Math.min(...a), mx = Math.max(...a), r = mx - mn || 1;
+  const pt = v.map((x, i) => x == null ? null : [p + i * (w - 2 * p) / (v.length - 1), h - p - (x - mn) / r * (h - 2 * p)]).filter(Boolean);
+  const son = pt[pt.length - 1];
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="${renk}" stroke-width="1.6" points="${pt.map(q => q.map(z => z.toFixed(1)).join(',')).join(' ')}"/><circle cx="${son[0].toFixed(1)}" cy="${son[1].toFixed(1)}" r="2.6" fill="#C9A84C"/></svg>`;
+}
+function anket(a) {
+  const aylar = a.aylar.slice(-12), n = a.aylar.length;
+  document.getElementById('pka-meta').textContent = `Son anket: ${AY_UZUN[+aylar[11].slice(5) - 1]} ${aylar[11].slice(0, 4)}`;
+  document.querySelector('#tbl-pka thead').innerHTML = `<tr><th>Gösterge</th><th>Dönem</th>${aylar.map((t, i) => `<th class="num${i < 11 ? ' eski' : ''}">${ayEt(t)}</th>`).join('')}<th class="num">Aylık fark</th><th>Eğilim</th></tr>`;
+  const fmt = (b, v) => v == null ? '' : b === 'kur' ? sayi(v, 2) : b === 'milyar' ? sayi(v, 1) : sayi(v, 2);
+  let html = '';
+  for (const g of a.gruplar) {
+    g.satirlar.forEach((s, i) => {
+      const v = s.deger.slice(-12), f = v[11] != null && v[10] != null ? v[11] - v[10] : null;
+      const fs = f == null ? '' : `${f > 0 ? '+' : f < 0 ? '−' : ''}${fmt(g.birim, Math.abs(f))}`;
+      html += `<tr class="${i === 0 ? 'grup-ilk' : ''}"><td class="g-ad">${i === 0 ? g.ad : ''}</td><td class="g-dnm">${s.etiket}</td>` +
+        v.map((x, j) => `<td class="num${j < 11 ? ' eski' : ''}${j === 11 ? ' son' : ''}">${fmt(g.birim, x)}</td>`).join('') +
+        `<td class="num fark">${fs}</td><td>${spark(v)}</td></tr>`;
+    });
+  }
+  document.querySelector('#tbl-pka tbody').innerHTML = html;
+}
+
+// ---------- Gelirler ve açlık sınırı ----------
+// Dönem: yıl ve ay (1 = Ocak, 7 = Temmuz). null = o dönemde kaynaklı değer yok.
+const DONEM = [];
+for (let y = 2017; y <= 2026; y++) { DONEM.push(`${y}-01`); DONEM.push(`${y}-07`); }
+const G = {
+  aclik: { ad: 'Açlık sınırı (Türk-İş, 4 kişilik aile)', renk: '#B3403A', kesik: [6, 4],
+    v: [1479.18, 1479.66, 1615.49, 1738.37, 2008.66, 2075.24, 2219.45, 2406.46, 2651.87, 2903.41, 4249.95, 6839.64, 8864.48, 11658.10, 15048.89, 19234.43, 22131.06, 26413.17, 31223.88, 36939.87] },
+  asgari: { ad: 'Net asgari ücret', renk: '#0B1C3F',
+    v: [1404.06, 1404.06, 1603.12, 1603.12, 2020.90, 2020.90, 2324.71, 2324.71, 2825.90, 2825.90, 4253.40, 5500.35, 8506.80, 11402.32, 17002.12, 17002.12, 22104.67, 22104.67, 28075.50, 28075.50] },
+  emekli: { ad: 'En düşük emekli aylığı', renk: '#C9A84C',
+    v: [null, null, null, null, 1000, 1000, 1000, 1500, 1500, 1500, 2500, 3500, 5500, 7500, 10000, 12500, 14469, 16881, 20000, 23552] },
+  memur: { ad: 'En düşük memur maaşı (evli, eşi çalışmayan, 2 çocuklu)', renk: '#2E7D5B',
+    v: [2558, 2721, 2893, 3133, 3512, 3747, 4000, 4230, 4500, 4881, 6429, 9105, 11848, 22017, 32861, 39177, 43726, 50503, 61890, 70224] },
+};
+const donemAd = t => `${t.slice(5) === '01' ? 'Ocak' : 'Temmuz'} ${t.slice(0, 4)}`;
+let gelirChart;
+function gelir(olcek) {
+  if (gelirChart) gelirChart.destroy();
+  gelirChart = new Chart(document.getElementById('ch-gelir'), {
+    type: 'line',
+    data: { labels: DONEM.map(t => `${t.slice(5) === '01' ? 'Oca' : 'Tem'} ${t.slice(2, 4)}`), datasets: Object.values(G).map(s => ({
+      label: s.ad, data: s.v, borderColor: s.renk, backgroundColor: s.renk, borderWidth: s.kesik ? 2.6 : 2.2, borderDash: s.kesik || [],
+      pointRadius: 2.6, pointHoverRadius: 5, stepped: 'after', spanGaps: false })) },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { boxWidth: 12, color: '#5E6678' } },
+        tooltip: { filter: c => c.parsed.y != null, itemSort: (a, b) => b.parsed.y - a.parsed.y,
+          callbacks: { title: c => donemAd(DONEM[c[0].dataIndex]), label: c => {
+            const a = G.aclik.v[c.dataIndex], y = c.parsed.y;
+            const ek = c.dataset.label.startsWith('Açlık') ? '' : `  (açlık sınırının %${sayi(y / a * 100, 0)}'i)`;
+            return `${c.dataset.label}: ${sayi(y, 2)} TL${ek}`; } } } },
+      scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } },
+        y: { type: olcek, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => olcek === 'logarithmic' && ![1000, 2000, 5000, 10000, 20000, 50000, 100000].includes(v) ? '' : sayi(v, 0) + ' TL' } } } }
+  });
+}
+function altinda(k) {
+  return DONEM.filter((t, i) => G[k].v[i] != null && G[k].v[i] < G.aclik.v[i]);
+}
+function aralik(liste) {
+  // ardışık dönemleri "Temmuz 2017 - Ocak 2018" biçiminde birleştir
+  const idx = liste.map(t => DONEM.indexOf(t)); const out = []; let bas = null, onc = null;
+  for (const i of idx) { if (bas == null) { bas = onc = i; continue; } if (i === onc + 1) { onc = i; continue; } out.push([bas, onc]); bas = onc = i; }
+  if (bas != null) out.push([bas, onc]);
+  return out.map(([a, b]) => a === b ? donemAd(DONEM[a]) : `${donemAd(DONEM[a])} - ${donemAd(DONEM[b])}`).join('; ');
+}
+function gelirMetin() {
+  const asg = altinda('asgari'), em = altinda('emekli'), me = altinda('memur');
+  const emDolu = G.emekli.v.filter(v => v != null).length;
+  document.getElementById('gelir-yorum').innerHTML =
+    `<b>Kısa değerlendirme.</b> Net asgari ücret incelenen 20 dönemin ${asg.length}'inde Türk-İş açlık sınırının altında kaldı: ${aralik(asg)}. ` +
+    `Ocak zammıyla açlık sınırının üzerine çıktığı yıllar: ${DONEM.filter((t, i) => t.endsWith('-01') && G.asgari.v[i] >= G.aclik.v[i]).map(t => t.slice(0, 4)).join(', ')}. Bu yıllarda da Temmuz'a gelindiğinde gıda fiyatlarındaki artış farkı yeniden açtı. ` +
+    `Ocak döneminde bile açlık sınırının altında başlanan yıllar: ${DONEM.filter((t, i) => t.endsWith('-01') && G.asgari.v[i] < G.aclik.v[i]).map(t => t.slice(0, 4)).join(', ')}. ` +
+    `En düşük emekli aylığı, uygulamanın başladığı 2019'dan bu yana ${emDolu} dönemin ${em.length === emDolu ? 'tamamında' : em.length + "'inde"} açlık sınırının altında kaldı. ` +
+    `En düşük memur maaşı (aile yardımı dahil) ${me.length ? 'şu dönemlerde açlık sınırının altına indi: ' + aralik(me) : 'incelenen dönemlerin hiçbirinde açlık sınırının altına inmedi'}; Temmuz 2023'teki seyyanen ödemeyle fark belirgin biçimde açıldı. ` +
+    `Türk-İş'e göre açlık sınırı Ekim 2026'da 38.024,03 TL oldu.`;
+  document.getElementById('gelir-kaynak').innerHTML =
+    `Kaynaklar: ` +
+    `<b>Açlık sınırı:</b> Türk-İş Açlık ve Yoksulluk Sınırı araştırması, ilgili yılın Ocak ve Temmuz ayı açıklamaları (4 kişilik aile, aylık gıda harcaması). ` +
+    `<b>Net asgari ücret:</b> Çalışma ve Sosyal Güvenlik Bakanlığı, bekar işçi, net tutar (2022 ve 2023'te Temmuz ara zammı). Temmuz 2026'da ara zam yapılmadı. ` +
+    `<b>En düşük emekli aylığı:</b> SGK alt sınır düzenlemeleri; 2019 öncesinde yasal bir alt sınır yoktu. Nisan 2020'deki 1.500 TL ve Nisan 2023'teki 7.500 TL düzenlemeleri Temmuz dönemine yazıldı. ` +
+    `<b>Memur:</b> Hazine ve Maliye Bakanlığı'nın her Ocak ve Temmuz'da açıkladığı zamlı maaş tablosu (aile yardımı dahil, eşi çalışmayan, biri 0-6 yaş iki çocuklu memur; bölgesel ödemeler, ek ders, döner sermaye hariç). Ocak 2017 değeri Temmuz 2017 açıklamasındaki önceki dönem rakamıdır (aynı tanım). Bekar memur için bütün dönemleri kapsayan tutarlı ve kaynaklı bir seri bulunamadığı için gösterilmedi.`;
+}
+
+fetch('/data/site.json', { cache: 'no-store' }).then(r => r.json()).then(d => { if (d.turkiye?.anket) anket(d.turkiye.anket); else document.getElementById('card-pka').hidden = true; });
+gelir('linear'); gelirMetin();
+document.getElementById('gelir-sec').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#gelir-sec button').forEach(x => x.classList.toggle('on', x === b)); gelir(b.dataset.k);
+});
+
+</script>
+</body>
+</html>

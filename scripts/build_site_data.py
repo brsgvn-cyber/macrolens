@@ -418,6 +418,43 @@ def evds_veya_eski(tanim, gun, eski_tr, anahtar):
     return None
 
 
+def sayfa_verileri(tr, eski_tr):
+    """Anket tablosu, yabancı hisse/DİBS, M2 ve politika faizi, Kurumsal Bankacılık Radarı (2026-12-11, Baris onayı).
+    Her parça EVDS'den alınamazsa önceki site.json değeri korunur."""
+    import sayfa_verileri as sv
+    iso = lambda d: {k: [(t.isoformat(), v) for t, v in s] for k, s in (d or {}).items()}
+    bugun = date.today()
+
+    def tut(anahtar, deger, kap=tr):
+        if deger:
+            kap[anahtar] = deger
+        elif (eski_tr if kap is tr else eski_tr.get("kurumsal", {})).get(anahtar):
+            kap[anahtar] = (eski_tr if kap is tr else eski_tr["kurumsal"])[anahtar]
+
+    a = evds_cek(sv.ANKET_KODLAR, date(bugun.year - 2, 1, 1))
+    tut("anket", sv.anket(iso(a)) if a else None)
+    y = evds_cek(["TP.MKNETHAR.M7", "TP.MKNETHAR.M8"], date(2025, 6, 1))
+    tut("yabanci_menkul", sv.yabanci(iso(y).get("TP.MKNETHAR.M7", []), iso(y).get("TP.MKNETHAR.M8", [])) if y else None)
+    m2 = evds_cek(sv.M2_KODLAR, date(2019, 1, 1))
+    te = evds_cek([sv.TUFE_ESKI], date(2019, 1, 1))
+    ty = evds_cek([sv.TUFE_YENI], date(2025, 1, 1))
+    pol = [(p["t"], p["v"]) for p in tr.get("politika_faizi_gecmis", {}).get("degisimler", [])]
+    tufe = sv.tufe_zincir(iso(te).get(sv.TUFE_ESKI, []), iso(ty).get(sv.TUFE_YENI, [])) if te and ty else None
+    tut("m2_faiz", sv.m2_faiz(iso(m2).get("TP.PBD.H09", []), tufe, pol) if m2 and tufe and pol else None)
+
+    kur = {p["t"]: p["v"] for p in (tr.get("redk") or eski_tr.get("redk") or {}).get("usdtl_aylik_ort", {}).get("seri", [])}
+    k = tr["kurumsal"] = {}
+    n = evds_cek(sv.NPL_KODLAR, date(2024, 6, 1))
+    tut("npl", sv.npl(iso(n)) if n else None, k)
+    f = evds_cek(sv.FDVY_KODLAR, date(2019, 1, 1))
+    tut("doviz_poz", sv.doviz_poz(iso(f)) if f else None, k)
+    tl, usd = evds_parcali("TP.KTF18", date(2019, 1, 1)), evds_parcali("TP.KTF17.USD", date(2019, 1, 1))
+    tut("maliyet", sv.maliyet([(t.isoformat(), v) for t, v in tl], [(t.isoformat(), v) for t, v in usd], kur) if tl and usd and kur else None, k)
+    mv = evds_cek(sv.MEVDUAT_KODLAR, date(2024, 6, 1))
+    tut("mevduat", sv.mevduat(iso(mv), kur) if mv and kur else None, k)
+    k["kaynak"] = "TCMB EVDS (bie_hpbitablo6, bie_fdvy, TP.KTF18, TP.KTF17.USD, bie_hpbitablo3, bie_hpbitablo4)"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--os", required=True, help="macrolenz-os deposunun yolu")
@@ -566,6 +603,7 @@ def main():
 
     tr.update(rezerv_hesaplari(eski_tr))
     tr.update(ek_grafikler(eski_tr))
+    sayfa_verileri(tr, eski_tr)
 
     Path(a.cikti).parent.mkdir(parents=True, exist_ok=True)
     Path(a.cikti).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

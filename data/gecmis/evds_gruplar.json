@@ -1,0 +1,3557 @@
+[
+{
+"kod": "bie_istirakbs",
+"ad": "İştirakler - Bankacılık Sektörü",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_akonutsat4",
+"ad": "Konut ve İş Yeri Satış İstatistikleri-İkinci El Satışlar",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_akonutsat3",
+"ad": "Konut ve İş Yeri Satış İstatistikleri-İlk El Satışlar",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_imfgdpusdn",
+"ad": "IMF - GSYH, Nominal (Milyar ABD doları)",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_tedavuladt",
+"ad": "Tedavüldeki Banknotların Kupür Dağılımı (Adet)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dtitfb10",
+"ad": "Dış Ticaret İthalat Birim Değer Endeksi-BEC Sınıflamasına Göre (2015=100)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_akonutsat2",
+"ad": "Konut ve İş Yeri Satış İstatistikleri-İpotekli Satışlar",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbilad02f",
+"ad": "Karlılık Oranları - Finansman Giderleri / Net Satışlar Oranı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_akonutsat1",
+"ad": "Konut ve İş Yeri Satış İstatistikleri-Toplam Satışlar",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbilb16a",
+"ad": "Finansal Yapı Oranları - Maddi Duran Varlıklar (Net) / Aktif Toplamı Oranı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_sekbilad02e",
+"ad": "Karlılık Oranları - Faaliyet Giderleri / Net Satışlar Oranı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_sekbil3001",
+"ad": "Bilanço - Kısa Vadeli Yabancı Kaynaklar.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_imfmbm",
+"ad": "IMF - Geniş Para Arzı (M3) (Ulusal Para Birimi)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_mbblnch",
+"ad": "Merkez Bankası Haftalık Vaziyeti (Yeni)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_sekbilad02b",
+"ad": "Karlılık Oranları - Brüt Satış Karı (Zararı) / Net Satışlar Oranı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_sekbilad02c",
+"ad": "Karlılık Oranları - Net Kar (Zarar) / Net Satışlar Oranı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_iyabgs3s",
+"ad": "Çalışan Sayısı 250 İle 499 Arasında Olan Firmalar",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_inypkl2",
+"ad": "İnşaat İstatistikleri-Yapı Kullanma İzin Belgelerine Göre",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_altinadt",
+"ad": "Altın Para Basımı, Cumhuriyet ve Reşad Altını, Adet (HMB Darphane)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbila3051",
+"ad": "Bilanço - Uzun Vadeli Yabancı Kaynaklar",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_oderoll",
+"ad": "Dış Borç Çevirme Oranları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kybkatfon",
+"ad": "Zorunlu Karşılığa Tabi Katılım Fonları",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_odana6",
+"ad": "Ödemeler Dengesi-Analitik Sunum",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_tarimufe",
+"ad": "Tarım Ürünleri Üretici Fiyat Endeksi",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_mbblnca",
+"ad": "Merkez Bankası Bilançosu (Yeni)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbilad02a",
+"ad": "Karlılık Oranları - Faaliyet Karı (Zararı) / Net Satışlar Oranı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_uypucay",
+"ad": "Uluslararası Yatırım Pozisyonu",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_abanlbil",
+"ad": "Merkez Bankası Analitik Bilanço",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_undnakliyeybg",
+"ad": "Araç ve Treyler Takip Sistemi - Yabancı Araçlar Boş Giriş",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_yiosbapiydeg",
+"ad": "Genel Yönetim Dışı Sektörlerin Borçlanma Senetleri, Piyasa Değeri",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_iyabgs2s",
+"ad": "Çalışan Sayısı 250'den Az Olan Firmalar",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbilb15a",
+"ad": "Finansal Yapı Oranları - Dönen Varlıklar / Aktif Toplamı Oranı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_pyrepo",
+"ad": "Açık Piyasa Repo ve Ters Repo İşlemleri",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kisavadeborc",
+"ad": "Borçluya Göre Dağılım",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_bisttlref",
+"ad": "Türk Lirası Gecelik Referans Faiz Oranı (BIST-TLREF)",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_yiydysektor",
+"ad": "Yurt Dışına Yapılan Yatırımlar (Stok)-Sektörel Dağılım",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_auithulke",
+"ad": "Parasal Olmayan Altın İthalatı - Ülke Dağılımı",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbila5001",
+"ad": "Gelir Tablosu - Brüt Satışlar",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_finhestnks1313",
+"ad": "S.1313 Yerel Yönetimler (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_fobe2",
+"ad": "Gıda ve İçecekler",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_finhestnks1314",
+"ad": "S.1314 Sosyal Güvenlik Kuruluşları (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks1311",
+"ad": "S.1311 Merkezi Yönetim (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_kalanvade",
+"ad": "Kalan Vadeye Göre Borç",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_odemgzs",
+"ad": "Milliyetlere Göre Ziyaretçi Sayısı",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_mt210as",
+"ad": "Bankalarca Mevduatlara Fiilen Uygulanan Azami Faiz Oranları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbila5009",
+"ad": "Gelir Tablosu - Net Satışlar",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_ydydysektor",
+"ad": "Türkiye'ye Yapılan Yatırımlar (Stok)-Sektörel Dağılım",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_undnakliyetih",
+"ad": "Araç ve Treyler Takip Sistemi - Türk Araçlar İhracat",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_mt210ak",
+"ad": "Kamu Bankalarınca Mevduatlara Fiilen Uygulanan Azami Faiz Oranları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kavramsal",
+"ad": "Para Arzı Endeksi (30.12.2005=100)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_tevdsuv",
+"ad": "Uzun Vadeli Kredi Kullanımları-Borçluya Göre",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ito95",
+"ad": "Geçinme Endeksi (Ücretliler)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_rkgey2",
+"ad": "Reel Kesim Güven Endeksi",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_tldov",
+"ad": "Bankaların Türk Lirası Karşılığı Döviz İşlem Hacimleri",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_sekbilc03a",
+"ad": "Devir Hızları - Çalışma Sermayesi Devir Hızı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_pyintbnk",
+"ad": "Bankalararası Para Piyasası İşlem Özetleri",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_dibsyazdeg",
+"ad": "DİBS, Yazılı Değer",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_undnakliyetit",
+"ad": "Araç ve Treyler Takip Sistemi - Türk Araçlar İthalat",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_oskvbg",
+"ad": "Sektörlere Göre Kısa Vadeli Krediler (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kalvadbg",
+"ad": "Kalan Vadeye Göre Borç-Borçlu Bazında",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbilac03a",
+"ad": "Devir Hızları - Dönen Varlıklar Devir Hızı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_undnakliyeroro",
+"ad": "Araç ve Treyler Takip Sistemi - Tüm Araçlar Kara ve Roro Ayrımı",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_tsenetler",
+"ad": "Tahsile Alınan Ticari Senetler",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kbmgel",
+"ad": "Merkezi Yönetim Bütçe Gelirleri-Yeni Tanım",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_yiydyse",
+"ad": "Yurt Dışına Yapılan Yatırımlar (Akım)-Sektörel Dağılım",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ufeyd",
+"ad": "Yurt Dışı Üretici Fiyat Endeksi",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbiltpn",
+"ad": "Sektör Riski - Nakdi (TL).",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_uristsayil",
+"ad": "Türkiye'ye Gelen Yabancı Ziyaretçilerin Sınır Kapılarının Bağlı Olduğu İllere Göre Dağılımı (KTB) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kmmbkre",
+"ad": "Krediler - Mevduat Bankaları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbilad01d",
+"ad": "Karlılık Oranları - Net Kar (Zarar) / Aktif Toplamı Oranı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_ulusdovlkd",
+"ad": "Uluslararası Rezervler ve Döviz Likiditesi Tablosu",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dfe",
+"ad": "Dükkan Fiyat Endeksi",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_ihrisicrev4",
+"ad": "Genel Ticaret Sistemine Göre Dış Ticaret Ekonomik Faaliyetlere (ISIC, Rev. 4) Göre İhracat",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ebondyazdeg",
+"ad": "Genel Yönetim Eurobondları, Yazılı Değer",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_btocek",
+"ad": "Takas Odasında İşlem Gören Çek Adet ve Tutarları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbilc02a",
+"ad": "Devir Hızları - Alacak Devir Hızı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_rktufey",
+"ad": "Reel Efektif Döviz Kuru - TÜFE Bazlı",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_oskvag",
+"ad": "Kısa Vadeli Krediler - Alacaklıya Göre (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ydosbayazdeg",
+"ad": "Genel Yönetim Dışı Sektörlerin Eurobondları, Yazılı Değer",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_sekbily01a",
+"ad": "Devir Hızları - Borç Devir Hızı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_sekbilatpn",
+"ad": "Sektör Riski - Nakdi (TL)",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_imfiip",
+"ad": "IMF - Uluslararası Yatırım Pozisyonu (Net)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_reesavans",
+"ad": "Reeskont ve Avans Faiz Oranları",
+"frekans": "GÜNLÜK"
+},
+{
+"kod": "bie_ithisicrev4",
+"ad": "Genel Ticaret Sistemine Göre Dış Ticaret Ekonomik Faaliyetlere (ISIC, Rev. 4) Göre İthalat",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pkauo",
+"ad": "Uygun Ortalamalar",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pyamevd",
+"ad": "Yurt Dışı Yerleşik Kişilerin Mevduat Hesapları",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_cons2",
+"ad": "Tüketim Malları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_yiydyul",
+"ad": "Yurt Dışına Yapılan Yatırımlar (Akım)-Ülke Dağılımı",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbild02e",
+"ad": "Karlılık Oranları - Faaliyet Giderleri / Net Satışlar Oranı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_kbgen",
+"ad": "Genel Bütçe Dengesi ve Finansmanı",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbild02f",
+"ad": "Karlılık Oranları - Faiz Giderleri / Net Satışlar Oranı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_ithalatbec",
+"ad": "Genel Ticaret Sistemine Göre Dış Ticaret Geniş Ekonomik Grupların Sınıflamasına (BEC) Göre İthalat",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbild02a",
+"ad": "Karlılık Oranları - Faaliyet Karı (Zararı) / Net Satışlar Oranı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_sekbild02b",
+"ad": "Karlılık Oranları - Brüt Satış Karı (Zararı) / Net Satışlar Oranı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_sekbild02c",
+"ad": "Karlılık Oranları - Net Kar (Zarar) / Net Satışlar Oranı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_mt200h",
+"ad": "Katılma  Hesabı  Kâr Oranları  (Akım)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_cdur2",
+"ad": "Dayanıklı Tüketim Malları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_auihrulke",
+"ad": "Parasal Olmayan Altın İhracatı - Ülke Dağılımı",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbila5039",
+"ad": "Gelir Tablosu - Finansman Giderleri",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_kmmbkmv",
+"ad": "Mevduat (Kurumsal Sektörlere Göre) - Mevduat Bankaları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_imfgdpusdpc",
+"ad": "IMF - GSYH, Nominal, Kişi Başı (ABD doları)",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_kmmbtmv",
+"ad": "Mevduat (Türlerine Göre) - Mevduat Bankaları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kfe",
+"ad": "Konut Fiyat Endeksi",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pyascog",
+"ad": "Portföy Varlıkları-Coğrafi Dağılım",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_yiesgyazdeg",
+"ad": "ÇSY, Yurt İçi İhraçlar",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_abreserv",
+"ad": "Toplam Uluslararası Rezervler",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_finhestnks128",
+"ad": "S.128 Sigorta Şirketleri (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks127",
+"ad": "S.128 + S.129 Sigorta Şirketleri ve Emeklilik Fonları (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_pydovef",
+"ad": "Döviz ve Efektif Piyasası İşlemleri",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_finhestnks129",
+"ad": "S.129 Emeklilik Fonları (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks124",
+"ad": "S.124 Para Piyasası Fonları Dışındaki Yatırım Fonları (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_sekbil3051",
+"ad": "Bilanço - Uzun Vadeli Yabancı Kaynaklar.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_sekbild01d",
+"ad": "Karlılık Oranları - Net Kar (Zarar) / Aktif Toplamı Oranı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_finhestnks123",
+"ad": "S.123 Para Piyasası Fonları (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_sekbilatpgn",
+"ad": "Sektör Riski - Gayri Nakdi (TL)",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_finhestnks126",
+"ad": "S.126 Finansal Yardımcılar (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_tarimgfe",
+"ad": "Tarımsal Girdi Fiyat Endeksi",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_finhestnks125",
+"ad": "S.125 Diğer Finansal Aracılar (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks122",
+"ad": "S.122 Mevduat Kabul Eden Kuruluşlar (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks121",
+"ad": "S.121 TCMB (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_fs101a",
+"ad": "Finansman Şirketleri Kredi Faiz Oranları (Stok)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbilaypgn",
+"ad": "Sektör Riski - Gayri Nakdi (YP)",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_imfcpind",
+"ad": "IMF - Tüketici Fiyat Endeksi (2010=100)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ydydyulke",
+"ad": "Türkiye'ye Yapılan Yatırımlar (Stok)-Ülke Dağılımı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_rkdrk",
+"ad": "Reeskont Kredilerinin Döviz Rezervlerine Katkısı",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_itotefe",
+"ad": "Toptan Eşya Fiyat Endeksi",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ydydyse",
+"ad": "Yurt İçine Yapılan Yatırımlar (Akım)-Sektörel Dağılım",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dkkurbil",
+"ad": "Konvertibl Olmayan Döviz Kurları",
+"frekans": "GÜNLÜK"
+},
+{
+"kod": "bie_tufe1yi",
+"ad": "Yurt İçi Üretici Fiyat Endeksi",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kbkmkre",
+"ad": "Krediler - Katılım Bankaları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_mbgven2",
+"ad": "Tüketici Güven Endeksi ve Tüketici Eğilim Endeksleri",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_abstc2",
+"ad": "Merkez Bankası Bilançosu - Stand By (Cari)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_kt200h",
+"ad": "Kredi Kâr Oranları (Akım)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_sekbil5001",
+"ad": "Gelir Tablosu - Brüt Satışlar.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_fdvy",
+"ad": "Finansal Kesim Dışındaki Firmaların Döviz Varlık ve Yükümlülükleri",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_hariccariacik",
+"ad": "Cari İşlemler Hesabı, Parasal Olmayan Altın ve Enerji Dış Ticareti",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbila1122",
+"ad": "Bilanço - Aktif (Varlıklar)",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_sekbila1001",
+"ad": "Bilanço - Dönen Varlıklar",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_itoteuc",
+"ad": "İstanbul Toptan Eşya Fiyat ve Ücretliler Geçinme Endeksleri (Tüm Seriler)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_finhestnks13",
+"ad": "S.13 Genel Yönetim (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks14",
+"ad": "S.14 Hanehalkı (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks15",
+"ad": "S.15 Hanehalkına Hizmet Veren Kar Amacı Olmayan Kuruluşlar (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_sekbila5010",
+"ad": "Gelir Tablosu - Satışların Maliyeti",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_kkhartut",
+"ad": "Banka Kartı ve Kredi Kartı Harcama Tutarı (Akım)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_finhestnks11",
+"ad": "S.11 Finansal Olmayan Kuruluşlar (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_sekbila5015",
+"ad": "Gelir Tablosu - Brüt Satış Karı Veya Zararı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_cndu2",
+"ad": "Dayanıksız Tüketim Malları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_finhestnks12",
+"ad": "S.12 Finansal Kuruluşlar (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_sekbila5016",
+"ad": "Gelir Tablosu - Faaliyet Giderleri",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_yisgucu2",
+"ad": "Temel İşgücü Göstergeleri (15+ Yaş)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_elektuketim",
+"ad": "Türkiye Elektrik Enerjisi (Üretim, Tüketim, İhracat, İthalat) (TEİAŞ)",
+"frekans": "GÜNLÜK"
+},
+{
+"kod": "bie_sekbil5009",
+"ad": "Gelir Tablosu - Net Satışlar.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_kmkykre",
+"ad": "Krediler - Kalkınma ve Yatırım Bankaları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_enfbek",
+"ad": "Sektörel Enflasyon Beklentileri",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbil5016",
+"ad": "Gelir Tablosu - Faaliyet Giderleri.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_kartmetre",
+"ad": "BKM - Kartlı Ödeme Endeksi (Nisan 2015=100) ",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbil5015",
+"ad": "Gelir Tablosu - Brüt Satış Karı Veya Zararı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_ebondvade",
+"ad": "Genel Yönetim Eurobondları, Vade ve Para Dağılımı",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_dtitmb10",
+"ad": "Dış Ticaret İthalat Miktar Endeksi-BEC Sınıflamasına Göre (2015=100)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_finhestnks12t",
+"ad": "S.121 + S.122 + S.123 Parasal ve Finansal Kuruluşlar (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_sekbil5010",
+"ad": "Gelir Tablosu - Satışların Maliyeti.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_iyabgs4s",
+"ad": "Çalışan Sayısı 500 ve Üzeri Olan Firmalar",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pydibs",
+"ad": "Devlet İç Borçlanma Senetlerinin Gösterge Niteliğindeki Değerleri",
+"frekans": "GÜNLÜK"
+},
+{
+"kod": "bie_sekbila5020",
+"ad": "Gelir Tablosu - Faaliyet Karı Veya Zararı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_tukfiy4",
+"ad": "Tüketici Fiyat Endeksi (2003=100) (Arşiv) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_altingr",
+"ad": "Altın Para Basımı, Cumhuriyet ve Reşad Altını, Gram (HMB Darphane)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbila3086",
+"ad": "Bilanço - Öz Kaynaklar",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_mt100h",
+"ad": "Mevduat Faiz Oranları (Akım)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_ydydyul",
+"ad": "Yurt İçine Yapılan Yatırımlar (Akım)-Ülke Dağılımı",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_finsveri2",
+"ad": "Sigorta Şirketleri ve Emeklilik Fonları Sektörel Bilançosu",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finsveri1",
+"ad": "Banka Dışı Finansal Kuruluşlar Sektörel Bilançosu",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finsveri4",
+"ad": "Finansal Yardımcılar Sektörel Bilançosu",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finsveri3",
+"ad": "Finansal Aracılar Sektörel Bilançosu",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_abres2",
+"ad": "Merkez Bankası Rezervleri",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_odeydiebs",
+"ad": "Yurt Dışında İhraç Edilen Borçlanma Senetleri",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbilaa03a",
+"ad": "Likidite Oranları - Nakit Oranı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_kmkbtrmv",
+"ad": "Toplanan Fonlar (Türlerine Göre) - Katılım Bankaları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbilypgn",
+"ad": "Sektör Riski - Gayri Nakdi (YP).",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_undnakliyeyih",
+"ad": "Araç ve Treyler Takip Sistemi - Yabancı Araçlar İhracat",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbil3086",
+"ad": "Bilanço - Öz Kaynaklar.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_rkufey",
+"ad": "Reel Efektif Döviz Kuru - Yİ - ÜFE Bazlı",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbilaypn",
+"ad": "Sektör Riski - Nakdi (YP)",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_metalith",
+"ad": "71.Fasıl İthalatı",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbil5020",
+"ad": "Gelir Tablosu - Faaliyet Karı Veya Zararı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_undnakliyeyit",
+"ad": "Araç ve Treyler Takip Sistemi - Yabancı Araçlar İthalat",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_biskredigsyih",
+"ad": "Finans Dışı Özel Sektörün Toplam Kredi Kullanımı (Kredi/GSYH Oranı)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_mbdvdy",
+"ad": "Dış Varlık Yükümlülükler - Mevduat Bankaları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ydosbavade",
+"ad": "Genel Yönetim Dışı Sektörlerin Eurobondları, Vade ve Para Dağılımı",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_rkgema",
+"ad": "Reel Kesim Güven Endeksi Mevsimsellikten Arındırılmış",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbilatga",
+"ad": "Sektör Riski - Tasfiye Olunacak Kredi",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_yiosbayazdeg",
+"ad": "Genel Yönetim Dışı Sektörlerin Borçlanma Senetleri, Yazılı Değer",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_sekbil5039",
+"ad": "Gelir Tablosu - Finansman Giderleri.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_osgmpos",
+"ad": "Perakende Ödeme Sistemi İşlemleri",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_fhany",
+"ad": "Finansal Hizmetler İstatistikleri",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbilab13a",
+"ad": "Finansal Yapı Oranları - Kısa Vad. Banka Kredileri /Kısa Vad. Yabancı Kaynakl.Oranı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_bkea",
+"ad": "Banka Kredileri Eğilim Anketi",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_brentpetrol",
+"ad": "Avrupa Brent Petrol Fiyatı",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_sekbilab01a",
+"ad": "Finansal Yapı Oranları - Yabancı Kaynaklar Toplamı / Aktif Topl. Oranı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_hpbitablo8",
+"ad": "Bankaların Yurt Dışı Şubelerinin Seçilmiş Bilanço Büyüklükleri",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_ebondpiydeg",
+"ad": "Genel Yönetim Eurobondları, Piyasa Değeri",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_kvadedovkomp",
+"ad": "Döviz Kompozisyonu",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_sekbilypn",
+"ad": "Sektör Riski - Nakdi (YP).",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_hpbitablo1",
+"ad": "Para Arzı",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_pyasens",
+"ad": "Portföy Varlıkları-Enstrüman Dağılımı",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_hpbitablo2",
+"ad": "Bankacılık Sektörü Seçilmiş Bilanço Büyüklükleri (Yurt İçi Şubeler)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_hpbitablo3",
+"ad": "Bankacılık Sektörü Türk Lirası Mevduatı (Yurt İçi Şubeler)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_kmkbvdmv",
+"ad": "Toplanan Fonlar (Vade Gruplarına Göre) - Katılım Bankaları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_hpbitablo4",
+"ad": "Bankacılık Sektörü Yabancı Para Mevduatı (Yurt İçi Şubeler)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_dbafod",
+"ad": "Dış Borç Anapara ve Faiz Ödemeleri ile Diğer Transferler",
+"frekans": "HAFTALIK(ÇARŞAMBA)"
+},
+{
+"kod": "bie_hpbitablo5",
+"ad": "Yabancı Para Mevduatta Haftalık Değişim ve Parite Etkisi (Yurt İçi Şubeler)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_hpbitablo6",
+"ad": "Bankacılık Sektörü Seçilmiş Kredi Büyüklükleri (Yurt İçi Şubeler)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_hpbitablo7",
+"ad": "Finansman Şirketleri Seçilmiş Kredi Büyüklükleri",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_yiosbavade",
+"ad": "Genel Yönetim Dışı Sektörlerin Borçlanma Senetleri, Vade Dağılımı",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_eftemkt2",
+"ad": "Elektronik Fon Transfer (EFT) Sistemi ve Elektronik Menkul Kıymet Transfer (EMKT) Sistemi İşlemleri",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_pbpanal1",
+"ad": "Parasal Durum",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_urkisi21",
+"ad": "Üretim Endeksi - Çalışan Kişi Başına",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_sekbil1122",
+"ad": "Bilanço - Aktif (Varlıklar).",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_sekbil1001",
+"ad": "Bilanço - Dönen Varlıklar.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_pbpanal2",
+"ad": "Para Arzı ve Karşılık Kalemleri",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_onrepofbap",
+"ad": "Borsa İstanbul Gecelik Repo Faiz Oranları",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_dibspiydeg",
+"ad": "DİBS, Piyasa Değeri",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_sekbiltga",
+"ad": "Sektör Riski - Tasfiye Olunacak Kredi.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_sekbilaa01a",
+"ad": "Likidite Oranları - Cari Oran",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_kkm",
+"ad": "Kur Korumalı Mevduat ve Katılma Hesapları (Stok)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbila5051",
+"ad": "Gelir Tablosu - Dönem Karı, Vergi ve Diğer Yasal Yükümlülük Karşılıkları",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_hufe",
+"ad": "Hizmet Üretici Fiyat Endeksi",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dtihmb10",
+"ad": "Dış Ticaret İhracat Miktar Endeksi-BEC Sınıflamasına Göre (2015=100)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbila5050",
+"ad": "Gelir Tablosu - Dönem Kar Veya Zararı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_krehacbs",
+"ad": "Krediler - Bankacılık Sektörü",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kbozgel",
+"ad": "Özelleştirmeden Elde Edilen Gelirler",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_rtrnr",
+"ad": "Repo ve Ters Repo İşlemleri",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_sekbila01a",
+"ad": "Likidite Oranları - Cari Oran.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_mkaltytl",
+"ad": "Altın Fiyatları (Ankara Kuyumcular ve Saatçiler Odası)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ydosbapiydeg",
+"ad": "Genel Yönetim Dışı Sektörlerin Eurobondları, Piyasa Değeri",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_uraltin",
+"ad": "Altın Cevheri Üretimi, Maden Firmaları (BİST)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_imfgdpr",
+"ad": "IMF - GSYH, Reel (Ulusal Para Birimi)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_kt210aks",
+"ad": "Kredi Kâr Oranları (Stok)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_mt210ags",
+"ad": "Mevduat Faiz Oranları (Stok)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kkislade",
+"ad": "Banka Kartı ve Kredi Kartı İşlem Adedi (Akım)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_finhestnks2",
+"ad": "S.2 Dünyanın Geri Kalanı (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_kvadealacakli",
+"ad": "Alacaklıya Göre Dağılım",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_ihracatbec",
+"ad": "Genel Ticaret Sistemine Göre Dış Ticaret Geniş Ekonomik Grupların Sınıflamasına (BEC) Göre İhracat",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_tisguc",
+"ad": "Temel İşgücü Göstergeleri (15+ Yaş, Mevsim Etkisinden Arındırılmış)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_finhestnks1",
+"ad": "S.1 Toplam Ekonomi (Konsolide Olmayan, Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_tedavultut",
+"ad": "Tedavüldeki Banknotların Kupür Dağılımı (Tutar TL)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kt100h",
+"ad": "Kredi Faiz Oranları (Akım)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_yiydyulke",
+"ad": "Yurt Dışına Yapılan Yatırımlar (Stok)-Ülke Dağılımı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_undnakliyetbg",
+"ad": "Araç ve Treyler Takip Sistemi - Türk Araçlar Boş Giriş",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_imfca",
+"ad": "IMF - Cari İşlemler Dengesi Net (ABD doları)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_sekbilaa02a",
+"ad": "Likidite Oranları - Likidite (Asit Test) Oranı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_intm2",
+"ad": "Ara Malları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dkefkytl",
+"ad": "Efektif Kurlar",
+"frekans": "GÜNLÜK"
+},
+{
+"kod": "bie_osgmfast",
+"ad": "Fonların Anlık ve Sürekli Transferi (FAST) Sistemi İşlemleri",
+"frekans": "GÜNLÜK"
+},
+{
+"kod": "bie_redkurigm",
+"ad": "Reel Efektif Döviz Kuru-Birim İş Gücü Maliyeti Bazlı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_kmkbksmv",
+"ad": "Toplanan Fonlar (Kurumsal Sektörlere Göre) - Katılım Bankaları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbil5051",
+"ad": "Gelir Tablosu - Dönem Karı, Vergi ve Diğer Yasal Yükümlülük Karşılıkları.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_imfgdpn",
+"ad": "IMF - GSYH, Nominal (Ulusal Para Birimi)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_sekbil5050",
+"ad": "Gelir Tablosu - Dönem Kar Veya Zararı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_urbek",
+"ad": "Tanımsal İstatistikler",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kmbscz",
+"ad": "Menkul Değerler - Bankacılık Sektörü",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kvdbs",
+"ad": "Kısa Vadeli Borç Stoku",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_iyaw2",
+"ad": "İktisadi Yönelim İstatistikleri",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dibsvade",
+"ad": "DİBS, Vade Dağılımı",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_tgfe",
+"ad": "Ticari Gayrimenkul Fiyat Endeksi",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_pbtop",
+"ad": "Bankacılık Sektörü Bilançosu",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ppibsm",
+"ad": "Bankalar Serbest Mevduatı ve Gün Başı Toplam Likidite",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_kt210a",
+"ad": "Kredi Faiz Oranları (Stok)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbiltpgn",
+"ad": "Sektör Riski - Gayri Nakdi (TL).",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_zorundth",
+"ad": "Zorunlu Karşılığa Tabi DTH' ların Döviz Cinsine Göre Dağılımı",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_kbdvdy",
+"ad": "Dış Varlık Yükümlülükler - Katılım Bankaları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_osuvbg",
+"ad": "Uzun Vadeli Krediler - Sektörlere Göre (Arşiv) ",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_yokfend",
+"ad": "Yeni Olmayan Konutlar Fiyat Endeksi",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbila03a",
+"ad": "Likidite Oranları - Nakit Oranı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_ydesgyazdeg",
+"ad": "ÇSY, Yurt Dışı İhraçlar",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_fxswap",
+"ad": "Türk Lirası Depoları Karşılığı Döviz Depoları İhaleleri",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_kydvdy",
+"ad": "Dış Varlık Yükümlülükler - Kalkınma ve Yatırım Bankaları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ito68",
+"ad": "Geçinme Endeksi (Ücretliler) (1968=100)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_bekodtufeyeni",
+"ad": "Tüketici Enflasyonu Beklentilerinin Olasılık Dağılımları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_apifon",
+"ad": "TCMB Net Fonlaması ve TCMB Ağırlıklı Ortalama Fonlama Maliyeti",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_sekbilab16a",
+"ad": "Finansal Yapı Oranları - Maddi Duran Varlıklar (Net) / Aktif Toplamı Oranı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_sekbilay01a",
+"ad": "Devir Hızları - Borç Devir Hızı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_ykfe",
+"ad": "Yeni Konutlar Fiyat Endeksi",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kmmbgmv",
+"ad": "Mevduat (Vade Gruplarına Göre) - Mevduat Bankaları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_tldthvade",
+"ad": "Zorunlu Karşılığa Tabi Türk Lirası Mevduat ve DTH'larının Vadelerine Göre Dağılımı",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_ppblik",
+"ad": "Para Piyasası Fonları Sektörel Bilançosu",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ursaat21",
+"ad": "Üretim Endeksi - Çalışılan Saat Başına",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_oecdoncu",
+"ad": "OECD - Kompozit Öncü Göstergeler Endeksi (CLI)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_fhge",
+"ad": "Finansal Hizmetler Güven Endeksi",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pbtablo3",
+"ad": "Kalkınma ve Yatırım Bankaları Bilançosu",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ofe",
+"ad": "Ofis Fiyat Endeksi",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_osuvag",
+"ad": "Uzun Vadeli Krediler - Alacaklıya Göre (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pbtablo2",
+"ad": "Mevduat Bankaları Bilançosu",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbilac02a",
+"ad": "Devir Hızları - Alacak Devir Hızı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_dtihfb10",
+"ad": "Dış Ticaret İhracat Birim Değer Endeksi-BEC Sınıflamasına Göre (2015=100)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_feoktg",
+"ad": "Özel Kapsamlı TÜFE Göstergeleri (2003=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbila02a",
+"ad": "Likidite Oranları - Likidite (Asit Test) Oranı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_sekbila1057",
+"ad": "Bilanço - Duran Varlıklar",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_itouge85",
+"ad": "İstanbul Geçinme Endeksi (Ücretliler)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kbicborc",
+"ad": "İç Borç Stoku",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kmmbkcz",
+"ad": "Menkul Değerler (Kurumsal Sektörlere Göre) - Mevduat Bankaları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_mkbrgn",
+"ad": "Borsa İstanbul Endeksi ve Günlük İşlem Hacmi",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_metalihr",
+"ad": "71.Fasıl İhracatı",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sgegi",
+"ad": "Seyahat Gelirleri ve Giderleri",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dkdovytl",
+"ad": "Döviz Kurları",
+"frekans": "GÜNLÜK"
+},
+{
+"kod": "bie_pbtablo8",
+"ad": "Katılım Bankaları Sektörel Bilançosu",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pbtablo7",
+"ad": "Katılım Bankaları Bilançosu",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pbtablo6",
+"ad": "Kalkınma ve Yatırım Bankaları Sektörel Bilançosu",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pbtablo5",
+"ad": "Mevduat Bankaları Sektörel Bilançosu",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ackap2",
+"ad": "Kurulan Kapanan Şirket İstatistikleri (TOBB)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_disyukvd",
+"ad": "Dış Yükümlülükler Vade Ayrımı ve Ödenmiş Sermaye - Bankacılık Sektörü",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_goldimprt",
+"ad": "Altın İthalatı (BİST)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kt210aisl",
+"ad": "Bankalarca İşletme Kredilerine Fiilen Uygulanan Azami Faiz Oranları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kko2",
+"ad": "İmalat Sanayi Kapasite Kullanım Oranı",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_inyprh2",
+"ad": "İnşaat İstatistikleri-Yapı Ruhsatına Göre",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbilab02a",
+"ad": "Finansal Yapı Oranları - Öz Kaynaklar / Aktif Toplamı Oranı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_sekbilab14a",
+"ad": "Finansal Yapı Oranları - Banka Kredileri / Yabancı Kaynaklar Toplamı Oranı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_kbmgid",
+"ad": "Merkezi Yönetim Bütçe Harcamaları-Yeni Tanım",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_uroto",
+"ad": "Otomotiv Sanayii Üretimi (OSD)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbilb02a",
+"ad": "Finansal Yapı Oranları - Öz Kaynaklar / Aktif Toplamı Oranı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_sekbilb14a",
+"ad": "Finansal Yapı Oranları - Banka Kredileri / Yabancı Kaynaklar Toplamı Oranı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_todedfaiz",
+"ad": "Kredi Geri Ödemeleri - Faiz",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_birimfiyat",
+"ad": "Konut Birim Fiyatları",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_sekbila3111",
+"ad": "Bilanço - Pasif (Kaynaklar)",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_kkoisma",
+"ad": "İmalat Sanayi Kapasite Kullanım Oranı - Mevsimsellikten Arındırılmış",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_cli2",
+"ad": "Bileşik Öncü Göstergeler Endeksi",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_mknethar",
+"ad": "Yurt Dışı Yerleşikler Menkul Kıymet Portföyü",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_ydydyulkenihai",
+"ad": "Türkiye'ye Yapılan Yatırımlar (Stok)-Ülke Dağılımı-Nihai Yatırımcı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_tsanaymt2021",
+"ad": "Sanayi Üretim Endeksi - Mevsim ve Takvim Etkisinden Arındırılmış (TÜİK)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbil1057",
+"ad": "Bilanço - Duran Varlıklar.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_sekbil3111",
+"ad": "Bilanço - Pasif (Kaynaklar).",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_inve2",
+"ad": "Yatırım Malları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sekbilb01a",
+"ad": "Finansal Yapı Oranları - Yabancı Kaynaklar Toplamı / Aktif Topl. Oranı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_bistopkredi",
+"ad": "Finans Dışı Sektörün Toplam Kredi Kullanımı",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_sekbilb13a",
+"ad": "Finansal Yapı Oranları - Kısa Vad. Banka Kredileri /Kısa Vad. Yabancı Kaynakl.Oranı.",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_odeayrsunum6",
+"ad": "Ödemeler Dengesi-Ayrıntılı Sunum",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_bisborcoran",
+"ad": "Finans Dışı Özel Sektör'ün Borç Servis Oranı",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_sekbila3001",
+"ad": "Bilanço - Kısa Vadeli Yabancı Kaynaklar",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_sekbilab15a",
+"ad": "Finansal Yapı Oranları - Dönen Varlıklar / Aktif Toplamı Oranı",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_todeapara",
+"ad": "Kredi Geri Ödemeleri - Anapara",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_yssk",
+"ad": "Uzun Vadeli Krediler-Finansal Olmayan Kuruluşların Vade Dağılımı (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_itouge2023",
+"ad": "İstanbul Tüketici Fiyat Endeksi",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_refkure",
+"ad": "Kurlar-Reel Efektif Döviz Kuru Endeksleri (1995=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_yydibsn",
+"ad": "Devlet İç Borçlanma Senetleri (TL, Nominal, Stok) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_ysivils2",
+"ad": "Kurumsal Olmayan Nüfusun İşgücü Durumu (Yeni Nüfus Projeksiyonlarına Göre) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_inypkl1",
+"ad": "İnşaat İstatistikler -Yapı Kullanma İzin Belgelerine Göre (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_yydvusd",
+"ad": "Devlet İç Borçlanma Senetleri Vade Dağılımı (ABD doları, Piyasa Değeri, Kalan Vade) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_pbbanal1",
+"ad": "Bankalar Durumu (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_yydibsnu",
+"ad": "Devlet İç Borçlanma Senetleri (ABD doları, Nominal, Stok) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_yydibsc",
+"ad": "Devlet İç Borçlanma Senetleri (TL, Piyasa Değeri) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_abstca",
+"ad": "MB Bilançosu-Stand By-03.05.2001 Tarihli Niyet Mektubu ile Belirlenmiş (Cari) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_dtisic",
+"ad": "Özel Ticaret Sistemine Göre Dış Ticaret Ekonomik Faaliyetlere (ISIC, Rev.3) Göre Dış Ticaret (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_odeayrsunumarsv",
+"ad": "Ödemeler Dengesi Ayrıntılı Sunum (6. El Kitabı) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_urgsmhc",
+"ad": "GSMH ve GSYİH-Cari Fiyatlarla (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_dovefmud",
+"ad": "Merkez Bankasınca Yapılan Doğrudan Döviz Müdahaleleri (Dalgalı Döviz Kuru Rejiminde) (Arşiv)",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_dtihmby",
+"ad": "Dış Ticaret İhracat Miktar Endeksi-BEC Sınıflamasına Göre (2003=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kbsecbil",
+"ad": "Katılım Bankaları Seçilmiş Bilanço Büyüklükleri (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_kmmenk",
+"ad": "Mevduat Bankaları ve Kalkınma ve Yatırım Bankalarının Vadeye Kadar Elde Tutulacak Menkul Değerleri-Menkul Kıymet Türlerine Göre (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_kbkborc",
+"ad": "Kamu Kesimi Borçlanma Gereği (Arşiv)",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_menkul",
+"ad": "Menkul Değerler - Bankacılık Sektörü (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_tuksehir2",
+"ad": "Fiyat Endeksi (Tüketici) (İstatistiki Bölgelere Göre) (2003=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_bekodtufe",
+"ad": "Piyasa Katılımcıları Anketi Tüketici Enflasyonu Beklentilerinin Olasılık Dağılımları (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kbgider",
+"ad": "Konsolide Bütçe Giderleri (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_rkbigmy",
+"ad": "Kurlar-Reel Efektif Döviz Kuru-Gelişmiş Ülkeler Birim İş Gücü Maliyeti Bazlı (2003=100) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_dkefektif",
+"ad": "Kurlar-Efektif Kurlar (Arşiv)",
+"frekans": "GÜNLÜK"
+},
+{
+"kod": "bie_yydv",
+"ad": "Devlet İç Borçlanma Senetleri Vade Dağılımı (TL, Piyasa Değeri, Kalan Vade) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_topfiy1",
+"ad": "Toptan Eşya Fiyat Endeksi  (1981=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_yyoibsnu",
+"ad": "Özel Sektör Tarafından Yurt İçinde İhraç Edilen Borçlanma Senetleri (Nominal Değer, Stok) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_yyoibsnt",
+"ad": "Özel Sektör Tarafından Yurt İçinde İhraç Edilen Borçlanma Senetleri (TL, Nominal Değer, Stok) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_imurkkr",
+"ad": "Kazanç Endeksi (Reel)-İmalat Sanayi-Üretimde Çalışan Kişi Başına (1997=100) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_odod3",
+"ad": "Ödemeler Dengesi Ayrıntılı Sunum (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_mbgven",
+"ad": "Tüketici Güven Endeksi ve Tüketici Eğilim Anketi Sorularına İlişkin Endeksler (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_gsyihhy",
+"ad": "GSYİH-Harcamalar Yöntemiyle (Cari ve Sabit (1998) Fiyatlarla) (Yeni Seri) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_bftukkre",
+"ad": "Krediler - Bankalar ve Finansman Şirketleri (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_tuufe",
+"ad": "Tarım Ürünleri Üretici Fiyat Endeksi (2010=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_yokfe",
+"ad": "Yeni Olmayan Konutlar Fiyat Endeksi (YOKFE) (2010=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ururetim4",
+"ad": "Sanayi Üretim Endeksi (1992=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_toktg",
+"ad": "Fiyat Endeksi-Özel Kapsamlı TÜFE Göstergeleri (2003=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_abmbbil1",
+"ad": "Merkez Bankası Haftalık Vaziyeti (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_dkdovizgn",
+"ad": "Kurlar-Döviz Kurları (Arşiv)",
+"frekans": "GÜNLÜK"
+},
+{
+"kod": "bie_yisthsk2",
+"ad": "İstihdam Edilenlerin İktisadi Faaliyet Kollarına Göre Dağılımı (Yeni Nüfus Projeksiyonlarına Göre) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_tykfe",
+"ad": "Yeni Konutlar Fiyat Endeksi (YKFE) (2010=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_yisthsk3",
+"ad": "İstihdam Edilenlerin İktisadi Faaliyet Kollarına Göre Dağılımı (NACE REV 1.1) (Yeni Nüfus Projeksiyonlarına Göre) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kmmbmev",
+"ad": "Mevduat Bankalarındaki Mevduat (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_rssivily",
+"ad": "İş Gücü Durumu-Kurumsal Olmayan Sivil Nüfusa Ait (Yeni Seri) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_kisavadeborcarsiv",
+"ad": "Kısa Vadeli Dış Borç Stoku (Borçluya Göre) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_fgtukfiy3",
+"ad": "Fiyat Endeksi (Tüketici) (1994=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_fgtukfiy2",
+"ad": "Fiyat Endeksi (Tüketici) (1987=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_uriyaw",
+"ad": "İktisadi Yönelim Anketi (Ağırlıklı-NACE REV.1.1) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kmyikrhc",
+"ad": "Bankacılık Sektörü,Yurt İçi Kredi Hacmi (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ypmevd",
+"ad": "Yabancı Para Mevduatları - Bankacılık Sektörü (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_uriyau",
+"ad": "İktisadi Yönelim Anketi (Ağırlıksız-NACE REV.1.1) (Arşiv) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kmmbtcz",
+"ad": "Mevduat Bankaları, Menkul Değerler (Türlerine Göre) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_prarz",
+"ad": "Para Arzı (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_imdgkk",
+"ad": "Kazanç Endeksi-İmalat Sanayi-Diğer İşlerde Çalışan Kişi Başına (1997=100) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_inyprh",
+"ad": "İnşaat İstatistikleri-Yapı Ruhsatına Göre (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_tkfe",
+"ad": "Konut Fiyat Endeksi (KFE) (2010=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dtitfby",
+"ad": "Dış Ticaret İthalat Birim Değer Endeksi-BEC Sınıflamasına Göre (2003=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_odemesis",
+"ad": "Ödeme Sistemleri - Perakende Ödeme Sistemi (PÖS) İşlemleri (Arşiv)",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_kvdbsarsiv",
+"ad": "Kısa Vadeli Dış Borç Stoku (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kbgely",
+"ad": "Konsolide Bütçe Gelirleri-Yeni Tanım (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dbdisborc",
+"ad": "Dış Borçlar (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_mbbmdc",
+"ad": "Mevduat Bankalarının Vadeye Kadar Elde Tutulacak Menkul Değerleri-Banka Grupları ve Menkul Kıymet Türlerine Göre (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_yydvyusd",
+"ad": "Devlet İç Borçlanma Senetleri Vade Dağılımı (Piyasa Değeri, Orjinal Vade USD) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_kbgidy",
+"ad": "Konsolide Bütçe Giderleri-Yeni Tanım (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ursany",
+"ad": "Sanayi Maddeleri Üretim Miktarları (Seçilmiş) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_tsny2010",
+"ad": "Sanayi Üretim Endeksi (2010=100) (NACE REV.2) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_urur3ay",
+"ad": "Sanayi Üretim Endeksi (1997=100) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_imurkv",
+"ad": "Kısmi Verimlilik Endeksi-İmalat Sanayi-Üretimde Çalışan Kişi Başına (1997=100) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_dovefdep",
+"ad": "Döviz ve Efektif Piyasaları Karşılaşan Döviz Depo Piyasası İşlemleri (İşlem tarihi itibariyle) (Arşiv)",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_bmcuzb",
+"ad": "Mevduat Bankalarının Gerçeğe uygun Değ.Farkı Kar/Zarara Yan.ve Sat.Hazır Menkul Değerler (Banka Grupları ve Menk. Kıym. Türlerine Göre (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_kybtkov",
+"ad": "Kalkınma ve Yatırım Bankaları Tüketici Kredileri (Orijinal Vadeye Göre) (TL+YP) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_imurkk",
+"ad": "Kazanç Endeksi-İmalat Sanayi-Üretimde Çalışan Kişi Başına (1997=100) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_uypucayarsiv",
+"ad": "Uluslararası Yatırım Pozisyonu (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_dtihrmkp",
+"ad": "Dış Ticaret İhracat Miktar Endeksi-Planlama Sınıflamasına Göre (1994=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_rssivil",
+"ad": "İş Gücü Durumu-Kurumsal Olmayan Sivil Nüfusa Ait (Arşiv)",
+"frekans": "ALTI AYLIK"
+},
+{
+"kod": "bie_yyebc",
+"ad": "Eurobond (Piyasa Değeri, Stok) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_yymkeyuk",
+"ad": "Yurt Dışında Yerleşik Kişilerin Mülkiyetindeki Yurt Dışında İhraç Edilen Borçlanma Senetleri (ABD doları) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_uriyaintm",
+"ad": "İktisadi Yönelim Anketi-Ara Malları (Ağırlıklı-NACE REV.1.1) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_yyebn",
+"ad": "Eurobond (Nominal Değer, Stok) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_dtitmby",
+"ad": "Dış Ticaret İthalat Miktar Endeksi-BEC Sınıflamasına Göre (2003=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dtihrmkb",
+"ad": "Dış Ticaret İhracat Miktar Endeksi-BEC Sınıflamasına Göre (1994=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_cgd",
+"ad": "Çalışma Gün Değişkeni Ortalama Düzeltilmiş (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_byybil",
+"ad": "Türkiye'de Yerleşiklerle İlgili Seçilmiş Bilanço Büyüklükleri - Bankaların Yurt Dışı Şubeleri (Arşiv) ",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_yymkpyuk",
+"ad": "Yurt Dışı Yerleşiklerin Menkul Kıymet Portföyü (ABD doları, Piyasa Değeri, Stok, Akım) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_kbgidf",
+"ad": "Konsolide Bütçe Kümülatif Gerçekleşmeleri-Fonksiyonel ve Ekonomik Sınıflandırma Düzeyinde (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_sanayrev11",
+"ad": "Sanayi Üretim Endeksi - Mevsim ve Takvim Etkisinden (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_isgucarsiv",
+"ad": "Temel İş Gücü (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_yydibscu",
+"ad": "Devlet İç Borçlanma Senetleri (ABD doları, Piyasa Değeri, Stok) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_vdkre",
+"ad": "Mevduat Bankaları Tüketici Kredileri (Orijinal Vadeye Göre) (TL+YP) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_urbeka",
+"ad": "Piyasa Katılımcıları Anketi Tanımsal İstatistikleri (15/8/2001 - 31/12/2012 Tarihleri Arası 15 Günlük Veriler (Arşiv)",
+"frekans": "AYDA İKİ KEZ"
+},
+{
+"kod": "bie_dtithfyp",
+"ad": "Dış Ticaret İthalat Fiyat Endeksi-Planlama Sınıflamasına Göre (1994=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_absts4",
+"ad": "MB Bilançosu-Stand By-26.04.2005 Tarihli Niyet Mektubu ile Belirlenmiş (Sabit) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_dtihfiy",
+"ad": "Dış Ticaret İhracat Birim Değer Endeksi-ISIC Rev.3 Sınıflamasına Göre (2003=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pydibsarsiv",
+"ad": "Devlet İç Borçlanma Senetlerinin Gösterge Niteliğindeki Günlük Değerleri (Arşiv)",
+"frekans": "GÜNLÜK"
+},
+{
+"kod": "bie_uriyacndu",
+"ad": "İktisadi Yönelim Anketi-Dayanıksız Tüketim Malları (Ağırlıklı- NACE REV.1.1) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_absts2",
+"ad": "MB Bilançosu-Stand By-18.01.2002 Tarihli Niyet Mektubu ile Belirlenmiş (Sabit) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_absts3",
+"ad": "MB Bilançosu-Stand By-05.04.2003 Tarihli Niyet Mektubu ile Belirlenmiş (Sabit) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_dtithfyb",
+"ad": "Dış Ticaret İthalat Fiyat Endeksi-BEC Sınıflamasına Göre (1994=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_tuksehir",
+"ad": "Fiyat Endeksi (Tüketici) (Bölge ve İllere Göre) (1994=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_abstsb",
+"ad": "MB Bilançosu-Stand By-03.05.2001 Tarihli Niyet Mektubu ile Belirlenmiş (Sabit) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_kmkart",
+"ad": "Mevduat Bankaları Tüketici Kredileri, Taksitli Ticari Krediler ve Kredi Kartları (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_ursaat",
+"ad": "Üretim Endeksi - Çalışılan Saat Başına (2005=100) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_gsyihtf",
+"ad": "GSYİH-Iktisadi Faaliyet Kollarına Gore Temel Fiyatlarla (Cari ve Sabit (1998) Fiyatlarla) (Yeni Seri) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_tukfiy1",
+"ad": "Fiyat Endeksi (Tüketici) (1978-1979=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_abstby",
+"ad": "MB Bilançosu-Stand By-09.12.1999 ve 18.12.2000 Tarihli Niyet Mektubu ile Belirlenmiş (Sabit) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_urgsyih",
+"ad": "GSYİH-Bölgeler ve İller İtibariyle-Cari ve 1987 Fiyatlarıyla (Arşiv)",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_eftemkt",
+"ad": "Elektronik Fon Transfer ve Elektronik Menkul Kıymet Transfer (EFT - EMKT) Sistemi İşlemleri (Arşiv)",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_fadth",
+"ad": "Bankalarca Uygulanabilecek Azami Faiz Oranları, Yabancı Para Mevduat (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kredi",
+"ad": "Krediler - Bankacılık Sektörü (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_mkbral",
+"ad": "Altın Borsası İşlemleri-İstanbul (Arşiv)",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_kmbmcz",
+"ad": "Mevduat Bankaları ve Kalkınma ve Yatırım Bankalarının Gerçeğe Uygun Değ.Farkı Kar/Zarara Yan.ve Sat.Hazır Menkul Değerler (Menkul Kıymet Türlerine Göre) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_urucret",
+"ad": "Çalışanlara Yapılan Ödemeler-İmalat Sanayi Üretiminde (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dtihrfyp",
+"ad": "Dış Ticaret İhracat Fiyat Endeksi-Planlama Sınıflamasına Göre (1994=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_mvbdp",
+"ad": "Mevduat Bankalar ve Katılım Bankaları Nezdindeki Yurt İçi Yerleşiklere Ait Döviz Mevduat Hesaplarının Döviz Kompozisyonu  (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_dtihmiy",
+"ad": "Dış Ticaret İhracat Miktar Endeksi-ISIC Rev.3 Sınıflamasına Göre (2003=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dtihrfyb",
+"ad": "Dış Ticaret İhracat Fiyat Endeksi-BEC Sınıflamasına Göre (1994=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dtitfiy",
+"ad": "Dış Ticaret İthalat Birim Değer Endeksi-ISIC REV.3 Sınıflamasına Göre (2003=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dibsh",
+"ad": "Banka Dışı Yurt İçi ve Yurt Dışı Yerleşik Kesimlerle Tüm Yurt Dışı Yerleşik Kesimlerin Mülkiyetindeki Devlet İç Borçlanma Senetleri (Arşiv) ",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_dtihrfiy",
+"ad": "Dış Ticaret İhracat Fiyat Endeksi-ISIC Rev.3 Sınıflamasına Göre (1994=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_yyoibsvu",
+"ad": "Özel Sektör Tarafından Yurt İçinde İhraç Edilen Borçlanma Senetleri Vade Dağılımı (ABD doları, Piyasa Değeri, Orjinal ve Kalan Vade) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_yyoibsvt",
+"ad": "Özel Sektör Tarafından Yurt İçinde İhraç Edilen Borçlanma Senetleri Vade Dağılımı (TL, Piyasa Değeri, Orjinal ve Kalan Vade) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_urkisi",
+"ad": "Üretim Endeksi - Çalışan Kişi Başına (2005=100) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_urgsyih3",
+"ad": "GSYİH-İstatistiki Bölge Birimleri Sınıflandırmasına Göre (DÜZEY3) (Arşiv)",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_hdbsn",
+"ad": "Şirketlerce Yurt Dışında İhraç Edilen Borçlanma Senetleri (ABD doları, Nominal Değer, Stok (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_urgsyih2",
+"ad": "GSYİH-İstatistiki Bölge Birimleri Sınıflandırmasına Göre (DÜZEY2) (Arşiv)",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_imurs",
+"ad": "Çalışılan Saat Endeksi-İmalat Sanayi Üretiminde (1997=100) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finkre",
+"ad": "Finansman Şirketleri Kredi Hacmi (Arşiv) ",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_thedonikykfe",
+"ad": "Yeni Konutlar Fiyat Endeksi (YKFE) (2017=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_imurk",
+"ad": "Çalışanlar Endeksi-İmalat Sanayi Üretiminde (1997=100) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_kbgelir",
+"ad": "Konsolide Bütçe Gelirleri (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_urhkisi",
+"ad": "GSMH ve GSYİH-Kişi Başına (Arşiv)",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_mbrkgey",
+"ad": "Güven Endeksi-Reel Kesim (MBRKGE) Ağırlıklı-NACE REV.1.1 (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dtithfiy",
+"ad": "Dış Ticaret İthalat Fiyat Endeksi-ISIC REV.3 Sınıflamasına Göre (1994=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kmkhac",
+"ad": "Bankacılık Sektörü Kredi Hacmi,Katılım Bankaları Hariç (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_ursan97",
+"ad": "Sanayi Maddeleri Üretim Miktarları (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_uriyafobe",
+"ad": "İktisadi Yönelim Anketi-Gıda ve İçecekler (Ağırlıklı-NACE REV.1.1) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_turhar",
+"ad": "Milliyetlere Göre Turizm Geliri ve Ortalama Harcama (Arşiv)",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_uriyacdur",
+"ad": "İktisadi Yönelim Anketi-Dayanıklı Tüketim Malları (Ağırlıklı-NACE REV.1.1) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ururet2",
+"ad": "KKO İmalat Sanayi-Üretim Değeri Ağırlıklı ISIC REV.3  1987 _ 2004 (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_onrepof",
+"ad": "Bankalararası Gecelik Repo Faizleri (Arşiv)",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_dtithmkb",
+"ad": "Dış Ticaret İthalat Miktar Endeksi-BEC Sınıflamasına Göre (1994=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_yyoibsct",
+"ad": "Özel Sektör Tarafından Yurt İçinde İhraç Edilen Borçlanma Senetleri (TL, Piyasa Değeri, Stok) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_yyoibscu",
+"ad": "Özel Sektör Tarafından Yurt İçinde İhraç Edilen Borçlanma Senetleri (ABD doları, Piyasa Değeri, Stok) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_cli",
+"ad": "Bileşik Öncü Göstergeler Endeksi (MBÖNCÜ) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_inypkl",
+"ad": "İnşaat İstatistikleri-Yapı Kullanma İzin Belgelerine Göre 1991 _ 2004 (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dtbec",
+"ad": "Özel Ticaret Sistemine Göre Dış Ticaret Geniş Ekonomik Grupların Sınıflamasına (BEC) Göre Dış Ticaret (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_iskko",
+"ad": "Kapasite Kullanım Oranı-İmalat Sanayi (Ağırlıklı-NACE REV.1.1) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_mbrkge",
+"ad": "Güven Endeksi-Reel Kesim (MBRKGE) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_hdbsc",
+"ad": "Şirketlerce Yurt Dışında İhraç Edilen Borçlanma Senetleri (ABD doları, Piyasa Değeri, Stok (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_urkisi10",
+"ad": "Üretim Endeksi - Çalışan Kişi Başına (2010=100) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_urkisi15",
+"ad": "Üretim Endeksi - Çalışan Kişi Başına (2015=100) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_tuufey",
+"ad": "Tarım Ürünleri Üretici Fiyat Endeksi (2015=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_mevduat",
+"ad": "Mevduatlar - Bankacılık Sektörü (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_tsanay",
+"ad": "Sanayi Üretim Endeksi. (1997=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dtithmik",
+"ad": "Dış Ticaret İthalat Miktar Endeksi-ISIC REV.3 Sınıflamasına Göre (1994=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_uriyainve",
+"ad": "İktisadi Yönelim Anketi-Yatırım Malları (Ağırlıklı-NACE REV.1.1) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dtihrmik",
+"ad": "Dış Ticaret İhracat Miktar Endeksi-ISIC Rev.3 Sınıflamasına Göre (1994=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_odayr5",
+"ad": "Ödemeler Dengesi Ayrıntılı Sunum (5.El Kitabı) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_tsny05",
+"ad": "Sanayi Üretim Endeksi (2005=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ursaat10",
+"ad": "Üretim Endeksi - Çalışılan Saat Başına (2010=100) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_rsistihy",
+"ad": "İstihdamın İktisadi Faaliyet Kollarına Göre Dağılımı (Yeni Seri) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_kamuborcy",
+"ad": "Kamu Kesimi Borçlanma Gereği (SBB) (Arşiv)",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_rkbigm",
+"ad": "Kurlar- (Eski) Reel Efektif Döviz Kuru-Birim İş Gücü Maliyeti Bazlı (2003=100) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_yohyituk",
+"ad": "Yerleşik ve Yerleşik Olmayan Hanehalklarının Yurt İçi Tüketimi (Cari ve Sabit (1998) Fiyatlarla) (Yeni Seri) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_urimkap",
+"ad": "Kapasite Kullanım Oranı-İmalat Sanayi-Üretim Değeri Ağırlıklı ISIC REV.3 (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_rsistihn",
+"ad": "İstihdamın İktisadi Faaliyet Kollarına Göre Dağılımı (Yeni Seri NACE, 1.1) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_imdgkkr",
+"ad": "Kazanç Endeksi (Reel)-İmalat Sanayi-Diğer İşlerde Çalışan Kişi Başına (1997=100) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_rsistihs",
+"ad": "İstihdamın İktisadi Faaliyet Kollarına Göre Dağılımı (Arşiv)",
+"frekans": "ALTI AYLIK"
+},
+{
+"kod": "bie_dtitmiy",
+"ad": "Dış Ticaret İthalat Miktar Endeksi-ISIC REV.3 Sınıflamasına Göre (2003=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_imursv",
+"ad": "Kısmi Verimlilik Endeksi-İmalat Sanayi-Üretimde Çalışılan Saat Başına (1997=100) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_imursu",
+"ad": "Ücret Endeksi-İmalat Sanayi-Üretimde Çalışılan Saat (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_sivilis2",
+"ad": "Kurumsal Olmayan Sivil Nüfusun İşgücü Durumu (ADNKS'ye Göre) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_fgtopfiy4",
+"ad": "Fiyat Endeksi (Toptan Eşya) (1987=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pbtablo4",
+"ad": "Merkez Bankası, Sektörel Bilanço (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ulgrkur",
+"ad": "Kurlar-Ülke Gruplarına Göre Reel Efektif Döviz Kuru-TÜFE Bazlı (2003=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_fgtopfiy5",
+"ad": "Fiyat Endeksi (Toptan Eşya) (1994=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pbtablo1",
+"ad": "Merkez Bankası Bilançosu (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_tufe1",
+"ad": "Fiyat Endeksi (Üretici Fiyatları) (2003=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dtithmkp",
+"ad": "Dış Ticaret İthalat Miktar Endeksi-Planlama Sınıflamasına Göre (1994=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ursaat15",
+"ad": "Üretim Endeksi - Çalışılan Saat Başına (2015=100) (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_pfvpbi08",
+"ad": "Bankacılık Sektörü,Yurt Dışı Kredi Hacmi (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pfvpbi09",
+"ad": "Tasfiye Olunacak Alacaklar, Bankacılık Sektörü ve TMSF (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_thedonikyokfe",
+"ad": "Yeni Olmayan Konutlar Fiyat Endeksi (YOKFE) (2017=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kbkons",
+"ad": "Konsolide Bütçe (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_fafaiz",
+"ad": "Bankalarca Uygulanabilecek Azami Faiz Oranları, TL Mevduat  (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_inyprh1",
+"ad": "İnşaat İstatistikleri-Yapı Ruhsatına Göre 2002 _ 2025 (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kbkony",
+"ad": "Konsolide Bütçe Gerçekleşmeleri Kümülatif)-Yeni Tanım (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_hkfe",
+"ad": "Konut Fiyat Endeksi (KFE) (2017=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kbtukkre",
+"ad": "Katılım Bankaları Tüketici Kredileri (Orijinal Vadeye Göre) (TL+YP) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_istihsk2",
+"ad": "İstihdam Edilenlerin İktisadi Faaliyet Kollarına Göre Dağılımı (ADNKS'ye Göre) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_urgsmhq",
+"ad": "GSMH ve GSYİH-Sabit (1987) Fiyatlarla (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_istihsk3",
+"ad": "İstihdam Edilenlerin İktisadi Faaliyet Kollarına Göre Dağılımı (ADNKS'ye Göre) (NACE REV 1.1) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_istihsk4",
+"ad": "İstihdam Edilenlerin İktisadi Faaliyet Kollarına Göre Dağılımı (NACE REV 2) (Yeni Nüfus Projeksiyonlarına Göre) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_uriya",
+"ad": "İktisadi Yönelim Anketi (Özel Sektör) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_toisso",
+"ad": "Toplu İş Sözleşmeleri Grev ve Lokavt Uygulamaları (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pfvpbi10",
+"ad": "Mevduat Bankaları, Kar-Zarar Hesabı (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pfvpbi11",
+"ad": "Kalkınma ve Yatırım Bankaları, Kar-Zarar Hesabı (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pfvpbi12",
+"ad": "Katılım Bankaları, Kar-Zarar Hesabı (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pfvpbi13",
+"ad": "Merkez Bankası, Kredi Mektuplu Döviz Tevdiat Hesapları (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_mbtkeg",
+"ad": "Tüketici Eğilim Anketi (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_uriyacons",
+"ad": "İktisadi Yönelim Anketi-Tüketim Malları (Ağırlıklı-NACE REV.1.1) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_tsny05n2",
+"ad": "Sanayi Üretim Endeksi (2005=100) (NACE REV.2) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_yydvy",
+"ad": "Devlet İç Borçlanma Senetleri Vade Dağılımı (Piyasa Değeri, Orjinal Vade TL) (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_sanayrev4",
+"ad": "Sanayi Üretim Endeksi (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_kybtkttk",
+"ad": "Kalkınma ve Yatırım Bankaları Tüketici Kredileri ve Taksitli Ticari Krediler (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_bosecbil",
+"ad": "Seçilmiş Bilanço Büyüklükleri - Bankacılık Sektörü (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_ackap",
+"ad": "Şirket İstatistikleri-Açılan (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_dtihfby",
+"ad": "Dış Ticaret İhracat Birim Değer Endeksi-BEC Sınıflamasına Göre (2003=100) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_odoz3",
+"ad": "Ödemeler Dengesi Analitik Sunum (5.El Kitabı) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pfvpbi01",
+"ad": "Merkez Bankası, Dış Varlık ve Yükümlülükler (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pfvpbi02",
+"ad": "Merkez Bankası, Krediler (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pfvpbi03",
+"ad": "Merkez Bankası, Mevduat (Kurumsal Sektörlere Göre) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pfvpbi04",
+"ad": "Merkez Bankası, Mevduat (Türlerine Göre) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pfvpbi05",
+"ad": "Mevduat Bankaları, İştirakler (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pfvpbi06",
+"ad": "Katılım Bankaları, İştirakler (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_imursur",
+"ad": "Ücret Endeksi (Reel)-İmalat Sanayi-Üretimde Çalışılan Saat (Arşiv)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_tcbf",
+"ad": "Konut Birim Fiyatları (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_pfvpbi07",
+"ad": "Kalkınma ve Yatırım Bankaları, İştirakler (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_tukkre",
+"ad": "Tüketici Kredileri (Orijinal Vadeye Göre) - Bankacılık Sektörü (Arşiv)",
+"frekans": "HAFTALIK(CUMA)"
+},
+{
+"kod": "bie_ursanayi2",
+"ad": "Sanayi Maddeleri Üretimi (Seçilmiş) (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ykke",
+"ad": "Yeni Kiracı Kira Endeksi",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_bk",
+"ad": "Değerlemesi Yapılan Konutların Birim Kiraları",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_dbfy",
+"ad": "Dükkan Birim Fiyatları",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_obfy",
+"ad": "Ofis Birim Fiyatları",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_oktug2025",
+"ad": "Özel Kapsamlı TÜFE Göstergeleri (2025=100)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_tukfiy2025",
+"ad": "Tüketici Fiyat Endeksi (2025=100)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_tukfiy2003",
+"ad": "Tüketici Fiyat Endeksi (Genel) (2003=100)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_hanebek",
+"ad": "Hanehalkı Beklenti İstatistikleri",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_hanebekdag",
+"ad": "Hanehalkı Enflasyon Beklentilerinin Dağılımları",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_hanebekdemog",
+"ad": "Demografik Kırılımda Sonuçlar",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_senfbek",
+"ad": "Sektörel Enflasyon Beklentileri (Arşiv)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_brutdbborclu",
+"ad": "Brüt Dış Borç - Tüm Sektörler - Borçlu Dağılımı",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_brutdbalctcmb",
+"ad": "Brüt Dış Borç - TCMB - Alacaklı Dağılımı",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_brutdbalcozel",
+"ad": "Brüt Dış Borç - Özel Sektör - Alacaklı Dağılımı",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_brutdbsdds",
+"ad": "Brüt Dış Borç - Tüm Sektörler - Enstrüman Dağılımı",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_brutdbdovkomp",
+"ad": "Brüt Dış Borç - Döviz Dağılımı",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_brutdborcozel",
+"ad": "Özel Sektörün Yurt Dışından Sağladığı Kredi ve Borç Senetleri Yükümlülükleri - Borçlu Dağılımı",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_brutdbalckamu",
+"ad": "Brüt Dış Borç - Kamu Sektörü - Alacaklı Dağılımı",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_netdisborc",
+"ad": "Net Dış Borç Stoku",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_brutdbalacaklitp",
+"ad": "Brüt Dış Borç - Tüm Sektörler - Alacaklı Dağılımı",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_bistopvgdp",
+"ad": "Merkez Bankaları Toplam Varlıkları / GSYİH",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_bispolfaiz",
+"ad": "Merkez Bankaları Politika Faiz Oranı",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_bistopvusd",
+"ad": "Merkez Bankaları Toplam Varlıkları (milyar ABD doları)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_bistopvaupar",
+"ad": "Merkez Bankaları  Toplam Varlıkları (milyar, Ulusal Para Birimi)",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_turizmyzsy",
+"ad": "Çıkış Yapan Ziyaretçi Sayısı – Ülke Dağılımı",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_turizmgelgit",
+"ad": "Turizm Gelir ve Giderleri",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_turizmyzs",
+"ad": "Çıkış Yapan Ziyaretçiler",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_turizmzyvs",
+"ad": "Giriş Yapan Vatandaşlar",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_swaptektarf",
+"ad": "TCMB Taraflı Swap İşlemleri",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_iyama",
+"ad": "İktisadi Yönelim İstatistikleri Mevsimsellikten Arındırılmış",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_gsyhmevset",
+"ad": "Gayrisafi Yurt İçi Hasıla - Harcama Yöntemiyle, Mevsim Etkisinden Arındırılmış Zincirlenmiş Hacim Endeksi (2009=100)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_gsyhgelrcar",
+"ad": "Gayrisafi Yurt İçi Hasıla - Gelir Yöntemiyle, Cari Fiyatlarla",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_gelirmea",
+"ad": "Gayrisafi Yurt İçi Hasıla - Gelir Yöntemiyle, Mevsim Etkisinden Arındırılmış, Cari Fiyatlarla",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_gayrfsermol",
+"ad": "Gayrisafi Sabit Sermaye Oluşumu, Cari Fiyatlarla",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_gsyzhtaken",
+"ad": "Gayrisafi Yurt İçi Hasıla - Harcama Yöntemiyle, Takvim Etkisinden Arındırılmış Zincirlenmiş Hacim Endeksi (2009=100)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_gsyhuretzinc",
+"ad": "Gayrisafi Yurt İçi Hasıla - Üretim Yöntemiyle, İktisadi Faaliyet Kollarına (A10) Göre, Zincirlenmiş Hacim",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_gsyhuretcar",
+"ad": "Gayrisafi Yurt İçi Hasıla - Üretim Yöntemiyle, İktisadi Faaliyet Kollarına (A10) Göre, Cari Fiyatlarla",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_gsyhhrccar",
+"ad": "Gayrisafi Yurt İçi Hasıla - Harcama Yöntemiyle, Cari Fiyatlarla",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_gaysafserzinc",
+"ad": "Gayrisafi Sabit Sermaye Oluşumu, Zincirlenmiş Hacim Endeksi (2009=100)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_uretmtazincr",
+"ad": "Gayrisafi Yurt İçi Hasıla - Üretim Yöntemiyle, Mevsim ve Takvim Etkisinden Arındırılmış Zincirlenmiş Hacim Endeksi (2009=100)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_gsyzhend",
+"ad": "Gayrisafi Yurt İçi Hasıla - Harcama Yöntemiyle, Mevsim ve Takvim Etkisinden Arındırılmış Zincirlenmiş Hacim Endeksi (2009=100)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_gsyhcrarnd",
+"ad": "Gayrisafi Yurt İçi Hasıla - Harcama Yöntemiyle, Mevsim Etkisinden Arındırılmış, Cari Fiyatlarla",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_gsyhendex",
+"ad": "Gayrisafi Yurt İçi Hasıla - Harcama Yöntemiyle, Zincirlenmiş Endeks (2009=100)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_nihaitukh",
+"ad": "Gayrisafi Yurt İçi Hasıla - Harcama Yöntemine Göre, Hanehalkı Nihai Tüketim Harcamaları, Dayanıklılık Türüne Göre, Cari Fiyatlarla",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_gsyhhrczinc",
+"ad": "Gayrisafi Yurt İçi Hasıla - Harcama Yöntemiyle, Zincirlenmiş Hacim",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_uretmeacari",
+"ad": "Gayrisafi Yurt İçi Hasıla - Üretim Yöntemiyle, Mevsim Etkisinden Arındırılmış, Cari Fiyatlarla",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_gsyhnihayil",
+"ad": "Gayrisafi Yurt İçi Hasıla - Harcama Yöntemine Göre, Hanehalkı Nihai Tüketim Harcamaları, Zincirlenmiş Hacim Endeksi (2009=100)",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_uretmkb",
+"ad": "Kişi Başına Gayrisafi Yurt İçi Hasıla, Üretim Yöntemiyle , Cari Fiyatlarla",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_gsyhnihayilcr",
+"ad": "Gayrisafi Yurt İçi Hasıla - Harcama Yöntemine Göre, Hanehalkı Nihai Tüketim Harcamaları, Cari Fiyatlarla",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_uretzincyil",
+"ad": "Gayrisafi Yurt İçi Hasıla - Üretim Yöntemiyle, İktisadi Faaliyet Kollarına Göre (A21) Düzeyinde, Zincirlenmiş Hacim",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_uretcryil",
+"ad": "Gayrisafi Yurt İçi Hasıla - Üretim Yöntemiyle, İktisadi Faaliyet Kollarına Göre (A21) Düzeyinde, Cari Fiyatlarla",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_gumusbistbul",
+"ad": "Gümüş Piyasası (BİST)",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_platinbistbul",
+"ad": "Platin Piyasası (BİST)",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_altinbistbul",
+"ad": "Altın Piyasası (BİST)",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_paladiumbistbul",
+"ad": "Paladyum Piyasası (BİST)",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_finhestnks610122",
+"ad": "S.122 Mevduat Kabul Eden Kuruluşlar (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks61012",
+"ad": "S.12 Finansal Kuruluşlar (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks6101314",
+"ad": "S.1314 Sosyal Güvenlik Kuruluşları (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks610128",
+"ad": "S.128 Sigorta Şirketleri (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks61014",
+"ad": "S.14 Hanehalkı (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks610125",
+"ad": "S.125 Diğer Finansal Aracılar (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks610124",
+"ad": "S.124 Para Piyasası Fonları Dışındaki Yatırım Fonları (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks6101311",
+"ad": "S.1311 Merkezi Yönetim (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks61015",
+"ad": "S.15 Hanehalkına Hizmet Veren Kar Amacı Olmayan Kuruluşlar (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks61013",
+"ad": "S.13 Genel Yönetim (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks6101",
+"ad": "S.1 Toplam Ekonomi (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks61011",
+"ad": "S.11 Finansal Olmayan Kuruluşlar (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks610129",
+"ad": "S.129 Emeklilik Fonları (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks6101313",
+"ad": "S.1313 Yerel Yönetimler (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks6102",
+"ad": "S.2 Dünyanın Geri Kalanı (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks610126",
+"ad": "S.126 Finansal Yardımcılar (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks61012t",
+"ad": "S.121 + S.122 + S.123 Parasal ve Finansal Kuruluşlar (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks610127",
+"ad": "S.128 + S.129 Sigorta Şirketleri ve Emeklilik Fonları (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks610123",
+"ad": "S.123 Para Piyasası Fonları (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks610121",
+"ad": "S.121 TCMB (Konsolide Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks7101311",
+"ad": "S.1311 Merkezi Yönetim (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks71012t",
+"ad": "S.121 + S.122 + S.123 Parasal ve Finansal Kuruluşlar (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks710122",
+"ad": "S.122 Mevduat Kabul Eden Kuruluşlar (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks710129",
+"ad": "S.129 Emeklilik Fonları (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks7101",
+"ad": "S.1 Toplam Ekonomi (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks710121",
+"ad": "S.121 TCMB (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks71013",
+"ad": "S.13 Genel Yönetim (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks71011",
+"ad": "S.11 Finansal Olmayan Kuruluşlar (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks7101313",
+"ad": "S.1313 Yerel Yönetimler (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks710126",
+"ad": "S.126 Finansal Yardımcılar (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks710127",
+"ad": "S.128 + S.129 Sigorta Şirketleri ve Emeklilik Fonları (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks71015",
+"ad": "S.15 Hanehalkına Hizmet Veren Kar Amacı Olmayan Kuruluşlar (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks710123",
+"ad": "S.123 Para Piyasası Fonları (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks7101314",
+"ad": "S.1314 Sosyal Güvenlik Kuruluşları (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks7102",
+"ad": "S.2 Dünyanın Geri Kalanı (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks710128",
+"ad": "S.128 Sigorta Şirketleri (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks71014",
+"ad": "S.14 Hanehalkı (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks71012",
+"ad": "S.12 Finansal Kuruluşlar (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks710124",
+"ad": "S.124 Para Piyasası Fonları Dışındaki Yatırım Fonları (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks710125",
+"ad": "S.125 Diğer Finansal Aracılar (Konsolide Stok)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks6202",
+"ad": "S.2 Dünyanın Geri Kalanı (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks62011",
+"ad": "S.11 Finansal Olmayan Kuruluşlar (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks62014",
+"ad": "S.14 Hanehalkı (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks620122",
+"ad": "S.122 Mevduat Kabul Eden Kuruluşlar (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks6201311",
+"ad": "S.1311 Merkezi Yönetim (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks620121",
+"ad": "S.121 TCMB (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks62012",
+"ad": "S.12 Finansal Kuruluşlar (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks620124",
+"ad": "S.124 Para Piyasası Fonları Dışındaki Yatırım Fonları (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks620127",
+"ad": "S.128 + S.129 Sigorta Şirketleri ve Emeklilik Fonları (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks620128",
+"ad": "S.128 Sigorta Şirketleri (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks6201314",
+"ad": "S.1314 Sosyal Güvenlik Kuruluşları (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks620129",
+"ad": "S.129 Emeklilik Fonları (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks620126",
+"ad": "S.126 Finansal Yardımcılar (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks620123",
+"ad": "S.123 Para Piyasası Fonları (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks6201",
+"ad": "S.1 Toplam Ekonomi (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks620125",
+"ad": "S.125 Diğer Finansal Aracılar (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks62013",
+"ad": "S.13 Genel Yönetim (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks62015",
+"ad": "S.15 Hanehalkına Hizmet Veren Kar Amacı Olmayan Kuruluşlar (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks6201313",
+"ad": "S.1313 Yerel Yönetimler (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_finhestnks62012t",
+"ad": "S.121 + S.122 + S.123 Parasal ve Finansal Kuruluşlar (Konsolide Olmayan, Akım)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_tluzvdov",
+"ad": "Türk Lirası Uzlaşmalı Vadeli Döviz İşlemleri",
+"frekans": "İŞ GÜNÜ"
+},
+{
+"kod": "bie_tsanaytkvm2021",
+"ad": "Sanayi Üretim Endeksi - Takvim Etkisinden Arındırılmış (TÜİK)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_tsanay2021",
+"ad": "Sanayi Üretim Endeksi (TÜİK)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_tukfiyarnd",
+"ad": "Tüketici Fiyat Endeksi - Mevsim Etkisinden Arındırılmış (2025=100)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_tukfiyagrlk",
+"ad": "Tüketici Fiyat Endeksi - Ana Grup Ağırlıkları (2025=100)",
+"frekans": "YILLIK"
+},
+{
+"kod": "bie_insmalyend",
+"ad": "İnşaat Maliyet Endeksi",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ekoguvend",
+"ad": "Ekonomik Güven Endeksi",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_hizsektarnd",
+"ad": "Hizmet Sektörü Güven Endeksi (Mevsim Etkisinden Arındırılmış)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_hizsektend",
+"ad": "Hizmet Sektörü Güven Endeksi",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_parkticend",
+"ad": "Perakende Ticaret Sektörü Güven Endeksi",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_insatsekguvarnd",
+"ad": "İnşaat Sektörü Güven Endeksi (Mevsim Etkisinden Arındırılmış)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_parkticendarnd",
+"ad": "Perakende Ticaret Sektörü Güven Endeksi (Mevsim Etkisinden Arındırılmış)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_insatsekguv",
+"ad": "İnşaat Sektörü Güven Endeksi",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_tisguc1524",
+"ad": "Temel İşgücü Göstergeleri (15-24 Yaş, Mevsim Etkisinden Arındırılmış)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_yisgucu1524",
+"ad": "Temel İşgücü Göstergeleri (15-24 Yaş)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ticsatend",
+"ad": "Ticaret Satış Hacim Endeksi (TÜİK)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ticsatendmtea",
+"ad": "Ticaret Satış Hacim Endeksi - Mevsim ve Takvim Etkisinden Arındırılmış (TÜİK)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ticsatendtea",
+"ad": "Ticaret Satış Hacim Endeksi - Takvim Etkisinden Arındırılmış (TÜİK)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_huetakvm",
+"ad": "Hizmet Üretim Endeksi - Takvim Etkisinden Arındırılmış (TÜİK)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_huemevtkvm",
+"ad": "Hizmet Üretim Endeksi - Mevsim ve Takvim Etkisinden Arındırılmış (TÜİK)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_hue",
+"ad": "Hizmet Üretim Endeksi (TÜİK)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_insaaturmevtk",
+"ad": "İnşaat Üretim Endeksi - Mevsim ve Takvim Etkisinden Arındırılmış (TÜİK)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_insaaturtkvm",
+"ad": "İnşaat Üretim Endeksi - Takvim Etkisinden Arındırılmış (TÜİK)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_insaatur",
+"ad": "İnşaat Üretim Endeksi (TÜİK)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ciroendmtea",
+"ad": "Ciro Endeksi - Mevsim ve Takvim Etkisinden Arındırılmış (TÜİK)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ciroendtea",
+"ad": "Ciro Endeksi - Takvim Etkisinden Arındırılmış (TÜİK)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_ciroend",
+"ad": "Ciro Endeksi (TÜİK)",
+"frekans": "AYLIK"
+},
+{
+"kod": "bie_isgucgrdcsaatea",
+"ad": "İşgücü Girdi, Çalışılan Saat Endeksi (Takvim Etkisinden Arındırılmış)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_isgucgrdcsaat",
+"ad": "İşgücü Girdi, Çalışılan Saat Endeksi",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_isgucgrdcsaatmtea",
+"ad": "İşgücü Girdi, Çalışılan Saat Endeksi (Mevsim ve Takvim Etkisinden Arındırılmış)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_isgucgrdbrut",
+"ad": "İşgücü Girdi, Brüt Ücret Maaş Endeksi",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_isgucgrdbrutea",
+"ad": "İşgücü Girdi, Brüt Ücret Maaş Endeksi (Takvim Etkisinden Arındırılmış)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_isgucgrdbrutmtea",
+"ad": "İşgücü Girdi, Brüt Ücret Maaş Endeksi (Mevsim ve Takvim Etkisinden Arındırılmış)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_isgucgrdistmtea",
+"ad": "İşgücü Girdi, İstihdam Endeksi (Mevsim ve Takvim Etkisinden Arındırılmış)",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_isgucgrdist",
+"ad": "İşgücü Girdi, İstihdam Endeksi",
+"frekans": "ÜÇ AYLIK"
+},
+{
+"kod": "bie_isgucgrdisttea",
+"ad": "İşgücü Girdi, İstihdam Endeksi (Takvim Etkisinden Arındırılmış)",
+"frekans": "ÜÇ AYLIK"
+}
+]
