@@ -3,19 +3,41 @@
 
 Kullanım: python3 scripts/evds_ara.py <çıktı_adı> <başlangıç_yılı> "kelime 1" "kelime 2" ...
 Örnek:    python3 scripts/evds_ara.py evds_dis_ticaret 2013 "dış ticaret" "birim değer" "sanayi üretim"
-Çıktı:    data/ornek/<çıktı_adı>.json (seri başına en fazla 400 gözlem; grup sınırı 30)
+Çıktı:    data/ornek/<çıktı_adı>.json (keşif amaçlı; sitede kullanılmaz, işi bitince silinir)
+Tüm EVDS grup kodları ve adları: data/gecmis/evds_gruplar.json (seri başına en fazla 400 gözlem; grup sınırı 30)
 """
 import json
 import sys
 import urllib.parse
+import urllib.request
 from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_site_data as b  # noqa: E402
-from evds_kesif import getir, liste  # noqa: E402
 
 KOK = Path(__file__).resolve().parent.parent
+TABAN = "https://evds3.tcmb.gov.tr/igmevdsms-dis/"
+
+
+def getir(yol):
+    try:
+        req = urllib.request.Request(TABAN + yol, headers={"User-Agent": "Mozilla/5.0 MacroLenzFetcher/1.0"})
+        with urllib.request.urlopen(req, timeout=90) as r:
+            return json.loads(r.read().decode("utf-8-sig"))
+    except Exception as e:  # noqa: BLE001
+        print(f"hata {yol[:80]}: {e}")
+        return None
+
+
+def liste(d):
+    if isinstance(d, list):
+        return d
+    if isinstance(d, dict):
+        for k in ("items", "data"):
+            if isinstance(d.get(k), list):
+                return d[k]
+    return []
 
 
 def main():

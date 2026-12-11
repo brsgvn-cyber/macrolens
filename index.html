@@ -110,6 +110,22 @@
   .foot-in p { margin-bottom: 8px; }
   .foot-in a { color: var(--gold2); }
   .foot-brand { margin-top: 14px; color: var(--gold2); }
+  .nav { display: flex; gap: 18px; font-size: 14px; }
+  .nav a { color: #D5DAE5; text-decoration: none; padding-bottom: 3px; border-bottom: 2px solid transparent; }
+  .nav a:hover, .nav a.aktif { color: var(--gold2); border-bottom-color: var(--gold); }
+  .secici { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+  .secici button { background: #fff; border: none; padding: 6px 12px; font-family: var(--font-b); font-size: 13px; color: var(--muted); cursor: pointer; }
+  .secici button + button { border-left: 1px solid var(--line); }
+  .secici button.on { background: var(--navy); color: #fff; }
+  .toplamlar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .top-kutu { border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 4px; padding: 10px 12px; background: var(--cream); }
+  .top-ad { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; }
+  .top-val { font-family: var(--font-m); font-size: 22px; margin-top: 2px; }
+  .top-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); }
+  .top-alt { font-size: 12px; color: var(--muted); }
+  .yorum { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; font-size: 14px; }
+  @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head { flex-direction: column; } #tbl-pka .eski { display: none; } }
+  @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head.sarmal { flex-direction: column; } }
 </style>
 </head>
 <body>
@@ -120,6 +136,7 @@
       <div class="logo-mark">MacroLenz <span>Research</span></div>
       <div class="logo-sub">Makro Göstergeler Paneli</div>
     </div>
+    <nav class="nav"><a href="/" class="aktif">Ana sayfa</a><a href="/turkiye.html">Türkiye Detay</a><a href="/kurumsal.html">Kurumsal Radar</a></nav>
     <div class="head-right">
       <span>Son yenileme: <span id="updateTime">yükleniyor</span></span>
       <button class="refresh-btn" onclick="fetchAll()">Yenile</button>
@@ -162,6 +179,8 @@
   <div class="card" id="card-poltufe" hidden><div class="card-head"><div><div class="card-title">TCMB politika faizi ve yıllık TÜFE, Ocak 2019'dan bugüne</div><div class="card-sub" id="sub-poltufe"></div></div><div class="card-son" id="son-poltufe"></div></div><div class="chart-wrap" style="height:300px;"><canvas id="chartPolTufe"></canvas></div><div class="card-sub" id="not-poltufe" style="margin-top:8px;"></div></div>
   <div class="card" id="card-aofm" hidden><div class="card-head"><div><div class="card-title">TCMB ağırlıklı ortalama fonlama maliyeti (AOFM) ve politika faizi, 2021'den bugüne</div><div class="card-sub" id="sub-aofm"></div></div><div class="card-son" id="son-aofm"></div></div><div class="chart-wrap" style="height:300px;"><canvas id="chartAofm"></canvas></div><div class="card-sub" id="not-aofm" style="margin-top:8px;"></div></div>
   <div class="card" id="card-tahvil-tufe" hidden><div class="card-head"><div><div class="card-title">10 yıllık tahvil faizi ve yıllık TÜFE: reel getiri patikası, 2022'den bugüne</div><div class="card-sub" id="sub-tahvil-tufe"></div></div><div class="card-son" id="son-tahvil-tufe"></div></div><div class="chart-wrap" style="height:520px;"><canvas id="chartTahvilTufe"></canvas></div><div class="card-sub" id="not-tahvil-tufe" style="margin-top:8px;"></div></div>
+  <div class="card" id="card-yab" hidden><div class="card-head sarmal"><div><div class="card-title">Yabancı yatırımcıların hisse senedi ve DİBS hareketi: kümülatif net değişim (milyar $)</div><div class="card-sub" id="sub-yab"></div></div><div class="secici" id="sec-yab"><button data-k="yilbasi" class="on" id="yab-btn-yil"></button><button data-k="tum" id="yab-btn-tum"></button></div></div><div class="chart-wrap" style="height:300px;"><canvas id="chartYab"></canvas></div><div class="toplamlar" id="top-yab"></div><div class="card-sub" style="margin-top:8px;">Kaynak: <a href="https://evds3.tcmb.gov.tr" target="_blank" rel="noopener">TCMB EVDS</a>, Yurt Dışı Yerleşikler Menkul Kıymet Portföyü, net değişim (TP.MKNETHAR.M7 hisse senedi, TP.MKNETHAR.M8 DİBS kesin alım), haftalık. TCMB net değişimi fiyat ve kur değişimlerinden arındırılmış olarak yayımlar; pozitif değer net alım, negatif değer net satımdır.</div></div>
+  <div class="card" id="card-m2" hidden><div class="card-head sarmal"><div><div class="card-title" id="title-m2"></div><div class="card-sub" id="sub-m2"></div></div><div class="secici" id="sec-m2"><button data-k="reel" class="on">Reel M2</button><button data-k="nominal">Nominal M2</button></div></div><div class="chart-wrap" style="height:460px;"><canvas id="chartM2"></canvas></div><div class="yorum" id="yorum-m2"></div><div class="card-sub" style="margin-top:8px;">Kaynak: <a href="https://evds3.tcmb.gov.tr" target="_blank" rel="noopener">TCMB EVDS</a>, M2 para arzı (TP.PBD.H09, ay sonu); TÜFE (TP.FG.J0 ve TP.TUKFIY2025.GENEL zincirlenerek); politika faizi TCMB bir hafta vadeli repo (çeyreğin son günündeki oran).</div></div>
   <div class="card" id="card-beklenti" hidden><div class="card-title">12 ay sonrası yıllık TÜFE beklentileri, 2015'ten bugüne</div><div class="card-sub" id="sub-beklenti"></div><div class="chart-wrap" style="height:300px;"><canvas id="chartBeklenti"></canvas></div><div class="card-sub" id="not-beklenti" style="margin-top:8px;"></div></div>
   <div class="grid2">
     <div class="card" id="card-turev" hidden><div class="card-title">Reel sektörün net türev döviz pozisyonu</div><div class="card-sub" id="sub-turev"></div><div class="chart-wrap" style="height:260px;"><canvas id="chartTurev"></canvas></div><div class="card-sub" id="not-turev" style="margin-top:6px;"></div></div>
@@ -175,6 +194,8 @@
     <table id="tbl-mb"><thead><tr><th>Ülke</th><th class="num">Politika faizi</th><th>Son karar</th><th>Sonraki toplantı</th><th class="num">Yıllık enflasyon</th><th class="num">Reel faiz</th></tr></thead><tbody></tbody></table>
     <div class="src" id="src-mb"></div>
   </div>
+
+  <div class="card" id="card-fed10" hidden><div class="card-head"><div><div class="card-title">Fed politika faizi (hedef üst sınır) ve ABD 10 yıllık tahvil getirisi, son 20 yıl, Haziran ve Aralık sonu</div><div class="card-sub" id="sub-fed10"></div></div><div class="card-son" id="son-fed10"></div></div><div class="chart-wrap" style="height:320px;"><canvas id="chartFed10"></canvas></div><div class="card-sub" style="margin-top:8px;">Kaynak: <a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener">FRED</a> (DGS10; DFEDTAR 2008-12-15'e kadar, sonrası DFEDTARU). Her nokta ilgili ayın son işlem gününe ait gözlemdir, yıldızlı son nokta en güncel gözlemdir. Kesikli çizgi 10 yıllık getirinin geçmiş 20 yıldaki doğrusal eğilimidir; ileriye uzatılmamıştır.</div></div>
 
   <div class="sec-head"><span class="sec-title">Emtialar</span><span class="sec-line"></span></div>
   <div class="card">
@@ -323,6 +344,7 @@ function render() {
 
   renderTables(tr, it, fd);
   renderCharts(tr, fd);
+  EK(tr);
 }
 
 function renderTables(tr, it, fd) {
@@ -775,6 +797,108 @@ document.addEventListener('DOMContentLoaded', () => {
   fetchAll();
   setInterval(fetchAll, 5 * 60 * 1000);
 });
+
+// Ek grafikler (2026-12-11): yabancıların hisse ve DİBS hareketi, para piyasası (M2 ve politika faizi), Fed ve ABD 10Y
+const EK = (() => {
+  const AYU = AYLAR;
+  const sy = (v, d = 1) => v == null ? '' : Number(v).toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const isr = (v, d = 2) => (v > 0 ? '+' : v < 0 ? '−' : '') + sy(Math.abs(v), d);
+  const aE = t => { const p = t.split('-').map(Number); return `${AY_KISA[p[1]-1]} ${String(p[0]).slice(2)}`; };
+  const aU = t => `${AYU[+t.slice(5, 7) - 1]} ${t.slice(0, 4)}`;
+  const gM = t => { const p = t.split('-').map(Number); return `${p[2]} ${AYU[p[1]-1]} ${p[0]}`; };
+  const R = { 2020: '#9AAFCF', 2021: '#A49C8A', 2022: '#C9A84C', 2023: '#B0413E', 2024: '#4F93A3', 2025: '#7F95CC', 2026: '#0B1C3F', 2027: '#2E7D5B' };
+  const temel = o => ({ responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, ...o });
+  const eks = { grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678' } };
+  const yeni = (id, cfg) => { if (charts[id]) charts[id].destroy(); charts[id] = new Chart(document.getElementById(id), cfg); };
+  const secim = { yab: 'yilbasi', m2: 'reel' };
+  let fedVeri = null, fedIstendi = false;
+
+  function secici(id, anahtar, f) {
+    const el = document.getElementById(id);
+    if (el.dataset.bagli) return; el.dataset.bagli = '1';
+    el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+      el.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); secim[anahtar] = b.dataset.k; f(); });
+  }
+
+  function yabanci(tr) {
+    const ham = tr.yabanci_menkul?.seri; if (!ham?.length) return;
+    const yil = bugunTR().slice(0, 4);
+    const bas = secim.yab === 'yilbasi' ? `${yil}-01-01` : ham[0].t;
+    let a = 0, b = 0;
+    const s = ham.filter(p => p.t >= bas).map(p => { a += p.hisse || 0; b += p.dibs || 0; return { t: p.t, hisse: a, dibs: b, hh: p.hisse, dh: p.dibs }; });
+    if (!s.length) return;
+    const son = s[s.length - 1];
+    document.getElementById('yab-btn-yil').textContent = `${yil} başından`;
+    document.getElementById('yab-btn-tum').textContent = `${aU(ham[0].t)} itibarıyla`;
+    document.getElementById('sub-yab').textContent = `${gM(s[0].t)} haftasından ${gM(son.t)} haftasına kadar haftalık net değişimlerin toplamı`;
+    yeni('chartYab', { type: 'line', data: { labels: s.map(p => p.t), datasets: [
+      { label: 'Hisse senedi', data: s.map(p => p.hisse / 1000), borderColor: '#0B1C3F', backgroundColor: '#0B1C3F', borderWidth: 2.6, pointRadius: 0, tension: 0.15 },
+      { label: 'DİBS', data: s.map(p => p.dibs / 1000), borderColor: '#C9A84C', backgroundColor: '#C9A84C', borderWidth: 2.6, pointRadius: 0, tension: 0.15 } ] },
+      options: temel({ interaction: { mode: 'index', intersect: false }, plugins: { legend: { labels: { boxWidth: 12, color: '#5E6678' } },
+        tooltip: { callbacks: { title: c => `${gM(c[0].label)} haftası`, label: c => { const p = s[c.dataIndex]; const h = c.datasetIndex ? p.dh : p.hh;
+          return `${c.dataset.label}: toplam ${isr(c.parsed.y)} milyar $ (o hafta ${isr((h || 0) / 1000)} milyar $)`; } } } },
+        scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: true, maxTicksLimit: 10, callback: function (v) { return aE(this.getLabelForValue(v)); } } },
+          y: { ...eks, ticks: { color: '#5E6678', callback: v => sy(v, 1) } } } }) });
+    const kutu = (ad, v, r) => `<div class="top-kutu" style="border-left-color:${r}"><div class="top-ad">${ad}</div><div class="top-val ${v >= 0 ? 'pos' : 'neg'}">${isr(v / 1000)} <small>milyar $</small></div><div class="top-alt">${v >= 0 ? 'net alım' : 'net satım'}</div></div>`;
+    document.getElementById('top-yab').innerHTML = kutu('Hisse senedi', son.hisse, '#0B1C3F') + kutu('DİBS', son.dibs, '#C9A84C') + kutu('Toplam', son.hisse + son.dibs, '#5E6678');
+    document.getElementById('card-yab').hidden = false;
+    secici('sec-yab', 'yab', () => yabanci(tr));
+  }
+
+  const etiketPlugin = { id: 'etiketM2', afterDatasetsDraw(chart, a, o) {
+    const c = chart.ctx; c.save(); c.font = '600 12px "Source Sans 3", Arial, sans-serif'; c.textBaseline = 'middle';
+    for (const e of o.liste || []) {
+      const x = chart.scales.x.getPixelForValue(e.x), y = chart.scales.y.getPixelForValue(e.y);
+      const sag = x + 10 + c.measureText(e.metin).width > chart.chartArea.right;
+      if (e.son) { c.beginPath(); c.arc(x, y, 6, 0, 2 * Math.PI); c.fillStyle = '#0B1C3F'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#C9A84C'; c.stroke(); }
+      c.fillStyle = e.renk; c.textAlign = sag ? 'right' : 'left'; c.fillText(e.metin, x + (sag ? -10 : 10), y + (e.dy || 0));
+    }
+    c.restore(); } };
+
+  function m2(tr) {
+    const d = tr.m2_faiz; const s = d?.seri?.filter(p => p.faiz != null); if (!s?.length) return;
+    const k = secim.m2, fiyat = aU(d.fiyat_ayi), son = s[s.length - 1], ilk = s[0];
+    document.getElementById('title-m2').textContent = k === 'reel' ? `Reel M2 (trilyon TL, ${fiyat} fiyatlarıyla) ve politika faizi (%)` : 'Nominal M2 (trilyon TL) ve politika faizi (%)';
+    document.getElementById('sub-m2').textContent = `Yatay eksen M2 para arzı, dikey eksen politika faizi. Noktalar ${aU(ilk.t)} ile ${aU(son.t)} arasındaki çeyrek sonlarını zaman sırasıyla birleştirir; son nokta en güncel aydır.`;
+    const yillar = [...new Set(s.map(p => p.t.slice(0, 4)))];
+    const ds = yillar.map(y => { const pts = s.filter(p => p.t.startsWith(y)); const sn = s.find(p => p.t > pts[pts.length - 1].t);
+      return { label: y, data: [...pts, ...(sn ? [sn] : [])].map(p => ({ x: p[k], y: p.faiz, p })), showLine: true, borderColor: R[y] || '#5E6678', backgroundColor: R[y] || '#5E6678',
+        borderWidth: y === yillar[yillar.length - 1] ? 3 : 2.2, pointRadius: 3.2, pointHoverRadius: 6, tension: 0 }; });
+    const liste = s.filter(p => p.t.endsWith('-12')).map(p => ({ x: p[k], y: p.faiz, metin: aE(p.t), renk: R[p.t.slice(0, 4)] || '#5E6678', dy: -11 }));
+    liste.push({ x: son[k], y: son.faiz, metin: `${aE(son.t)} (son)`, renk: '#0B1C3F', son: true, dy: 16 });
+    yeni('chartM2', { type: 'scatter', data: { datasets: ds }, plugins: [etiketPlugin],
+      options: temel({ plugins: { legend: { labels: { boxWidth: 12, color: '#5E6678' } }, etiketM2: { liste },
+        tooltip: { callbacks: { title: c => aE(c[0].raw.p.t), label: c => { const p = c.raw.p; return [`Politika faizi: %${sy(p.faiz, 2)}`, `Nominal M2: ${sy(p.nominal, 2)} trilyon TL`,
+          `Reel M2: ${sy(p.reel, 2)} trilyon TL (${fiyat} fiyatlarıyla)`, p.reel_yillik != null ? `Yıllık değişim: nominal %${sy(p.nominal_yillik)}, reel %${sy(p.reel_yillik)}` : ''].filter(Boolean); } } } },
+        scales: { x: { ...eks, title: { display: true, text: k === 'reel' ? `Reel M2, trilyon TL (${fiyat} fiyatlarıyla)` : 'Nominal M2, trilyon TL', color: '#5E6678' }, ticks: { color: '#5E6678', callback: v => sy(v, 0) } },
+          y: { ...eks, min: 0, title: { display: true, text: 'Politika faizi, %', color: '#5E6678' }, ticks: { color: '#5E6678', callback: v => '%' + v } } } }) });
+    const z = s.reduce((m, p) => p.reel > m.reel ? p : m, s[0]); const dp = s.filter(p => p.t > z.t).reduce((m, p) => p.reel < m.reel ? p : m, son);
+    document.getElementById('yorum-m2').innerHTML = k === 'reel'
+      ? `<b>Nasıl okunur:</b> Reel M2, para arzının enflasyondan arındırılmış büyüklüğüdür. ${aU(ilk.t)} ile ${aU(son.t)} arasında nominal M2 ${sy(ilk.nominal, 1)} trilyon TL'den ${sy(son.nominal, 1)} trilyon TL'ye çıkarken reel M2 ${sy(ilk.reel, 1)} trilyon TL'den ${sy(son.reel, 1)} trilyon TL'ye geldi; nominal artışın neredeyse tamamı fiyat artışını yansıtıyor. Reel M2 dönemin en yüksek düzeyine ${aU(z.t)} sonunda (${sy(z.reel, 1)} trilyon TL) çıktı, faizin hızla yükseldiği sıkılaşma döneminde ${aU(dp.t)} sonunda ${sy(dp.reel, 1)} trilyon TL'ye geriledi ve o tarihten bu yana yatay bir seyir izliyor.`
+      : `<b>Nasıl okunur:</b> Nominal M2 yüksek enflasyon döneminde neredeyse kesintisiz büyür; yatay eksendeki ilerleme çoğunlukla fiyat düzeyindeki artışı gösterir. Para politikasının likidite üzerindeki etkisini görmek için reel M2 görünümü daha açıklayıcıdır.`;
+    document.getElementById('card-m2').hidden = false;
+    secici('sec-m2', 'm2', () => m2(tr));
+  }
+
+  function fed() {
+    if (!fedVeri) { if (!fedIstendi) { fedIstendi = true; getJson('/api/fed10y').then(j => { if (j.nokta?.length) { fedVeri = j; fed(); } }).catch(() => {}); } return; }
+    const n = fedVeri.nokta, son = n[n.length - 1];
+    const xs = n.map((p, i) => i), ys = n.map(p => p.t10), ort = a => a.reduce((x, y) => x + y, 0) / a.length, mx = ort(xs), my = ort(ys);
+    const b = xs.reduce((t, x, i) => t + (x - mx) * (ys[i] - my), 0) / xs.reduce((t, x) => t + (x - mx) ** 2, 0);
+    document.getElementById('sub-fed10').textContent = `${aE(n[0].donem)} ile ${gM(son.t10_tarih)} arası, ${n.length} gözlem`;
+    document.getElementById('son-fed10').innerHTML = `<div class="card-son-val">%${sy(son.t10, 2)}<small>10Y</small></div><div class="card-son-dt">Fed üst sınır %${sy(son.fed, 2)}, ${gM(son.t10_tarih)}</div>`;
+    yeni('chartFed10', { type: 'line', data: { labels: n.map(p => p.son ? `${aE(p.t10_tarih.slice(0, 7))}*` : aE(p.donem)), datasets: [
+      { label: 'ABD 10Y getiri', data: ys, borderColor: '#0B1C3F', backgroundColor: '#0B1C3F', borderWidth: 2.6, pointRadius: 2.5, tension: 0.2 },
+      { label: 'Fed hedef faizi (üst sınır)', data: n.map(p => p.fed), borderColor: '#C9A84C', backgroundColor: '#C9A84C', borderWidth: 2.6, pointRadius: 2.5, stepped: 'before' },
+      { label: '10Y doğrusal eğilim (geçmiş)', data: xs.map(x => my + b * (x - mx)), borderColor: '#9AA0AE', borderDash: [6, 5], borderWidth: 1.6, pointRadius: 0 } ] },
+      options: temel({ interaction: { mode: 'index', intersect: false }, plugins: { legend: { labels: { boxWidth: 12, color: '#5E6678' } },
+        tooltip: { filter: c => c.datasetIndex < 2, callbacks: { label: c => `${c.dataset.label}: %${sy(c.parsed.y, 2)}` } } },
+        scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: true, maxTicksLimit: 11 } }, y: { ...eks, min: 0, ticks: { color: '#5E6678', callback: v => '%' + v } } } }) });
+    document.getElementById('card-fed10').hidden = false;
+  }
+
+  return function (tr) { try { yabanci(tr); } catch (e) { console.warn(e); } try { m2(tr); } catch (e) { console.warn(e); } try { fed(); } catch (e) { console.warn(e); } };
+})();
 </script>
 </body>
 </html>

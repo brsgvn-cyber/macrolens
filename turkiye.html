@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>MacroLenz Research | Türkiye Detay (önizleme)</title>
+<link rel="canonical" href="https://www.macrolenzresearch.com/turkiye.html">
+<meta name="description" content="MacroLenz Research: Piyasa Katılımcıları Anketi beklentileri, açlık sınırı, asgari ücret, emekli ve memur maaşları.">
+<meta property="og:site_name" content="MacroLenz Research">
+<title>MacroLenz Research | Türkiye Detay</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
@@ -110,7 +112,6 @@
   .nav { display: flex; gap: 18px; font-size: 14px; }
   .nav a { color: #D5DAE5; text-decoration: none; padding-bottom: 3px; border-bottom: 2px solid transparent; }
   .nav a:hover, .nav a.aktif { color: var(--gold2); border-bottom-color: var(--gold); }
-  .onz-not { background: #FFF6DD; border: 1px solid var(--gold2); border-radius: 4px; padding: 8px 12px; font-size: 13px; color: var(--navy); margin-bottom: 18px; }
   .secici { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; flex-shrink: 0; }
   .secici button { background: #fff; border: none; padding: 6px 12px; font-family: var(--font-b); font-size: 13px; color: var(--muted); cursor: pointer; }
   .secici button + button { border-left: 1px solid var(--line); }
@@ -140,11 +141,10 @@
       <div class="logo-mark">MacroLenz <span>Research</span></div>
       <div class="logo-sub">Türkiye Detay</div>
     </div>
-    <nav class="nav"><a href="/">Ana sayfa</a><a href="/turkiye.html" class="aktif">Türkiye Detay</a></nav>
+    <nav class="nav"><a href="/">Ana sayfa</a><a href="/turkiye.html" class="aktif">Türkiye Detay</a><a href="/kurumsal.html">Kurumsal Radar</a></nav>
   </div>
 </header>
 <main>
-  <div class="onz-not">Önizleme: bu sayfa onay içindir, arama motorlarına kapalıdır ve ana siteden henüz bağlantı verilmez.</div>
 
   <div class="sec-head"><span class="sec-titles"><span class="sec-title">Piyasa Katılımcıları Anketi</span><span class="sec-subtitle">TCMB anketinde katılımcıların beklentileri, son 12 ay</span></span><span class="sec-line"></span><span class="sec-meta" id="pka-meta"></span></div>
   <div class="card" id="card-pka">
@@ -164,6 +164,18 @@
     <div class="src" id="gelir-kaynak"></div>
   </div>
 </main>
+
+<footer>
+  <div class="foot-in">
+    <h3>Kaynaklar</h3>
+    <p>TCMB, TÜİK, TCMB EVDS, FRED (St. Louis Fed), ECB Data Portal, Yahoo Finance, ECB referans kurları (Frankfurter), worldgovernmentbonds.com, doviz.com ve merkez bankalarının karar metinleri ve toplantı takvimleri. Her değerin yanında gözlem tarihi ve kaynağı yer alır.</p>
+    <h3>Yasal Uyarı</h3>
+    <p>Bu rapor, MacroLenz Research tarafından genel bilgilendirme amacıyla hazırlanmıştır; kişisel mali durum, yatırım hedefi veya risk ve getiri tercihlerini dikkate almaz. Yatırım danışmanlığı niteliğinde değildir; finansal varlık veya ürünlerin alım, satım ya da elde tutulmasına yönelik tavsiye, teklif veya işlem çağrısı içermez.</p>
+    <p>Bilgiler, güvenilir kabul edilen kamuya açık kaynaklardan derlenmiştir. Her raporun kaynak dökümü saklanır ve talep üzerine paylaşılabilir. Doğruluk, eksiksizlik ve güncellik garanti edilmez; kaynaklar bilgileri güncelleyebilir veya düzeltebilir. Aktarılan beklenti ve tahminler ilgili kaynaklara aittir, gerçekleşmeleri garanti edilmez.</p>
+    <p>Veriler belirtilen gözlem tarihleri; görüş ve değerlendirmeler yayımlanma tarihleri itibarıyla geçerlidir ve değişebilir. MacroLenz Research güncelleme yükümlülüğü üstlenmez. Rapordaki bilgiler tek başına yatırım kararına dayanak olmamalıdır. Raporun hazırlanması ve kullanımına ilişkin mevzuattan doğan sorumluluklar saklıdır.</p>
+    <p class="foot-brand">MacroLenz Research &middot; <a href="mailto:info@macrolenzresearch.com">info@macrolenzresearch.com</a></p>
+  </div>
+</footer>
 
 <script>
 const KESKINLIK = Math.max(2, Math.ceil(window.devicePixelRatio || 1));
@@ -262,7 +274,7 @@ function gelirMetin() {
     `<b>Memur:</b> Hazine ve Maliye Bakanlığı'nın her Ocak ve Temmuz'da açıkladığı zamlı maaş tablosu (aile yardımı dahil, eşi çalışmayan, biri 0-6 yaş iki çocuklu memur; bölgesel ödemeler, ek ders, döner sermaye hariç). Ocak 2017 değeri Temmuz 2017 açıklamasındaki önceki dönem rakamıdır (aynı tanım). Bekar memur için bütün dönemleri kapsayan tutarlı ve kaynaklı bir seri bulunamadığı için gösterilmedi.`;
 }
 
-fetch('/data/ornek/onizleme.json').then(r => r.json()).then(d => anket(d.anket));
+fetch('/data/site.json', { cache: 'no-store' }).then(r => r.json()).then(d => { if (d.turkiye?.anket) anket(d.turkiye.anket); else document.getElementById('card-pka').hidden = true; });
 gelir('linear'); gelirMetin();
 document.getElementById('gelir-sec').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;

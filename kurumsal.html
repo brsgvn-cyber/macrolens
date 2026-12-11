@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>MacroLenz Research | Kurumsal Bankacılık Radarı (önizleme)</title>
+<link rel="canonical" href="https://www.macrolenzresearch.com/kurumsal.html">
+<meta name="description" content="MacroLenz Research: kurumsal bankacılık için kredi kalitesi, firmaların döviz pozisyonu, borçlanma maliyeti ve mevduat göstergeleri (TCMB EVDS).">
+<meta property="og:site_name" content="MacroLenz Research">
+<title>MacroLenz Research | Kurumsal Bankacılık Radarı</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
@@ -110,7 +112,6 @@
   .nav { display: flex; gap: 18px; font-size: 14px; }
   .nav a { color: #D5DAE5; text-decoration: none; padding-bottom: 3px; border-bottom: 2px solid transparent; }
   .nav a:hover, .nav a.aktif { color: var(--gold2); border-bottom-color: var(--gold); }
-  .onz-not { background: #FFF6DD; border: 1px solid var(--gold2); border-radius: 4px; padding: 8px 12px; font-size: 13px; color: var(--navy); margin-bottom: 18px; }
   .secici { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; flex-shrink: 0; }
   .secici button { background: #fff; border: none; padding: 6px 12px; font-family: var(--font-b); font-size: 13px; color: var(--muted); cursor: pointer; }
   .secici button + button { border-left: 1px solid var(--line); }
@@ -140,13 +141,12 @@
   <div class="head-in">
     <div class="logo">
       <div class="logo-mark">MacroLenz <span>Research</span></div>
-      <div class="logo-sub">Önizleme: Kurumsal Bankacılık Radarı</div>
+      <div class="logo-sub">Kurumsal Bankacılık Radarı</div>
     </div>
     <nav class="nav"><a href="/">Ana sayfa</a><a href="/turkiye.html">Türkiye Detay</a><a href="/kurumsal.html" class="aktif">Kurumsal Radar</a></nav>
   </div>
 </header>
 <main>
-  <div class="onz-not">Önizleme: bu sayfa onay içindir, arama motorlarına kapalıdır ve ana siteden bağlantı verilmez.</div>
 
   <div class="sec-head"><span class="sec-titles"><span class="sec-title">Kredi Kalitesi Alarmı</span><span class="sec-subtitle">Takipteki kredilerin toplam krediye oranı, haftalık</span></span><span class="sec-line"></span></div>
   <div class="card">
@@ -180,6 +180,18 @@
     <div class="src">Kaynak: TCMB EVDS, Bankacılık Sektörü TL Mevduatı (ticari kuruluşlar, TP.HPBITABLO3.6) ve Yabancı Para Mevduatı (tüzel kişiler, TP.HPBITABLO4.8, kıymetli maden dahil). Döviz payı = döviz mevduatı / (döviz mevduatı + TL mevduatın dolar karşılığı); TL mevduat ilgili ayın ortalama USD/TL kuruyla dolara çevrildi (MacroLenz hesaplaması). TL tarafında "ticari kuruluşlar", döviz tarafında "tüzel kişiler" kalemi kullanıldığı için kapsamlar birebir aynı değildir.</div>
   </div>
 </main>
+
+<footer>
+  <div class="foot-in">
+    <h3>Kaynaklar</h3>
+    <p>TCMB, TÜİK, TCMB EVDS, FRED (St. Louis Fed), ECB Data Portal, Yahoo Finance, ECB referans kurları (Frankfurter), worldgovernmentbonds.com, doviz.com ve merkez bankalarının karar metinleri ve toplantı takvimleri. Her değerin yanında gözlem tarihi ve kaynağı yer alır.</p>
+    <h3>Yasal Uyarı</h3>
+    <p>Bu rapor, MacroLenz Research tarafından genel bilgilendirme amacıyla hazırlanmıştır; kişisel mali durum, yatırım hedefi veya risk ve getiri tercihlerini dikkate almaz. Yatırım danışmanlığı niteliğinde değildir; finansal varlık veya ürünlerin alım, satım ya da elde tutulmasına yönelik tavsiye, teklif veya işlem çağrısı içermez.</p>
+    <p>Bilgiler, güvenilir kabul edilen kamuya açık kaynaklardan derlenmiştir. Her raporun kaynak dökümü saklanır ve talep üzerine paylaşılabilir. Doğruluk, eksiksizlik ve güncellik garanti edilmez; kaynaklar bilgileri güncelleyebilir veya düzeltebilir. Aktarılan beklenti ve tahminler ilgili kaynaklara aittir, gerçekleşmeleri garanti edilmez.</p>
+    <p>Veriler belirtilen gözlem tarihleri; görüş ve değerlendirmeler yayımlanma tarihleri itibarıyla geçerlidir ve değişebilir. MacroLenz Research güncelleme yükümlülüğü üstlenmez. Rapordaki bilgiler tek başına yatırım kararına dayanak olmamalıdır. Raporun hazırlanması ve kullanımına ilişkin mevzuattan doğan sorumluluklar saklıdır.</p>
+    <p class="foot-brand">MacroLenz Research &middot; <a href="mailto:info@macrolenzresearch.com">info@macrolenzresearch.com</a></p>
+  </div>
+</footer>
 
 <script>
 const KESKINLIK = Math.max(2, Math.ceil(window.devicePixelRatio || 1));
@@ -257,7 +269,7 @@ function mevduat(s) {
   document.getElementById('mv-yorum').innerHTML = `<b>Ne anlatıyor:</b> Firmaların döviz mevduatı ${gunMetni(ilk.t)} haftasında ${sayi(ilk.yp_mlr_usd, 1)} milyar $ iken ${gunMetni(son.t)} haftasında ${sayi(son.yp_mlr_usd, 1)} milyar $ oldu; toplam içindeki döviz payı aynı dönemde %${sayi(ilk.yp_pay, 1)} düzeyinden %${sayi(son.yp_pay, 1)} düzeyine yükseldi. Haftalık dalgalanmayı süzen 13 haftalık ortalama ise ilk hesaplanabildiği ${gunMetni(s[12].t)} haftasında %${sayi(o0, 1)} iken bugün %${sayi(oS, 1)}.<br><b>Kurumsal bankacılık için:</b> Firmaların döviz tutma eğilimi güçleniyor. Risk tarafı: TL fonlama maliyeti ve kur beklentilerine duyarlılık artıyor. Fırsat tarafı: döviz mevduatı olan firmaların döviz kredisi ile eşleştirilmesi (doğal koruma) ve TL'ye geçişi teşvik edecek nakit yönetimi ürünleri.`;
 }
 
-fetch('/data/ornek/kurumsal.json').then(r => r.json()).then(d => { npl(d.npl); dovizPoz(d.doviz_poz); maliyet(d.maliyet); mevduat(d.mevduat); });
+fetch('/data/site.json', { cache: 'no-store' }).then(r => r.json()).then(j => { const d = j.turkiye?.kurumsal || {}; for (const [f, v] of [[npl, d.npl], [dovizPoz, d.doviz_poz], [maliyet, d.maliyet], [mevduat, d.mevduat]]) { try { if (v?.length) f(v); } catch (e) { console.warn(e); } } });
 
 </script>
 </body>
