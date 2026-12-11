@@ -17,8 +17,9 @@ import build_site_data as b  # noqa: E402
 from evds_kesif import getir, liste  # noqa: E402
 
 KOK = Path(__file__).resolve().parent.parent
-KELIMELER = ["kredi", "mevduat", "döviz varlık", "finansal kesim dışı", "takipteki", "kredi faiz", "ticari",
-             "bankacılık sektörü", "firmaların", "reel kesim", "kobi", "sektörel"]
+# Öncelik sırasıyla: özel olanlar önce, genel "kredi" ve "mevduat" sonra (grup sınırı 45)
+KELIMELER = ["finansal kesim dışı", "döviz varlık", "firmaların", "takipteki", "kredi faiz", "kredi büyüme", "ticari",
+             "kobi", "sektörel", "bankacılık sektörü", "mevduat faiz", "kredi", "mevduat", "reel kesim"]
 HARIC = ["arşiv", "kredi kartı", "kart", "tüketici güven"]
 BAS = date(2019, 1, 1)
 
@@ -30,8 +31,14 @@ def main():
     out = KOK / "data" / "ornek"
     out.mkdir(parents=True, exist_ok=True)
     (out / "evds_gruplar.json").write_text(json.dumps(tum, ensure_ascii=False, indent=0), encoding="utf-8")
-    eslesen = [g for g in tum if any(k in str(g["ad"]).lower() for k in KELIMELER)
-               and not any(h in str(g["ad"]).lower() for h in HARIC)][:45]
+    eslesen = []
+    for k in KELIMELER:
+        for g in tum:
+            ad = str(g["ad"]).lower()
+            if k in ad and not any(h in ad for h in HARIC) and g not in eslesen:
+                eslesen.append(g)
+    print("eşleşen toplam", len(eslesen), [g["ad"] for g in eslesen])
+    eslesen = eslesen[:45]
     print("eşleşen grup", len(eslesen))
     kayit = []
     for g in eslesen:
