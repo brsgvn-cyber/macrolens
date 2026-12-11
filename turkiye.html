@@ -130,8 +130,6 @@
   #tbl-pka td.g-dnm { color: var(--muted); }
   #tbl-pka td.son { background: #F3EEDD; font-weight: 600; color: var(--navy); }
   #tbl-pka td.fark { color: var(--muted); }
-  #tbl-gelir { font-size: 13px; }
-  #tbl-gelir td, #tbl-gelir th { padding: 5px 8px; white-space: nowrap; }
   @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head { flex-direction: column; } #tbl-pka .eski { display: none; } #tbl-pka td.g-ad { min-width: 90px; } #tbl-pka svg { width: 70px; } #tbl-pka th, #tbl-pka td { padding: 6px 4px; } }
 </style>
 </head>
@@ -163,7 +161,6 @@
     </div>
     <div class="chart-wrap" style="height:460px"><canvas id="ch-gelir"></canvas></div>
     <div class="yorum" id="gelir-yorum"></div>
-    <div class="esd-tablo" style="margin-top:12px"><table id="tbl-gelir"><thead></thead><tbody></tbody></table></div>
     <div class="src" id="gelir-kaynak"></div>
   </div>
 </main>
@@ -215,8 +212,6 @@ const G = {
     v: [null, null, null, null, 1000, 1000, 1000, 1500, 1500, 1500, 2500, 3500, 5500, 7500, 10000, 12500, 14469, 16881, 20000, 23552] },
   memur: { ad: 'En düşük memur maaşı (evli, eşi çalışmayan, 2 çocuklu)', renk: '#2E7D5B',
     v: [2558, 2721, 2893, 3133, 3512, 3747, 4000, 4230, 4500, 4881, 6429, 9105, 11848, 22017, 32861, 39177, 43726, 50503, 61890, 70224] },
-  gm: { ad: 'Genel Müdür 1/4 (aynı aile varsayımı)', renk: '#7F95CC',
-    v: [8589, 9153, 9709, 10507, 11690, 12358, 13136, 13851, 14917, 16110, 21330, 29809, null, null, null, null, null, null, null, null] },
 };
 const donemAd = t => `${t.slice(5) === '01' ? 'Ocak' : 'Temmuz'} ${t.slice(0, 4)}`;
 let gelirChart;
@@ -259,17 +254,12 @@ function gelirMetin() {
     `En düşük emekli aylığı, uygulamanın başladığı 2019'dan bu yana ${emDolu} dönemin ${em.length === emDolu ? 'tamamında' : em.length + "'inde"} açlık sınırının altında kaldı. ` +
     `En düşük memur maaşı (aile yardımı dahil) ${me.length ? 'şu dönemlerde açlık sınırının altına indi: ' + aralik(me) : 'incelenen dönemlerin hiçbirinde açlık sınırının altına inmedi'}; Temmuz 2023'teki seyyanen ödemeyle fark belirgin biçimde açıldı. ` +
     `Türk-İş'e göre açlık sınırı Ekim 2026'da 38.024,03 TL oldu.`;
-  // Tablo
-  document.querySelector('#tbl-gelir thead').innerHTML = `<tr><th>Dönem</th>${Object.values(G).map(s => `<th class="num">${s.ad.split(' (')[0]}</th>`).join('')}</tr>`;
-  document.querySelector('#tbl-gelir tbody').innerHTML = DONEM.map((t, i) => `<tr><td>${donemAd(t)}</td>${Object.entries(G).map(([k, s]) => {
-    const v = s.v[i], alt = k !== 'aclik' && v != null && v < G.aclik.v[i];
-    return `<td class="num${alt ? ' neg' : ''}">${v == null ? '<span style="color:var(--dim)">yok</span>' : sayi(v, 0)}</td>`; }).join('')}</tr>`).reverse().join('');
   document.getElementById('gelir-kaynak').innerHTML =
-    `Kırmızı rakam, o dönemde açlık sınırının altında kalan tutarı gösterir. Kaynaklar: ` +
+    `Kaynaklar: ` +
     `<b>Açlık sınırı:</b> Türk-İş Açlık ve Yoksulluk Sınırı araştırması, ilgili yılın Ocak ve Temmuz ayı açıklamaları (4 kişilik aile, aylık gıda harcaması). ` +
     `<b>Net asgari ücret:</b> Çalışma ve Sosyal Güvenlik Bakanlığı, bekar işçi, net tutar (2022 ve 2023'te Temmuz ara zammı). Temmuz 2026'da ara zam yapılmadı. ` +
     `<b>En düşük emekli aylığı:</b> SGK alt sınır düzenlemeleri; 2019 öncesinde yasal bir alt sınır yoktu. Nisan 2020'deki 1.500 TL ve Nisan 2023'teki 7.500 TL düzenlemeleri Temmuz dönemine yazıldı. ` +
-    `<b>Memur:</b> Hazine ve Maliye Bakanlığı'nın her Ocak ve Temmuz'da açıkladığı zamlı maaş tablosu (aile yardımı dahil, eşi çalışmayan, biri 0-6 yaş iki çocuklu memur; bölgesel ödemeler, ek ders, döner sermaye hariç). Ocak 2017 değeri Temmuz 2017 açıklamasındaki önceki dönem rakamıdır (aynı tanım). Bakanlık tablosu Ocak 2023'ten itibaren Genel Müdür satırını içermediği için bu seri Temmuz 2022'de biter; aynı tanımla kaynaklı bir devam serisi bulunamadı. Bekar memur için bütün dönemleri kapsayan tutarlı ve kaynaklı bir seri bulunamadığı için gösterilmedi.`;
+    `<b>Memur:</b> Hazine ve Maliye Bakanlığı'nın her Ocak ve Temmuz'da açıkladığı zamlı maaş tablosu (aile yardımı dahil, eşi çalışmayan, biri 0-6 yaş iki çocuklu memur; bölgesel ödemeler, ek ders, döner sermaye hariç). Ocak 2017 değeri Temmuz 2017 açıklamasındaki önceki dönem rakamıdır (aynı tanım). Bekar memur için bütün dönemleri kapsayan tutarlı ve kaynaklı bir seri bulunamadığı için gösterilmedi.`;
 }
 
 fetch('/data/ornek/onizleme.json').then(r => r.json()).then(d => anket(d.anket));
