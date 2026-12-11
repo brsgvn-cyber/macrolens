@@ -161,7 +161,7 @@
     <div class="card-head"><div><div class="card-title">Net döviz pozisyonu ve kısa vadeli net pozisyon (milyar $)</div><div class="card-sub" id="fd-sub"></div></div><div class="card-son" id="fd-son"></div></div>
     <div class="chart-wrap" style="height:340px"><canvas id="ch-fd"></canvas></div>
     <div class="yorum" id="fd-yorum"></div>
-    <div class="src">Kaynak: TCMB EVDS, Finansal Kesim Dışındaki Firmaların Döviz Varlık ve Yükümlülükleri (TP.FDVY37 net döviz pozisyonu, TP.FDVY40 kısa vadeli net döviz pozisyonu, TP.FDVY01 varlıklar, TP.FDVY12 yükümlülükler), milyon ABD dolarından milyar dolara çevrildi. Veri yaklaşık iki ay gecikmeyle yayımlanır.</div>
+    <div class="src">Kaynak: TCMB EVDS, Finansal Kesim Dışındaki Firmaların Döviz Varlık ve Yükümlülükleri (TP.FDVY37 net döviz pozisyonu, TP.FDVY40 kısa vadeli net döviz pozisyonu, TP.FDVY01 varlıklar, TP.FDVY12 yükümlülükler), milyon ABD dolarından milyar dolara çevrildi. Net ve kısa vadeli pozisyona türev varlık (TP.FDVY47) ve türev yükümlülükler (TP.FDVY50) dahildir; kesikli çizgi bu iki kalem çıkarılarak MacroLenz tarafından hesaplanmıştır. Veri yaklaşık iki ay gecikmeyle yayımlanır.</div>
   </div>
 
   <div class="sec-head"><span class="sec-titles"><span class="sec-title">TL mi Döviz mi? Borçlanmanın Gerçekleşen Maliyeti</span><span class="sec-subtitle">12 ay önce alınan bir yıllık ticari kredinin, kur değişimi dahil TL cinsinden maliyeti</span></span><span class="sec-line"></span></div>
@@ -174,10 +174,10 @@
 
   <div class="sec-head"><span class="sec-titles"><span class="sec-title">Firmaların Mevduatı: TL mi Döviz mi?</span><span class="sec-subtitle">Yurt içi yerleşik firmaların TL ve döviz mevduatı, haftalık</span></span><span class="sec-line"></span></div>
   <div class="card">
-    <div class="card-head"><div><div class="card-title">TL ve döviz mevduatı (milyar $) ve döviz payı (%)</div><div class="card-sub" id="mv-sub"></div></div><div class="card-son" id="mv-son"></div></div>
+    <div class="card-head"><div><div class="card-title">Firma mevduatında döviz payı (%)</div><div class="card-sub" id="mv-sub"></div></div><div class="card-son" id="mv-son"></div></div>
     <div class="chart-wrap" style="height:320px"><canvas id="ch-mv"></canvas></div>
     <div class="yorum" id="mv-yorum"></div>
-    <div class="src">Kaynak: TCMB EVDS, Bankacılık Sektörü TL Mevduatı (ticari kuruluşlar, TP.HPBITABLO3.6) ve Yabancı Para Mevduatı (tüzel kişiler, TP.HPBITABLO4.8, kıymetli maden dahil). TL mevduat ilgili ayın ortalama USD/TL kuruyla dolara çevrildi. TL tarafında "ticari kuruluşlar", döviz tarafında "tüzel kişiler" kalemi kullanıldığı için kapsamlar birebir aynı değildir.</div>
+    <div class="src">Kaynak: TCMB EVDS, Bankacılık Sektörü TL Mevduatı (ticari kuruluşlar, TP.HPBITABLO3.6) ve Yabancı Para Mevduatı (tüzel kişiler, TP.HPBITABLO4.8, kıymetli maden dahil). Döviz payı = döviz mevduatı / (döviz mevduatı + TL mevduatın dolar karşılığı); TL mevduat ilgili ayın ortalama USD/TL kuruyla dolara çevrildi (MacroLenz hesaplaması). TL tarafında "ticari kuruluşlar", döviz tarafında "tüzel kişiler" kalemi kullanıldığı için kapsamlar birebir aynı değildir.</div>
   </div>
 </main>
 
@@ -212,16 +212,17 @@ function npl(s) {
 function dovizPoz(s) {
   const ilk = s[0], son = s[s.length - 1];
   const zk = s.reduce((m, p) => p.kisa > m.kisa ? p : m, s[0]);
-  document.getElementById('fd-sub').textContent = `${ayUzun(ilk.t)} ile ${ayUzun(son.t)} arası; çubuk net pozisyon, çizgi bir yıl içinde vadesi gelen varlık ve yükümlülüklerin farkı`;
+  document.getElementById('fd-sub').textContent = `${ayUzun(ilk.t)} ile ${ayUzun(son.t)} arası; çubuk net pozisyon (türevler dahil), kesikli çizgi türevler hariç net pozisyon, altın çizgi bir yıl içinde vadesi gelen varlık ve yükümlülüklerin farkı`;
   sonKutu('fd-son', `${sayi(son.net, 1)}<small>milyar $</small>`, `net pozisyon, ${ayUzun(son.t)}`);
   new Chart(document.getElementById('ch-fd'), {
     data: { labels: s.map(p => p.t), datasets: [
       { type: 'bar', label: 'Net döviz pozisyonu', data: s.map(p => p.net), backgroundColor: 'rgba(11,28,63,0.78)', borderWidth: 0, barPercentage: 1, categoryPercentage: 0.9, order: 2 },
-      { type: 'line', label: 'Kısa vadeli net döviz pozisyonu', data: s.map(p => p.kisa), borderColor: '#C9A84C', backgroundColor: '#C9A84C', borderWidth: 2.8, pointRadius: 0, tension: 0.2, order: 1 } ] },
+      { type: 'line', label: 'Net pozisyon, türevler hariç', data: s.map(p => +(p.net - p.turev_net).toFixed(2)), borderColor: '#4F93A3', backgroundColor: '#4F93A3', borderWidth: 2.2, borderDash: [5, 4], pointRadius: 0, tension: 0.2, order: 1 },
+      { type: 'line', label: 'Kısa vadeli net döviz pozisyonu', data: s.map(p => p.kisa), borderColor: '#C9A84C', backgroundColor: '#C9A84C', borderWidth: 2.8, pointRadius: 0, tension: 0.2, order: 0 } ] },
     options: temel({ plugins: { legend: lejant, tooltip: { callbacks: { title: c => ayUzun(c[0].label), label: c => `${c.dataset.label}: ${sayi(c.parsed.y, 1)} milyar $`,
       afterBody: c => { const p = s[c[0].dataIndex]; return [`Varlıklar: ${sayi(p.varlik, 1)} milyar $`, `Yükümlülükler: ${sayi(p.yukumluluk, 1)} milyar $`, `Türev net: ${sayi(p.turev_net, 1)} milyar $`]; } } } },
       scales: { x: eksenX(ayEt, 10), y: eksenY(v => sayi(v, 0)) } }) });
-  document.getElementById('fd-yorum').innerHTML = `<b>Ne anlatıyor:</b> Firmaların döviz yükümlülükleri döviz varlıklarını ${ayUzun(son.t)} itibarıyla ${sayi(-son.net, 1)} milyar $ aşıyor (${ayUzun(ilk.t)}: ${sayi(-ilk.net, 1)} milyar $). Açığın büyük kısmı uzun vadeli kredilerden oluştuğu için kısa vadeli pozisyon hâlâ artıda; ancak bu tampon ${ayUzun(zk.t)} itibarıyla ${sayi(zk.kisa, 1)} milyar $ ile dönemin en yüksek düzeyindeyken ${ayUzun(son.t)} itibarıyla ${sayi(son.kisa, 1)} milyar $ düzeyine indi.<br><b>Kurumsal bankacılık için:</b> Kısa vadeli tamponun incelmesi, kur oynaklığı dönemlerinde nakit akışı baskısının daha hızlı hissedilebileceğine işaret ediyor. Risk tarafı: döviz geliri olmayan ve döviz borcu yüksek firmalar. Fırsat tarafı: kur riskinden korunma (vadeli işlem, opsiyon) ve ihracat finansmanı ihtiyacı belirginleşiyor.`;
+  document.getElementById('fd-yorum').innerHTML = `<b>Ne anlatıyor:</b> Firmaların döviz yükümlülükleri döviz varlıklarını ${ayUzun(son.t)} itibarıyla ${sayi(-son.net, 1)} milyar $ aşıyor (${ayUzun(ilk.t)}: ${sayi(-ilk.net, 1)} milyar $). Bu açığa türev işlemlerin katkısı ${sayi(son.turev_net, 1)} milyar $; türevler hariç açık ${sayi(-(son.net - son.turev_net), 1)} milyar $. Açığın büyük kısmı uzun vadeli kredilerden oluştuğu için kısa vadeli pozisyon hâlâ artıda; ancak bu tampon ${ayUzun(zk.t)} itibarıyla ${sayi(zk.kisa, 1)} milyar $ ile dönemin en yüksek düzeyindeyken ${ayUzun(son.t)} itibarıyla ${sayi(son.kisa, 1)} milyar $ düzeyine indi.<br><b>Kurumsal bankacılık için:</b> Kısa vadeli tamponun incelmesi, kur oynaklığı dönemlerinde nakit akışı baskısının daha hızlı hissedilebileceğine işaret ediyor. Risk tarafı: döviz geliri olmayan ve döviz borcu yüksek firmalar. Fırsat tarafı: kur riskinden korunma (vadeli işlem, opsiyon) ve ihracat finansmanı ihtiyacı belirginleşiyor.`;
 }
 
 function maliyet(s) {
@@ -244,15 +245,16 @@ function maliyet(s) {
 function mevduat(s) {
   const ilk = s[0], son = s[s.length - 1];
   document.getElementById('mv-sub').textContent = `${gunMetni(ilk.t)} ile ${gunMetni(son.t)} arası`;
-  sonKutu('mv-son', `%${sayi(son.yp_pay, 1)}<small>döviz payı</small>`, gunMetni(son.t));
+  const ort13 = s.map((p, i) => i < 12 ? null : +(s.slice(i - 12, i + 1).reduce((t, q) => t + q.yp_pay, 0) / 13).toFixed(2));
+  const o0 = ort13[12], oS = ort13[ort13.length - 1];
+  sonKutu('mv-son', `%${sayi(son.yp_pay, 1)}<small>döviz payı</small>`, `${gunMetni(son.t)}; 13 haftalık ortalama %${sayi(oS, 1)}`);
   new Chart(document.getElementById('ch-mv'), { type: 'line',
     data: { labels: s.map(p => p.t), datasets: [
-      { label: 'TL mevduat (dolar karşılığı)', data: s.map(p => p.tl_mlr_usd), borderColor: '#0B1C3F', backgroundColor: '#0B1C3F', borderWidth: 2.4, pointRadius: 0, tension: 0.2, yAxisID: 'y' },
-      { label: 'Döviz mevduatı', data: s.map(p => p.yp_mlr_usd), borderColor: '#C9A84C', backgroundColor: '#C9A84C', borderWidth: 2.4, pointRadius: 0, tension: 0.2, yAxisID: 'y' },
-      { label: 'Döviz payı (sağ eksen)', data: s.map(p => p.yp_pay), borderColor: '#B3403A', backgroundColor: '#B3403A', borderWidth: 1.8, borderDash: [5, 4], pointRadius: 0, tension: 0.2, yAxisID: 'y2' } ] },
-    options: temel({ plugins: { legend: lejant, tooltip: { callbacks: { title: c => gunMetni(c[0].label), label: c => c.datasetIndex === 2 ? `${c.dataset.label.replace(' (sağ eksen)', '')}: %${sayi(c.parsed.y, 1)}` : `${c.dataset.label}: ${sayi(c.parsed.y, 1)} milyar $` } } },
-      scales: { x: eksenX(ayEt), y: eksenY(v => sayi(v, 0)), y2: { position: 'right', grid: { display: false }, ticks: { color: '#B3403A', callback: v => '%' + v } } } }) });
-  document.getElementById('mv-yorum').innerHTML = `<b>Ne anlatıyor:</b> Firmaların döviz mevduatı ${gunMetni(ilk.t)} haftasında ${sayi(ilk.yp_mlr_usd, 1)} milyar $ iken ${gunMetni(son.t)} haftasında ${sayi(son.yp_mlr_usd, 1)} milyar $ oldu; toplam içindeki döviz payı aynı dönemde %${sayi(ilk.yp_pay, 1)} düzeyinden %${sayi(son.yp_pay, 1)} düzeyine yükseldi. TL mevduat dolar karşılığı olarak daha yavaş arttı.<br><b>Kurumsal bankacılık için:</b> Firmaların döviz tutma eğilimi güçleniyor. Risk tarafı: TL fonlama maliyeti ve kur beklentilerine duyarlılık artıyor. Fırsat tarafı: döviz mevduatı olan firmaların döviz kredisi ile eşleştirilmesi (doğal koruma) ve TL'ye geçişi teşvik edecek nakit yönetimi ürünleri.`;
+      { label: 'Döviz payı (haftalık)', data: s.map(p => p.yp_pay), borderColor: 'rgba(11,28,63,0.45)', backgroundColor: 'rgba(11,28,63,0.45)', borderWidth: 1.4, pointRadius: 0, tension: 0.2 },
+      { label: '13 haftalık ortalama', data: ort13, borderColor: '#C9A84C', backgroundColor: '#C9A84C', borderWidth: 3, pointRadius: 0, tension: 0.3 } ] },
+    options: temel({ plugins: { legend: lejant, tooltip: { filter: c => c.parsed.y != null, callbacks: { title: c => gunMetni(c[0].label), label: c => `${c.dataset.label}: %${sayi(c.parsed.y, 1)}` } } },
+      scales: { x: eksenX(ayEt), y: eksenY(v => '%' + v) } }) });
+  document.getElementById('mv-yorum').innerHTML = `<b>Ne anlatıyor:</b> Firmaların döviz mevduatı ${gunMetni(ilk.t)} haftasında ${sayi(ilk.yp_mlr_usd, 1)} milyar $ iken ${gunMetni(son.t)} haftasında ${sayi(son.yp_mlr_usd, 1)} milyar $ oldu; toplam içindeki döviz payı aynı dönemde %${sayi(ilk.yp_pay, 1)} düzeyinden %${sayi(son.yp_pay, 1)} düzeyine yükseldi. Haftalık dalgalanmayı süzen 13 haftalık ortalama ise ilk hesaplanabildiği ${gunMetni(s[12].t)} haftasında %${sayi(o0, 1)} iken bugün %${sayi(oS, 1)}.<br><b>Kurumsal bankacılık için:</b> Firmaların döviz tutma eğilimi güçleniyor. Risk tarafı: TL fonlama maliyeti ve kur beklentilerine duyarlılık artıyor. Fırsat tarafı: döviz mevduatı olan firmaların döviz kredisi ile eşleştirilmesi (doğal koruma) ve TL'ye geçişi teşvik edecek nakit yönetimi ürünleri.`;
 }
 
 fetch('/data/ornek/kurumsal.json').then(r => r.json()).then(d => { npl(d.npl); dovizPoz(d.doviz_poz); maliyet(d.maliyet); mevduat(d.mevduat); });
