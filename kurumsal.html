@@ -217,7 +217,7 @@ function dovizPoz(s) {
   new Chart(document.getElementById('ch-fd'), {
     data: { labels: s.map(p => p.t), datasets: [
       { type: 'bar', label: 'Net döviz pozisyonu', data: s.map(p => p.net), backgroundColor: 'rgba(11,28,63,0.78)', borderWidth: 0, barPercentage: 1, categoryPercentage: 0.9, order: 2 },
-      { type: 'line', label: 'Net pozisyon, türevler hariç', data: s.map(p => +(p.net - p.turev_net).toFixed(2)), borderColor: '#4F93A3', backgroundColor: '#4F93A3', borderWidth: 2.2, borderDash: [5, 4], pointRadius: 0, tension: 0.2, order: 1 },
+      { type: 'line', label: 'Net pozisyon, türevler hariç', data: s.map(p => +(p.net - p.turev_net).toFixed(2)), borderColor: '#D62F2F', backgroundColor: '#D62F2F', borderWidth: 2.6, borderDash: [5, 4], pointRadius: 0, tension: 0.2, order: 1 },
       { type: 'line', label: 'Kısa vadeli net döviz pozisyonu', data: s.map(p => p.kisa), borderColor: '#C9A84C', backgroundColor: '#C9A84C', borderWidth: 2.8, pointRadius: 0, tension: 0.2, order: 0 } ] },
     options: temel({ plugins: { legend: lejant, tooltip: { callbacks: { title: c => ayUzun(c[0].label), label: c => `${c.dataset.label}: ${sayi(c.parsed.y, 1)} milyar $`,
       afterBody: c => { const p = s[c[0].dataIndex]; return [`Varlıklar: ${sayi(p.varlik, 1)} milyar $`, `Yükümlülükler: ${sayi(p.yukumluluk, 1)} milyar $`, `Türev net: ${sayi(p.turev_net, 1)} milyar $`]; } } } },
