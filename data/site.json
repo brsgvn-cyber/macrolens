@@ -1,6 +1,6 @@
 {
- "olusturma_zamani": "2026-12-10T11:06:48+00:00",
- "kaynak_donem": "2026-12-10",
+ "olusturma_zamani": "2026-12-11T06:05:38+00:00",
+ "kaynak_donem": "2026-12-11",
  "turkiye": {
   "politika_faizi": {
    "deger": 36.0,
@@ -28,27 +28,27 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "cds_5y": {
-   "deger": 292.31,
-   "tarih": "2026-12-09",
-   "onceki": 291.95,
+   "deger": 288.87,
+   "tarih": "2026-12-10",
+   "onceki": 292.31,
    "kaynak": "worldgovernmentbonds.com",
    "url": "https://www.worldgovernmentbonds.com/cds-historical-data/turkey/5-year/",
-   "degisim_1_hafta": 22.92,
-   "hafta_once_tarih": "2026-12-02",
-   "hafta_once_deger": 269.39
+   "degisim_1_hafta": 14.0,
+   "hafta_once_tarih": "2026-12-03",
+   "hafta_once_deger": 274.87
   },
   "tr_2y": {
-   "deger": 42.0,
-   "tarih": "2026-12-09",
-   "onceki": 41.93,
+   "deger": 42.03,
+   "tarih": "2026-12-10",
+   "onceki": 42.0,
    "ad": "Türkiye 2 Yıllık Tahvil Faizi",
    "kaynak": "doviz.com",
    "url": "https://www.doviz.com/tahvil/tr-2-yillik-tahvil/tarihsel-veri"
   },
   "tr_10y": {
-   "deger": 37.3,
-   "tarih": "2026-12-09",
-   "onceki": 37.49,
+   "deger": 37.65,
+   "tarih": "2026-12-10",
+   "onceki": 37.3,
    "ad": "Türkiye 10 Yıllık Tahvil Faizi",
    "kaynak": "doviz.com",
    "url": "https://www.doviz.com/tahvil/tr-10-yillik-tahvil/tarihsel-veri"
@@ -938,6 +938,10 @@
     {
      "t": "2026-12-09",
      "v": 42.0
+    },
+    {
+     "t": "2026-12-10",
+     "v": 42.03
     }
    ],
    "kaynak": "doviz.com",
@@ -1568,10 +1572,14 @@
     {
      "t": "2026-11-27",
      "v": 8.4
+    },
+    {
+     "t": "2026-12-04",
+     "v": 8.67
     }
    ],
-   "deger": 8.4,
-   "tarih": "2026-11-27",
+   "deger": 8.67,
+   "tarih": "2026-12-04",
    "ad": "Türkiye USD ticari kredi faizi (ağırlıklı ortalama, akım, haftalık)",
    "kaynak": "TCMB EVDS (TP.KTF17.USD)",
    "url": "https://evds3.tcmb.gov.tr"
@@ -2201,10 +2209,14 @@
     {
      "t": "2026-11-27",
      "v": 44.71
+    },
+    {
+     "t": "2026-12-04",
+     "v": 47.91
     }
    ],
-   "deger": 44.71,
-   "tarih": "2026-11-27",
+   "deger": 47.91,
+   "tarih": "2026-12-04",
    "ad": "Türkiye ticari TL kredi faizi (KMH ve kart hariç, akım, haftalık)",
    "kaynak": "TCMB EVDS (TP.KTF18)",
    "url": "https://evds3.tcmb.gov.tr"
@@ -2834,10 +2846,14 @@
     {
      "t": "2026-11-27",
      "v": 7.33
+    },
+    {
+     "t": "2026-12-04",
+     "v": 7.09
     }
    ],
-   "deger": 7.33,
-   "tarih": "2026-11-27",
+   "deger": 7.09,
+   "tarih": "2026-12-04",
    "ad": "Türkiye EUR ticari kredi faizi (ağırlıklı ortalama, akım, haftalık)",
    "kaynak": "TCMB EVDS (TP.KTF17.EUR)",
    "url": "https://evds3.tcmb.gov.tr"
@@ -3473,8 +3489,8 @@
      "v": 41.94
     },
     {
-     "t": "2026-12-09",
-     "v": 42.0
+     "t": "2026-12-10",
+     "v": 42.03
     }
    ],
    "kaynak": "doviz.com",
@@ -4111,8 +4127,8 @@
      "v": 280.34
     },
     {
-     "t": "2026-12-09",
-     "v": 292.31
+     "t": "2026-12-10",
+     "v": 288.87
     }
    ],
    "kaynak": "worldgovernmentbonds.com",
@@ -5023,7 +5039,7 @@
     },
     {
      "t": "2026-12",
-     "tahvil": 37.3,
+     "tahvil": 37.65,
      "tufe": null
     }
    ],
@@ -8342,12 +8358,12 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "net_rezerv": {
-   "deger": 37.33,
-   "swap_haric": 4.48,
-   "tarih": "2026-12-08",
-   "onceki": 35.09,
-   "onceki_swap_haric": 1.99,
-   "onceki_tarih": "2026-12-07",
+   "deger": 38.35,
+   "swap_haric": 5.04,
+   "tarih": "2026-12-09",
+   "onceki": 37.33,
+   "onceki_swap_haric": 4.48,
+   "onceki_tarih": "2026-12-08",
    "kalibrasyon_tarihi": "2026-11-13",
    "kaynak": "TCMB analitik bilanço ve swap verisi (EVDS); MacroLenz hesaplaması",
    "url": "https://evds3.tcmb.gov.tr"
@@ -19026,13 +19042,12 @@
    "kaynak": "TCMB PPK kararı (Manşet Haber aktarımı)",
    "url": "https://mansethaber.com/haber/faizde-yilin-son-karari-indirim-gelmedi",
    "toplantilar": [
-    "2026-12-10",
     "2027-01-21",
     "2027-03-18",
     "2027-04-22",
     "2027-06-10"
    ],
-   "takvim_url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Duyurular/Takvim"
+   "takvim_url": "https://www.qnbinvest.com.tr/investodak/qnbarastirma/tcmb-2026-2027-faiz-karari-takvimi-aciklandi-yatirimcilar-icin-kritik-tarihler"
   },
   "Fed": {
    "ulke": "ABD",
