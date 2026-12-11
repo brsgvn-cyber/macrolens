@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>MacroLenz Research | Önizleme: yeni grafikler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root {
+    --navy: #0B1C3F;
+    --navy2: #1A2E57;
+    --gold: #C9A84C;
+    --gold2: #E3CB82;
+    --cream: #FAFAF7;
+    --card: #FFFFFF;
+    --line: #E4E1D8;
+    --text: #1B2333;
+    --muted: #5E6678;
+    --dim: #9AA0AE;
+    --up: #2E7D5B;
+    --down: #B3403A;
+    --font-h: 'Playfair Display', Georgia, serif;
+    --font-b: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+    --font-m: 'JetBrains Mono', Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--cream); color: var(--text); font-family: var(--font-b); font-size: 15px; line-height: 1.5; }
+  a { color: var(--navy2); }
+
+  header { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
+  .head-in { max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .logo { display: flex; flex-direction: column; }
+  .logo-mark { font-family: var(--font-h); font-size: 26px; font-weight: 700; letter-spacing: 0.3px; }
+  .logo-mark span { color: var(--gold); }
+  .logo-sub { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold2); }
+  .head-right { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #D5DAE5; }
+  .refresh-btn { background: transparent; border: 1px solid var(--gold); color: var(--gold2); padding: 6px 12px; border-radius: 4px; cursor: pointer; font-family: var(--font-b); font-size: 13px; }
+  .refresh-btn:hover { background: var(--gold); color: var(--navy); }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 24px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin: 34px 0 14px; }
+  .sec-head:first-child { margin-top: 0; }
+  .sec-title { font-family: var(--font-h); font-size: 21px; color: var(--navy); }
+  .sec-line { flex: 1; height: 1px; background: var(--line); }
+  .sec-meta { font-size: 12px; color: var(--muted); }
+  .sec-titles { display: flex; flex-direction: column; }
+  .sec-subtitle { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .redk-esd { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; }
+  .redk-esd:empty { display: none; }
+  .esd-title { font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .esd-tablo { overflow-x: auto; }
+  .esd-not { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  @media (max-width: 520px) { .redk-esd .donem { display: none; } .redk-esd td, .redk-esd th { padding: 6px 4px; } }
+
+  .summary { background: var(--card); border-left: 4px solid var(--gold); border-radius: 4px; padding: 16px 20px; box-shadow: 0 1px 2px rgba(11,28,63,0.06); font-size: 16px; }
+  .summary strong { color: var(--navy); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card-son { text-align: right; white-space: nowrap; }
+  .card-son-val { font-family: var(--font-m); font-size: 26px; color: var(--navy); line-height: 1.1; }
+  .card-son-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-left: 4px; }
+  .card-son-dt { font-size: 11px; color: var(--dim); margin-top: 2px; }
+  @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; position: relative; min-width: 0; }
+  .kpi::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 6px 0 0 6px; background: var(--gold); }
+  .kpi.up::before { background: var(--up); }
+  .kpi.down::before { background: var(--down); }
+  .kpi[hidden] { display: none; }
+  .kpi-lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-val { font-family: var(--font-m); font-size: 24px; color: var(--navy); margin: 6px 0 2px; white-space: nowrap; }
+  .kpi-chg { font-size: 13px; }
+  .kpi-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-left: 4px; }
+  .kpi-src { font-size: 11px; color: var(--dim); margin-top: 6px; }
+  .pos { color: var(--up); }
+  .neg { color: var(--down); }
+
+  .card + .card { margin-top: 12px; }
+  .grid2 + .card, .card + .grid2 { margin-top: 12px; }
+  .grid2 > .card { margin-top: 0; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+  .card[hidden] { display: none; }
+  .card-title { font-weight: 700; color: var(--navy); }
+  .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .chart-wrap { position: relative; height: 210px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); border-bottom: 2px solid var(--gold); padding: 6px 8px; }
+  td { padding: 8px; border-bottom: 1px solid var(--line); }
+  td.num, th.num { text-align: right; font-family: var(--font-m); }
+  tr:last-child td { border-bottom: none; }
+
+  .src { font-size: 11px; color: var(--dim); margin-top: 10px; }
+
+  footer { background: var(--navy); color: #C9CFDC; margin-top: 40px; border-top: 3px solid var(--gold); }
+  .foot-in { max-width: 1240px; margin: 0 auto; padding: 26px 24px; font-size: 13px; }
+  .foot-in h3 { font-family: var(--font-h); color: var(--gold2); font-size: 16px; margin-bottom: 8px; }
+  .foot-in p { margin-bottom: 8px; }
+  .foot-in a { color: var(--gold2); }
+  .foot-brand { margin-top: 14px; color: var(--gold2); }
+
+  .nav { display: flex; gap: 18px; font-size: 14px; }
+  .nav a { color: #D5DAE5; text-decoration: none; padding-bottom: 3px; border-bottom: 2px solid transparent; }
+  .nav a:hover, .nav a.aktif { color: var(--gold2); border-bottom-color: var(--gold); }
+  .onz-not { background: #FFF6DD; border: 1px solid var(--gold2); border-radius: 4px; padding: 8px 12px; font-size: 13px; color: var(--navy); margin-bottom: 18px; }
+  .secici { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+  .secici button { background: #fff; border: none; padding: 6px 12px; font-family: var(--font-b); font-size: 13px; color: var(--muted); cursor: pointer; }
+  .secici button + button { border-left: 1px solid var(--line); }
+  .secici button.on { background: var(--navy); color: #fff; }
+  .toplamlar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .top-kutu { border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 4px; padding: 10px 12px; background: var(--cream); }
+  .top-ad { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; }
+  .top-val { font-family: var(--font-m); font-size: 22px; margin-top: 2px; }
+  .top-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); }
+  .top-alt { font-size: 12px; color: var(--muted); }
+  .yorum { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; font-size: 14px; }
+  .pka-tablo { overflow-x: auto; }
+  #tbl-pka { font-size: 13px; }
+  #tbl-pka th, #tbl-pka td { padding: 6px 6px; white-space: nowrap; }
+  #tbl-pka tr.grup-ilk td { border-top: 2px solid var(--line); }
+  #tbl-pka td.g-ad { font-weight: 700; color: var(--navy); white-space: normal; min-width: 150px; }
+  #tbl-pka td.g-dnm { color: var(--muted); }
+  #tbl-pka td.son { background: #F3EEDD; font-weight: 600; color: var(--navy); }
+  #tbl-pka td.fark { color: var(--muted); }
+  #tbl-gelir { font-size: 13px; }
+  #tbl-gelir td, #tbl-gelir th { padding: 5px 8px; white-space: nowrap; }
+  @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head { flex-direction: column; } #tbl-pka .eski { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div class="logo">
+      <div class="logo-mark">MacroLenz <span>Research</span></div>
+      <div class="logo-sub">Önizleme: yeni grafikler (yayında değil)</div>
+    </div>
+    <nav class="nav"><a href="/">Ana sayfa</a><a href="/turkiye.html">Türkiye Detay (önizleme)</a></nav>
+  </div>
+</header>
+<main>
+  <div class="onz-not">Bu sayfa yalnız onay içindir; arama motorlarına kapalıdır ve ana sitede görünmez.</div>
+
+  <div class="sec-head"><span class="sec-titles"><span class="sec-title">Yabancı Yatırımcıların Hisse ve DİBS Hareketi</span><span class="sec-subtitle">Fiyat ve kur etkisinden arındırılmış haftalık net alım ve satımların toplamı</span></span><span class="sec-line"></span></div>
+  <div class="card" id="card-yabanci">
+    <div class="card-head">
+      <div><div class="card-title">Kümülatif net hareket (milyar $)</div>
+      <div class="card-sub" id="yab-sub"></div></div>
+      <div class="secici" id="yab-sec"><button data-k="yilbasi" class="on">2026 başından</button><button data-k="tum">Haziran 2025'ten</button></div>
+    </div>
+    <div class="chart-wrap" style="height:320px"><canvas id="ch-yab"></canvas></div>
+    <div class="toplamlar" id="yab-top"></div>
+    <div class="src">Kaynak: TCMB EVDS, Yurt Dışı Yerleşikler Menkul Kıymet Portföyü, Net Değişim (TP.MKNETHAR.M7 Hisse Senedi, TP.MKNETHAR.M8 DİBS Kesin Alım), haftalık, milyon ABD doları. TCMB net değişimi fiyat ve kur değişimlerinden arındırılmış olarak yayımlar. Pozitif değer net alım, negatif değer net satım anlamına gelir.</div>
+  </div>
+
+  <div class="sec-head"><span class="sec-titles"><span class="sec-title">Para Piyasası: Politika Faizi ve M2</span><span class="sec-subtitle">Türkiye, çeyrek sonları, son 6 yıl</span></span><span class="sec-line"></span></div>
+  <div class="card" id="card-m2">
+    <div class="card-head">
+      <div><div class="card-title" id="m2-baslik"></div>
+      <div class="card-sub" id="m2-sub"></div></div>
+      <div class="secici" id="m2-sec"><button data-k="reel" class="on">Reel M2</button><button data-k="nominal">Nominal M2</button></div>
+    </div>
+    <div class="chart-wrap" style="height:480px"><canvas id="ch-m2"></canvas></div>
+    <div class="yorum" id="m2-yorum"></div>
+    <div class="src">Kaynak: TCMB EVDS, M2 para arzı (TP.PBD.H09, aylık, ay sonu stok); TÜFE (TP.FG.J0 ve TP.TUKFIY2025.GENEL zincirlenerek); politika faizi TCMB bir hafta vadeli repo ihale faizi (çeyreğin son günündeki oran).</div>
+  </div>
+
+  <div class="sec-head"><span class="sec-titles"><span class="sec-title">Fed Politika Faizi ve ABD 10 Yıllık Tahvil Getirisi</span><span class="sec-subtitle">Son 20 yıl, Haziran ve Aralık sonu gözlemleri</span></span><span class="sec-line"></span></div>
+  <div class="card" id="card-fed10">
+    <div class="card-head">
+      <div><div class="card-title">Fed hedef faizi (üst sınır) ve ABD 10Y getiri (%)</div>
+      <div class="card-sub" id="fed-sub">Veri yükleniyor</div></div>
+      <div class="card-son" id="fed-son"></div>
+    </div>
+    <div class="chart-wrap" style="height:340px"><canvas id="ch-fed10"></canvas></div>
+    <div class="src">Kaynak: FRED (St. Louis Fed): DGS10 (10 yıllık sabit vadeli Hazine getirisi, günlük), DFEDTAR (2008-12-15'e kadar hedef faiz) ve DFEDTARU (hedef aralığın üst sınırı). Her nokta, ilgili ayın son işlem gününe ait gözlemdir; son nokta en güncel gözlemdir. Kesikli çizgi, 10 yıllık getirinin geçmiş 20 yıldaki doğrusal eğilimidir; ileriye dönük bir uzatma değildir.</div>
+  </div>
+</main>
+
+<script>
+const KESKINLIK = Math.max(2, Math.ceil(window.devicePixelRatio || 1));
+const AY_KISA = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const AY_UZUN = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const sayi = (v, d = 1) => v == null ? '' : v.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const isaretli = (v, d = 2) => (v > 0 ? '+' : v < 0 ? '−' : '') + sayi(Math.abs(v), d);
+const ayEt = t => { const p = t.split('-').map(Number); return `${AY_KISA[p[1]-1]} ${String(p[0]).slice(2)}`; };
+const ayUzun = t => `${AY_UZUN[+t.slice(5, 7) - 1]} ${t.slice(0, 4)}`;
+const gunMetni = t => { const p = t.split('-').map(Number); return `${p[2]} ${AY_UZUN[p[1]-1]} ${p[0]}`; };
+const YIL_RENK = { 2020: '#9AAFCF', 2021: '#A49C8A', 2022: '#C9A84C', 2023: '#B0413E', 2024: '#4F93A3', 2025: '#7F95CC', 2026: '#0B1C3F' };
+const charts = {};
+const temel = (ekstra = {}) => ({ responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, ...ekstra });
+const eksen = { grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678' } };
+
+function secici(id, f) {
+  const el = document.getElementById(id);
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    el.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    f(b.dataset.k);
+  });
+}
+
+// 1) Yabancı hisse ve DİBS
+function yabanci(d, k) {
+  const s = d.yabanci[k];
+  const ilk = s[0].t, son = s[s.length - 1];
+  document.getElementById('yab-sub').textContent = `${gunMetni(ilk)} haftasından ${gunMetni(son.t)} haftasına kadar, haftalık net değişimlerin toplamı`;
+  if (charts.yab) charts.yab.destroy();
+  charts.yab = new Chart(document.getElementById('ch-yab'), {
+    type: 'line',
+    data: { labels: s.map(p => p.t), datasets: [
+      { label: 'Hisse senedi', data: s.map(p => p.hisse / 1000), borderColor: '#0B1C3F', backgroundColor: '#0B1C3F', borderWidth: 2.6, pointRadius: 0, tension: 0.15 },
+      { label: 'DİBS', data: s.map(p => p.dibs / 1000), borderColor: '#C9A84C', backgroundColor: '#C9A84C', borderWidth: 2.6, pointRadius: 0, tension: 0.15 } ] },
+    options: temel({ interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { boxWidth: 12, color: '#5E6678' } },
+        tooltip: { callbacks: { title: c => `${gunMetni(c[0].label)} haftası`,
+          label: c => { const p = s[c.dataIndex]; const h = c.datasetIndex ? p.dibs_h : p.hisse_h;
+            return `${c.dataset.label}: toplam ${isaretli(c.parsed.y)} milyar $ (o hafta ${isaretli((h || 0) / 1000)} milyar $)`; } } } },
+      scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: true, maxTicksLimit: 10, callback: function (v) { return ayEt(this.getLabelForValue(v)); } } },
+        y: { ...eksen, ticks: { color: '#5E6678', callback: v => sayi(v, 1) } } } })
+  });
+  const kutu = (ad, v, renk) => `<div class="top-kutu" style="border-left-color:${renk}"><div class="top-ad">${ad}</div><div class="top-val ${v >= 0 ? 'pos' : 'neg'}">${isaretli(v / 1000)} <small>milyar $</small></div><div class="top-alt">${v >= 0 ? 'net alım' : 'net satım'}</div></div>`;
+  document.getElementById('yab-top').innerHTML = kutu('Hisse senedi', son.hisse, '#0B1C3F') + kutu('DİBS', son.dibs, '#C9A84C') + kutu('Toplam', son.hisse + son.dibs, '#5E6678');
+}
+
+// 2) M2 ve politika faizi
+const etiketPlugin = {
+  id: 'etiket',
+  afterDatasetsDraw(chart, a, o) {
+    const c = chart.ctx; c.save(); c.font = '600 12px "Source Sans 3", Arial, sans-serif'; c.textBaseline = 'middle';
+    for (const e of o.liste || []) {
+      const x = chart.scales.x.getPixelForValue(e.x), y = chart.scales.y.getPixelForValue(e.y);
+      const sag = x + 10 + c.measureText(e.metin).width > chart.chartArea.right;
+      if (e.son) { c.beginPath(); c.arc(x, y, 6, 0, 2 * Math.PI); c.fillStyle = '#0B1C3F'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#C9A84C'; c.stroke(); }
+      c.fillStyle = e.renk; c.textAlign = sag ? 'right' : 'left'; c.fillText(e.metin, x + (sag ? -10 : 10), y + (e.dy || 0));
+    }
+    c.restore();
+  }
+};
+function m2(d, k) {
+  const s = d.m2.seri, fa = d.m2.fiyat_ayi;
+  const fiyat = `${AY_UZUN[+fa.slice(5) - 1]} ${fa.slice(0, 4)}`;
+  document.getElementById('m2-baslik').textContent = k === 'reel' ? `Reel M2 (trilyon TL, ${fiyat} fiyatlarıyla) ve politika faizi (%)` : 'Nominal M2 (trilyon TL) ve politika faizi (%)';
+  document.getElementById('m2-sub').textContent = `Yatay eksen M2 para arzı, dikey eksen politika faizi. Noktalar Aralık 2020 ile ${fiyat} arasındaki çeyrek sonlarını zaman sırasıyla birleştirir; son nokta en güncel aydır.`;
+  const yillar = [...new Set(s.map(p => p.t.slice(0, 4)))];
+  const ds = yillar.map(y => {
+    const pts = s.filter(p => p.t.startsWith(y));
+    const sonraki = s.find(p => p.t > pts[pts.length - 1].t);
+    return { label: y, data: [...pts, ...(sonraki ? [sonraki] : [])].map(p => ({ x: p[k], y: p.faiz, t: p.t, p })),
+      showLine: true, borderColor: YIL_RENK[y], backgroundColor: YIL_RENK[y], borderWidth: y === yillar[yillar.length - 1] ? 3 : 2.2, pointRadius: 3.2, pointHoverRadius: 6, tension: 0 };
+  });
+  const son = s[s.length - 1];
+  const liste = s.filter(p => p.t.endsWith('-12')).map(p => ({ x: p[k], y: p.faiz, metin: ayEt(p.t), renk: YIL_RENK[p.t.slice(0, 4)], dy: -11 }));
+  liste.push({ x: son[k], y: son.faiz, metin: `${ayEt(son.t)} (son)`, renk: '#0B1C3F', son: true, dy: 16 });
+  if (charts.m2) charts.m2.destroy();
+  charts.m2 = new Chart(document.getElementById('ch-m2'), {
+    type: 'scatter', data: { datasets: ds }, plugins: [etiketPlugin],
+    options: temel({ plugins: { legend: { display: true, labels: { boxWidth: 12, color: '#5E6678' } }, etiket: { liste },
+      tooltip: { callbacks: { title: c => ayEt(c[0].raw.t), label: c => { const p = c.raw.p; return [
+        `Politika faizi: %${sayi(p.faiz, 2)}`, `Nominal M2: ${sayi(p.nominal, 2)} trilyon TL`, `Reel M2: ${sayi(p.reel, 2)} trilyon TL (${fiyat} fiyatlarıyla)`,
+        p.reel_yillik != null ? `Yıllık değişim: nominal %${sayi(p.nominal_yillik)}, reel %${sayi(p.reel_yillik)}` : '' ].filter(Boolean); } } } },
+      scales: { x: { ...eksen, title: { display: true, text: k === 'reel' ? `Reel M2, trilyon TL (${fiyat} fiyatlarıyla)` : 'Nominal M2, trilyon TL', color: '#5E6678' }, ticks: { color: '#5E6678', callback: v => sayi(v, 0) } },
+        y: { ...eksen, min: 0, title: { display: true, text: 'Politika faizi, %', color: '#5E6678' }, ticks: { color: '#5E6678', callback: v => '%' + v } } } })
+  });
+  const ilk = s[0];
+  const zirve = s.reduce((m, p) => p.reel > m.reel ? p : m, s[0]);
+  const dip = s.filter(p => p.t > zirve.t).reduce((m, p) => p.reel < m.reel ? p : m, son);
+  document.getElementById('m2-yorum').innerHTML = k === 'reel'
+    ? `<b>Nasıl okunur:</b> Reel M2, para arzının enflasyondan arındırılmış büyüklüğüdür. Aralık 2020 ile ${ayUzun(son.t)} arasında nominal M2 ${sayi(ilk.nominal, 1)} trilyon TL'den ${sayi(son.nominal, 1)} trilyon TL'ye çıkarken reel M2 ${sayi(ilk.reel, 1)} trilyon TL'den ${sayi(son.reel, 1)} trilyon TL'ye geldi; yani nominal artışın neredeyse tamamı fiyat artışını yansıtıyor. Reel M2 dönemin en yüksek düzeyine ${ayUzun(zirve.t)} sonunda (${sayi(zirve.reel, 1)} trilyon TL) çıktı, faizin hızla yükseldiği sıkılaşma döneminde ${ayUzun(dip.t)} sonunda ${sayi(dip.reel, 1)} trilyon TL'ye geriledi ve o tarihten bu yana yatay bir seyir izliyor.`
+    : `<b>Nasıl okunur:</b> Nominal M2 yüksek enflasyon döneminde neredeyse kesintisiz büyür; bu nedenle yatay eksendeki ilerleme çoğunlukla fiyat düzeyindeki artışı gösterir. Para politikasının likidite üzerindeki etkisini görmek için reel M2 görünümü daha açıklayıcıdır.`;
+}
+
+// 3) Fed ve 10Y
+async function fed10() {
+  try {
+    const r = await fetch('/api/fed10y'); const j = await r.json(); if (!j.nokta) throw new Error(j.hata || 'veri yok');
+    const n = j.nokta, son = n[n.length - 1];
+    const etk = n.map(p => p.son ? `${ayEt(p.t10_tarih.slice(0, 7))}*` : ayEt(p.donem));
+    const xs = n.map((p, i) => i), ys = n.map(p => p.t10);
+    const ort = a => a.reduce((x, y) => x + y, 0) / a.length; const mx = ort(xs), my = ort(ys);
+    const b = xs.reduce((t, x, i) => t + (x - mx) * (ys[i] - my), 0) / xs.reduce((t, x) => t + (x - mx) ** 2, 0);
+    const trend = xs.map(x => my + b * (x - mx));
+    document.getElementById('fed-sub').textContent = `${ayEt(n[0].donem)} ile ${gunMetni(son.t10_tarih)} arası, ${n.length} gözlem`;
+    document.getElementById('fed-son').innerHTML = `<div class="card-son-val">%${sayi(son.t10, 2)}<small>10Y</small></div><div class="card-son-dt">Fed üst sınır %${sayi(son.fed, 2)}, ${gunMetni(son.t10_tarih)}</div>`;
+    charts.fed = new Chart(document.getElementById('ch-fed10'), {
+      type: 'line', data: { labels: etk, datasets: [
+        { label: 'ABD 10Y getiri', data: ys, borderColor: '#0B1C3F', backgroundColor: '#0B1C3F', borderWidth: 2.6, pointRadius: 2.5, tension: 0.2 },
+        { label: 'Fed hedef faizi (üst sınır)', data: n.map(p => p.fed), borderColor: '#C9A84C', backgroundColor: '#C9A84C', borderWidth: 2.6, pointRadius: 2.5, stepped: 'before' },
+        { label: '10Y doğrusal eğilim (geçmiş)', data: trend, borderColor: '#9AA0AE', borderDash: [6, 5], borderWidth: 1.6, pointRadius: 0 } ] },
+      options: temel({ interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { labels: { boxWidth: 12, color: '#5E6678' } },
+          tooltip: { filter: c => c.datasetIndex < 2, callbacks: { label: c => `${c.dataset.label}: %${sayi(c.parsed.y, 2)}` } } },
+        scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: true, maxTicksLimit: 11 } },
+          y: { ...eksen, min: 0, ticks: { color: '#5E6678', callback: v => '%' + v } } } })
+    });
+  } catch (e) {
+    document.getElementById('fed-sub').textContent = 'FRED verisi şu an alınamadı: ' + e.message;
+  }
+}
+
+fetch('/data/ornek/onizleme.json').then(r => r.json()).then(d => {
+  yabanci(d, 'yilbasi'); secici('yab-sec', k => yabanci(d, k));
+  m2(d, 'reel'); secici('m2-sec', k => m2(d, k));
+});
+fed10();
+
+</script>
+</body>
+</html>
