@@ -8,6 +8,8 @@
 <meta property="og:site_name" content="MacroLenz Research">
 <title>MacroLenz Research | Türkiye Detay</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap&subset=latin-ext" rel="stylesheet">
 <style>
   :root {
     --navy: #0B1C3F;
@@ -33,7 +35,7 @@
   header { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
   .head-in { max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .logo { display: flex; flex-direction: column; }
-  .logo-mark { font-family: var(--font-h); font-size: 26px; font-weight: 700; letter-spacing: 0.3px; }
+  .logo-mark { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 700; letter-spacing: 0.3px; }
   .logo-mark span { color: var(--gold); }
   .logo-sub { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold2); }
   .head-right { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #D5DAE5; }
@@ -131,13 +133,13 @@
   #tbl-pka td.son { background: #F3EEDD; font-weight: 600; color: var(--navy); }
   #tbl-pka td.fark { color: var(--muted); }
   @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head { flex-direction: column; } #tbl-pka .eski { display: none; } #tbl-pka td.g-ad { min-width: 90px; } #tbl-pka svg { width: 70px; } #tbl-pka th, #tbl-pka td { padding: 6px 4px; } }
-  .hero { background: linear-gradient(180deg, var(--navy2) 0%, #14264B 100%); color: #fff; }
-  .hero-in { max-width: 1240px; margin: 0 auto; padding: 22px 24px 20px; }
-  .hero h1 { font-family: var(--font-h); font-size: 30px; font-weight: 700; line-height: 1.2; color: #fff; }
-  .hero-sub { font-size: 15px; color: #D5DAE5; margin-top: 6px; max-width: 760px; }
-  .guncel { font-size: 12.5px; color: var(--gold2); margin-top: 10px; }
-  .guncel span.ayr { color: #7F8AA3; margin: 0 6px; }
-  @media (max-width: 700px) { .hero h1 { font-size: 23px; } .hero-sub { font-size: 14px; } .sec-head { flex-wrap: wrap; } .sec-line { display: none; } }
+  .hero { background: var(--cream); border-bottom: 1px solid var(--line); }
+  .hero-in { max-width: 1240px; margin: 0 auto; padding: 20px 24px 14px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
+  .hero h1 { font-family: var(--font-b); font-size: 24px; font-weight: 700; line-height: 1.25; color: var(--navy); }
+  .hero-sub { flex-basis: 100%; order: 3; font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .guncel { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .guncel span.ayr { color: var(--dim); margin: 0 6px; }
+  @media (max-width: 700px) { .guncel { white-space: normal; } .hero h1 { font-size: 21px; } .hero-sub { font-size: 14px; } .sec-head { flex-wrap: wrap; } .sec-line { display: none; } }
   details.yasal { border: 1px solid rgba(201,168,76,0.4); border-radius: 6px; padding: 10px 14px; background: rgba(255,255,255,0.03); }
   details.yasal summary { cursor: pointer; list-style: none; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
   details.yasal summary::-webkit-details-marker { display: none; }
@@ -222,7 +224,6 @@
   <div class="head-in">
     <div class="logo">
       <div class="logo-mark">MacroLenz <span>Research</span></div>
-      <div class="logo-sub">Makroekonomik Araştırma</div>
     </div>
     <nav class="nav"><a href="/">Ana sayfa</a><a href="/turkiye.html" class="aktif">Türkiye Detay</a><a href="/kurumsal.html">Kurumsal Radar</a></nav>
   </div>
@@ -231,7 +232,7 @@
   <div class="hero-in">
     <h1>Türkiye Detay</h1>
     <p class="hero-sub">Piyasa Katılımcıları Anketi beklentileri, gelirler ve açlık sınırı göstergeleri</p>
-    <p class="guncel">Her grafikte son gözlem tarihi ve kaynak ayrıca yer alır.<span id="guncel-veri"></span></p>
+    <p class="guncel" id="guncel-veri"></p>
   </div>
 </div>
 <main>
@@ -366,7 +367,7 @@ function gelirMetin() {
     `<b>Memur:</b> Hazine ve Maliye Bakanlığı'nın her Ocak ve Temmuz'da açıkladığı zamlı maaş tablosu (aile yardımı dahil, eşi çalışmayan, biri 0-6 yaş iki çocuklu memur; bölgesel ödemeler, ek ders, döner sermaye hariç). Ocak 2017 değeri Temmuz 2017 açıklamasındaki önceki dönem rakamıdır (aynı tanım). Bekar memur için bütün dönemleri kapsayan tutarlı ve kaynaklı bir seri bulunamadığı için gösterilmedi.`;
 }
 
-const gncl = z => { if (!z) return; const d = new Date(z); const t = d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false }).replace(':', '.'); document.getElementById('guncel-veri').innerHTML = `<span style="color:#7F8AA3;margin:0 6px">|</span>Son veri güncellemesi: ${t}`; };
+const gncl = z => { if (!z) return; const d = new Date(z); const t = d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false }).replace(':', '.'); document.getElementById('guncel-veri').innerHTML = `Son veri güncellemesi: ${t}`; };
 fetch('/data/site.json', { cache: 'no-store' }).then(r => r.json()).then(d => { gncl(d.olusturma_zamani); if (d.turkiye?.anket) anket(d.turkiye.anket); else document.getElementById('card-pka').hidden = true; });
 gelir('linear'); gelirMetin();
 document.getElementById('gelir-sec').addEventListener('click', e => {

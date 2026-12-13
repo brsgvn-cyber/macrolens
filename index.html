@@ -10,6 +10,8 @@
 <meta name="description" content="MacroLenz Research: Türkiye ve küresel makroekonomik göstergeler, kaynaklı ve tarihli veriler.">
 <title>MacroLenz Research | Makro Göstergeler Paneli</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap&subset=latin-ext" rel="stylesheet">
 <style>
   :root {
     --navy: #0B1C3F;
@@ -36,7 +38,7 @@
   header { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
   .head-in { max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .logo { display: flex; flex-direction: column; }
-  .logo-mark { font-family: var(--font-h); font-size: 26px; font-weight: 700; letter-spacing: 0.3px; }
+  .logo-mark { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 700; letter-spacing: 0.3px; }
   .logo-mark span { color: var(--gold); }
   .logo-sub { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold2); }
   .head-right { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #D5DAE5; }
@@ -73,19 +75,19 @@
   .ozet .ozet-cumle + .ozet-cumle { margin-top: 5px; }
   @media (max-width: 900px) { .ozet { grid-template-columns: 1fr; } }
 
-  .hero { background: linear-gradient(180deg, var(--navy2) 0%, #14264B 100%); color: #fff; }
-  .hero-in { max-width: 1240px; margin: 0 auto; padding: 22px 24px 20px; }
-  .hero h1 { font-family: var(--font-h); font-size: 30px; font-weight: 700; line-height: 1.2; color: #fff; }
-  .hero-sub { font-size: 15px; color: #D5DAE5; margin-top: 6px; max-width: 760px; }
-  .guncel { font-size: 12.5px; color: var(--gold2); margin-top: 10px; }
-  .guncel span.ayr { color: #7F8AA3; margin: 0 6px; }
+  .hero { background: var(--cream); border-bottom: 1px solid var(--line); }
+  .hero-in { max-width: 1240px; margin: 0 auto; padding: 20px 24px 14px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
+  .hero h1 { font-family: var(--font-b); font-size: 24px; font-weight: 700; line-height: 1.25; color: var(--navy); }
+  .hero-sub { flex-basis: 100%; order: 3; font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .guncel { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .guncel span.ayr { color: var(--dim); margin: 0 6px; }
   .bolum-menu { position: sticky; top: 0; z-index: 50; background: rgba(250,250,247,0.97); border-bottom: 1px solid var(--line); box-shadow: 0 1px 3px rgba(11,28,63,0.06); backdrop-filter: blur(4px); }
   .bolum-menu-in { max-width: 1240px; margin: 0 auto; padding: 0 16px; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
   .bolum-menu-in::-webkit-scrollbar { display: none; }
   .bolum-menu a { flex-shrink: 0; padding: 11px 10px 9px; font-size: 13.5px; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
   .bolum-menu a:hover { color: var(--navy); }
   .bolum-menu a.aktif { color: var(--navy); border-bottom-color: var(--gold); }
-  @media (max-width: 700px) { .guncel-not { display: none; } .hero h1 { font-size: 23px; } .hero-sub { font-size: 14px; } .bolum-menu a { font-size: 13px; padding: 10px 8px 8px; } .sec-title { font-size: 20px; } .sec-head { flex-wrap: wrap; } .sec-line, .sec-meta { display: none; } }
+  @media (max-width: 700px) { .guncel { white-space: normal; } .hero h1 { font-size: 21px; } .hero-sub { font-size: 14px; } .bolum-menu a { font-size: 13px; padding: 10px 8px 8px; } .sec-title { font-size: 20px; } .sec-head { flex-wrap: wrap; } .sec-line, .sec-meta { display: none; } }
   .tablo-kap { overflow-x: auto; }
   .bekleniyor { color: var(--dim); font-style: italic; font-size: 13px; font-family: var(--font-b); }
   .metod-p { font-size: 14px; margin-top: 8px; color: var(--text); }
@@ -177,7 +179,6 @@
   <div class="head-in">
     <div class="logo">
       <div class="logo-mark">MacroLenz <span>Research</span></div>
-      <div class="logo-sub">Makroekonomik Araştırma</div>
     </div>
     <nav class="nav" aria-label="Sayfalar"><a href="/" class="aktif">Ana sayfa</a><a href="/turkiye.html">Türkiye Detay</a><a href="/kurumsal.html">Kurumsal Radar</a></nav>
     <div class="head-right">
@@ -190,7 +191,7 @@
   <div class="hero-in">
     <h1>Türkiye ve Küresel Makroekonomi Paneli</h1>
     <p class="hero-sub">Politika faizleri, enflasyon, getiri eğrileri, kurlar ve emtialar için canlı ve kaynaklı veri izleme ekranı</p>
-    <p class="guncel" id="guncel">Son veri güncellemesi: <span id="updateTime">yükleniyor</span></p>
+    <p class="guncel" id="guncel">Son veri güncellemesi: yükleniyor</p>
   </div>
 </div>
 
@@ -237,11 +238,6 @@
       <div class="kpi" id="kpi-VIX" hidden><div class="kpi-lbl">VIX oynaklık endeksi</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
       <div class="kpi" id="kpi-BRENT" hidden><div class="kpi-lbl">Brent petrol</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
       <div class="kpi" id="kpi-GOLD" hidden><div class="kpi-lbl">Ons altın</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-    </div></div>
-    <div class="grp" data-grp><h3 class="grp-title">TCMB Rezervleri</h3>
-    <div class="kpi-grid">
-      <div class="kpi" id="kpi-brut" hidden><div class="kpi-lbl">TCMB brüt rezerv</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-      <div class="kpi" id="kpi-net" hidden><div class="kpi-lbl">TCMB net rezerv</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
     </div></div>
   </section>
 
@@ -318,7 +314,6 @@
           <dt>Reel politika faizi (beklenti)</dt><dd>TCMB politika faizi eksi Piyasa Katılımcıları Anketi'ndeki 12 ay sonrası yıllık TÜFE beklentisi. Kaynak: TCMB Piyasa Katılımcıları Anketi.</dd>
           <dt>Reel 10 yıllık tahvil getirisi</dt><dd>10 yıllık gösterge tahvil faizi eksi yıllık TÜFE, aylık gözlemlerle.</dd>
           <dt>Getiri eğrisi eğimi</dt><dd>10 yıllık faiz eksi 2 yıllık faiz, baz puan. Negatif değer ters eğriyi, yani kısa vadenin uzun vadeden daha yüksek faizle işlem gördüğünü gösterir.</dd>
-          <dt>TCMB net rezerv</dt><dd>Analitik bilançodaki dış varlıklardan dış yükümlülükler ile bankaların döviz ve altın mevduatı düşülerek hesaplanır; swap hariç tutar ayrıca verilir (MacroLenz hesaplaması).</dd>
           <dt>REDK 100 eşdeğeri</dt><dd>Aynı ayın ortalama USD/TL kuru çarpı reel efektif döviz kuru bölü 100. Gerçekleşmiş veriden geriye dönük bir karşılaştırmadır; tahmin veya hedef değildir.</dd>
           <dt>Rezervin karşıladığı ithalat</dt><dd>Ay sonu brüt rezerv bölü son 12 ayın ortalama aylık ithalatı.</dd>
           <dt>Reel M2</dt><dd>M2 para arzının TÜFE ile belirtilen ayın fiyatlarına çevrilmiş büyüklüğü.</dd>
@@ -409,12 +404,16 @@ async function fetchAll() {
 
 // Güncellik satırı: sayfanın açıldığı an değil, verinin kendisinin en son güncellendiği an
 function guncellik() {
-  const parca = [];
-  if (site?.olusturma_zamani) parca.push(`Türkiye verileri ${saatTR(site.olusturma_zamani)}`);
+  const kay = [];
+  if (site?.olusturma_zamani) kay.push(['Türkiye verileri', site.olusturma_zamani]);
   const zam = Object.values(market?.items || {}).map(q => q.time).filter(Boolean).sort();
-  if (zam.length) parca.push(`Piyasa verileri ${saatTR(zam[zam.length - 1])}`);
-  if (fred?.timestamp) parca.push(`ABD ve Euro Bölgesi verileri ${saatTR(fred.timestamp)}`);
-  document.getElementById('updateTime').innerHTML = parca.length ? parca.join('<span class="ayr">|</span>') + '<span class="guncel-not"><span class="ayr">|</span>Her kartta ayrıca son gözlem tarihi yer alır.</span>' : 'veri alınamadı';
+  if (zam.length) kay.push(['Piyasa verileri', zam[zam.length - 1]]);
+  if (fred?.timestamp) kay.push(['ABD ve Euro Bölgesi verileri', fred.timestamp]);
+  const el = document.getElementById('guncel');
+  if (!kay.length) { el.textContent = 'Son veri güncellemesi: veri alınamadı'; return; }
+  const son = kay.map(k => k[1]).sort().pop();
+  el.textContent = `Son veri güncellemesi: ${saatTR(son)}`;
+  el.title = kay.map(([ad, t]) => `${ad}: ${saatTR(t)}`).join('\n') + '\nHer kartta ayrıca son gözlem tarihi yer alır.';
 }
 
 // Bugünün tarihi İstanbul saatine göre (YYYY-MM-DD)
@@ -480,7 +479,7 @@ function render() {
     const n = tr.net_rezerv, d = n.onceki != null ? n.deger - n.onceki : null;
     setKpi('net', `${num(n.deger, 1)}<small> milyar $</small>`, `Swap hariç ${num(n.swap_haric, 1)} milyar $` + (d != null ? `, <span class="${cls(yuv(d, 1))}">${sgnNum(d, 1)} milyar $</span> önceki güne göre` : ''),
       `MacroLenz hesaplaması (${link('TCMB EVDS', n.url)}) &middot; ${trDate(n.tarih)}`, 0);
-    document.getElementById('kpi-net').title = `TCMB analitik bilançosundaki dış varlıklardan dış yükümlülükler ve bankaların döviz ve altın mevduatı düşülür; seviye ${trDate(n.kalibrasyon_tarihi)} referans noktasına göre ölçeklenir.`;
+    if (document.getElementById('kpi-net')) document.getElementById('kpi-net').title = `TCMB analitik bilançosundaki dış varlıklardan dış yükümlülükler ve bankaların döviz ve altın mevduatı düşülür; seviye ${trDate(n.kalibrasyon_tarihi)} referans noktasına göre ölçeklenir.`;
   }
 
   // Türkiye reel faiz ve getiri eğrisi (türetilmiş göstergeler)
@@ -610,13 +609,13 @@ const zirvePlugin = {
     if (!p) return;
     const c = chart.ctx; c.save();
     c.beginPath(); c.arc(p.x, p.y, 5, 0, 2 * Math.PI); c.fillStyle = '#C9A84C'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#0B1C3F'; c.stroke();
-    c.font = '600 12px Arial, Helvetica, sans-serif';
-    const w = Math.max(...o.metin.map(m => c.measureText(m).width)) + 14, h = o.metin.length * 16 + 8;
-    let x = Math.max(chart.chartArea.left, Math.min(p.x - w / 2, chart.chartArea.right - w)), y = p.y - h - 12;
-    if (y < chart.chartArea.top) y = p.y + 12;
-    c.fillStyle = '#0B1C3F'; c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, 4) : c.rect(x, y, w, h); c.fill();
-    c.fillStyle = '#FFFFFF'; c.textBaseline = 'top';
-    o.metin.forEach((m, i) => c.fillText(m, x + 7, y + 5 + i * 16));
+    // Etiket tek satır ve küçük yazıyla noktanın üstündeki boşluğa yazılır; çizgiyi kapatmaz
+    c.font = '600 11px Arial, Helvetica, sans-serif';
+    const metin = o.metin.join(', ');
+    const w = c.measureText(metin).width + 12, h = 18;
+    const x = Math.max(chart.chartArea.left, Math.min(p.x - w / 2, chart.chartArea.right - w)), y = Math.max(0, p.y - h - 8);
+    c.fillStyle = '#0B1C3F'; c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, 3) : c.rect(x, y, w, h); c.fill();
+    c.fillStyle = '#FFFFFF'; c.textBaseline = 'middle'; c.fillText(metin, x + 6, y + h / 2 + 0.5);
     c.restore();
   }
 };
@@ -634,7 +633,7 @@ function cizim(id, labels, datasets, yfmt, tip = 'line', ekstra = {}) {
         tooltip: { filter: c => !c.dataset.gizliEtiket && c.parsed.y != null, callbacks: { label: c => `${c.dataset.label}: ${yfmt(c.parsed.y)}` } },
         zirve: ekstra.zirve || {} },
       scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxTicksLimit: ekstra.xTick || 8, maxRotation: 0 } },
-        y: { grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => yfmt(v) } } }
+        y: { grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => yfmt(v) }, ...(ekstra.zirve ? { grace: '14%' } : {}) } }
     }
   });
 }

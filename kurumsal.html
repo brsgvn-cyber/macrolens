@@ -8,6 +8,8 @@
 <meta property="og:site_name" content="MacroLenz Research">
 <title>MacroLenz Research | Kurumsal Bankacılık Radarı</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap&subset=latin-ext" rel="stylesheet">
 <style>
   :root {
     --navy: #0B1C3F;
@@ -33,7 +35,7 @@
   header { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
   .head-in { max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .logo { display: flex; flex-direction: column; }
-  .logo-mark { font-family: var(--font-h); font-size: 26px; font-weight: 700; letter-spacing: 0.3px; }
+  .logo-mark { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 700; letter-spacing: 0.3px; }
   .logo-mark span { color: var(--gold); }
   .logo-sub { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold2); }
   .head-right { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #D5DAE5; }
@@ -133,13 +135,13 @@
   #tbl-gelir { font-size: 13px; }
   #tbl-gelir td, #tbl-gelir th { padding: 5px 8px; white-space: nowrap; }
   @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head { flex-direction: column; } #tbl-pka .eski { display: none; } }
-  .hero { background: linear-gradient(180deg, var(--navy2) 0%, #14264B 100%); color: #fff; }
-  .hero-in { max-width: 1240px; margin: 0 auto; padding: 22px 24px 20px; }
-  .hero h1 { font-family: var(--font-h); font-size: 30px; font-weight: 700; line-height: 1.2; color: #fff; }
-  .hero-sub { font-size: 15px; color: #D5DAE5; margin-top: 6px; max-width: 760px; }
-  .guncel { font-size: 12.5px; color: var(--gold2); margin-top: 10px; }
-  .guncel span.ayr { color: #7F8AA3; margin: 0 6px; }
-  @media (max-width: 700px) { .hero h1 { font-size: 23px; } .hero-sub { font-size: 14px; } .sec-head { flex-wrap: wrap; } .sec-line { display: none; } }
+  .hero { background: var(--cream); border-bottom: 1px solid var(--line); }
+  .hero-in { max-width: 1240px; margin: 0 auto; padding: 20px 24px 14px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
+  .hero h1 { font-family: var(--font-b); font-size: 24px; font-weight: 700; line-height: 1.25; color: var(--navy); }
+  .hero-sub { flex-basis: 100%; order: 3; font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .guncel { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .guncel span.ayr { color: var(--dim); margin: 0 6px; }
+  @media (max-width: 700px) { .guncel { white-space: normal; } .hero h1 { font-size: 21px; } .hero-sub { font-size: 14px; } .sec-head { flex-wrap: wrap; } .sec-line { display: none; } }
   details.yasal { border: 1px solid rgba(201,168,76,0.4); border-radius: 6px; padding: 10px 14px; background: rgba(255,255,255,0.03); }
   details.yasal summary { cursor: pointer; list-style: none; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
   details.yasal summary::-webkit-details-marker { display: none; }
@@ -224,7 +226,6 @@
   <div class="head-in">
     <div class="logo">
       <div class="logo-mark">MacroLenz <span>Research</span></div>
-      <div class="logo-sub">Makroekonomik Araştırma</div>
     </div>
     <nav class="nav"><a href="/">Ana sayfa</a><a href="/turkiye.html">Türkiye Detay</a><a href="/kurumsal.html" class="aktif">Kurumsal Radar</a></nav>
   </div>
@@ -233,7 +234,7 @@
   <div class="hero-in">
     <h1>Kurumsal Bankacılık Radarı</h1>
     <p class="hero-sub">Kredi kalitesi, firmaların döviz pozisyonu, borçlanma maliyeti ve mevduat tercihleri</p>
-    <p class="guncel">Her grafikte son gözlem tarihi ve kaynak ayrıca yer alır.<span id="guncel-veri"></span></p>
+    <p class="guncel" id="guncel-veri"></p>
   </div>
 </div>
 <main>
@@ -361,7 +362,7 @@ function mevduat(s) {
   document.getElementById('mv-yorum').innerHTML = `<b>Ne anlatıyor:</b> Firmaların döviz mevduatı ${gunMetni(ilk.t)} haftasında ${sayi(ilk.yp_mlr_usd, 1)} milyar $ iken ${gunMetni(son.t)} haftasında ${sayi(son.yp_mlr_usd, 1)} milyar $ oldu; toplam içindeki döviz payı aynı dönemde %${sayi(ilk.yp_pay, 1)} düzeyinden %${sayi(son.yp_pay, 1)} düzeyine yükseldi. Haftalık dalgalanmayı süzen 13 haftalık ortalama ise ilk hesaplanabildiği ${gunMetni(s[12].t)} haftasında %${sayi(o0, 1)} iken bugün %${sayi(oS, 1)}.<br><b>Kurumsal bankacılık için:</b> Firmaların döviz tutma eğilimi güçleniyor. Risk tarafı: TL fonlama maliyeti ve kur beklentilerine duyarlılık artıyor. Fırsat tarafı: döviz mevduatı olan firmaların döviz kredisi ile eşleştirilmesi (doğal koruma) ve TL'ye geçişi teşvik edecek nakit yönetimi ürünleri.`;
 }
 
-const gncl = z => { if (!z) return; const d = new Date(z); const t = d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false }).replace(':', '.'); document.getElementById('guncel-veri').innerHTML = `<span style="color:#7F8AA3;margin:0 6px">|</span>Son veri güncellemesi: ${t}`; };
+const gncl = z => { if (!z) return; const d = new Date(z); const t = d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false }).replace(':', '.'); document.getElementById('guncel-veri').innerHTML = `Son veri güncellemesi: ${t}`; };
 fetch('/data/site.json', { cache: 'no-store' }).then(r => r.json()).then(j => { gncl(j.olusturma_zamani); const d = j.turkiye?.kurumsal || {}; for (const [f, v] of [[npl, d.npl], [dovizPoz, d.doviz_poz], [maliyet, d.maliyet], [mevduat, d.mevduat]]) { try { if (v?.length) f(v); } catch (e) { console.warn(e); } } });
 
 </script>
