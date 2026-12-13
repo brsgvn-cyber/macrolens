@@ -455,6 +455,9 @@ def sayfa_verileri(tr, eski_tr):
     tut("maliyet", sv.maliyet([(t.isoformat(), v) for t, v in tl], [(t.isoformat(), v) for t, v in usd], kur) if tl and usd and kur else None, k)
     mv = evds_cek(sv.MEVDUAT_KODLAR, date(2024, 6, 1))
     tut("mevduat", sv.mevduat(iso(mv), kur) if mv and kur else None, k)
+    bu = evds_cek(sv.BUTCE_KODLAR, date(2006, 1, 1))
+    gs = evds_cek([sv.GSYH_KOD], date(2005, 1, 1))
+    tut("faiz_yuku", sv.faiz_yuku(iso(bu), iso(gs).get(sv.GSYH_KOD, []) if gs else []) if bu else None)
     k["kaynak"] = "TCMB EVDS (bie_hpbitablo6, bie_fdvy, TP.KTF18, TP.KTF17.USD, bie_hpbitablo3, bie_hpbitablo4)"
 
 

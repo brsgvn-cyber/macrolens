@@ -22831,6 +22831,344 @@
      "yp_pay": 48.26
     }
    ]
+  },
+  "faiz_yuku": {
+   "yillik": [
+    {
+     "yil": 2006,
+     "faiz_gsyh": 5.75,
+     "faiz_vergi": 33.4,
+     "faiz_mlr": 46.0
+    },
+    {
+     "yil": 2007,
+     "faiz_gsyh": 5.46,
+     "faiz_vergi": 31.9,
+     "faiz_mlr": 48.8
+    },
+    {
+     "yil": 2008,
+     "faiz_gsyh": 5.02,
+     "faiz_vergi": 30.1,
+     "faiz_mlr": 50.7
+    },
+    {
+     "yil": 2009,
+     "faiz_gsyh": 5.25,
+     "faiz_vergi": 30.9,
+     "faiz_mlr": 53.2
+    },
+    {
+     "yil": 2010,
+     "faiz_gsyh": 4.11,
+     "faiz_vergi": 22.9,
+     "faiz_mlr": 48.3
+    },
+    {
+     "yil": 2011,
+     "faiz_gsyh": 2.99,
+     "faiz_vergi": 16.6,
+     "faiz_mlr": 42.2
+    },
+    {
+     "yil": 2012,
+     "faiz_gsyh": 3.04,
+     "faiz_vergi": 17.4,
+     "faiz_mlr": 48.4
+    },
+    {
+     "yil": 2013,
+     "faiz_gsyh": 2.73,
+     "faiz_vergi": 15.3,
+     "faiz_mlr": 50.0
+    },
+    {
+     "yil": 2014,
+     "faiz_gsyh": 2.42,
+     "faiz_vergi": 14.2,
+     "faiz_mlr": 49.9
+    },
+    {
+     "yil": 2015,
+     "faiz_gsyh": 2.25,
+     "faiz_vergi": 13.0,
+     "faiz_mlr": 53.0
+    },
+    {
+     "yil": 2016,
+     "faiz_gsyh": 1.91,
+     "faiz_vergi": 10.9,
+     "faiz_mlr": 50.2
+    },
+    {
+     "yil": 2017,
+     "faiz_gsyh": 1.8,
+     "faiz_vergi": 10.6,
+     "faiz_mlr": 56.7
+    },
+    {
+     "yil": 2018,
+     "faiz_gsyh": 1.94,
+     "faiz_vergi": 11.9,
+     "faiz_mlr": 74.0
+    },
+    {
+     "yil": 2019,
+     "faiz_gsyh": 2.27,
+     "faiz_vergi": 14.8,
+     "faiz_mlr": 99.9
+    },
+    {
+     "yil": 2020,
+     "faiz_gsyh": 2.61,
+     "faiz_vergi": 16.1,
+     "faiz_mlr": 134.0
+    },
+    {
+     "yil": 2021,
+     "faiz_gsyh": 2.43,
+     "faiz_vergi": 15.5,
+     "faiz_mlr": 180.9
+    },
+    {
+     "yil": 2022,
+     "faiz_gsyh": 2.03,
+     "faiz_vergi": 13.2,
+     "faiz_mlr": 310.9
+    },
+    {
+     "yil": 2023,
+     "faiz_gsyh": 2.49,
+     "faiz_vergi": 15.0,
+     "faiz_mlr": 674.6
+    },
+    {
+     "yil": 2024,
+     "faiz_gsyh": 2.84,
+     "faiz_vergi": 17.4,
+     "faiz_mlr": 1270.5
+    },
+    {
+     "yil": 2025,
+     "faiz_gsyh": 3.25,
+     "faiz_vergi": 18.6,
+     "faiz_mlr": 2054.4
+    }
+   ],
+   "son12": {
+    "bitis": "2026-09",
+    "faiz_gsyh": 3.36,
+    "faiz_vergi": 19.3
+   },
+   "ytd": {
+    "yil": 2026,
+    "son_ay": 10,
+    "faiz_vergi": 22.1,
+    "onceki_faiz_vergi": 20.8,
+    "faiz_mlr": 2552.4,
+    "onceki_faiz_mlr": 1819.8,
+    "faiz_artis": 40.3
+   },
+   "son_butce_ayi": "2026-10",
+   "son_gsyh_ceyrek": "2026-07",
+   "kaynak": "TCMB EVDS: Merkezi Yönetim Bütçe Gerçekleşmeleri (Hazine ve Maliye Bakanlığı; TP.KB.GID001, TP.KB.GID002, TP.KB.GEL003), GSYH cari fiyatlarla (TÜİK; TP.GSYIH20.BY.B1GQ)"
+  },
+  "eurobond": {
+   "tarih": "2026-12-11",
+   "tahviller": [
+    {
+     "isin": "US900123CL22",
+     "vade": "2027-03-25",
+     "kupon": 6.0,
+     "getiri": 5.476
+    },
+    {
+     "isin": "USM88269US88",
+     "vade": "2027-09-24",
+     "kupon": 8.6,
+     "getiri": 5.968
+    },
+    {
+     "isin": "US900123DF45",
+     "vade": "2028-01-15",
+     "kupon": 9.875,
+     "getiri": 6.632
+    },
+    {
+     "isin": "US900123CP36",
+     "vade": "2028-02-17",
+     "kupon": 5.125,
+     "getiri": 6.575
+    },
+    {
+     "isin": "US900123CQ19",
+     "vade": "2028-10-24",
+     "kupon": 6.125,
+     "getiri": 6.895
+    },
+    {
+     "isin": "US900123DH01",
+     "vade": "2029-03-14",
+     "kupon": 9.375,
+     "getiri": 7.186
+    },
+    {
+     "isin": "US900123CT57",
+     "vade": "2029-04-26",
+     "kupon": 7.625,
+     "getiri": 7.216
+    },
+    {
+     "isin": "US900123AL40",
+     "vade": "2030-01-15",
+     "kupon": 11.875,
+     "getiri": 6.825
+    },
+    {
+     "isin": "US900123CY43",
+     "vade": "2030-03-13",
+     "kupon": 5.25,
+     "getiri": 7.499
+    },
+    {
+     "isin": "US900123DJ66",
+     "vade": "2030-07-13",
+     "kupon": 9.125,
+     "getiri": 7.521
+    },
+    {
+     "isin": "US900123DA57",
+     "vade": "2031-01-15",
+     "kupon": 5.95,
+     "getiri": 7.575
+    },
+    {
+     "isin": "US900123DV94",
+     "vade": "2031-05-22",
+     "kupon": 6.375,
+     "getiri": 7.59
+    },
+    {
+     "isin": "US900123DC14",
+     "vade": "2031-06-26",
+     "kupon": 5.875,
+     "getiri": 7.623
+    },
+    {
+     "isin": "US900123DP27",
+     "vade": "2032-02-12",
+     "kupon": 7.125,
+     "getiri": 7.737
+    },
+    {
+     "isin": "US900123DQ00",
+     "vade": "2032-05-29",
+     "kupon": 7.25,
+     "getiri": 7.832
+    },
+    {
+     "isin": "US900123DL13",
+     "vade": "2032-07-17",
+     "kupon": 7.125,
+     "getiri": 7.776
+    },
+    {
+     "isin": "US900123DG28",
+     "vade": "2033-01-19",
+     "kupon": 9.375,
+     "getiri": 7.94
+    },
+    {
+     "isin": "US900123DT49",
+     "vade": "2033-03-14",
+     "kupon": 6.3,
+     "getiri": 7.897
+    },
+    {
+     "isin": "US900123DD96",
+     "vade": "2033-09-20",
+     "kupon": 6.5,
+     "getiri": 7.826
+    },
+    {
+     "isin": "US900123AT75",
+     "vade": "2034-02-14",
+     "kupon": 8.0,
+     "getiri": 7.656
+    },
+    {
+     "isin": "US900123DK30",
+     "vade": "2034-05-15",
+     "kupon": 7.625,
+     "getiri": 7.947
+    },
+    {
+     "isin": "US900123DN78",
+     "vade": "2035-01-03",
+     "kupon": 6.5,
+     "getiri": 7.985
+    },
+    {
+     "isin": "US900123DR82",
+     "vade": "2035-09-16",
+     "kupon": 6.95,
+     "getiri": 8.015
+    },
+    {
+     "isin": "US900123AY60",
+     "vade": "2036-03-17",
+     "kupon": 6.875,
+     "getiri": 7.948
+    },
+    {
+     "isin": "US900123DS65",
+     "vade": "2036-11-04",
+     "kupon": 6.8,
+     "getiri": 8.064
+    },
+    {
+     "isin": "US900123DU12",
+     "vade": "2038-01-14",
+     "kupon": 6.875,
+     "getiri": 8.152
+    },
+    {
+     "isin": "US900123BB58",
+     "vade": "2038-03-05",
+     "kupon": 7.25,
+     "getiri": 7.828
+    },
+    {
+     "isin": "US900123BG46",
+     "vade": "2040-05-30",
+     "kupon": 6.75,
+     "getiri": 8.103
+    },
+    {
+     "isin": "US900123BJ84",
+     "vade": "2041-01-14",
+     "kupon": 6.0,
+     "getiri": 8.403
+    },
+    {
+     "isin": "US900123CB40",
+     "vade": "2043-04-16",
+     "kupon": 4.875,
+     "getiri": 8.438
+    },
+    {
+     "isin": "US900123CG37",
+     "vade": "2045-02-17",
+     "kupon": 6.625,
+     "getiri": 8.503
+    },
+    {
+     "isin": "US900123CM05",
+     "vade": "2047-05-11",
+     "kupon": 5.75,
+     "getiri": 8.506
+    }
+   ]
   }
  },
  "merkez_bankalari": {

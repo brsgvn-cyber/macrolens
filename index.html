@@ -171,6 +171,33 @@
   .yorum { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; font-size: 14px; }
   @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head { flex-direction: column; } #tbl-pka .eski { display: none; } }
   @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head.sarmal { flex-direction: column; } }
+  .egri-tablo th, .egri-tablo td { padding: 6px 6px; font-size: 13px; white-space: nowrap; }
+  .egri-isaret { display: inline-block; width: 14px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 7px; }
+  .egri-tablo tr.golge td { color: var(--dim); }
+  .fy-kutular { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 6px 0 16px; }
+  .fy-kutu { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 2px; }
+  .fy-deger { font-size: 28px; font-weight: 700; color: var(--navy); line-height: 1.1; }
+  .fy-deger small { font-size: 15px; font-weight: 600; color: var(--navy); }
+  .fy-kutu.vurgu .fy-deger { color: #A8862F; }
+  .fy-alt { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  .fy-baslik { font-weight: 700; color: var(--navy); font-size: 14px; margin-bottom: 4px; }
+  .fy-cubuk { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+  .fy-cubuk-ic { color: #fff; font-size: 12px; font-weight: 700; padding: 5px 8px; border-radius: 2px; white-space: nowrap; }
+  .fy-cubuk-deger { font-weight: 700; color: var(--navy); font-size: 15px; }
+  .fy-okuma { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .fy-okuma-bas { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #A8862F; }
+  .fy-okuma-baslik { font-weight: 700; color: var(--navy); font-size: 15.5px; margin: 6px 0 4px; }
+  .fy-okuma p { font-size: 14px; }
+  .eb-duzen { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 16px; align-items: center; }
+  .eb-kutular { display: flex; flex-direction: column; gap: 8px; }
+  .eb-kutu { background: var(--navy); color: #fff; border-radius: 6px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; }
+  .eb-kutu.cds { background: #B3403A; }
+  .eb-ad { font-weight: 700; font-size: 13.5px; }
+  .eb-tarih { font-size: 11.5px; color: #C9CFDC; }
+  .eb-deger { font-size: 22px; font-weight: 700; color: var(--gold2); }
+  .eb-kutu.cds .eb-deger { color: #fff; }
+  .eb-deger small { font-size: 12px; }
+  @media (max-width: 900px) { .eb-duzen { grid-template-columns: 1fr; } .fy-kutular { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -249,10 +276,16 @@
       <div class="kpi" id="kpi-reel10" hidden><div class="kpi-lbl">Reel 10 yıllık tahvil getirisi</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
       <div class="kpi" id="kpi-egim" hidden><div class="kpi-lbl">Getiri eğrisi eğimi (10Y-2Y)</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
     </div>
-    <div class="card" id="card-tahvil-tufe" hidden><div class="card-head"><div><div class="card-title">10 yıllık tahvil faizi ve yıllık TÜFE: reel getiri patikası, 2022'den bugüne</div><div class="card-sub" id="sub-tahvil-tufe"></div></div><div class="card-son" id="son-tahvil-tufe"></div></div><div class="chart-wrap" style="height:520px;"><canvas id="chartTahvilTufe"></canvas></div><div class="card-sub" id="not-tahvil-tufe" style="margin-top:8px;"></div></div>
+<div class="card" id="card-eb" hidden>
+      <div class="card-title">Türkiye USD eurobond getiri eğrisi</div>
+      <div class="card-sub" id="sub-eb"></div>
+      <div class="eb-duzen"><div class="chart-wrap" style="height:340px;"><canvas id="chartEb"></canvas></div><div class="eb-kutular" id="eb-kutular"></div></div>
+      <div class="card-sub" id="not-eb" style="margin-top:8px;"></div>
+    </div>
+        <div class="card" id="card-tahvil-tufe" hidden><div class="card-head"><div><div class="card-title">10 yıllık tahvil faizi ve yıllık TÜFE: reel getiri patikası, 2022'den bugüne</div><div class="card-sub" id="sub-tahvil-tufe"></div></div><div class="card-son" id="son-tahvil-tufe"></div></div><div class="chart-wrap" style="height:520px;"><canvas id="chartTahvilTufe"></canvas></div><div class="card-sub" id="not-tahvil-tufe" style="margin-top:8px;"></div></div>
     <div class="card" id="card-poltufe" hidden><div class="card-head"><div><div class="card-title">TCMB politika faizi ve yıllık TÜFE, Ocak 2019'dan bugüne</div><div class="card-sub" id="sub-poltufe"></div></div><div class="card-son" id="son-poltufe"></div></div><div class="chart-wrap" style="height:300px;"><canvas id="chartPolTufe"></canvas></div><div class="card-sub" id="not-poltufe" style="margin-top:8px;"></div></div>
     <div class="card" id="card-trfaiz" hidden><div class="card-title" id="title-trfaiz">Türkiye: politika faizi, 2 yıllık tahvil faizi ve ticari TL kredi faizi, son 3 yıl</div><div class="card-sub" id="sub-trfaiz"></div><div class="chart-wrap" style="height:280px;"><canvas id="chartTrfaiz"></canvas></div><div class="card-sub" id="not-trfaiz" style="margin-top:8px;"></div></div>
-    <div class="card" id="card-beklenti" hidden><div class="card-title">12 ay sonrası yıllık TÜFE beklentileri, 2015'ten bugüne</div><div class="card-sub" id="sub-beklenti"></div><div class="chart-wrap" style="height:300px;"><canvas id="chartBeklenti"></canvas></div><div class="card-sub" id="not-beklenti" style="margin-top:8px;"></div></div>
+    <div class="card" id="card-beklenti" hidden><div class="card-title">12 ay sonrası yıllık TÜFE beklentileri ve gerçekleşen TÜFE, 2015'ten bugüne</div><div class="card-sub" id="sub-beklenti"></div><div class="chart-wrap" style="height:300px;"><canvas id="chartBeklenti"></canvas></div><div class="card-sub" id="not-beklenti" style="margin-top:8px;"></div></div>
   </section>
 
   <section class="bolum" id="trend" aria-labelledby="h-trend">
@@ -261,6 +294,20 @@
     <div class="grid2">
       <div class="card" id="card-vix" hidden><div class="card-head"><div><div class="card-title">VIX oynaklık endeksi, Aralık 2023'ten bugüne</div><div class="card-sub" id="sub-vix"></div></div><div class="card-son" id="son-vix"></div></div><div class="chart-wrap" style="height:260px;"><canvas id="chartVix"></canvas></div><div class="card-sub" id="not-vix" style="margin-top:6px;"></div></div>
       <div class="card" id="card-cds" hidden><div class="card-head"><div><div class="card-title">Türkiye 5 yıllık CDS, Aralık 2023'ten bugüne</div><div class="card-sub" id="sub-cds"></div></div><div class="card-son" id="son-cds"></div></div><div class="chart-wrap" style="height:260px;"><canvas id="chartCds"></canvas></div><div class="card-sub" id="not-cds" style="margin-top:6px;"></div></div>
+    </div>
+    <h3 class="grp-title">Kamu Maliyesi: Faiz Yükü</h3>
+    <div class="card" id="card-fy" hidden>
+      <div class="card-title">Merkezi yönetim bütçesinde faiz yükü, 2006'dan bugüne</div>
+      <div class="card-sub">Tamamlanmış yıllar ve son 12 aylık gösterge; faiz giderinin GSYH'ye ve vergi gelirlerine oranı</div>
+      <div class="fy-kutular" id="fy-kutular"></div>
+      <div class="grid2 fy-grafikler">
+        <div id="fy-gsyh"><div class="fy-baslik">Faiz giderinin GSYH'ye oranı</div><div class="chart-wrap" style="height:230px;"><canvas id="chartFyGsyh"></canvas></div></div>
+        <div><div class="fy-baslik">Faiz giderinin vergi gelirlerine oranı</div><div class="chart-wrap" style="height:230px;"><canvas id="chartFyVergi"></canvas></div></div>
+      </div>
+      <div class="fy-baslik" style="margin-top:14px;">Yılbaşından bu yana: faiz giderinin vergi gelirlerine oranı</div>
+      <div id="fy-cubuklar"></div>
+      <div class="fy-okuma" id="fy-okuma"></div>
+      <div class="card-sub" id="fy-kaynak" style="margin-top:8px;"></div>
     </div>
     <h3 class="grp-title">TCMB Rezervleri ve Dış Denge</h3>
     <div class="card" id="card-rezerv-h" hidden><div class="card-head"><div><div class="card-title">Brüt TCMB rezervi: altın, döviz ve toplam, Ocak 2022'den bugüne</div><div class="card-sub" id="sub-rezerv-h"></div></div><div class="card-son" id="son-rezerv-h"></div></div><div class="chart-wrap" style="height:300px;"><canvas id="chartRezervH"></canvas></div><div class="card-sub" id="not-rezerv-h" style="margin-top:8px;"></div></div>
@@ -287,8 +334,9 @@
     <div class="card" id="card-euro" hidden><div class="card-title" id="title-euro">ECB mevduat faizi ve Euro Bölgesi şirket kredisi maliyeti, son 3 yıl</div><div class="card-sub" id="sub-euro"></div><div class="chart-wrap" style="height:280px;"><canvas id="chartEuro"></canvas></div><div class="card-sub" id="not-euro" style="margin-top:8px;"></div></div>
     <h3 class="grp-title">ABD Hazine Faizleri</h3>
     <div class="card" id="card-ust">
-      <div class="card-sub">Sabit vadeli ABD Hazine getirileri, son gözlem ve bir önceki gözleme göre değişim</div>
-      <div class="tablo-kap"><table id="tbl-ust"><thead><tr><th>Vade</th><th class="num">Getiri</th><th class="num">Önceki gözleme göre</th><th>Gözlem tarihi</th></tr></thead><tbody></tbody></table></div>
+      <div class="card-head"><div><div class="card-title">ABD Hazine getiri eğrisi</div><div class="card-sub" id="sub-ust">Sabit vadeli ABD Hazine getirileri, vadeye göre</div></div><div class="card-son" id="son-ust"></div></div>
+      <div class="chart-wrap" id="wrap-ust" style="height:320px;" hidden><canvas id="chartUst"></canvas></div>
+      <div class="tablo-kap"><table id="tbl-ust" class="egri-tablo"><thead></thead><tbody></tbody></table></div>
       <div class="src" id="src-ust"></div>
     </div>
     <div class="card" id="card-fed10" hidden><div class="card-head"><div><div class="card-title">Fed politika faizi (hedef üst sınır) ve ABD 10 yıllık tahvil getirisi, son 20 yıl, Haziran ve Aralık sonu</div><div class="card-sub" id="sub-fed10"></div></div><div class="card-son" id="son-fed10"></div></div><div class="chart-wrap" style="height:320px;"><canvas id="chartFed10"></canvas></div><div class="card-sub" style="margin-top:8px;">Kaynak: <a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener">FRED</a> (DGS10; DFEDTAR 2008-12-15'e kadar, sonrası DFEDTARU). Her nokta ilgili ayın son işlem gününe ait gözlemdir, yıldızlı son nokta en güncel gözlemdir. Kesikli çizgi 10 yıllık getirinin geçmiş 20 yıldaki doğrusal eğilimidir; ileriye uzatılmamıştır.</div></div>
@@ -343,7 +391,7 @@
 
 const AYLAR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const AY_KISA = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
-let site = null, market = null, fred = null, enfl = null;
+let site = null, market = null, fred = null, enfl = null, abdEgri = null;
 const charts = {};
 
 // Biçimlendirme: Türkçe ondalık virgül, yüzde işareti rakamın solunda (%3,2)
@@ -393,7 +441,8 @@ async function getJson(url) {
 }
 
 async function fetchAll() {
-  const [s, m, f, e] = await Promise.allSettled([getJson('/data/site.json'), getJson('/api/market'), getJson('/api/fred'), getJson('/api/enflasyon')]);
+  const [s, m, f, e, u] = await Promise.allSettled([getJson('/data/site.json'), getJson('/api/market'), getJson('/api/fred'), getJson('/api/enflasyon'), getJson('/api/abd_egri')]);
+  if (u.status === 'fulfilled' && u.value?.egriler?.length) abdEgri = u.value;
   if (e.status === 'fulfilled') enfl = e.value;
   if (s.status === 'fulfilled') site = s.value;
   if (m.status === 'fulfilled') market = m.value;
@@ -544,6 +593,8 @@ function render() {
   renderTables(tr, it, fd);
   renderCharts(tr, fd);
   EK(tr);
+  try { faizYuku(tr); } catch (e) { console.warn(e); }
+  try { eurobond(tr); } catch (e) { console.warn(e); }
   // Tüm kartları gizli kalan grup başlığı da gizlenir
   document.querySelectorAll('[data-grp]').forEach(g => { g.hidden = !g.querySelector('.kpi:not([hidden])'); });
 }
@@ -581,7 +632,10 @@ function renderTables(tr, it, fd) {
     `<td style="font-size:12px;color:var(--muted)">${q.source === 'Yahoo Finance' ? link('Yahoo Finance', yahooUrl(q.symbol || YAHOO[q.key])) : q.source}${q.time ? ', ' + saatMetni(q.time) : ''}</td></tr>`).join('')
     : `<tr><td colspan="4">${BEKLE}</td></tr>`;
 
-  // ABD Hazine faizleri (FRED sabit vadeli getiriler)
+  // ABD Hazine getiri eğrisi: son gözlem, 1 hafta, 1 ay (gölge) ve 1 yıl önce (api/abd_egri). Alınamazsa FRED tek gün tablosu.
+  if (abdEgri) ustEgri(abdEgri);
+  else {
+  document.querySelector('#tbl-ust thead').innerHTML = '<tr><th>Vade</th><th class="num">Getiri</th><th class="num">Önceki gözleme göre</th><th>Gözlem tarihi</th></tr>';
   const VADE = [['ust_3m', '3 ay', 'DGS3MO'], ['ust_2y', '2 yıl', 'DGS2'], ['ust_10y', '10 yıl', 'DGS10'], ['ust_30y', '30 yıl', 'DGS30']];
   const ust = VADE.map(([k, ad, id]) => {
     const o = fd[k];
@@ -595,7 +649,8 @@ function renderTables(tr, it, fd) {
     ust.push(`<tr class="satir-vurgu"><td>Eğim (10 yıl eksi 2 yıl)</td><td class="num ${cls(yuv(e, 0))}">${sgnNum(e, 0)} baz puan</td><td class="num"></td><td>${trDate(fd.ust_10y.date)}</td></tr>`);
   }
   document.querySelector('#tbl-ust tbody').innerHTML = ust.join('');
-  document.getElementById('src-ust').innerHTML = `Kaynak: ${link('FRED, St. Louis Fed', 'https://fred.stlouisfed.org/categories/115')} (DGS3MO, DGS2, DGS10, DGS30; günlük, piyasa kapanışı). Eğim, 10 yıllık getiri eksi 2 yıllık getiridir; negatif değer ters eğriyi gösterir.` +
+  }
+  document.getElementById('src-ust').innerHTML = `Kaynak: ${link('FRED, St. Louis Fed', 'https://fred.stlouisfed.org/categories/115')} (ABD Hazinesi sabit vadeli getirileri: DGS3MO, DGS6MO, DGS1, DGS2, DGS3, DGS5, DGS7, DGS10, DGS20, DGS30; günlük, piyasa kapanışı). Her eğri, belirtilen güne eşit veya ondan önceki son işlem gününün gözlemidir; 1 ay önceki eğri gölge çizgiyle gösterilir. Eğim, 10 yıllık getiri eksi 2 yıllık getiridir; negatif değer ters eğriyi gösterir.` +
     (fd.abd_issizlik ? ` ABD işsizlik oranı ${pct(fd.abd_issizlik.value, 1)} (${trDate(fd.abd_issizlik.date.slice(0, 7))}, ${link('FRED UNRATE', fd.abd_issizlik.url)}).` : '');
 }
 
@@ -878,13 +933,19 @@ function renderCharts(tr, fd) {
       const h = {}; for (const p of bk.seri[k] || []) h[p.t] = p.v;
       if (Object.keys(h).length) ds.push({ label: ad, data: aylar.map(m => h[m] ?? null), borderColor: renk, borderWidth: 2, pointRadius: 0, tension: 0.15, fill: false });
     }
+    // Gerçekleşen yıllık TÜFE (aynı ay), karşılaştırma için gri çizgi
+    const gt = {}; for (const p of tr.tahvil10_tufe?.seri || []) if (p.tufe != null) gt[p.t] = p.tufe;
+    const tufeVar = Object.keys(gt).length > 0;
+    if (tufeVar) ds.push({ label: 'Gerçekleşen yıllık TÜFE', data: aylar.map(m => gt[m] ?? null), borderColor: '#9AA0AE', borderWidth: 2.6, pointRadius: 0, tension: 0.15, fill: false, spanGaps: true });
     if (ds.length) {
       cizim('chartBeklenti', aylar.map(etiket), ds, v => '%' + num(v, 1), 'line', { xTick: 12 });
       const son = Object.entries(adlar).map(([k, [ad]]) => { const s = bk.seri[k] || []; return s.length ? `${ad.toLowerCase()} %${num(s[s.length - 1].v)} (${ayEtiket(s[s.length - 1].t)})` : null; }).filter(Boolean);
-      document.getElementById('sub-beklenti').textContent = `Aylık anket sonuçları. Son gözlem: ${son.join(', ')}.`;
+      const tsn = Object.keys(gt).sort().pop();
+      document.getElementById('sub-beklenti').textContent = `Aylık anket sonuçları. Son gözlem: ${son.join(', ')}` + (tufeVar ? `; gerçekleşen yıllık TÜFE %${num(gt[tsn])} (${ayEtiket(tsn)}).` : '.');
       const not = document.getElementById('not-beklenti');
       not.textContent = 'Kaynak: '; not.appendChild(a(bk.url, bk.kaynak));
-      not.append('. Üç anket, farklı kesimlerin 12 ay sonrası için yıllık enflasyon beklentisini ölçer: Piyasa Katılımcıları Anketi, İktisadi Yönelim Anketi (reel sektör) ve Hanehalkı Beklenti Anketi. Beklentiler arasındaki fark, dezenflasyonun farklı kesimlerce ne ölçüde benimsendiğini izlemeye yarar.');
+      if (tufeVar) { not.append('; gerçekleşen TÜFE: '); not.appendChild(a(tr.tahvil10_tufe.url_tufe, tr.tahvil10_tufe.kaynak_tufe)); }
+      not.append('. Gri çizgi aynı ayda gerçekleşen yıllık TÜFE\'dir; beklentilerle aynı eksende gösterilir. Üç anket, farklı kesimlerin 12 ay sonrası için yıllık enflasyon beklentisini ölçer: Piyasa Katılımcıları Anketi, İktisadi Yönelim Anketi (reel sektör) ve Hanehalkı Beklenti Anketi. Beklentiler arasındaki fark, dezenflasyonun farklı kesimlerce ne ölçüde benimsendiğini izlemeye yarar.');
       document.getElementById('card-beklenti').hidden = false;
     }
   }
@@ -1006,6 +1067,130 @@ function renderCharts(tr, fd) {
     not.append(". AOFM, TCMB'nin bankalara farklı kanallardan (bir hafta vadeli repo, gecelik borç verme ve diğer araçlar) sağladığı fonlamanın ağırlıklı ortalama maliyetidir. AOFM'nin politika faizinin üzerine çıkması, TCMB'nin fonlamayı daha pahalı kanallardan vererek parasal koşulları politika faizinin ima ettiğinden daha sıkı tuttuğuna işaret eder; altında kalması ise tersini gösterir.");
     document.getElementById('card-aofm').hidden = false;
   }
+}
+
+// ABD Hazine getiri eğrisi (2026-12-13): son gözlem, 1 hafta önce, 1 ay önce (gölge) ve 1 yıl önce
+const EGRI_STIL = {
+  son:   { renk: '#0B1C3F', kalinlik: 3, nokta: 4, sekil: 'rect' },
+  hafta: { renk: '#C9A84C', kalinlik: 2.4, nokta: 3.5, sekil: 'circle' },
+  ay:    { renk: 'rgba(94,102,120,0.35)', kalinlik: 1.6, nokta: 0, sekil: 'circle', kesik: [5, 4] },
+  yil:   { renk: '#4F93A3', kalinlik: 2.4, nokta: 3.5, sekil: 'rectRot' },
+};
+function ustEgri(d) {
+  const sira = ['son', 'hafta', 'ay', 'yil'], ust = { son: 0, hafta: 1, yil: 2, ay: 3 };
+  const e = Object.fromEntries(d.egriler.map(x => [x.anahtar, x]));
+  const ds = sira.filter(k => e[k]).map(k => { const st = EGRI_STIL[k];
+    return { label: `${e[k].ad} (${trDate(e[k].tarih)})`, data: e[k].degerler, borderColor: st.renk, backgroundColor: st.renk, borderWidth: st.kalinlik,
+      pointRadius: st.nokta, pointStyle: st.sekil, borderDash: st.kesik || [], tension: 0.25, spanGaps: true, fill: false, order: ust[k] }; });
+  document.getElementById('wrap-ust').hidden = false;
+  cizim('chartUst', d.vadeler, ds, v => '%' + num(v, 2), 'line', { xTick: 12 });
+  const isaret = k => { const st = EGRI_STIL[k]; return `<span class="egri-isaret" style="background:${st.renk}${st.kesik ? ';height:2px' : ''}"></span>`; };
+  document.querySelector('#tbl-ust thead').innerHTML = `<tr><th>Eğri</th>${d.vadeler.map(v => `<th class="num">${v}</th>`).join('')}</tr>`;
+  document.querySelector('#tbl-ust tbody').innerHTML = ['son', 'hafta', 'ay', 'yil'].filter(k => e[k]).map(k =>
+    `<tr class="${k === 'ay' ? 'golge' : ''}"><td>${isaret(k)}${trDate(e[k].tarih)}</td>${e[k].degerler.map(v => `<td class="num">${v == null ? '<span class="bekleniyor">-</span>' : num(v, 2)}</td>`).join('')}</tr>`).join('');
+  const s = e.son, i2 = d.vadeler.indexOf('2 yıl'), i10 = d.vadeler.indexOf('10 yıl');
+  if (s && s.degerler[i2] != null && s.degerler[i10] != null) {
+    const eg = (s.degerler[i10] - s.degerler[i2]) * 100;
+    document.getElementById('son-ust').innerHTML = `<div class="card-son-val">${sgnNum(eg, 0)}<small> baz puan</small></div><div class="card-son-dt">10 yıl eksi 2 yıl, ${trDate(s.tarih)}</div>`;
+    document.getElementById('sub-ust').textContent = `Vadeye göre getiri, yüzde. Son gözlem ${trDate(s.tarih)}; karşılaştırma için 1 hafta, 1 ay ve 1 yıl önceki eğriler.`;
+  }
+}
+
+// Türkiye: faiz yükü (merkezi yönetim bütçe faiz gideri / GSYH ve / vergi gelirleri)
+const noktaEtiketPlugin = { id: 'noktaEtiket', afterDatasetsDraw(chart, a, o) {
+  const c = chart.ctx; c.save(); c.font = '700 11.5px Arial, Helvetica, sans-serif'; c.textAlign = 'center';
+  for (const e of o.liste || []) {
+    const p = chart.getDatasetMeta(e.ds).data[e.i]; if (!p) continue;
+    c.beginPath(); c.arc(p.x, p.y, 4.5, 0, 2 * Math.PI); c.fillStyle = e.dolu ? e.renk : '#fff'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = e.renk; c.stroke();
+    c.fillStyle = e.yaziRenk || '#0B1C3F'; c.textBaseline = e.alt ? 'top' : 'bottom'; c.fillText(e.metin, p.x, p.y + (e.alt ? 9 : -9));
+  }
+  c.restore(); },
+  beforeDatasetsDraw(chart, a, o) { if (o.golgeSon == null) return; const x = chart.scales.x, ca = chart.chartArea;
+    const w = x.getPixelForValue(1) - x.getPixelForValue(0), px = x.getPixelForValue(o.golgeSon);
+    chart.ctx.save(); chart.ctx.fillStyle = 'rgba(201,168,76,0.12)'; chart.ctx.fillRect(px - w / 2, ca.top, w, ca.height); chart.ctx.restore(); } };
+
+function faizYukuGrafik(id, fy, alan, renk, d) {
+  const yil = fy.yillik.filter(x => x[alan] != null);
+  if (!yil.length) return false;
+  const s12 = fy.son12 && fy.son12[alan] != null ? fy.son12 : null;
+  const etiketler = yil.map(x => String(x.yil).slice(2)).concat(s12 ? [`${String(fy.son12.bitis.slice(2, 4))}*`] : []);
+  const ana = yil.map(x => x[alan]).concat(s12 ? [null] : []);
+  const ds = [{ label: 'Yıllık', data: ana, borderColor: renk, borderWidth: 3, pointRadius: 0, tension: 0.15, fill: false }];
+  if (s12) ds.push({ label: 'Son 12 ay', data: yil.map((x, i) => i === yil.length - 1 ? x[alan] : null).concat([s12[alan]]), borderColor: '#C9A84C', borderDash: [4, 3], borderWidth: 2.4, pointRadius: 0, fill: false, gizliEtiket: true });
+  const deger = yil.map(x => x[alan]), imin = deger.indexOf(Math.min(...deger)), son = yil.length - 1;
+  const fmt = v => '%' + num(v, d);
+  const liste = [{ ds: 0, i: 0, metin: fmt(deger[0]), renk }, { ds: 0, i: imin, metin: fmt(deger[imin]), renk, alt: true }];
+  if (son !== imin && son !== 0) liste.push({ ds: 0, i: son, metin: fmt(deger[son]), renk });
+  if (s12) liste.push({ ds: 1, i: yil.length, metin: fmt(s12[alan]), renk: '#C9A84C', dolu: true, yaziRenk: '#8C7330', alt: true });
+  if (charts[id]) charts[id].destroy();
+  charts[id] = new Chart(document.getElementById(id), { type: 'line', data: { labels: etiketler, datasets: ds }, plugins: [noktaEtiketPlugin],
+    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, layout: { padding: { top: 22, bottom: 4, right: 28, left: 8 } },
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { display: false }, noktaEtiket: { liste, golgeSon: s12 ? yil.length : null },
+        tooltip: { filter: c => c.parsed.y != null && !(c.datasetIndex === 1 && c.dataIndex < yil.length), callbacks: { title: c => c[0].dataIndex < yil.length ? String(yil[c[0].dataIndex].yil) : `Son 12 ay (${trDate(fy.son12.bitis)} itibarıyla)`, label: c => fmt(c.parsed.y) } } },
+      scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', autoSkip: true, maxTicksLimit: 12, maxRotation: 0 } },
+        y: { min: 0, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', maxTicksLimit: 5, callback: v => '%' + num(v, 0) } } } } });
+  return true;
+}
+
+// Yıl için bulunma eki (2006'da, 2017'de, 2023'te)
+const bulunma = y => { const n = Number(y), b = n % 10, o = Math.floor(n / 10) % 10;
+  const sert = b ? [3, 4, 5].includes(b) : [4, 6, 7].includes(o);
+  const kalin = b ? [6, 9].includes(b) : (o ? [1, 3, 4, 6, 9].includes(o) : n % 1000 === 0 ? false : false);
+  return `${y}'${sert ? 't' : 'd'}${kalin ? 'a' : 'e'}`; };
+function faizYuku(tr) {
+  const fy = tr.faiz_yuku; if (!fy?.yillik?.length) return;
+  const AY = AYLAR, y = fy.ytd, s12 = fy.son12;
+  const kutular = [];
+  if (s12?.faiz_gsyh != null) kutular.push(['vurgu', '%' + num(s12.faiz_gsyh, 2), `Faiz gideri / GSYH, son 12 ay (${trDate(s12.bitis)})`]);
+  if (y) kutular.push(['', '%' + num(y.faiz_vergi, 1), `Faiz gideri / vergi gelirleri, Ocak-${AY[y.son_ay - 1]} ${y.yil}`]);
+  if (y) kutular.push(['', num(y.faiz_mlr / 1000, 2) + ' <small>trilyon TL</small>', `Bütçe faiz gideri, Ocak-${AY[y.son_ay - 1]} ${y.yil}`]);
+  document.getElementById('fy-kutular').innerHTML = kutular.map(([c, v, a]) => `<div class="fy-kutu ${c}"><div class="fy-deger">${v}</div><div class="fy-alt">${a}</div></div>`).join('');
+  const g1 = faizYukuGrafik('chartFyGsyh', fy, 'faiz_gsyh', '#0B1C3F', 2);
+  document.getElementById('fy-gsyh').hidden = !g1;
+  faizYukuGrafik('chartFyVergi', fy, 'faiz_vergi', '#7F95AC', 1);
+  // Yılbaşından bu yana karşılaştırma çubukları
+  if (y) {
+    const mx = Math.max(y.faiz_vergi, y.onceki_faiz_vergi) * 1.3;
+    const cubuk = (ad, v, r) => `<div class="fy-cubuk"><div class="fy-cubuk-ic" style="width:${v / mx * 100}%;background:${r}">${ad}</div><span class="fy-cubuk-deger">%${num(v, 1)}</span></div>`;
+    document.getElementById('fy-cubuklar').innerHTML = cubuk(`${y.yil - 1} Ocak-${AY[y.son_ay - 1]}`, y.onceki_faiz_vergi, '#7F95AC') + cubuk(`${y.yil} Ocak-${AY[y.son_ay - 1]}`, y.faiz_vergi, '#C9A84C');
+  }
+  // Okuma: gerçekleşmiş veriye dayalı, yön veya hedef içermeyen değerlendirme
+  const v = fy.yillik, ilk = v[0], son = v[v.length - 1], dip = v.reduce((m, x) => x.faiz_vergi < m.faiz_vergi ? x : m, v[0]);
+  const c = [];
+  c.push(`Bütçe faiz giderinin vergi gelirlerine oranı ${bulunma(ilk.yil)} %${num(ilk.faiz_vergi, 1)} iken ${bulunma(dip.yil)} %${num(dip.faiz_vergi, 1)} ile dönemin en düşük düzeyine indi; ${son.yil} yılını %${num(son.faiz_vergi, 1)} ile kapattı.`);
+  if (y) c.push(`Ocak-${AY[y.son_ay - 1]} ${y.yil} döneminde oran %${num(y.faiz_vergi, 1)} ile geçen yılın aynı dönemindeki %${num(y.onceki_faiz_vergi, 1)} düzeyinin ${y.faiz_vergi >= y.onceki_faiz_vergi ? 'üzerinde' : 'altında'} gerçekleşti; nominal faiz gideri yıllık %${num(y.faiz_artis, 1)} ${y.faiz_artis >= 0 ? 'arttı' : 'azaldı'}.`);
+  if (s12?.faiz_gsyh != null) c.push(`Son 12 aylık faiz giderinin GSYH'ye oranı %${num(s12.faiz_gsyh, 2)}${son.faiz_gsyh != null ? ` ile ${son.yil} yıl sonundaki %${num(son.faiz_gsyh, 2)} düzeyinin ${s12.faiz_gsyh >= son.faiz_gsyh ? 'üzerinde' : 'altında'}` : ''}.`);
+  c.push('Yüksek politika faizi ve iç borçlanma maliyetinin bütçeye aktarımı, vergi gelirlerinin daha büyük bölümünün faiz ödemelerine ayrılması anlamına gelir. Faiz dışı (birincil) dengedeki gelişme ile borçlanma maliyetinin seyri, maliye politikasının hareket alanını belirleyen başlıca göstergeler olarak izlenmektedir.');
+  const baslik = y && y.faiz_vergi >= y.onceki_faiz_vergi ? 'Faiz giderinin vergi gelirleri içindeki payı geçen yılın aynı döneminin üzerinde.' : 'Faiz yükü göstergeleri';
+  document.getElementById('fy-okuma').innerHTML = `<div class="fy-okuma-bas">Okuma</div><div class="fy-okuma-baslik">${baslik}</div><p>${c.join(' ')}</p>`;
+  document.getElementById('fy-kaynak').innerHTML = `Kaynak: ${link('TCMB EVDS', 'https://evds3.tcmb.gov.tr')}, Hazine ve Maliye Bakanlığı merkezi yönetim bütçe gerçekleşmeleri (faiz gideri = toplam bütçe gideri eksi faiz hariç gider; vergi gelirleri) ve TÜİK GSYH, cari fiyatlarla. Yıllık değerler tamamlanmış yıllardır. *Son 12 ay: GSYH'nin açıklandığı son çeyreğe kadar 12 aylık faiz gideri bölü aynı dönemin GSYH'si ve vergi gelirleri; yıl sonu gerçekleşmesi değildir. Son bütçe verisi: ${trDate(fy.son_butce_ayi)}.`;
+  document.getElementById('card-fy').hidden = false;
+}
+
+// Türkiye USD eurobond getiri eğrisi (Hazine ihraçları, vadeye kalan süreye göre)
+function eurobond(tr) {
+  const eb = tr.eurobond; if (!eb?.tahviller?.length) return;
+  const bugun = eb.tarih;
+  const yil = t => (Date.parse(t) - Date.parse(bugun)) / (365.25 * 86400000);
+  const n = eb.tahviller.filter(b => b.getiri != null && b.vade > bugun).map(b => ({ ...b, x: yil(b.vade) })).sort((a, b) => a.x - b.x);
+  if (n.length < 3) return;
+  if (charts.chartEb) charts.chartEb.destroy();
+  charts.chartEb = new Chart(document.getElementById('chartEb'), { type: 'scatter',
+    data: { datasets: [{ label: 'Eurobond getirisi', data: n.map(b => ({ x: b.x, y: b.getiri, b })), showLine: true, borderColor: '#B0413E', backgroundColor: '#B0413E', borderWidth: 2.2, pointRadius: 3, tension: 0 }] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { title: c => `Vade ${trDate(c[0].raw.b.vade)}${c[0].raw.b.isin ? ' · ' + c[0].raw.b.isin : ''}`,
+        label: c => [`Getiri: %${num(c.raw.y, 2)}`, `Vadeye kalan süre: ${num(c.raw.x, 1)} yıl`].concat(c.raw.b.kupon != null ? [`Kupon: %${num(c.raw.b.kupon, 3)}`] : []) } } },
+      scales: { x: { min: 0, title: { display: true, text: 'Vadeye kalan süre (yıl)', color: '#5E6678' }, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678' } },
+        y: { title: { display: true, text: 'Getiri (%)', color: '#5E6678' }, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => '%' + num(v, 1) } } } } });
+  const yakin = h => n.reduce((m, b) => Math.abs(b.x - h) < Math.abs(m.x - h) ? b : m, n[0]);
+  const kutu = (ad, b) => `<div class="eb-kutu"><div><div class="eb-ad">${ad}</div><div class="eb-tarih">${trDate(b.vade)}</div></div><div class="eb-deger">%${num(b.getiri, 2)}</div></div>`;
+  let k = kutu('Yaklaşık 2 yıl', yakin(2)) + kutu('Yaklaşık 5 yıl', yakin(5)) + kutu('Yaklaşık 10 yıl', yakin(10)) + kutu('En uzun vade', n[n.length - 1]);
+  if (tr.cds_5y) k += `<div class="eb-kutu cds"><div><div class="eb-ad">5 yıllık CDS</div><div class="eb-tarih">${trDate(tr.cds_5y.tarih)}</div></div><div class="eb-deger">${num(tr.cds_5y.deger, 1)}<small> baz puan</small></div></div>`;
+  document.getElementById('eb-kutular').innerHTML = k;
+  document.getElementById('sub-eb').textContent = `Hazine ihraçları, ${n.length} tahvil, alış ve satış getirisinin ortası, ${trDate(bugun)}.`;
+  document.getElementById('not-eb').innerHTML = `${eb.kaynak ? `Kaynak: ${link(eb.kaynak, eb.url)}. ` : ''}${trDate(bugun)} tarihli kapanış fiyatları. Her nokta bir Türkiye Cumhuriyeti ABD doları cinsi tahvilidir; yatay eksen vadeye kalan süre, dikey eksen alış ve satış getirisinin ortalamasıdır. Eğrinin eğimi, uzun vadeli dolar borçlanmasında piyasanın talep ettiği ek getiriyi gösterir.`;
+  document.getElementById('card-eb').hidden = false;
 }
 
 Chart.defaults.font.family = "Arial, Helvetica, sans-serif";

@@ -272,6 +272,7 @@
 
 <script>
 const KESKINLIK = Math.max(2, Math.ceil(window.devicePixelRatio || 1));
+Chart.defaults.font.family = 'Arial, Helvetica, sans-serif';
 const AY_KISA = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
 const AY_UZUN = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const sayi = (v, d = 1) => v == null ? '' : v.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
