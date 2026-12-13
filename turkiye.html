@@ -43,9 +43,10 @@
   .refresh-btn:hover { background: var(--gold); color: var(--navy); }
 
   main { max-width: 1240px; margin: 0 auto; padding: 24px; }
-  .sec-head { display: flex; align-items: baseline; gap: 12px; margin: 34px 0 14px; }
+  .sec-head { display: flex; align-items: flex-end; gap: 12px; margin: 34px 0 14px; }
+  .sec-head .sec-line { margin-bottom: 7px; }
   .sec-head:first-child { margin-top: 0; }
-  .sec-title { font-family: var(--font-h); font-size: 21px; color: var(--navy); }
+  .sec-title { font-family: var(--font-h); font-size: 23px; color: var(--navy); line-height: 1.2; }
   .sec-line { flex: 1; height: 1px; background: var(--line); }
   .sec-meta { font-size: 12px; color: var(--muted); }
   .sec-titles { display: flex; flex-direction: column; }
@@ -132,6 +133,90 @@
   #tbl-pka td.son { background: #F3EEDD; font-weight: 600; color: var(--navy); }
   #tbl-pka td.fark { color: var(--muted); }
   @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head { flex-direction: column; } #tbl-pka .eski { display: none; } #tbl-pka td.g-ad { min-width: 90px; } #tbl-pka svg { width: 70px; } #tbl-pka th, #tbl-pka td { padding: 6px 4px; } }
+  .hero { background: linear-gradient(180deg, var(--navy2) 0%, #14264B 100%); color: #fff; }
+  .hero-in { max-width: 1240px; margin: 0 auto; padding: 22px 24px 20px; }
+  .hero h1 { font-family: var(--font-h); font-size: 30px; font-weight: 700; line-height: 1.2; color: #fff; }
+  .hero-sub { font-size: 15px; color: #D5DAE5; margin-top: 6px; max-width: 760px; }
+  .guncel { font-size: 12.5px; color: var(--gold2); margin-top: 10px; }
+  .guncel span.ayr { color: #7F8AA3; margin: 0 6px; }
+  @media (max-width: 700px) { .hero h1 { font-size: 23px; } .hero-sub { font-size: 14px; } .sec-head { flex-wrap: wrap; } .sec-line { display: none; } }
+  details.yasal { border: 1px solid rgba(201,168,76,0.4); border-radius: 6px; padding: 10px 14px; background: rgba(255,255,255,0.03); }
+  details.yasal summary { cursor: pointer; list-style: none; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  details.yasal summary::-webkit-details-marker { display: none; }
+  details.yasal summary::before { content: '+'; color: var(--gold2); font-family: var(--font-m); width: 12px; }
+  details.yasal[open] summary::before { content: '\2212'; }
+  .yasal-bas { font-family: var(--font-h); color: var(--gold2); font-size: 15px; }
+  .yasal-kisa { font-size: 12.5px; color: #AEB6C7; }
+  details.yasal p { font-size: 12.5px; margin-top: 8px; color: #C9CFDC; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .bolum > .kpi-grid + .card { margin-top: 12px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card-son { text-align: right; white-space: nowrap; }
+  .card-son-val { font-family: var(--font-m); font-size: 26px; color: var(--navy); line-height: 1.1; }
+  .card-son-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); }
+  .card-son-dt { font-size: 11px; color: var(--dim); margin-top: 2px; }
+  @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; position: relative; min-width: 0; }
+  .kpi::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 6px 0 0 6px; background: var(--gold); }
+  .kpi.up::before { background: var(--up); }
+  .kpi.down::before { background: var(--down); }
+  .kpi[hidden] { display: none; }
+  .kpi-lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-val { font-family: var(--font-m); font-size: 24px; color: var(--navy); margin: 6px 0 2px; white-space: nowrap; }
+  .kpi-chg { font-size: 13px; }
+  .kpi-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); }
+  .kpi-src { font-size: 11px; color: var(--dim); margin-top: 6px; }
+  .pos { color: var(--up); }
+  .neg { color: var(--down); }
+
+  .card + .card { margin-top: 12px; }
+  .grid2 + .card, .card + .grid2 { margin-top: 12px; }
+  .grp-title + .card, .grp-title + .grid2 { margin-top: 0; }
+  .grid2 > .card { margin-top: 0; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+  .card[hidden] { display: none; }
+  .card-title { font-weight: 700; color: var(--navy); }
+  .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .chart-wrap { position: relative; height: 210px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); border-bottom: 2px solid var(--gold); padding: 6px 8px; }
+  td { padding: 8px; border-bottom: 1px solid var(--line); }
+  td.num, th.num { text-align: right; font-family: var(--font-m); }
+  .td-alt { font-family: var(--font-b); font-size: 11px; color: var(--dim); }
+  tr.satir-vurgu td { border-top: 1px solid var(--gold); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  .src { font-size: 11px; color: var(--dim); margin-top: 10px; }
+
+  footer { background: var(--navy); color: #C9CFDC; margin-top: 40px; border-top: 3px solid var(--gold); }
+  .foot-in { max-width: 1240px; margin: 0 auto; padding: 26px 24px; font-size: 13px; }
+  .foot-in h3 { font-family: var(--font-h); color: var(--gold2); font-size: 16px; margin-bottom: 8px; }
+  .foot-in p { margin-bottom: 8px; }
+  .foot-in a { color: var(--gold2); }
+  .foot-brand { margin-top: 14px; color: var(--gold2); }
+  .nav { display: flex; gap: 18px; font-size: 14px; }
+  .nav a { color: #D5DAE5; text-decoration: none; padding-bottom: 3px; border-bottom: 2px solid transparent; }
+  .nav a:hover, .nav a.aktif { color: var(--gold2); border-bottom-color: var(--gold); }
+  .secici { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+  .secici button { background: #fff; border: none; padding: 6px 12px; font-family: var(--font-b); font-size: 13px; color: var(--muted); cursor: pointer; }
+  .secici button + button { border-left: 1px solid var(--line); }
+  .secici button.on { background: var(--navy); color: #fff; }
+  .toplamlar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .top-kutu { border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 4px; padding: 10px 12px; background: var(--cream); }
+  .top-ad { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; }
+  .top-val { font-family: var(--font-m); font-size: 22px; margin-top: 2px; }
+  .top-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); }
+  .top-alt { font-size: 12px; color: var(--muted); }
+  .yorum { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; font-size: 14px; }
+  @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head { flex-direction: column; } #tbl-pka .eski { display: none; } }
+  @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head.sarmal { flex-direction: column; } }
 </style>
 </head>
 <body>
@@ -139,20 +224,27 @@
   <div class="head-in">
     <div class="logo">
       <div class="logo-mark">MacroLenz <span>Research</span></div>
-      <div class="logo-sub">Türkiye Detay</div>
+      <div class="logo-sub">Makroekonomik Araştırma</div>
     </div>
     <nav class="nav"><a href="/">Ana sayfa</a><a href="/turkiye.html" class="aktif">Türkiye Detay</a><a href="/kurumsal.html">Kurumsal Radar</a></nav>
   </div>
 </header>
+<div class="hero">
+  <div class="hero-in">
+    <h1>Türkiye Detay</h1>
+    <p class="hero-sub">Piyasa Katılımcıları Anketi beklentileri, gelirler ve açlık sınırı göstergeleri</p>
+    <p class="guncel">Her grafikte son gözlem tarihi ve kaynak ayrıca yer alır.<span id="guncel-veri"></span></p>
+  </div>
+</div>
 <main>
 
-  <div class="sec-head"><span class="sec-titles"><span class="sec-title">Piyasa Katılımcıları Anketi</span><span class="sec-subtitle">TCMB anketinde katılımcıların beklentileri, son 12 ay</span></span><span class="sec-line"></span><span class="sec-meta" id="pka-meta"></span></div>
+  <div class="sec-head"><div class="sec-titles"><h2 class="sec-title">Piyasa Katılımcıları Anketi</h2><p class="sec-subtitle">TCMB anketinde katılımcıların beklentileri, son 12 ay</p></div><span class="sec-line"></span><span class="sec-meta" id="pka-meta"></span></div>
   <div class="card" id="card-pka">
     <div class="pka-tablo"><table id="tbl-pka"><thead></thead><tbody></tbody></table></div>
     <div class="esd-not">Kaynak: TCMB Piyasa Katılımcıları Anketi (EVDS, bie_pkauo, uygun ortalamalar). Tablodaki tüm rakamlar anket katılımcılarının beklentileridir; <b>TCMB anketi sonucudur, MacroLenz tahmini değildir.</b> Cari işlemler dengesi milyon dolardan milyar dolara çevrilmiştir. Eğilim sütunu aynı 12 ayın seyrini gösterir.</div>
   </div>
 
-  <div class="sec-head"><span class="sec-titles"><span class="sec-title">Gelirler ve Açlık Sınırı</span><span class="sec-subtitle">Açlık sınırı, net asgari ücret, en düşük emekli aylığı ve memur maaşı, 2017-2026</span></span><span class="sec-line"></span></div>
+  <div class="sec-head"><div class="sec-titles"><h2 class="sec-title">Gelirler ve Açlık Sınırı</h2><p class="sec-subtitle">Açlık sınırı, net asgari ücret, en düşük emekli aylığı ve memur maaşı, 2017-2026</p></div><span class="sec-line"></span></div>
   <div class="card" id="card-gelir">
     <div class="card-head">
       <div><div class="card-title">Aylık net tutarlar (TL)</div>
@@ -169,10 +261,12 @@
   <div class="foot-in">
     <h3>Kaynaklar</h3>
     <p>TCMB, TÜİK, TCMB EVDS, FRED (St. Louis Fed), ECB Data Portal, Yahoo Finance, ECB referans kurları (Frankfurter), worldgovernmentbonds.com, doviz.com ve merkez bankalarının karar metinleri ve toplantı takvimleri. Her değerin yanında gözlem tarihi ve kaynağı yer alır.</p>
-    <h3>Yasal Uyarı</h3>
-    <p>Bu rapor, MacroLenz Research tarafından genel bilgilendirme amacıyla hazırlanmıştır; kişisel mali durum, yatırım hedefi veya risk ve getiri tercihlerini dikkate almaz. Yatırım danışmanlığı niteliğinde değildir; finansal varlık veya ürünlerin alım, satım ya da elde tutulmasına yönelik tavsiye, teklif veya işlem çağrısı içermez.</p>
-    <p>Bilgiler, güvenilir kabul edilen kamuya açık kaynaklardan derlenmiştir. Her raporun kaynak dökümü saklanır ve talep üzerine paylaşılabilir. Doğruluk, eksiksizlik ve güncellik garanti edilmez; kaynaklar bilgileri güncelleyebilir veya düzeltebilir. Aktarılan beklenti ve tahminler ilgili kaynaklara aittir, gerçekleşmeleri garanti edilmez.</p>
-    <p>Veriler belirtilen gözlem tarihleri; görüş ve değerlendirmeler yayımlanma tarihleri itibarıyla geçerlidir ve değişebilir. MacroLenz Research güncelleme yükümlülüğü üstlenmez. Rapordaki bilgiler tek başına yatırım kararına dayanak olmamalıdır. Raporun hazırlanması ve kullanımına ilişkin mevzuattan doğan sorumluluklar saklıdır.</p>
+    <details class="yasal">
+      <summary><span class="yasal-bas">Yasal Uyarı</span><span class="yasal-kisa">Bu sayfa genel bilgilendirme amaçlıdır; yatırım danışmanlığı veya alım satım tavsiyesi değildir. Ayrıntı için tıklayın.</span></summary>
+      <p>Bu rapor, MacroLenz Research tarafından genel bilgilendirme amacıyla hazırlanmıştır; kişisel mali durum, yatırım hedefi veya risk ve getiri tercihlerini dikkate almaz. Yatırım danışmanlığı niteliğinde değildir; finansal varlık veya ürünlerin alım, satım ya da elde tutulmasına yönelik tavsiye, teklif veya işlem çağrısı içermez.</p>
+      <p>Bilgiler, güvenilir kabul edilen kamuya açık kaynaklardan derlenmiştir. Her raporun kaynak dökümü saklanır ve talep üzerine paylaşılabilir. Doğruluk, eksiksizlik ve güncellik garanti edilmez; kaynaklar bilgileri güncelleyebilir veya düzeltebilir. Aktarılan beklenti ve tahminler ilgili kaynaklara aittir, gerçekleşmeleri garanti edilmez.</p>
+      <p>Veriler belirtilen gözlem tarihleri; görüş ve değerlendirmeler yayımlanma tarihleri itibarıyla geçerlidir ve değişebilir. MacroLenz Research güncelleme yükümlülüğü üstlenmez. Rapordaki bilgiler tek başına yatırım kararına dayanak olmamalıdır. Raporun hazırlanması ve kullanımına ilişkin mevzuattan doğan sorumluluklar saklıdır.</p>
+    </details>
     <p class="foot-brand">MacroLenz Research &middot; <a href="mailto:info@macrolenzresearch.com">info@macrolenzresearch.com</a></p>
   </div>
 </footer>
@@ -274,7 +368,8 @@ function gelirMetin() {
     `<b>Memur:</b> Hazine ve Maliye Bakanlığı'nın her Ocak ve Temmuz'da açıkladığı zamlı maaş tablosu (aile yardımı dahil, eşi çalışmayan, biri 0-6 yaş iki çocuklu memur; bölgesel ödemeler, ek ders, döner sermaye hariç). Ocak 2017 değeri Temmuz 2017 açıklamasındaki önceki dönem rakamıdır (aynı tanım). Bekar memur için bütün dönemleri kapsayan tutarlı ve kaynaklı bir seri bulunamadığı için gösterilmedi.`;
 }
 
-fetch('/data/site.json', { cache: 'no-store' }).then(r => r.json()).then(d => { if (d.turkiye?.anket) anket(d.turkiye.anket); else document.getElementById('card-pka').hidden = true; });
+const gncl = z => { if (!z) return; const d = new Date(z); const t = d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false }).replace(':', '.'); document.getElementById('guncel-veri').innerHTML = `<span style="color:#7F8AA3;margin:0 6px">|</span>Son veri güncellemesi: ${t}`; };
+fetch('/data/site.json', { cache: 'no-store' }).then(r => r.json()).then(d => { gncl(d.olusturma_zamani); if (d.turkiye?.anket) anket(d.turkiye.anket); else document.getElementById('card-pka').hidden = true; });
 gelir('linear'); gelirMetin();
 document.getElementById('gelir-sec').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;

@@ -11,6 +11,12 @@ const SERIES = [
   { key: 'tufe',         id: 'CPIAUCSL', label: 'ABD TÜFE (yıllık)', tip: 'yillik' },
   { key: 'ecb_mevduat',  id: 'ECBDFR',   label: 'ECB mevduat faizi', tip: 'seviye' },
   { key: 'euro_tufe',    id: 'CP0000EZ19M086NEST', label: 'Euro Bölgesi TÜFE (yıllık)', tip: 'yillik' },
+  // ABD Hazine sabit vadeli getirileri ve işsizlik oranı (ana sayfa Küresel Görünüm ve özet)
+  { key: 'ust_3m',       id: 'DGS3MO',   label: 'ABD Hazine 3 ay', tip: 'seviye' },
+  { key: 'ust_2y',       id: 'DGS2',     label: 'ABD Hazine 2 yıl', tip: 'seviye' },
+  { key: 'ust_10y',      id: 'DGS10',    label: 'ABD Hazine 10 yıl', tip: 'seviye' },
+  { key: 'ust_30y',      id: 'DGS30',    label: 'ABD Hazine 30 yıl', tip: 'seviye' },
+  { key: 'abd_issizlik', id: 'UNRATE',   label: 'ABD işsizlik oranı', tip: 'seviye' },
 ];
 
 function startDate(days) {
