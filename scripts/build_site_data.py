@@ -194,11 +194,14 @@ def csv_noktalar(yol):
 
 
 def evds_tarih(s):
-    """EVDS tarih biçimleri: '19-11-2026' (günlük/haftalık) ve '2026-10' (aylık; ayın ilk günü)."""
+    """EVDS tarih biçimleri: '19-11-2026' (günlük/haftalık), '2026-10' (aylık; ayın ilk günü), '2026-Q3' (üç aylık)."""
     s = s.strip()
     if re.fullmatch(r"\d{2}-\d{2}-\d{4}", s):
         g, a, y = s.split("-")
         return date(int(y), int(a), int(g))
+    if re.fullmatch(r"\d{4}-Q[1-4]", s):  # üç aylık: çeyreğin ilk ayı (2026-Q3 -> 2026-07-01)
+        y, c = s.split("-Q")
+        return date(int(y), 3 * int(c) - 2, 1)
     if re.fullmatch(r"\d{4}-\d{1,2}", s):
         y, a = s.split("-")
         return date(int(y), int(a), 1)
