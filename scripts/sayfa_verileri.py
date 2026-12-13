@@ -147,3 +147,57 @@ def mevduat(S, kur):
             out.append({'t': t, 'tl_mlr_usd': round(tl_usd, 2), 'yp_mlr_usd': round(yp[t] / 1e3, 2),
                         'yp_pay': round(yp[t] / 1e3 / (yp[t] / 1e3 + tl_usd) * 100, 2)})
     return out or None
+
+
+# Faiz yükü (2026-12-13, Baris isteği): merkezi yönetim bütçe faiz giderinin GSYH'ye ve vergi gelirlerine oranı
+BUTCE_KODLAR = ['TP.KB.GID001', 'TP.KB.GID002', 'TP.KB.GEL003']  # toplam gider, faiz hariç gider, vergi gelirleri (bin TL, aylık)
+GSYH_KOD = 'TP.GSYIH20.BY.B1GQ'  # GSYH, harcama yöntemiyle, cari fiyatlarla (üç aylık)
+
+
+def faiz_yuku(S, gsyh_seri):
+    """S: {kod: [(iso, değer)]} aylık bütçe; gsyh_seri: [(iso, değer)] üç aylık (çeyreğin ilk ayı).
+    Faiz gideri = toplam bütçe gideri eksi faiz hariç gider. Oranlar yüzde. Yetersiz veride None."""
+    top, fh, vg = (_ay(S.get(k, [])) for k in BUTCE_KODLAR)
+    faiz = {t: top[t] - fh[t] for t in top if t in fh}
+    vergi = {t: v for t, v in vg.items()}
+    gs = {t[:7]: v for t, v in gsyh_seri}
+    if not faiz or not vergi:
+        return None
+    # Her ayın GSYH'si: ait olduğu çeyreğin üçte biri (oranlar 12 aylık toplamlarla hesaplanır)
+    gs_ay = {}
+    for t, v in gs.items():
+        y, a = int(t[:4]), int(t[5:7])
+        for i in range(3):
+            gs_ay[f"{y}-{a + i:02d}"] = v / 3
+    aylar = sorted(set(faiz) & set(vergi))
+    yillik = []
+    for y in sorted({t[:4] for t in aylar}):
+        ay12 = [f"{y}-{m:02d}" for m in range(1, 13)]
+        if all(t in faiz and t in vergi for t in ay12):
+            f, v = sum(faiz[t] for t in ay12), sum(vergi[t] for t in ay12)
+            g = sum(gs_ay[t] for t in ay12) if all(t in gs_ay for t in ay12) else None
+            yillik.append({'yil': int(y), 'faiz_gsyh': round(f / g * 100, 2) if g else None, 'faiz_vergi': round(f / v * 100, 1),
+                           'faiz_mlr': round(f / 1e6, 1)})
+    # Son 12 ay: bütçe ve GSYH'nin birlikte bulunduğu en yeni ay
+    ortak = [t for t in aylar if t in gs_ay]
+    son12 = None
+    if len(ortak) >= 12:
+        bit = ortak[-1]
+        y, a = int(bit[:4]), int(bit[5:7])
+        pencere = [f"{y - (1 if a - i <= 0 else 0)}-{(a - i - 1) % 12 + 1:02d}" for i in range(12)]
+        if all(t in faiz and t in vergi and t in gs_ay for t in pencere):
+            f, v, g = (sum(d[t] for t in pencere) for d in (faiz, vergi, gs_ay))
+            son12 = {'bitis': bit, 'faiz_gsyh': round(f / g * 100, 2), 'faiz_vergi': round(f / v * 100, 1)}
+    # Yılbaşından bu yana: bu yıl ve geçen yılın aynı ayları
+    son = aylar[-1]
+    y, a = int(son[:4]), int(son[5:7])
+    bu = [f"{y}-{m:02d}" for m in range(1, a + 1)]
+    once = [f"{y - 1}-{m:02d}" for m in range(1, a + 1)]
+    ytd = None
+    if all(t in faiz and t in vergi for t in bu + once):
+        fb, vb, fo, vo = sum(faiz[t] for t in bu), sum(vergi[t] for t in bu), sum(faiz[t] for t in once), sum(vergi[t] for t in once)
+        ytd = {'yil': y, 'son_ay': a, 'faiz_vergi': round(fb / vb * 100, 1), 'onceki_faiz_vergi': round(fo / vo * 100, 1),
+               'faiz_mlr': round(fb / 1e6, 1), 'onceki_faiz_mlr': round(fo / 1e6, 1), 'faiz_artis': round((fb / fo - 1) * 100, 1)}
+    return {'yillik': yillik, 'son12': son12, 'ytd': ytd, 'son_butce_ayi': son, 'son_gsyh_ceyrek': max(gs) if gs else None,
+            'kaynak': 'TCMB EVDS: Merkezi Yönetim Bütçe Gerçekleşmeleri (Hazine ve Maliye Bakanlığı; TP.KB.GID001, TP.KB.GID002, TP.KB.GEL003), '
+                      'GSYH cari fiyatlarla (TÜİK; TP.GSYIH20.BY.B1GQ)'}

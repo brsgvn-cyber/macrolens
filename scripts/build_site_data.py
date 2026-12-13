@@ -194,11 +194,14 @@ def csv_noktalar(yol):
 
 
 def evds_tarih(s):
-    """EVDS tarih biçimleri: '19-11-2026' (günlük/haftalık) ve '2026-10' (aylık; ayın ilk günü)."""
+    """EVDS tarih biçimleri: '19-11-2026' (günlük/haftalık), '2026-10' (aylık; ayın ilk günü), '2026-Q3' (üç aylık)."""
     s = s.strip()
     if re.fullmatch(r"\d{2}-\d{2}-\d{4}", s):
         g, a, y = s.split("-")
         return date(int(y), int(a), int(g))
+    if re.fullmatch(r"\d{4}-Q[1-4]", s):  # üç aylık: çeyreğin ilk ayı (2026-Q3 -> 2026-07-01)
+        y, c = s.split("-Q")
+        return date(int(y), 3 * int(c) - 2, 1)
     if re.fullmatch(r"\d{4}-\d{1,2}", s):
         y, a = s.split("-")
         return date(int(y), int(a), 1)
@@ -452,6 +455,9 @@ def sayfa_verileri(tr, eski_tr):
     tut("maliyet", sv.maliyet([(t.isoformat(), v) for t, v in tl], [(t.isoformat(), v) for t, v in usd], kur) if tl and usd and kur else None, k)
     mv = evds_cek(sv.MEVDUAT_KODLAR, date(2024, 6, 1))
     tut("mevduat", sv.mevduat(iso(mv), kur) if mv and kur else None, k)
+    bu = evds_cek(sv.BUTCE_KODLAR, date(2006, 1, 1))
+    gs = evds_cek([sv.GSYH_KOD], date(2005, 1, 1))
+    tut("faiz_yuku", sv.faiz_yuku(iso(bu), iso(gs).get(sv.GSYH_KOD, []) if gs else []) if bu else None)
     k["kaynak"] = "TCMB EVDS (bie_hpbitablo6, bie_fdvy, TP.KTF18, TP.KTF17.USD, bie_hpbitablo3, bie_hpbitablo4)"
 
 

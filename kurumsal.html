@@ -7,9 +7,9 @@
 <meta name="description" content="MacroLenz Research: kurumsal bankacılık için kredi kalitesi, firmaların döviz pozisyonu, borçlanma maliyeti ve mevduat göstergeleri (TCMB EVDS).">
 <meta property="og:site_name" content="MacroLenz Research">
 <title>MacroLenz Research | Kurumsal Bankacılık Radarı</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap&subset=latin-ext" rel="stylesheet">
 <style>
   :root {
     --navy: #0B1C3F;
@@ -24,18 +24,18 @@
     --dim: #9AA0AE;
     --up: #2E7D5B;
     --down: #B3403A;
-    --font-h: 'Playfair Display', Georgia, serif;
-    --font-b: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
-    --font-m: 'JetBrains Mono', Consolas, monospace;
+    --font-h: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+    --font-b: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+    --font-m: Arial, 'Helvetica Neue', Helvetica, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--cream); color: var(--text); font-family: var(--font-b); font-size: 15px; line-height: 1.5; }
+  body { background: var(--cream); color: var(--text); font-variant-numeric: tabular-nums; font-family: var(--font-b); font-size: 15px; line-height: 1.5; }
   a { color: var(--navy2); }
 
   header { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
   .head-in { max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .logo { display: flex; flex-direction: column; }
-  .logo-mark { font-family: var(--font-h); font-size: 26px; font-weight: 700; letter-spacing: 0.3px; }
+  .logo-mark { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 700; letter-spacing: 0.3px; }
   .logo-mark span { color: var(--gold); }
   .logo-sub { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold2); }
   .head-right { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #D5DAE5; }
@@ -43,9 +43,10 @@
   .refresh-btn:hover { background: var(--gold); color: var(--navy); }
 
   main { max-width: 1240px; margin: 0 auto; padding: 24px; }
-  .sec-head { display: flex; align-items: baseline; gap: 12px; margin: 34px 0 14px; }
+  .sec-head { display: flex; align-items: flex-end; gap: 12px; margin: 34px 0 14px; }
+  .sec-head .sec-line { margin-bottom: 7px; }
   .sec-head:first-child { margin-top: 0; }
-  .sec-title { font-family: var(--font-h); font-size: 21px; color: var(--navy); }
+  .sec-title { font-family: var(--font-h); font-size: 23px; color: var(--navy); line-height: 1.2; }
   .sec-line { flex: 1; height: 1px; background: var(--line); }
   .sec-meta { font-size: 12px; color: var(--muted); }
   .sec-titles { display: flex; flex-direction: column; }
@@ -134,6 +135,90 @@
   #tbl-gelir { font-size: 13px; }
   #tbl-gelir td, #tbl-gelir th { padding: 5px 8px; white-space: nowrap; }
   @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head { flex-direction: column; } #tbl-pka .eski { display: none; } }
+  .hero { background: var(--cream); border-bottom: 1px solid var(--line); }
+  .hero-in { max-width: 1240px; margin: 0 auto; padding: 20px 24px 14px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
+  .hero h1 { font-family: var(--font-b); font-size: 24px; font-weight: 700; line-height: 1.25; color: var(--navy); }
+  .hero-sub { flex-basis: 100%; order: 3; font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .guncel { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .guncel span.ayr { color: var(--dim); margin: 0 6px; }
+  @media (max-width: 700px) { .guncel { white-space: normal; } .hero h1 { font-size: 21px; } .hero-sub { font-size: 14px; } .sec-head { flex-wrap: wrap; } .sec-line { display: none; } }
+  details.yasal { border: 1px solid rgba(201,168,76,0.4); border-radius: 6px; padding: 10px 14px; background: rgba(255,255,255,0.03); }
+  details.yasal summary { cursor: pointer; list-style: none; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  details.yasal summary::-webkit-details-marker { display: none; }
+  details.yasal summary::before { content: '+'; color: var(--gold2); font-family: var(--font-m); width: 12px; }
+  details.yasal[open] summary::before { content: '\2212'; }
+  .yasal-bas { font-family: var(--font-h); color: var(--gold2); font-size: 15px; }
+  .yasal-kisa { font-size: 12.5px; color: #AEB6C7; }
+  details.yasal p { font-size: 12.5px; margin-top: 8px; color: #C9CFDC; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .bolum > .kpi-grid + .card { margin-top: 12px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card-son { text-align: right; white-space: nowrap; }
+  .card-son-val { font-family: var(--font-m); font-size: 26px; color: var(--navy); line-height: 1.1; }
+  .card-son-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); }
+  .card-son-dt { font-size: 11px; color: var(--dim); margin-top: 2px; }
+  @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; position: relative; min-width: 0; }
+  .kpi::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 6px 0 0 6px; background: var(--gold); }
+  .kpi.up::before { background: var(--up); }
+  .kpi.down::before { background: var(--down); }
+  .kpi[hidden] { display: none; }
+  .kpi-lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-val { font-family: var(--font-m); font-size: 24px; color: var(--navy); margin: 6px 0 2px; white-space: nowrap; }
+  .kpi-chg { font-size: 13px; }
+  .kpi-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); }
+  .kpi-src { font-size: 11px; color: var(--dim); margin-top: 6px; }
+  .pos { color: var(--up); }
+  .neg { color: var(--down); }
+
+  .card + .card { margin-top: 12px; }
+  .grid2 + .card, .card + .grid2 { margin-top: 12px; }
+  .grp-title + .card, .grp-title + .grid2 { margin-top: 0; }
+  .grid2 > .card { margin-top: 0; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+  .card[hidden] { display: none; }
+  .card-title { font-weight: 700; color: var(--navy); }
+  .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .chart-wrap { position: relative; height: 210px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); border-bottom: 2px solid var(--gold); padding: 6px 8px; }
+  td { padding: 8px; border-bottom: 1px solid var(--line); }
+  td.num, th.num { text-align: right; font-family: var(--font-m); }
+  .td-alt { font-family: var(--font-b); font-size: 11px; color: var(--dim); }
+  tr.satir-vurgu td { border-top: 1px solid var(--gold); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  .src { font-size: 11px; color: var(--dim); margin-top: 10px; }
+
+  footer { background: var(--navy); color: #C9CFDC; margin-top: 40px; border-top: 3px solid var(--gold); }
+  .foot-in { max-width: 1240px; margin: 0 auto; padding: 26px 24px; font-size: 13px; }
+  .foot-in h3 { font-family: var(--font-h); color: var(--gold2); font-size: 16px; margin-bottom: 8px; }
+  .foot-in p { margin-bottom: 8px; }
+  .foot-in a { color: var(--gold2); }
+  .foot-brand { margin-top: 14px; color: var(--gold2); }
+  .nav { display: flex; gap: 18px; font-size: 14px; }
+  .nav a { color: #D5DAE5; text-decoration: none; padding-bottom: 3px; border-bottom: 2px solid transparent; }
+  .nav a:hover, .nav a.aktif { color: var(--gold2); border-bottom-color: var(--gold); }
+  .secici { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+  .secici button { background: #fff; border: none; padding: 6px 12px; font-family: var(--font-b); font-size: 13px; color: var(--muted); cursor: pointer; }
+  .secici button + button { border-left: 1px solid var(--line); }
+  .secici button.on { background: var(--navy); color: #fff; }
+  .toplamlar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .top-kutu { border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 4px; padding: 10px 12px; background: var(--cream); }
+  .top-ad { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; }
+  .top-val { font-family: var(--font-m); font-size: 22px; margin-top: 2px; }
+  .top-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); }
+  .top-alt { font-size: 12px; color: var(--muted); }
+  .yorum { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; font-size: 14px; }
+  @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head { flex-direction: column; } #tbl-pka .eski { display: none; } }
+  @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head.sarmal { flex-direction: column; } }
 </style>
 </head>
 <body>
@@ -141,14 +226,20 @@
   <div class="head-in">
     <div class="logo">
       <div class="logo-mark">MacroLenz <span>Research</span></div>
-      <div class="logo-sub">Kurumsal Bankacılık Radarı</div>
     </div>
     <nav class="nav"><a href="/">Ana sayfa</a><a href="/turkiye.html">Türkiye Detay</a><a href="/kurumsal.html" class="aktif">Kurumsal Radar</a></nav>
   </div>
 </header>
+<div class="hero">
+  <div class="hero-in">
+    <h1>Kurumsal Bankacılık Radarı</h1>
+    <p class="hero-sub">Kredi kalitesi, firmaların döviz pozisyonu, borçlanma maliyeti ve mevduat tercihleri</p>
+    <p class="guncel" id="guncel-veri"></p>
+  </div>
+</div>
 <main>
 
-  <div class="sec-head"><span class="sec-titles"><span class="sec-title">Kredi Kalitesi Alarmı</span><span class="sec-subtitle">Takipteki kredilerin toplam krediye oranı, haftalık</span></span><span class="sec-line"></span></div>
+  <div class="sec-head"><div class="sec-titles"><h2 class="sec-title">Kredi Kalitesi Alarmı</h2><p class="sec-subtitle">Takipteki kredilerin toplam krediye oranı, haftalık</p></div><span class="sec-line"></span></div>
   <div class="card">
     <div class="card-head"><div><div class="card-title">Takipteki kredi oranı (%)</div><div class="card-sub" id="npl-sub"></div></div><div class="card-son" id="npl-son"></div></div>
     <div class="chart-wrap" style="height:320px"><canvas id="ch-npl"></canvas></div>
@@ -156,7 +247,15 @@
     <div class="src">Kaynak: TCMB EVDS, Bankacılık Sektörü Seçilmiş Kredi Büyüklükleri (yurt içi şubeler, haftalık). Ticari: takipteki ticari ve diğer krediler ile kurumsal kredi kartları (TP.HPBITABLO6.55) bölü finansal kesim dışı kuruluşlara krediler ile takiptekilerin toplamı (TP.HPBITABLO6.19 + .55). Bireysel: takipteki tüketici kredileri ve bireysel kartlar (TP.HPBITABLO6.50) bölü tüketici kredileri ile takiptekilerin toplamı (TP.HPBITABLO6.2 + .50). Oran MacroLenz hesaplamasıdır; BDDK'nın yayımladığı oranla tanım farkı olabilir.</div>
   </div>
 
-  <div class="sec-head"><span class="sec-titles"><span class="sec-title">Firmaların Döviz Açığı</span><span class="sec-subtitle">Finansal kesim dışındaki firmaların döviz varlık ve yükümlülükleri, aylık</span></span><span class="sec-line"></span></div>
+  <div class="sec-head"><div class="sec-titles"><h2 class="sec-title">Ticari Kredilerde Reel Faiz</h2><p class="sec-subtitle">TL ticari kredi faizinin gerçekleşen ve beklenen enflasyona göre reel karşılığı, aylık, son 4 yıl</p></div><span class="sec-line"></span></div>
+  <div class="card" id="card-rk" hidden>
+    <div class="card-head"><div><div class="card-title">Ticari TL kredi faizi: reel faiz (puan)</div><div class="card-sub" id="rk-sub"></div></div><div class="card-son" id="rk-son"></div></div>
+    <div class="chart-wrap" style="height:340px"><canvas id="ch-rk"></canvas></div>
+    <div class="yorum" id="rk-yorum"></div>
+    <div class="src" id="rk-kaynak"></div>
+  </div>
+
+  <div class="sec-head"><div class="sec-titles"><h2 class="sec-title">Firmaların Döviz Açığı</h2><p class="sec-subtitle">Finansal kesim dışındaki firmaların döviz varlık ve yükümlülükleri, aylık</p></div><span class="sec-line"></span></div>
   <div class="card">
     <div class="card-head"><div><div class="card-title">Net döviz pozisyonu ve kısa vadeli net pozisyon (milyar $)</div><div class="card-sub" id="fd-sub"></div></div><div class="card-son" id="fd-son"></div></div>
     <div class="chart-wrap" style="height:340px"><canvas id="ch-fd"></canvas></div>
@@ -164,7 +263,7 @@
     <div class="src">Kaynak: TCMB EVDS, Finansal Kesim Dışındaki Firmaların Döviz Varlık ve Yükümlülükleri (TP.FDVY37 net döviz pozisyonu, TP.FDVY40 kısa vadeli net döviz pozisyonu, TP.FDVY01 varlıklar, TP.FDVY12 yükümlülükler), milyon ABD dolarından milyar dolara çevrildi. Net ve kısa vadeli pozisyona türev varlık (TP.FDVY47) ve türev yükümlülükler (TP.FDVY50) dahildir; kesikli çizgi bu iki kalem çıkarılarak MacroLenz tarafından hesaplanmıştır. Veri yaklaşık iki ay gecikmeyle yayımlanır.</div>
   </div>
 
-  <div class="sec-head"><span class="sec-titles"><span class="sec-title">TL mi Döviz mi? Borçlanmanın Gerçekleşen Maliyeti</span><span class="sec-subtitle">12 ay önce alınan bir yıllık ticari kredinin, kur değişimi dahil TL cinsinden maliyeti</span></span><span class="sec-line"></span></div>
+  <div class="sec-head"><div class="sec-titles"><h2 class="sec-title">TL mi Döviz mi? Borçlanmanın Gerçekleşen Maliyeti</h2><p class="sec-subtitle">12 ay önce alınan bir yıllık ticari kredinin, kur değişimi dahil TL cinsinden maliyeti</p></div><span class="sec-line"></span></div>
   <div class="card">
     <div class="card-head"><div><div class="card-title">Kredi alındığı ay ve bir yıllık gerçekleşen maliyet (%)</div><div class="card-sub" id="ml-sub"></div></div><div class="card-son" id="ml-son"></div></div>
     <div class="chart-wrap" style="height:360px"><canvas id="ch-ml"></canvas></div>
@@ -172,7 +271,7 @@
     <div class="src">Kaynak: TCMB EVDS, ticari kredi faizleri (akım): TL (TP.KTF18, tüzel kişi KMH ve kurumsal kartlar hariç) ve ABD doları (TP.KTF17.USD), haftalık verilerin aylık ortalaması; USD/TL aylık ortalama (TP.DK.USD.A.YTL). Döviz kredisinin TL maliyeti = (1 + dolar faizi) x (12 ay sonraki kur / kredi ayındaki kur) - 1. Basit faiz ve aylık ortalama kur varsayımıyla MacroLenz hesaplamasıdır; geçmişe dönüktür, ileriye dönük bir karşılaştırma değildir. Son noktanın kuru içinde bulunulan ayın şu ana kadarki ortalamasıdır.</div>
   </div>
 
-  <div class="sec-head"><span class="sec-titles"><span class="sec-title">Firmaların Mevduatı: TL mi Döviz mi?</span><span class="sec-subtitle">Yurt içi yerleşik firmaların TL ve döviz mevduatı, haftalık</span></span><span class="sec-line"></span></div>
+  <div class="sec-head"><div class="sec-titles"><h2 class="sec-title">Firmaların Mevduatı: TL mi Döviz mi?</h2><p class="sec-subtitle">Yurt içi yerleşik firmaların TL ve döviz mevduatı, haftalık</p></div><span class="sec-line"></span></div>
   <div class="card">
     <div class="card-head"><div><div class="card-title">Firma mevduatında döviz payı (%)</div><div class="card-sub" id="mv-sub"></div></div><div class="card-son" id="mv-son"></div></div>
     <div class="chart-wrap" style="height:320px"><canvas id="ch-mv"></canvas></div>
@@ -185,16 +284,19 @@
   <div class="foot-in">
     <h3>Kaynaklar</h3>
     <p>TCMB, TÜİK, TCMB EVDS, FRED (St. Louis Fed), ECB Data Portal, Yahoo Finance, ECB referans kurları (Frankfurter), worldgovernmentbonds.com, doviz.com ve merkez bankalarının karar metinleri ve toplantı takvimleri. Her değerin yanında gözlem tarihi ve kaynağı yer alır.</p>
-    <h3>Yasal Uyarı</h3>
-    <p>Bu rapor, MacroLenz Research tarafından genel bilgilendirme amacıyla hazırlanmıştır; kişisel mali durum, yatırım hedefi veya risk ve getiri tercihlerini dikkate almaz. Yatırım danışmanlığı niteliğinde değildir; finansal varlık veya ürünlerin alım, satım ya da elde tutulmasına yönelik tavsiye, teklif veya işlem çağrısı içermez.</p>
-    <p>Bilgiler, güvenilir kabul edilen kamuya açık kaynaklardan derlenmiştir. Her raporun kaynak dökümü saklanır ve talep üzerine paylaşılabilir. Doğruluk, eksiksizlik ve güncellik garanti edilmez; kaynaklar bilgileri güncelleyebilir veya düzeltebilir. Aktarılan beklenti ve tahminler ilgili kaynaklara aittir, gerçekleşmeleri garanti edilmez.</p>
-    <p>Veriler belirtilen gözlem tarihleri; görüş ve değerlendirmeler yayımlanma tarihleri itibarıyla geçerlidir ve değişebilir. MacroLenz Research güncelleme yükümlülüğü üstlenmez. Rapordaki bilgiler tek başına yatırım kararına dayanak olmamalıdır. Raporun hazırlanması ve kullanımına ilişkin mevzuattan doğan sorumluluklar saklıdır.</p>
+    <details class="yasal">
+      <summary><span class="yasal-bas">Yasal Uyarı</span><span class="yasal-kisa">Bu sayfa genel bilgilendirme amaçlıdır; yatırım danışmanlığı veya alım satım tavsiyesi değildir. Ayrıntı için tıklayın.</span></summary>
+      <p>Bu rapor, MacroLenz Research tarafından genel bilgilendirme amacıyla hazırlanmıştır; kişisel mali durum, yatırım hedefi veya risk ve getiri tercihlerini dikkate almaz. Yatırım danışmanlığı niteliğinde değildir; finansal varlık veya ürünlerin alım, satım ya da elde tutulmasına yönelik tavsiye, teklif veya işlem çağrısı içermez.</p>
+      <p>Bilgiler, güvenilir kabul edilen kamuya açık kaynaklardan derlenmiştir. Her raporun kaynak dökümü saklanır ve talep üzerine paylaşılabilir. Doğruluk, eksiksizlik ve güncellik garanti edilmez; kaynaklar bilgileri güncelleyebilir veya düzeltebilir. Aktarılan beklenti ve tahminler ilgili kaynaklara aittir, gerçekleşmeleri garanti edilmez.</p>
+      <p>Veriler belirtilen gözlem tarihleri; görüş ve değerlendirmeler yayımlanma tarihleri itibarıyla geçerlidir ve değişebilir. MacroLenz Research güncelleme yükümlülüğü üstlenmez. Rapordaki bilgiler tek başına yatırım kararına dayanak olmamalıdır. Raporun hazırlanması ve kullanımına ilişkin mevzuattan doğan sorumluluklar saklıdır.</p>
+    </details>
     <p class="foot-brand">MacroLenz Research &middot; <a href="mailto:info@macrolenzresearch.com">info@macrolenzresearch.com</a></p>
   </div>
 </footer>
 
 <script>
 const KESKINLIK = Math.max(2, Math.ceil(window.devicePixelRatio || 1));
+Chart.defaults.font.family = 'Arial, Helvetica, sans-serif';
 const AY_KISA = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
 const AY_UZUN = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const sayi = (v, d = 1) => v == null ? '' : v.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -269,7 +371,40 @@ function mevduat(s) {
   document.getElementById('mv-yorum').innerHTML = `<b>Ne anlatıyor:</b> Firmaların döviz mevduatı ${gunMetni(ilk.t)} haftasında ${sayi(ilk.yp_mlr_usd, 1)} milyar $ iken ${gunMetni(son.t)} haftasında ${sayi(son.yp_mlr_usd, 1)} milyar $ oldu; toplam içindeki döviz payı aynı dönemde %${sayi(ilk.yp_pay, 1)} düzeyinden %${sayi(son.yp_pay, 1)} düzeyine yükseldi. Haftalık dalgalanmayı süzen 13 haftalık ortalama ise ilk hesaplanabildiği ${gunMetni(s[12].t)} haftasında %${sayi(o0, 1)} iken bugün %${sayi(oS, 1)}.<br><b>Kurumsal bankacılık için:</b> Firmaların döviz tutma eğilimi güçleniyor. Risk tarafı: TL fonlama maliyeti ve kur beklentilerine duyarlılık artıyor. Fırsat tarafı: döviz mevduatı olan firmaların döviz kredisi ile eşleştirilmesi (doğal koruma) ve TL'ye geçişi teşvik edecek nakit yönetimi ürünleri.`;
 }
 
-fetch('/data/site.json', { cache: 'no-store' }).then(r => r.json()).then(j => { const d = j.turkiye?.kurumsal || {}; for (const [f, v] of [[npl, d.npl], [dovizPoz, d.doviz_poz], [maliyet, d.maliyet], [mevduat, d.mevduat]]) { try { if (v?.length) f(v); } catch (e) { console.warn(e); } } });
+
+// Ticari kredilerde reel faiz (2026-12-13): aylık ortalama TL ticari kredi faizi (TP.KTF18) eksi yıllık TÜFE ve eksi 12 ay sonrası TÜFE beklentisi
+function reelKredi(tr) {
+  const nom = {};
+  for (const p of tr.kurumsal?.maliyet || []) if (p.tl != null) nom[p.t] = p.tl;
+  const hf = {}; for (const p of tr.tl_kredi?.seri || []) (hf[p.t.slice(0, 7)] ||= []).push(p.v);
+  for (const [ay, v] of Object.entries(hf)) if (nom[ay] == null) nom[ay] = v.reduce((a, b) => a + b, 0) / v.length;
+  const tufe = {}; for (const p of tr.tahvil10_tufe?.seri || []) if (p.tufe != null) tufe[p.t] = p.tufe;
+  const bkl = {}; for (const p of tr.beklenti_12ay?.seri?.piyasa || []) bkl[p.t] = p.v;
+  const aylar = Object.keys(nom).filter(t => tufe[t] != null).sort();
+  if (aylar.length < 12) return;
+  const s = aylar.slice(-48).map(t => ({ t, nom: nom[t], tufe: tufe[t], bkl: bkl[t] ?? null, reel: nom[t] - tufe[t], reelB: bkl[t] != null ? nom[t] - bkl[t] : null }));
+  new Chart(document.getElementById('ch-rk'), { type: 'bar', data: { labels: s.map(p => p.t), datasets: [
+    { type: 'bar', label: 'Reel faiz (gerçekleşen TÜFE\'ye göre)', data: s.map(p => p.reel), backgroundColor: s.map(p => p.reel >= 0 ? 'rgba(46,125,91,0.75)' : 'rgba(176,65,62,0.75)'), borderWidth: 0, order: 2 },
+    { type: 'line', label: 'Reel faiz (12 ay sonrası beklentiye göre)', data: s.map(p => p.reelB), borderColor: '#0B1C3F', backgroundColor: '#0B1C3F', borderWidth: 2.4, pointRadius: 0, tension: 0.2, spanGaps: true, order: 1 } ] },
+    options: temel({ plugins: { legend: lejant, tooltip: { callbacks: { title: c => ayUzun(c[0].label), afterTitle: c => { const p = s[c[0].dataIndex]; return `Kredi faizi %${sayi(p.nom, 2)}, yıllık TÜFE %${sayi(p.tufe, 2)}` + (p.bkl != null ? `, beklenti %${sayi(p.bkl, 2)}` : ''); },
+      label: c => `${c.dataset.label}: ${c.parsed.y >= 0 ? '+' : '−'}${sayi(Math.abs(c.parsed.y), 2)} puan` } } },
+      scales: { x: eksenX(ayEt, 10), y: eksenY(v => sayi(v, 0)) } }) });
+  const son = s[s.length - 1], ilk = s[0];
+  const dip = s.reduce((m, p) => p.reel < m.reel ? p : m, s[0]);
+  const pozIlk = s.find(p => p.reel > 0);
+  const sg = v => `${v >= 0 ? '+' : '−'}${sayi(Math.abs(v), 2)}`;
+  document.getElementById('rk-sub').textContent = `${ayUzun(ilk.t)} ile ${ayUzun(son.t)} arası, aylık. Son gözlem: kredi faizi %${sayi(son.nom, 2)}, yıllık TÜFE %${sayi(son.tufe, 2)}` + (son.bkl != null ? `, 12 ay sonrası beklenti %${sayi(son.bkl, 2)}.` : '.');
+  sonKutu('rk-son', `${sg(son.reel)}<small> puan</small>`, `gerçekleşen TÜFE'ye göre, ${ayUzun(son.t)}`);
+  let y = `<b>Ne anlatıyor:</b> TL ticari kredilerin gerçekleşen enflasyona göre reel maliyeti, dönemin en negatif düzeyine ${ayUzun(dip.t)} verisinde ${sg(dip.reel)} puan ile ulaştı.`;
+  if (pozIlk) y += ` Reel faiz ${ayUzun(pozIlk.t)} itibarıyla pozitif bölgeye geçti;`;
+  y += ` ${ayUzun(son.t)} itibarıyla gerçekleşen enflasyona göre ${sg(son.reel)} puan` + (son.reelB != null ? `, 12 ay sonrası enflasyon beklentisine göre ${sg(son.reelB)} puan düzeyinde.` : ' düzeyinde.');
+  y += `<br><b>Kurumsal bankacılık için:</b> Beklentiye göre reel faizin gerçekleşen enflasyona göre reel faizden yüksek olması, firmaların ileriye dönük borçlanma maliyetini dezenflasyon varsayımı altında daha yüksek algıladığı anlamına gelir. Reel kredi maliyeti; işletme sermayesi finansmanı, yatırım kararları ve TL ile döviz borçlanması arasındaki tercih açısından izlenmesi gereken temel göstergelerdendir.`;
+  document.getElementById('rk-yorum').innerHTML = y;
+  document.getElementById('rk-kaynak').textContent = 'Kaynak: TCMB EVDS, ticari kredi faizi (akım, TL, tüzel kişi KMH ve kurumsal kartlar hariç; TP.KTF18) haftalık verilerin aylık ortalaması; yıllık TÜFE (TÜİK, EVDS); 12 ay sonrası yıllık TÜFE beklentisi (TCMB Piyasa Katılımcıları Anketi). Reel faiz, nominal faiz eksi ilgili enflasyon oranıdır (puan, MacroLenz hesaplaması). Son ay kısmi olabilir; TÜFE açıklanmamış ay gösterilmez.';
+  document.getElementById('card-rk').hidden = false;
+}
+const gncl = z => { if (!z) return; const d = new Date(z); const t = d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false }).replace(':', '.'); document.getElementById('guncel-veri').innerHTML = `Son veri güncellemesi: ${t}`; };
+fetch('/data/site.json', { cache: 'no-store' }).then(r => r.json()).then(j => { gncl(j.olusturma_zamani); try { reelKredi(j.turkiye || {}); } catch (e) { console.warn(e); } const d = j.turkiye?.kurumsal || {}; for (const [f, v] of [[npl, d.npl], [dovizPoz, d.doviz_poz], [maliyet, d.maliyet], [mevduat, d.mevduat]]) { try { if (v?.length) f(v); } catch (e) { console.warn(e); } } });
 
 </script>
 </body>
