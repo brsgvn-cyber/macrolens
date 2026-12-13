@@ -9,8 +9,6 @@
 <meta property="og:title" content="MacroLenz Research | Makro Göstergeler Paneli">
 <meta name="description" content="MacroLenz Research: Türkiye ve küresel makroekonomik göstergeler, kaynaklı ve tarihli veriler.">
 <title>MacroLenz Research | Makro Göstergeler Paneli</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <style>
   :root {
@@ -26,13 +24,13 @@
     --dim: #9AA0AE;
     --up: #2E7D5B;
     --down: #B3403A;
-    --font-h: 'Playfair Display', Georgia, serif;
-    --font-b: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
-    --font-m: 'JetBrains Mono', Consolas, monospace;
+    --font-h: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+    --font-b: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+    --font-m: Arial, 'Helvetica Neue', Helvetica, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--cream); color: var(--text); font-family: var(--font-b); font-size: 15px; line-height: 1.5; }
+  body { background: var(--cream); color: var(--text); font-variant-numeric: tabular-nums; font-family: var(--font-b); font-size: 15px; line-height: 1.5; }
   a { color: var(--navy2); }
 
   header { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
@@ -612,7 +610,7 @@ const zirvePlugin = {
     if (!p) return;
     const c = chart.ctx; c.save();
     c.beginPath(); c.arc(p.x, p.y, 5, 0, 2 * Math.PI); c.fillStyle = '#C9A84C'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#0B1C3F'; c.stroke();
-    c.font = '600 12px "Source Sans 3", Arial, sans-serif';
+    c.font = '600 12px Arial, Helvetica, sans-serif';
     const w = Math.max(...o.metin.map(m => c.measureText(m).width)) + 14, h = o.metin.length * 16 + 8;
     let x = Math.max(chart.chartArea.left, Math.min(p.x - w / 2, chart.chartArea.right - w)), y = p.y - h - 12;
     if (y < chart.chartArea.top) y = p.y + 12;
@@ -660,14 +658,14 @@ const bolgePlugin = {
     poly([[0, 0], [0, L], [L, L]], 'rgba(46,125,91,0.07)');
     const [x0, y0] = P(0, 0), [x1, y1] = P(L, L);
     ctx.setLineDash([6, 5]); ctx.strokeStyle = '#9AA0AE'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.setLineDash([]);
-    ctx.font = `700 ${Math.round(Math.max(16, Math.min(40, ca.width / 22)))}px "Source Sans 3", Arial, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = `700 ${Math.round(Math.max(16, Math.min(40, ca.width / 22)))}px Arial, Helvetica, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = 'rgba(46,125,91,0.16)'; ctx.fillText('Reel faiz +', ca.left + ca.width * 0.16, ca.top + ca.height * 0.12);
     ctx.fillStyle = 'rgba(176,65,62,0.16)'; ctx.fillText('Reel faiz −', ca.left + ca.width * 0.84, ca.top + ca.height * 0.90);
     ctx.restore();
   },
   afterDatasetsDraw(chart, args, o) {
     const { ctx } = chart;
-    ctx.save(); ctx.font = '700 13px "Source Sans 3", Arial, sans-serif'; ctx.textBaseline = 'middle';
+    ctx.save(); ctx.font = '700 13px Arial, Helvetica, sans-serif'; ctx.textBaseline = 'middle';
     for (const e of o.etiketler || []) {
       const px = chart.scales.x.getPixelForValue(e.x), py = chart.scales.y.getPixelForValue(e.y);
       const sag = px + 8 + ctx.measureText(e.metin).width > chart.chartArea.right;
@@ -678,7 +676,7 @@ const bolgePlugin = {
     if (s) {
       const px = chart.scales.x.getPixelForValue(s.x), py = chart.scales.y.getPixelForValue(s.y);
       ctx.beginPath(); ctx.arc(px, py, 6, 0, 2 * Math.PI); ctx.fillStyle = '#0B1C3F'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#C9A84C'; ctx.stroke();
-      ctx.fillStyle = '#0B1C3F'; ctx.textAlign = 'right'; ctx.font = '700 14px "Source Sans 3", Arial, sans-serif'; ctx.fillText(s.metin, px - 12, py);
+      ctx.fillStyle = '#0B1C3F'; ctx.textAlign = 'right'; ctx.font = '700 14px Arial, Helvetica, sans-serif'; ctx.fillText(s.metin, px - 12, py);
     }
     ctx.restore();
   }
@@ -1011,7 +1009,7 @@ function renderCharts(tr, fd) {
   }
 }
 
-Chart.defaults.font.family = "'Source Sans 3', Arial, sans-serif";
+Chart.defaults.font.family = "Arial, Helvetica, sans-serif";
 // Grafik yazılarının keskin görünmesi için tuval en az 2 kat çözünürlükte çizilir (ekran ölçeği %100 veya %125 olsa da)
 Chart.defaults.devicePixelRatio = KESKINLIK;
 // Yapışkan bölüm menüsü: ekrandaki bölümün bağlantısı vurgulanır
@@ -1080,7 +1078,7 @@ const EK = (() => {
   }
 
   const etiketPlugin = { id: 'etiketM2', afterDatasetsDraw(chart, a, o) {
-    const c = chart.ctx; c.save(); c.font = '600 12px "Source Sans 3", Arial, sans-serif'; c.textBaseline = 'middle';
+    const c = chart.ctx; c.save(); c.font = '600 12px Arial, Helvetica, sans-serif'; c.textBaseline = 'middle';
     for (const e of o.liste || []) {
       const x = chart.scales.x.getPixelForValue(e.x), y = chart.scales.y.getPixelForValue(e.y);
       const sag = x + 10 + c.measureText(e.metin).width > chart.chartArea.right;
