@@ -220,6 +220,11 @@
   .yorum { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; font-size: 14px; }
   @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head { flex-direction: column; } #tbl-pka .eski { display: none; } }
   @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head.sarmal { flex-direction: column; } }
+  .makro-tablo { overflow-x: auto; margin-top: 12px; }
+  .makro-tablo table { font-size: 13px; }
+  .makro-tablo th, .makro-tablo td { padding: 5px 8px; white-space: nowrap; }
+  .makro-tablo tr.uc td { background: #F3EEDD; }
+  .bekliyor { color: var(--muted); font-size: 14px; }
 </style>
 </head>
 <body>
@@ -269,6 +274,29 @@
     <div class="chart-wrap" style="height:460px"><canvas id="ch-gelir"></canvas></div>
     <div class="yorum" id="gelir-yorum"></div>
     <div class="src" id="gelir-kaynak"></div>
+  </div>
+  <div class="sec-head" id="makro"><div class="sec-titles"><h2 class="sec-title">Makro Yapı Göstergeleri</h2><p class="sec-subtitle">Uzun dönemli refah, dış denge ve işgücü göstergeleri</p></div><span class="sec-line"></span><span class="sec-meta" id="makro-meta"></span></div>
+  <div class="card" id="card-barro">
+    <div class="card-title">Barro Sefalet Endeksi ve TÜFE Bazlı Reel Efektif Döviz Kuru</div>
+    <div class="card-sub">Çeyreklik. Sefalet endeksi = yıllık TÜFE + işsizlik oranı + politika faizi - yıllık reel GSYH büyümesi (sol eksen, puan). REDK, 2025=100 (sağ eksen); endeksin yükselmesi TL'nin reel olarak değer kazanması anlamına gelir.</div>
+    <div class="chart-wrap" style="height:400px"><canvas id="ch-barro"></canvas></div>
+    <div class="makro-tablo"><table id="tbl-barro"><thead><tr><th>Çeyrek</th><th class="num">TÜFE (yıllık %)</th><th class="num">İşsizlik (%)</th><th class="num">Politika faizi (%)</th><th class="num">Büyüme (yıllık %)</th><th class="num">Sefalet endeksi</th><th class="num">REDK</th></tr></thead><tbody></tbody></table></div>
+    <div class="src">Kaynak: TÜİK ve TCMB, EVDS üzerinden. TÜFE 2003=100 genel endeks, çeyrek sonu ayının yıllık değişimi; işsizlik mevsim etkisinden arındırılmış oranın çeyrek ortalaması; politika faizi çeyrek sonu (BIS derlemesi, EVDS bie_bispolfaiz); büyüme zincirlenmiş hacim GSYH'nin önceki yılın aynı çeyreğine göre değişimi; REDK çeyrek sonu ayı. Tablo son 8 çeyreği ve dönemin en yüksek ve en düşük sefalet endeksi çeyreklerini gösterir. Mevsim etkisinden arındırılmış aylık işsizlik serisi 2005'te başladığı için grafik 2005'ten başlar.</div>
+  </div>
+  <div class="card" id="card-ikiz">
+    <div class="card-head">
+      <div><div class="card-title">Türkiye İkiz Açık (6 aylık dönemler, GSYH'ye oran, %)</div>
+      <div class="card-sub">Cari işlemler dengesi ve bütçe dengesinin GSYH'ye oranı; çizgi ikisinin toplamı (ikiz açık). Negatif değer açık, pozitif değer fazla gösterir.</div></div>
+      <div class="secici" id="ikiz-sec"><button data-k="k12" class="on">Son 12 ay</button><button data-k="d6">6 aylık dönem</button></div>
+    </div>
+    <div class="chart-wrap" style="height:440px"><canvas id="ch-ikiz"></canvas></div>
+    <div class="src">Kaynak: TCMB ödemeler dengesi (cari işlemler hesabı, milyon dolar, aylık ortalama USD/TL alış kuruyla TL'ye çevrildi), Hazine ve Maliye Bakanlığı bütçe gerçekleşmeleri, TÜİK cari fiyatlarla GSYH; tümü EVDS üzerinden. "Son 12 ay" her Haziran ve Aralık sonunda son 12 ayın toplamını son 4 çeyreğin GSYH'sine böler; "6 aylık dönem" yalnız ilgili yarıyılın akımını aynı yarıyılın GSYH'sine böler. Bütçe 2006'dan itibaren merkezi yönetim, öncesinde konsolide bütçe tanımıdır; 2006'da tanım değişikliği nedeniyle seride kırılma vardır. Etiketler dönemi gösterir: 25-2 = 2025 Temmuz-Aralık.</div>
+  </div>
+  <div class="card" id="card-yorunge">
+    <div class="card-title">İşsizlik Oranı ve İstihdam Oranı (mevsim etkisinden arındırılmış, 2020'den bugüne)</div>
+    <div class="card-sub">Her nokta bir ay; çizgi aylar boyunca izlenen yolu gösterir. Yatay eksen istihdam oranı, dikey eksen işsizlik oranı (%). Kırmızı bölüm son 12 ay; üçgenler dönemin en yüksek ve en düşük işsizlik ayları ile son veriyi işaretler.</div>
+    <div class="chart-wrap" style="height:460px"><canvas id="ch-yorunge"></canvas></div>
+    <div class="src">Kaynak: TÜİK Temel İşgücü Göstergeleri (15+ yaş, mevsim etkisinden arındırılmış), EVDS bie_tisguc.</div>
   </div>
 </main>
 
@@ -477,6 +505,88 @@ document.getElementById('gelir-sec').addEventListener('click', e => {
   document.querySelectorAll('#gelir-sec button').forEach(x => x.classList.toggle('on', x === b)); gelir(b.dataset.k);
 });
 
+// ---- Makro yapı göstergeleri (data/makro_seriler.json) ----
+const yz = (v, d = 1) => v == null ? '' : '%' + sayi(v, d);
+const AY_TAM = t => { const [y, m] = t.split('-').map(Number); return `${AY_UZUN[m - 1]} ${y}`; };
+function barroCiz(rows) {
+  new Chart(document.getElementById('ch-barro'), {
+    type: 'line',
+    data: { labels: rows.map(r => r.c.replace('-Ç', ' Ç')), datasets: [
+      { label: 'Barro sefalet endeksi (sol eksen)', data: rows.map(r => r.bmi), borderColor: '#0B1C3F', backgroundColor: '#0B1C3F', borderWidth: 2.4, pointRadius: 0, pointHoverRadius: 4, yAxisID: 'y', tension: 0.15 },
+      { label: 'TÜFE bazlı REDK, 2025=100 (sağ eksen)', data: rows.map(r => r.redk), borderColor: '#C9A84C', backgroundColor: '#C9A84C', borderWidth: 2.4, pointRadius: 0, pointHoverRadius: 4, yAxisID: 'y2', tension: 0.15 } ] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { boxWidth: 12, color: '#5E6678' } },
+        tooltip: { callbacks: { afterBody: c => { const r = rows[c[0].dataIndex];
+          return [`TÜFE ${yz(r.enf)}  İşsizlik ${yz(r.iss)}`, `Politika faizi ${yz(r.faiz)}  Büyüme ${yz(r.buy)}`]; },
+          label: c => `${c.dataset.label.split(' (')[0]}: ${sayi(c.parsed.y, 1)}` } } },
+      scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: true, maxTicksLimit: 12 } },
+        y: { position: 'left', grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678' }, title: { display: true, text: 'Sefalet endeksi (puan)', color: '#5E6678' } },
+        y2: { position: 'right', grid: { display: false }, ticks: { color: '#5E6678' }, title: { display: true, text: 'REDK (2025=100)', color: '#5E6678' } } } }
+  });
+  const enY = rows.reduce((a, b) => b.bmi > a.bmi ? b : a), enD = rows.reduce((a, b) => b.bmi < a.bmi ? b : a);
+  const sec = [...rows.slice(-8)].reverse();
+  const tablo = [...sec.map(r => [r, '']), [enY, 'Dönemin en yüksek'], [enD, 'Dönemin en düşük']];
+  document.querySelector('#tbl-barro tbody').innerHTML = tablo.map(([r, not]) =>
+    `<tr class="${not ? 'uc' : ''}"><td>${r.c.replace('-Ç', ' Ç')}${not ? ` <span class="td-alt">${not}</span>` : ''}</td><td class="num">${sayi(r.enf)}</td><td class="num">${sayi(r.iss)}</td><td class="num">${sayi(r.faiz)}</td><td class="num">${sayi(r.buy)}</td><td class="num"><b>${sayi(r.bmi)}</b></td><td class="num">${sayi(r.redk)}</td></tr>`).join('');
+}
+let ikizChart, IKIZ;
+function ikizCiz(k) {
+  if (ikizChart) ikizChart.destroy();
+  const r = IKIZ, cari = r.map(x => x[k].cari), butce = r.map(x => x[k].butce), top = r.map(x => x[k].cari + x[k].butce);
+  ikizChart = new Chart(document.getElementById('ch-ikiz'), {
+    data: { labels: r.map(x => x.d), datasets: [
+      { type: 'line', label: 'İkiz açık (tasarruf açığı) / GSYH', data: top, borderColor: '#B3403A', backgroundColor: '#B3403A', borderWidth: 2.4, pointRadius: 2, pointHoverRadius: 4, order: 0 },
+      { type: 'bar', label: 'Cari işlemler dengesi / GSYH', data: cari, backgroundColor: '#0B1C3F', stack: 's', order: 1, categoryPercentage: 0.8, barPercentage: 0.9 },
+      { type: 'bar', label: 'Bütçe dengesi / GSYH', data: butce, backgroundColor: '#C9A84C', stack: 's', order: 1, categoryPercentage: 0.8, barPercentage: 0.9 } ] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, color: '#5E6678' } },
+        tooltip: { callbacks: { title: c => { const [y, h] = r[c[0].dataIndex].d.split('-'); return `20${y} ${h === '1' ? 'Ocak-Haziran' : 'Temmuz-Aralık'}${k === 'k12' ? ' sonu, son 12 ay' : ''}`; },
+          label: c => `${c.dataset.label}: ${sayi(c.parsed.y, 1)}` } } },
+      scales: { x: { stacked: true, grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 90, minRotation: 90, autoSkip: window.innerWidth < 700, maxTicksLimit: window.innerWidth < 700 ? 14 : undefined, font: { size: 10 } } },
+        y: { stacked: true, grid: { color: c => c.tick.value === 0 ? '#5E6678' : '#EEEBE3' }, ticks: { color: '#5E6678', stepSize: k === 'k12' ? 1 : 2, callback: v => sayi(v, 0) }, title: { display: true, text: "GSYH'ye oran (%)", color: '#5E6678' } } } }
+  });
+}
+function yorungeCiz(n) {
+  const enY = n.reduce((a, b) => b.y > a.y ? b : a), enD = n.reduce((a, b) => b.y < a.y ? b : a), son = n[n.length - 1];
+  const kirmizi = n.slice(-13);
+  const isaret = [[enY, 'En yüksek işsizlik'], [enD, 'En düşük işsizlik'], [son, 'Son veri']];
+  const etiket = { id: 'etiket', afterDatasetsDraw(ch) {
+    const c = ch.ctx, xs = ch.scales.x, ys = ch.scales.y; c.save(); c.font = '12px Arial'; c.fillStyle = '#1B2333';
+    isaret.forEach(([p, ad], i) => {
+      const x = xs.getPixelForValue(p.x), y = ys.getPixelForValue(p.y);
+      const sag = x < ch.chartArea.left + (ch.chartArea.right - ch.chartArea.left) * 0.6;
+      const dx = sag ? 10 : -10, dy = p === enD ? 22 : (p === son ? -58 : -26);
+      const dar = ch.width < 600, s1 = AY_TAM(p.t), s2 = dar ? `${yz(p.x)} / ${yz(p.y)}` : `${ad}: istihdam ${yz(p.x)}, işsizlik ${yz(p.y)}`;
+      c.font = '12px Arial'; const w = Math.max(c.measureText(s2).width, (c.font = 'bold 12px Arial', c.measureText(s1).width));
+      const x0 = sag ? x + dx : x + dx - w;
+      c.fillStyle = 'rgba(255,255,255,0.92)'; c.fillRect(x0 - 3, y + dy - 13, w + 6, 34);
+      if (p === son) { c.strokeStyle = '#9AA0AE'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y - 8); c.lineTo(x + (sag ? 6 : -6), y + dy + 22); c.stroke(); }
+      c.fillStyle = '#1B2333'; c.textAlign = 'left';
+      c.font = 'bold 12px Arial'; c.fillText(s1, x0, y + dy); c.fillRect(x0, y + dy + 2, c.measureText(s1).width, 1);
+      c.font = '12px Arial'; c.fillText(s2, x0, y + dy + 15);
+    }); c.restore(); } };
+  new Chart(document.getElementById('ch-yorunge'), {
+    type: 'scatter',
+    data: { datasets: [
+      { label: 'Ocak 2020 sonrası', data: n, showLine: true, borderColor: '#1A2E57', backgroundColor: '#1A2E57', borderWidth: 2.2, borderJoinStyle: 'round', pointRadius: 1.8, pointHoverRadius: 4, tension: 0, order: 2 },
+      { label: 'Son 12 ay', data: kirmizi, showLine: true, borderColor: '#B3403A', backgroundColor: '#B3403A', borderWidth: 2.8, borderJoinStyle: 'round', pointRadius: 1.8, pointHoverRadius: 4, tension: 0, order: 1 },
+      { label: 'Öne çıkan aylar', data: isaret.map(x => x[0]), pointStyle: 'triangle', pointRadius: 7, pointHoverRadius: 8, backgroundColor: '#FFFFFF', borderColor: '#B3403A', borderWidth: 1.6, order: 0 } ] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, layout: { padding: { right: 8 } },
+      plugins: { legend: { labels: { boxWidth: 12, color: '#5E6678', usePointStyle: true } },
+        tooltip: { callbacks: { label: c => `${AY_TAM(c.raw.t)}: istihdam ${yz(c.raw.x)}, işsizlik ${yz(c.raw.y)}` } } },
+      scales: { x: { min: Math.floor(Math.min(...n.map(p => p.x)) * 2) / 2 - 0.5, max: Math.ceil(Math.max(...n.map(p => p.x)) * 2) / 2 + 0.5, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', stepSize: 0.5, callback: v => sayi(v, 1) }, title: { display: true, text: 'İstihdam oranı (%)', color: '#5E6678' } },
+        y: { min: Math.floor(Math.min(...n.map(p => p.y)) * 2) / 2 - 0.5, max: Math.ceil(Math.max(...n.map(p => p.y)) * 2) / 2 + 0.5, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', stepSize: 0.5, callback: v => sayi(v, 1) }, title: { display: true, text: 'İşsizlik oranı (%)', color: '#5E6678' } } } },
+    plugins: [etiket]
+  });
+}
+fetch('/data/makro_seriler.json', { cache: 'no-store' }).then(r => r.json()).then(m => {
+  barroCiz(m.barro); IKIZ = m.ikiz; ikizCiz('k12'); yorungeCiz(m.yorunge);
+  document.getElementById('makro-meta').textContent = `Son gözlemler: ${m.barro[m.barro.length - 1].c.replace('-Ç', ' Ç')}, ${AY_TAM(m.yorunge[m.yorunge.length - 1].t)}`;
+}).catch(() => { document.getElementById('makro').hidden = true; ['card-barro', 'card-ikiz', 'card-yorunge'].forEach(i => document.getElementById(i).hidden = true); });
+document.getElementById('ikiz-sec').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#ikiz-sec button').forEach(x => x.classList.toggle('on', x === b)); ikizCiz(b.dataset.k);
+});
 </script>
 </body>
 </html>
