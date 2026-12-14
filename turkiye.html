@@ -435,7 +435,7 @@ function carry(i) {
           callback: function (v, j) { const t = T[j], p = t.split('-'); const onc = j ? T[j - 1].split('-') : null;
             const ayOk = this.chart.width < 600 ? p[1] === '01' : (p[1] === '01' || p[1] === '07');
             return ayOk && (!onc || onc[1] !== p[1]) ? ayEt(t) : ''; } } },
-        y: { grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => '%' + sayi(v, 0) } } } },
+        y: { grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', stepSize: 10, autoSkip: false, callback: v => '%' + sayi(v, 0) } } } },
     plugins: [dikeyCizgi]
   });
   const R0 = s.R[kesit], C = carryVeri.carry_mlr_usd;
