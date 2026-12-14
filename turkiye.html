@@ -124,6 +124,9 @@
   .top-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); }
   .top-alt { font-size: 12px; color: var(--muted); }
   .yorum { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; font-size: 14px; }
+  .toplamlar.carry-kutular { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .toplamlar.carry-kutular { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .toplamlar.carry-kutular { grid-template-columns: 1fr; } }
   .pka-tablo { overflow-x: auto; }
   #tbl-pka { font-size: 13px; }
   #tbl-pka th, #tbl-pka td { padding: 6px 6px; white-space: nowrap; }
@@ -241,6 +244,19 @@
   <div class="card" id="card-pka">
     <div class="pka-tablo"><table id="tbl-pka"><thead></thead><tbody></tbody></table></div>
     <div class="esd-not">Kaynak: TCMB Piyasa Katılımcıları Anketi (EVDS, bie_pkauo, uygun ortalamalar). Tablodaki tüm rakamlar anket katılımcılarının beklentileridir; <b>TCMB anketi sonucudur, MacroLenz tahmini değildir.</b> Cari işlemler dengesi milyon dolardan milyar dolara çevrilmiştir. Eğilim sütunu aynı 12 ayın seyrini gösterir.</div>
+  </div>
+
+  <div class="sec-head"><div class="sec-titles"><h2 class="sec-title">Carry Getirisi ve Seçim Takvimi</h2><p class="sec-subtitle">Eylül 2023'te doları TL'ye çevirip politika faizinde tutanın birikmiş USD getirisi ve seçime kadar kalan getiri</p></div><span class="sec-line"></span><span class="sec-meta" id="carry-meta"></span></div>
+  <div class="card" id="card-carry">
+    <div class="card-head">
+      <div><div class="card-title">Kazanç büyüdükçe kalan zaman kısalıyor (%)</div>
+      <div class="card-sub">Düz çizgi gerçekleşen, kesikli çizgi senaryo varsayımı. Gölgeli alan birikmiş getirinin seçime kalan getiriyi aştığı dönem.</div></div>
+      <div class="secici" id="carry-sec"><button data-i="1" class="on">Kur temposu %19,5</button><button data-i="2">Son 52 hafta temposu</button></div>
+    </div>
+    <div class="chart-wrap" style="height:440px"><canvas id="ch-carry"></canvas></div>
+    <div class="toplamlar carry-kutular" id="carry-kutu"></div>
+    <div class="yorum" id="carry-yorum"></div>
+    <div class="src" id="carry-kaynak"></div>
   </div>
 
   <div class="sec-head"><div class="sec-titles"><h2 class="sec-title">Gelirler ve Açlık Sınırı</h2><p class="sec-subtitle">Açlık sınırı, net asgari ücret, en düşük emekli aylığı ve memur maaşı, 2017-2026</p></div><span class="sec-line"></span></div>
@@ -367,6 +383,91 @@ function gelirMetin() {
     `<b>En düşük emekli aylığı:</b> SGK alt sınır düzenlemeleri; 2019 öncesinde yasal bir alt sınır yoktu. Nisan 2020'deki 1.500 TL ve Nisan 2023'teki 7.500 TL düzenlemeleri Temmuz dönemine yazıldı. ` +
     `<b>Memur:</b> Hazine ve Maliye Bakanlığı'nın her Ocak ve Temmuz'da açıkladığı zamlı maaş tablosu (aile yardımı dahil, eşi çalışmayan, biri 0-6 yaş iki çocuklu memur; bölgesel ödemeler, ek ders, döner sermaye hariç). Ocak 2017 değeri Temmuz 2017 açıklamasındaki önceki dönem rakamıdır (aynı tanım). Bekar memur için bütün dönemleri kapsayan tutarlı ve kaynaklı bir seri bulunamadığı için gösterilmedi.`;
 }
+
+// ---------- Carry getirisi ve seçim takvimi ----------
+// Veri: data/carry.json (macrolenz carry_getirisi.py çıktısı). Kur seviyesi içermez; yalnız yüzde getiriler.
+const yz = (v, d = 1) => v == null ? '' : '%' + sayi(v * 100, d);
+const tarihUzun = t => { const p = t.split('-').map(Number); return `${p[2]} ${AY_UZUN[p[1]-1]} ${p[0]}`; };
+const dikeyCizgi = {
+  id: 'dikeyCizgi',
+  afterDatasetsDraw(ch, _a, o) {
+    const { ctx, chartArea: { top, bottom } } = ch, x = ch.scales.x;
+    (o.cizgiler || []).forEach(c => {
+      const dar = ch.width < 600, et = dar ? c.kisa : c.etiket;
+      if (c.i < 0) return; const px = x.getPixelForValue(c.i);
+      ctx.save(); ctx.strokeStyle = c.renk; ctx.lineWidth = 1; ctx.setLineDash(c.kesik || []);
+      ctx.beginPath(); ctx.moveTo(px, top); ctx.lineTo(px, bottom); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#5E6678'; ctx.font = '11px Arial'; ctx.textAlign = c.hiza || 'center';
+      if (!et) { ctx.restore(); return; } const sat = et.split('\n'); sat.forEach((s, k) => ctx.fillText(s, px + (c.hiza === 'right' ? -4 : c.hiza === 'left' ? 4 : 0), bottom - 8 - (dar ? c.kisaY || 0 : 0) - (sat.length - 1 - k) * 13));
+      ctx.restore();
+    });
+  }
+};
+let carryVeri, carryChart;
+function carry(i) {
+  const s = carryVeri.senaryolar[i], T = s.tarih, n = T.length;
+  const kesit = T.indexOf(s.kesit), kas = 'Kasım 2027 (erken seçim)', nis = 'Nisan 2028 (normal takvim)';
+  const kesitten = ctx => ctx.p0DataIndex >= kesit ? [6, 4] : undefined;
+  const ozN = s.ozet[nis], ozK = s.ozet[kas], kesisim = T.indexOf(ozN.kesisim);
+  if (carryChart) carryChart.destroy();
+  carryChart = new Chart(document.getElementById('ch-carry'), {
+    type: 'line',
+    data: { labels: T, datasets: [
+      { label: 'Birikmiş USD getirisi', data: s.R.map(v => v * 100), borderColor: '#0B1C3F', backgroundColor: '#0B1C3F', borderWidth: 2.4,
+        pointRadius: T.map((_, j) => j === kesisim || j === kesit ? 4 : 0), pointBackgroundColor: '#fff', pointBorderWidth: 2,
+        segment: { borderDash: kesitten }, fill: { target: 1, above: 'rgba(11,28,63,0.08)', below: 'rgba(0,0,0,0)' } },
+      { label: 'Seçime kalan getiri, Nisan 2028', data: s.K[nis].map(v => v == null ? null : v * 100), borderColor: '#B3403A', backgroundColor: '#B3403A',
+        borderWidth: 2.2, pointRadius: 0, segment: { borderDash: kesitten } },
+      { label: 'Seçime kalan getiri, Kasım 2027', data: s.K[kas].map(v => v == null ? null : v * 100), borderColor: '#D98A7E', backgroundColor: '#D98A7E',
+        borderWidth: 1.8, borderDash: [3, 3], pointRadius: 0, spanGaps: false },
+    ] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { boxWidth: 12, color: '#5E6678' } },
+        dikeyCizgi: { cizgiler: [
+          { i: kesit, etiket: 'Son veri', kisa: '', renk: '#9AA0AE', kesik: [2, 3], hiza: 'right' },
+          { i: T.indexOf(ozK.secim_tarihi), etiket: 'Erken seçim\nKasım 2027', kisa: 'Kas 27', kisaY: 16, renk: '#1A2E57', hiza: 'right' },
+          { i: T.indexOf(ozN.secim_tarihi), etiket: 'Seçim\nNisan 2028', kisa: 'Nis 28', renk: '#1A2E57', hiza: 'right' } ] },
+        tooltip: { filter: c => c.parsed.y != null, callbacks: {
+          title: c => tarihUzun(T[c[0].dataIndex]) + (c[0].dataIndex > kesit ? '  (senaryo varsayımı)' : ''),
+          label: c => `${c.dataset.label}: %${sayi(c.parsed.y, 1)}` } } },
+      scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: false,
+          callback: function (v, j) { const t = T[j], p = t.split('-'); const onc = j ? T[j - 1].split('-') : null;
+            const ayOk = this.chart.width < 600 ? p[1] === '01' : (p[1] === '01' || p[1] === '07');
+            return ayOk && (!onc || onc[1] !== p[1]) ? ayEt(t) : ''; } } },
+        y: { grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => '%' + sayi(v, 0) } } } },
+    plugins: [dikeyCizgi]
+  });
+  const R0 = s.R[kesit], C = carryVeri.carry_mlr_usd;
+  const kutu = (ad, val, alt) => `<div class="top-kutu"><div class="top-ad">${ad}</div><div class="top-val">${val}</div><div class="top-alt">${alt}</div></div>`;
+  document.getElementById('carry-kutu').innerHTML =
+    kutu('Birikmiş USD getirisi', yz(R0), `${tarihUzun(s.kesit)} haftalık kapanış`) +
+    kutu('Seçime kalan getiri', `${yz(ozN.K_bugun)} <small>/ ${yz(ozK.K_bugun)}</small>`, 'Nisan 2028 / Kasım 2027, senaryo varsayımı') +
+    kutu('Kazancı silen kur şoku', `${yz(ozN.olcu1_G_bolu_C)} <small>/ ${yz(ozK.olcu1_G_bolu_C)}</small>`, 'G / C: senaryodaki seçim kuruna ek sıçrama') +
+    kutu('Kazancın cüzdan payı', `${yz(ozN.olcu2_G_bolu_C_arti_G)} <small>/ ${yz(ozK.olcu2_G_bolu_C_arti_G)}</small>`, 'G / (C + G): seçim günü toplam cüzdan içinde');
+  const kesAd = t => { const p = t.split('-').map(Number); return `${AY_UZUN[p[1]-1]} ${p[0]}`; };
+  document.getElementById('carry-meta').textContent = `Son veri: ${tarihUzun(s.kesit)}`;
+  document.getElementById('carry-yorum').innerHTML =
+    `<b>Kısa değerlendirme.</b> Eylül 2023'te dolarını TL'ye çevirip politika faizinde tutan bir yatırımcının birikmiş USD getirisi ${tarihUzun(s.kesit)} itibarıyla ${yz(R0)} oldu. ` +
+    `Birikmiş getiri, seçime kadar kazanılabilecek kalan getiriyi Nisan 2028 senaryosunda ilk kez ${kesAd(ozN.kesisim)}, Kasım 2027 senaryosunda ${kesAd(ozK.kesisim)} döneminde geçti. ` +
+    `O tarihten bu yana pozisyonu korumanın getirisi, şimdiye kadar biriken kazanca göre giderek küçülüyor; bu da kur tarafındaki bir sarsıntıya duyarlılığın arttığına işaret ediyor. ` +
+    `Yabancının carry cüzdanı ${sayi(C, 1)} milyar USD kabul edildiğinde seçime kalan carry kazancı Nisan 2028 için yaklaşık ${sayi(ozN.G_mlr_usd, 1)}, Kasım 2027 için ${sayi(ozK.G_mlr_usd, 1)} milyar USD. ` +
+    `Bu kazancı silmeye yeten kur şoku iki farklı ölçüyle gösterildi: USD/TL kotasyonunda ek sıçrama olarak ${yz(ozN.olcu1_G_bolu_C)} / ${yz(ozK.olcu1_G_bolu_C)}, seçim günündeki toplam cüzdan içindeki pay olarak ${yz(ozN.olcu2_G_bolu_C_arti_G)} / ${yz(ozK.olcu2_G_bolu_C_arti_G)}. ` +
+    `<b>Seçime uzanan kesikli bölüm senaryo varsayımıdır, tahmin değildir;</b> MacroLenz kur veya faiz için seviye ya da hedef vermez.`;
+  const yol = carryVeri.faiz_yolu.map(f => `${f[0] === 'kesit' ? 'son veri' : tarihUzun(f[0])} %${sayi(f[1] * 100, 1)}`).join(', ');
+  document.getElementById('carry-kaynak').innerHTML =
+    `Kaynak ve yöntem: TCMB EVDS USD/TL gösterge kuru (alış ve satış ortalaması, haftanın son iş günü), TCMB politika faizi kararları; haftalık repo ihalesine ara verilen dönemlerde TCMB ağırlıklı ortalama fonlama maliyeti (AOFM). ` +
+    `Başlangıç 1 Eylül 2023, kur 26,61. Her faiz oranının geçerli olduğu gün sayısı için %${sayi(carryVeri.stopaj * 100, 2)} stopaj sonrası basit faiz uygulanır, dönem çarpanları birbirine çarpılır. ` +
+    `Kalan getiri = (1 + seçim günündeki birikmiş getiri) / (1 + bugünkü birikmiş getiri) - 1. ` +
+    `Senaryo varsayımları: faiz yolu ${yol} (Ocak 2027 dışındaki PPK günleri ve ara oranlar varsayımdır); kur yıllık %${sayi(s.kur_temposu * 100, 1)} tempoyla değer kaybeder; seçim günleri ${tarihUzun(ozK.secim_tarihi)} ve ${tarihUzun(ozN.secim_tarihi)} kabul edildi. ` +
+    `Yabancı carry cüzdanı: TCMB Finansal İstikrar Raporu 2026-II, Tablo IV.1 (Kasım 2026); kaldıraçsız ve cüzdanın tamamı aynı getiriye tabi varsayılır. Mevduat faizleri politika faizinin üzerinde seyrettiği için hesap muhafazakârdır.`;
+}
+fetch('/data/carry.json', { cache: 'no-store' }).then(r => r.json()).then(d => { carryVeri = d; carry(1); })
+  .catch(() => { document.getElementById('card-carry').hidden = true; });
+document.getElementById('carry-sec').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !carryVeri) return;
+  document.querySelectorAll('#carry-sec button').forEach(x => x.classList.toggle('on', x === b)); carry(+b.dataset.i);
+});
 
 const gncl = z => { if (!z) return; const d = new Date(z); const t = d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false }).replace(':', '.'); document.getElementById('guncel-veri').innerHTML = `Son veri güncellemesi: ${t}`; };
 fetch('/data/site.json', { cache: 'no-store' }).then(r => r.json()).then(d => { gncl(d.olusturma_zamani); if (d.turkiye?.anket) anket(d.turkiye.anket); else document.getElementById('card-pka').hidden = true; });
