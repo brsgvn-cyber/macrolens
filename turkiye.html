@@ -414,7 +414,7 @@ function gelirMetin() {
 
 // ---------- Carry getirisi ve seçim takvimi ----------
 // Veri: data/carry.json (macrolenz carry_getirisi.py çıktısı). Kur seviyesi içermez; yalnız yüzde getiriler.
-const yz = (v, d = 1) => v == null ? '' : '%' + sayi(v * 100, d);
+const yzC = (v, d = 1) => v == null ? '' : '%' + sayi(v * 100, d);
 const tarihUzun = t => { const p = t.split('-').map(Number); return `${p[2]} ${AY_UZUN[p[1]-1]} ${p[0]}`; };
 const dikeyCizgi = {
   id: 'dikeyCizgi',
@@ -469,18 +469,18 @@ function carry(i) {
   const R0 = s.R[kesit], C = carryVeri.carry_mlr_usd;
   const kutu = (ad, val, alt) => `<div class="top-kutu"><div class="top-ad">${ad}</div><div class="top-val">${val}</div><div class="top-alt">${alt}</div></div>`;
   document.getElementById('carry-kutu').innerHTML =
-    kutu('Birikmiş USD getirisi', yz(R0), `${tarihUzun(s.kesit)} haftalık kapanış`) +
-    kutu('Seçime kalan getiri', `${yz(ozN.K_bugun)} <small>/ ${yz(ozK.K_bugun)}</small>`, 'Nisan 2028 / Kasım 2027, senaryo varsayımı') +
-    kutu('Kazancı silen kur şoku', `${yz(ozN.olcu1_G_bolu_C)} <small>/ ${yz(ozK.olcu1_G_bolu_C)}</small>`, 'G / C: senaryodaki seçim kuruna ek sıçrama') +
-    kutu('Kazancın cüzdan payı', `${yz(ozN.olcu2_G_bolu_C_arti_G)} <small>/ ${yz(ozK.olcu2_G_bolu_C_arti_G)}</small>`, 'G / (C + G): seçim günü toplam cüzdan içinde');
+    kutu('Birikmiş USD getirisi', yzC(R0), `${tarihUzun(s.kesit)} haftalık kapanış`) +
+    kutu('Seçime kalan getiri', `${yzC(ozN.K_bugun)} <small>/ ${yzC(ozK.K_bugun)}</small>`, 'Nisan 2028 / Kasım 2027, senaryo varsayımı') +
+    kutu('Kazancı silen kur şoku', `${yzC(ozN.olcu1_G_bolu_C)} <small>/ ${yzC(ozK.olcu1_G_bolu_C)}</small>`, 'G / C: senaryodaki seçim kuruna ek sıçrama') +
+    kutu('Kazancın cüzdan payı', `${yzC(ozN.olcu2_G_bolu_C_arti_G)} <small>/ ${yzC(ozK.olcu2_G_bolu_C_arti_G)}</small>`, 'G / (C + G): seçim günü toplam cüzdan içinde');
   const kesAd = t => { const p = t.split('-').map(Number); return `${AY_UZUN[p[1]-1]} ${p[0]}`; };
   document.getElementById('carry-meta').textContent = `Son veri: ${tarihUzun(s.kesit)}`;
   document.getElementById('carry-yorum').innerHTML =
-    `<b>Kısa değerlendirme.</b> Eylül 2023'te dolarını TL'ye çevirip politika faizinde tutan bir yatırımcının birikmiş USD getirisi ${tarihUzun(s.kesit)} itibarıyla ${yz(R0)} oldu. ` +
+    `<b>Kısa değerlendirme.</b> Eylül 2023'te dolarını TL'ye çevirip politika faizinde tutan bir yatırımcının birikmiş USD getirisi ${tarihUzun(s.kesit)} itibarıyla ${yzC(R0)} oldu. ` +
     `Birikmiş getiri, seçime kadar kazanılabilecek kalan getiriyi Nisan 2028 senaryosunda ilk kez ${kesAd(ozN.kesisim)}, Kasım 2027 senaryosunda ${kesAd(ozK.kesisim)} döneminde geçti. ` +
     `O tarihten bu yana pozisyonu korumanın getirisi, şimdiye kadar biriken kazanca göre giderek küçülüyor; bu da kur tarafındaki bir sarsıntıya duyarlılığın arttığına işaret ediyor. ` +
     `Yabancının carry cüzdanı ${sayi(C, 1)} milyar USD kabul edildiğinde seçime kalan carry kazancı Nisan 2028 için yaklaşık ${sayi(ozN.G_mlr_usd, 1)}, Kasım 2027 için ${sayi(ozK.G_mlr_usd, 1)} milyar USD. ` +
-    `Bu kazancı silmeye yeten kur şoku iki farklı ölçüyle gösterildi: USD/TL kotasyonunda ek sıçrama olarak ${yz(ozN.olcu1_G_bolu_C)} / ${yz(ozK.olcu1_G_bolu_C)}, seçim günündeki toplam cüzdan içindeki pay olarak ${yz(ozN.olcu2_G_bolu_C_arti_G)} / ${yz(ozK.olcu2_G_bolu_C_arti_G)}. ` +
+    `Bu kazancı silmeye yeten kur şoku iki farklı ölçüyle gösterildi: USD/TL kotasyonunda ek sıçrama olarak ${yzC(ozN.olcu1_G_bolu_C)} / ${yzC(ozK.olcu1_G_bolu_C)}, seçim günündeki toplam cüzdan içindeki pay olarak ${yzC(ozN.olcu2_G_bolu_C_arti_G)} / ${yzC(ozK.olcu2_G_bolu_C_arti_G)}. ` +
     `<b>Seçime uzanan kesikli bölüm senaryo varsayımıdır, tahmin değildir;</b> MacroLenz kur veya faiz için seviye ya da hedef vermez.`;
   const yol = carryVeri.faiz_yolu.map(f => `${f[0] === 'kesit' ? 'son veri' : tarihUzun(f[0])} %${sayi(f[1] * 100, 1)}`).join(', ');
   document.getElementById('carry-kaynak').innerHTML =
