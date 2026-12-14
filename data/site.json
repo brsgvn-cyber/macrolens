@@ -1,6 +1,6 @@
 {
- "olusturma_zamani": "2026-12-11T06:05:38+00:00",
- "kaynak_donem": "2026-12-11",
+ "olusturma_zamani": "2026-12-14T05:49:48+00:00",
+ "kaynak_donem": "2026-12-14",
  "turkiye": {
   "politika_faizi": {
    "deger": 36.0,
@@ -28,27 +28,27 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "cds_5y": {
-   "deger": 288.87,
-   "tarih": "2026-12-10",
-   "onceki": 292.31,
+   "deger": 282.82,
+   "tarih": "2026-12-11",
+   "onceki": 288.87,
    "kaynak": "worldgovernmentbonds.com",
    "url": "https://www.worldgovernmentbonds.com/cds-historical-data/turkey/5-year/",
-   "degisim_1_hafta": 14.0,
-   "hafta_once_tarih": "2026-12-03",
-   "hafta_once_deger": 274.87
+   "degisim_1_hafta": 2.48,
+   "hafta_once_tarih": "2026-12-04",
+   "hafta_once_deger": 280.34
   },
   "tr_2y": {
-   "deger": 42.03,
-   "tarih": "2026-12-10",
-   "onceki": 42.0,
+   "deger": 41.81,
+   "tarih": "2026-12-11",
+   "onceki": 42.03,
    "ad": "Türkiye 2 Yıllık Tahvil Faizi",
    "kaynak": "doviz.com",
    "url": "https://www.doviz.com/tahvil/tr-2-yillik-tahvil/tarihsel-veri"
   },
   "tr_10y": {
-   "deger": 37.65,
-   "tarih": "2026-12-10",
-   "onceki": 37.3,
+   "deger": 37.44,
+   "tarih": "2026-12-11",
+   "onceki": 37.65,
    "ad": "Türkiye 10 Yıllık Tahvil Faizi",
    "kaynak": "doviz.com",
    "url": "https://www.doviz.com/tahvil/tr-10-yillik-tahvil/tarihsel-veri"
@@ -942,6 +942,10 @@
     {
      "t": "2026-12-10",
      "v": 42.03
+    },
+    {
+     "t": "2026-12-11",
+     "v": 41.81
     }
    ],
    "kaynak": "doviz.com",
@@ -3489,8 +3493,8 @@
      "v": 41.94
     },
     {
-     "t": "2026-12-10",
-     "v": 42.03
+     "t": "2026-12-11",
+     "v": 41.81
     }
    ],
    "kaynak": "doviz.com",
@@ -3498,10 +3502,6 @@
   },
   "cds_5y_haftalik": {
    "seri": [
-    {
-     "t": "2023-12-07",
-     "v": 332.37
-    },
     {
      "t": "2023-12-15",
      "v": 311.93
@@ -4127,8 +4127,8 @@
      "v": 280.34
     },
     {
-     "t": "2026-12-10",
-     "v": 288.87
+     "t": "2026-12-11",
+     "v": 282.82
     }
    ],
    "kaynak": "worldgovernmentbonds.com",
@@ -5039,7 +5039,7 @@
     },
     {
      "t": "2026-12",
-     "tahvil": 37.65,
+     "tahvil": 37.44,
      "tufe": null
     }
    ],
@@ -8358,12 +8358,12 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "net_rezerv": {
-   "deger": 38.35,
-   "swap_haric": 5.04,
-   "tarih": "2026-12-09",
-   "onceki": 37.33,
-   "onceki_swap_haric": 4.48,
-   "onceki_tarih": "2026-12-08",
+   "deger": 37.67,
+   "swap_haric": 5.09,
+   "tarih": "2026-12-10",
+   "onceki": 38.35,
+   "onceki_swap_haric": 5.04,
+   "onceki_tarih": "2026-12-09",
    "kalibrasyon_tarihi": "2026-11-13",
    "kaynak": "TCMB analitik bilanço ve swap verisi (EVDS); MacroLenz hesaplaması",
    "url": "https://evds3.tcmb.gov.tr"
@@ -9957,7 +9957,7 @@
      },
      {
       "t": "2026-12",
-      "v": 50.8556
+      "v": 50.8719
      }
     ]
    },
@@ -19024,6 +19024,10 @@
     {
      "t": "2026-12-10",
      "v": 39.0
+    },
+    {
+     "t": "2026-12-11",
+     "v": 39.0
     }
    ],
    "kaynak": "TCMB EVDS (TP.APIFON4)",
@@ -19695,8 +19699,8 @@
      "nominal": 3.327,
      "reel": 29.527,
      "faiz": 17.0,
-     "nominal_yillik": null,
-     "reel_yillik": null
+     "nominal_yillik": 36.0,
+     "reel_yillik": 18.7
     },
     {
      "t": "2021-03",
@@ -21413,12 +21417,36 @@
    ],
    "maliyet": [
     {
+     "t": "2019-01",
+     "tl": 25.8,
+     "usd_faiz": 6.51,
+     "kur_degisim": 10.22,
+     "doviz_tl": 17.4,
+     "fark": 8.4
+    },
+    {
+     "t": "2019-02",
+     "tl": 22.46,
+     "usd_faiz": 5.96,
+     "kur_degisim": 14.87,
+     "doviz_tl": 21.71,
+     "fark": 0.75
+    },
+    {
+     "t": "2019-03",
+     "tl": 22.18,
+     "usd_faiz": 5.94,
+     "kur_degisim": 16.03,
+     "doviz_tl": 22.92,
+     "fark": -0.74
+    },
+    {
      "t": "2019-04",
-     "tl": 23.83,
-     "usd_faiz": 5.61,
+     "tl": 24.04,
+     "usd_faiz": 5.7,
      "kur_degisim": 18.88,
-     "doviz_tl": 25.55,
-     "fark": -1.73
+     "doviz_tl": 25.66,
+     "fark": -1.62
     },
     {
      "t": "2019-05",
@@ -22056,9 +22084,9 @@
      "t": "2025-12",
      "tl": 46.45,
      "usd_faiz": 7.37,
-     "kur_degisim": 19.42,
-     "doviz_tl": 28.22,
-     "fark": 18.23
+     "kur_degisim": 19.46,
+     "doviz_tl": 28.26,
+     "fark": 18.19
     }
    ],
    "mevduat": [
@@ -22826,11 +22854,12 @@
     },
     {
      "t": "2026-12-04",
-     "tl_mlr_usd": 96.54,
+     "tl_mlr_usd": 96.51,
      "yp_mlr_usd": 90.03,
      "yp_pay": 48.26
     }
-   ]
+   ],
+   "kaynak": "TCMB EVDS (bie_hpbitablo6, bie_fdvy, TP.KTF18, TP.KTF17.USD, bie_hpbitablo3, bie_hpbitablo4)"
   },
   "faiz_yuku": {
    "yillik": [
