@@ -1,0 +1,18 @@
+{
+ "kaynak": "İSO Türkiye İmalat PMI basın bültenleri (S&P Global), https://www.iso.org.tr/file/PMI_turkey_eng-5787.zip, indirme 2026-12-14",
+ "not": "Zip yalnız 3 aylık basın bülteni içeriyor (Eylül, Ekim, Kasım 2026). Aylık manşet PMI tarihçe tablosu yok; Ocak 2022'den itibaren seri için her ayın bülteni ayrı indirilmeli.",
+ "manset_pmi": [
+  [
+   "2026-09",
+   47.9
+  ],
+  [
+   "2026-10",
+   47.3
+  ],
+  [
+   "2026-11",
+   46.8
+  ]
+ ]
+}
