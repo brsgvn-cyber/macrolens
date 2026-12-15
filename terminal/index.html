@@ -52,6 +52,16 @@
   .desk-tabs { display: flex; gap: 4px; background: var(--bg-base); padding: 3px; border-radius: 5px; border: 1px solid var(--border-subtle); flex-wrap: wrap; }
   .desk-tab { background: transparent; border: 1px solid transparent; color: var(--text-secondary); font-family: var(--font-sans); font-size: 11px; font-weight: 700; padding: 5px 11px; border-radius: 4px; cursor: pointer; }
   .desk-tab[hidden] { display: none; }
+  /* Klasik sayfalardan taşınan kartlar: klasik değişkenler koyu temaya çevrilir */
+  .kl-index, .kl-turkiye, .kl-kurumsal { --navy: #E9EDF5; --navy2: #C5CFE3; --gold: #C9A84C; --gold2: #E3CB82; --cream: #12264D; --card: #0B1C3F; --line: #1C3160; --text: #F1F3F8; --muted: #A9B3C7; --dim: #7A86A0; --up: #4CAF82; --down: #D9605A;
+    --font-h: var(--font-sans); --font-b: var(--font-sans); --font-m: var(--font-sans); font-family: var(--font-sans); color: var(--text-primary); }
+  .klasik.card { margin: 0 !important; min-width: 0; background: var(--bg-panel) !important; border: 1px solid var(--border-subtle) !important; border-radius: 6px !important; box-shadow: none !important; padding: 12px 14px !important; font-size: 12.5px; line-height: 1.45; }
+  .klasik.card[hidden] { display: none !important; }
+  .klasik.card h2, .klasik.card h3, .klasik.card .card-title { color: var(--accent-gold2) !important; font-size: 13px !important; font-weight: 700; }
+  .klasik.card a { color: var(--accent-gold2); }
+  .klasik.card .chart-wrap { min-height: 0; }
+  .klasik-damga { font-size: 10px; color: var(--text-muted); margin-top: 6px; }
+  .klasik-damga .tag { margin-right: 6px; }
   .desk-tab:hover { color: #fff; background: var(--bg-panel-alt); }
   .desk-tab.active { background: var(--accent-gold-dim); color: var(--accent-gold2); border-color: rgba(201,168,76,0.45); }
   .topbar-right { display: flex; align-items: center; gap: 12px; color: var(--text-secondary); font-size: 11px; }
@@ -138,9 +148,10 @@
   </div>
   <nav class="desk-tabs" id="deskTabs" aria-label="Masalar">
     <button class="desk-tab active" data-desk="alm">1. ALM ve FAİZ MASASI</button>
-    <button class="desk-tab" data-desk="fx">2. KUR ve CARRY MASASI</button>
-    <button class="desk-tab" data-desk="macro">3. TÜRKİYE DETAY ve MAKRO</button>
-    <button class="desk-tab" data-desk="corp">4. EMTİA</button>
+    <button class="desk-tab" data-desk="faiz">2. PİYASA FAİZLERİ</button>
+    <button class="desk-tab" data-desk="fx">3. KUR, RİSK ve CARRY</button>
+    <button class="desk-tab" data-desk="macro">4. TÜRKİYE DETAY ve MAKRO</button>
+    <button class="desk-tab" data-desk="corp">5. KURUMSAL RADAR ve EMTİA</button>
   </nav>
   <div class="topbar-right mono">
     <a class="view-switch" href="/">Klasik görünüm</a>
@@ -279,6 +290,11 @@
 </main>
 
 <!-- MASA 2: KUR ve CARRY -->
+<!-- MASA 2: PİYASA FAİZLERİ (klasik sayfalardaki faiz grafikleri, terminal/klasik.js ile) -->
+<main class="workspace" id="desk-faiz">
+  <div class="grid-12"></div>
+</main>
+
 <main class="workspace" id="desk-fx">
   <div class="grid-12">
     <div class="panel col-6" data-panel="carry">
@@ -417,6 +433,7 @@
   <div>"Kaynaklı" etiketli paneller gerçekleşmiş veriyi, "Varsayılan veri" etiketli paneller temsili örnek değerleri gösterir. Stres testi ve carry grafiğindeki kesikli kısım varsayımsal senaryodur, tahmin değildir. MacroLenz kur, faiz veya emtia için seviye ya da hedef vermez; içerik yatırım tavsiyesi değildir.</div>
 </footer>
 
+<script src="/terminal/klasik.js"></script>
 <script>
 /* =========================================================
    MERKEZİ VERİ ŞEMASI (YEDEK DEĞERLER)
@@ -569,7 +586,8 @@ function masaAc(desk) {
   if (!$('desk-' + desk)) desk = 'alm';
   document.querySelectorAll('.desk-tab').forEach(b => b.classList.toggle('active', b.dataset.desk === desk));
   document.querySelectorAll('.workspace').forEach(w => w.classList.toggle('active', w.id === 'desk-' + desk));
-  Object.values(CH).forEach(c => c && c.resize());
+  // Gizli masada çizilen grafikler masa açılınca boyutlanır (klasik kartlar dahil)
+  Object.values(Chart.instances || {}).forEach(c => { try { c.resize(); } catch (e) {} });
 }
 document.querySelectorAll('.desk-tab').forEach(btn => btn.addEventListener('click', () => { masaAc(btn.dataset.desk); history.replaceState(null, '', '#' + btn.dataset.desk); }));
 
@@ -649,7 +667,7 @@ function damgalar() {
   genislik('carry', gorunur('ppf') ? 6 : 12);
   const satir3 = ['twin', 'ipgdp', 'pmi'].filter(gorunur); satir3.forEach(p => genislik(p, 12 / satir3.length));
   const satir1 = ['gap', 'surprise', 'signals'].filter(gorunur); if (satir1.length === 2) { genislik('gap', 6); genislik('signals', 6); } else { genislik('gap', 5); genislik('surprise', 4); genislik('signals', 3); }
-  document.querySelectorAll('.desk-tab').forEach(b => { b.hidden = ![...document.querySelectorAll(`#desk-${b.dataset.desk} .panel`)].some(x => !x.hidden); });
+  document.querySelectorAll('.desk-tab').forEach(b => { b.hidden = ![...document.querySelectorAll(`#desk-${b.dataset.desk} .panel, #desk-${b.dataset.desk} .klasik.card`)].some(x => !x.hidden); });
   const aktif = document.querySelector('.desk-tab.active'); if (aktif && aktif.hidden) masaAc('alm');
 }
 
@@ -1118,11 +1136,19 @@ async function getJson(url, ms = 9000) {
 }
 
 async function yukle() {
-  const adlar = ['site', 'makro', 'carry', 'market', 'abd', 'emtia'];
-  const r = await Promise.allSettled(['/data/site.json', '/data/makro_seriler.json', '/data/carry.json', '/api/market', '/api/abd_egri', '/api/emtia_gecmis'].map(u => getJson(u)));
+  const adlar = ['site', 'makro', 'carry', 'market', 'abd', 'emtia', 'fred'];
+  const r = await Promise.allSettled(['/data/site.json', '/data/makro_seriler.json', '/data/carry.json', '/api/market', '/api/abd_egri', '/api/emtia_gecmis', '/api/fred'].map(u => getJson(u)));
   const src = {}; adlar.forEach((a, i) => { if (r[i].status === 'fulfilled') src[a] = r[i].value; });
   besle(src);
   hepsiniCiz();
+  // Klasik sayfalardaki grafikler (Piyasa Faizleri masası ve diğer masalara eklenenler)
+  if (window.klasikYukle) {
+    try { await window.klasikYukle(src); } catch (e) { console.warn('[klasik]', e); }
+    damgalar();
+    const istenen = document.querySelector(`.desk-tab[data-desk="${(location.hash || '#alm').slice(1)}"]`);
+    const aktif = (istenen && !istenen.hidden) ? istenen : document.querySelector('.desk-tab.active');
+    if (aktif) masaAc(aktif.dataset.desk);
+  }
 }
 
 masaAc((location.hash || '#alm').slice(1));
