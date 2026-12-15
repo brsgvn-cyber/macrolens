@@ -41,6 +41,21 @@ EVDS_URL = "https://evds3.tcmb.gov.tr/igmevdsms-dis/series={s}&startDate={a}&end
 TEFAS_URL = "https://www.tefas.gov.tr/api/funds/fonFiyatBilgiGetir"
 
 
+def evds_kur_cek(bas: date) -> dict[date, float]:
+    """TCMB gösterge USD/TL, alış ve satış ortalaması (EVDS, yıllık parçalar)."""
+    kur = {}
+    y = bas
+    while y <= date.today():
+        b = min(date(y.year, 12, 31), date.today())
+        url = EVDS_URL.format(s="TP.DK.USD.A.YTL-TP.DK.USD.S.YTL", a=y.strftime("%d-%m-%Y"), b=b.strftime("%d-%m-%Y"))
+        with urllib.request.urlopen(url, timeout=60) as r:
+            for i in json.loads(r.read())["items"]:
+                if i.get("TP_DK_USD_A_YTL"):
+                    kur[datetime.strptime(i["Tarih"], "%d-%m-%Y").date()] = (float(i["TP_DK_USD_A_YTL"]) + float(i["TP_DK_USD_S_YTL"])) / 2
+        y = date(y.year + 1, 1, 1)
+    return kur
+
+
 def evds_tazele(bas: date) -> None:
     kur = {}
     y = bas
@@ -57,15 +72,24 @@ def evds_tazele(bas: date) -> None:
         for d in sorted(kur): w.writerow([d, *kur[d]])
 
 
-def tefas_tazele() -> None:
-    """TEFAS'ın kendi fiyat uç noktası (son 60 ay). Mevcut CSV ile birleştirilir."""
-    mevcut = fon_oku()
+def tefas_cek() -> dict[date, dict[str, float]]:
+    """TEFAS'ın kendi fiyat uç noktası (son 60 ay). Bir fon gelmezse hata verir (eksik sepet yayımlanmaz)."""
+    out: dict[date, dict[str, float]] = {}
     for kod, _, _ in FONLAR:
         istek = urllib.request.Request(TEFAS_URL, data=json.dumps({"fonKodu": kod, "dil": "TR", "periyod": 60}).encode(),
                                        headers={"Content-Type": "application/json", "Accept": "application/json", "User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(istek, timeout=60) as r:
-            for s in json.loads(r.read()).get("resultList") or []:
-                mevcut.setdefault(date.fromisoformat(s["tarih"][:10]), {})[kod] = float(s["fiyat"])
+            liste = json.loads(r.read()).get("resultList") or []
+        if not liste: raise RuntimeError(f"TEFAS {kod} boş döndü")
+        for s in liste:
+            out.setdefault(date.fromisoformat(s["tarih"][:10]), {})[kod] = float(s["fiyat"])
+    return out
+
+
+def tefas_tazele() -> None:
+    """TEFAS'tan çekilen fiyatlar mevcut CSV ile birleştirilir."""
+    mevcut = fon_oku()
+    for d, v in tefas_cek().items(): mevcut.setdefault(d, {}).update(v)
     with open(VERI / "fon_fiyatlari.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(["tarih"] + [k for k, _, _ in FONLAR])
         for d in sorted(mevcut): w.writerow([d] + [mevcut[d].get(k, "") for k, _, _ in FONLAR])
@@ -96,6 +120,14 @@ def main() -> None:
     if a.evds or not (VERI / "evds_usdtl_gunluk.csv").exists():
         evds_tazele(min(fon) - timedelta(days=10))
     kd, kv = kur_oku()
+    out = hesapla(fon, dict(zip(kd, kv)))
+    CIKTI.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{out['son_tarih']}: sepet USD 52h %{out['sepet']['usd_52h']}, TL 52h %{out['sepet']['tl_52h']}, USD/TL %{out['usdtl_52h_degisim']}; {len(out['sepet']['seri'])} haftalık nokta")
+    for f in out["fonlar"]: print(f"  {f['kod']} TL %{f['tl_52h']} USD %{f['usd_52h']}")
+
+
+def hesapla(fon: dict[date, dict[str, float]], kur_sozluk: dict[date, float]) -> dict:
+    kd = sorted(kur_sozluk); kv = [kur_sozluk[d] for d in kd]
 
     def kur(d: date) -> float:
         i = bisect.bisect_right(kd, d) - 1
@@ -148,9 +180,7 @@ def main() -> None:
                   "usd_52h": round(sum(f["usd_52h"] for f in fonlar) / len(fonlar), 2), "seri": seri},
         "kaynak": "TEFAS fon fiyatları; TCMB EVDS gösterge USD/TL (TP.DK.USD.A.YTL/S.YTL ortalaması); MacroLenz hesabı. Stopaj ve kur makası hariç; geçmiş getiridir, tahmin değildir.",
     }
-    CIKTI.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"{son}: sepet USD 52h %{out['sepet']['usd_52h']}, TL 52h %{out['sepet']['tl_52h']}, USD/TL %{out['usdtl_52h_degisim']}; {len(seri)} haftalık nokta")
-    for f in fonlar: print(f"  {f['kod']} TL %{f['tl_52h']} USD %{f['usd_52h']}")
+    return out
 
 
 if __name__ == "__main__":

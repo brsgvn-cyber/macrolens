@@ -479,10 +479,28 @@ def terminal_verisi(tr, eski_tr):
     b = evds_cek([tv.BEKLENTI_KOD], date(2013, 1, 1))
     zin = sv.tufe_zincir(iso(te).get(sv.TUFE_ESKI, []), iso(ty).get(sv.TUFE_YENI, [])) if te and ty else None
     t["enf_surpriz"] = (tv.enf_surpriz(zin, iso(b).get(tv.BEKLENTI_KOD, [])) if zin and b else None) or eski.get("enf_surpriz")
+    # PPF fon sepeti (2026-12-15, Baris kararı: her sabah TEFAS'tan). Alınamazsa önceki değer korunur.
+    t["ppf"] = ppf_verisi() or eski.get("ppf")
     for k in [k for k, v in t.items() if not v]:
         del t[k]
     if not t:
         del tr["terminal"]
+
+
+def ppf_verisi():
+    """Banka PPF sepeti (TI1, TZL, GTL, YLB, TKM): TEFAS fiyatları ve EVDS gösterge USD/TL ile 52 haftalık getiri."""
+    try:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "ppf"))
+        import ppf_fon as pf
+        fon = pf.tefas_cek()
+        kur = pf.evds_kur_cek(min(fon) - timedelta(days=10))
+        out = pf.hesapla(fon, kur)
+        print(f"ppf: {out['son_tarih']}, sepet USD 52h %{out['sepet']['usd_52h']}")
+        return out
+    except Exception as e:  # ağ veya veri hatası: önceki site.json değeri korunur
+        print(f"ppf: alınamadı ({e}); önceki değer korunur")
+        return None
 
 
 def main():

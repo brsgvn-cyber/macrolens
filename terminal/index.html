@@ -1087,7 +1087,7 @@ function besle(src) {
       kay('nim', k.tarih, 'Politika faizi, AOFM, TLREF, mevduat (TP.TRY.MT02), ticari kredi (TP.KTF18), DİBS: TCMB EVDS ve site verisi · Durasyonlar: varsayım'); } });
   }
 
-  ok('ppf', () => { const P = src.ppf; if (!P?.fonlar?.length) return;
+  ok('ppf', () => { const P = src.site?.turkiye?.terminal?.ppf?.fonlar?.length ? src.site.turkiye.terminal.ppf : src.ppf; if (!P?.fonlar?.length) return;
     D.ppfBanks = { labels: P.fonlar.map(f => `${f.banka} (${f.kod})`), usdReturn52W: P.fonlar.map(f => f.usd_52h), tlReturn52W: P.fonlar.map(f => f.tl_52h), sepet: P.sepet?.seri || null };
     $('ppfSub').textContent = `${tarihTR(P.baslangic_52h)} ile ${tarihTR(P.son_tarih)} arası. Sepet ortalaması USD bazında ${pct(P.sepet.usd_52h, 1)}, TL bazında ${pct(P.sepet.tl_52h, 1)}; aynı dönemde USD/TL ${pct(P.usdtl_52h_degisim, 1)} değişti. Stopaj ve kur makası hariç, geçmiş getiridir.`;
     kay('ppf', P.son_tarih, 'TEFAS fon fiyatları; TCMB EVDS gösterge USD/TL; MacroLenz hesabı'); });
