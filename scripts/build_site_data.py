@@ -461,6 +461,55 @@ def sayfa_verileri(tr, eski_tr):
     k["kaynak"] = "TCMB EVDS (bie_hpbitablo6, bie_fdvy, TP.KTF18, TP.KTF17.USD, bie_hpbitablo3, bie_hpbitablo4)"
 
 
+def terminal_verisi(tr, eski_tr):
+    """Terminal Görünümü ek verileri (2026-12-15): mevduat faiz eğrisi, TLREF, enflasyon sürpriz z-skoru.
+    Her parça EVDS'den alınamazsa önceki site.json değeri korunur."""
+    import sayfa_verileri as sv
+    import terminal_veri as tv
+    iso = lambda d: {k: [(t.isoformat(), v) for t, v in s] for k, s in (d or {}).items()}
+    bugun = date.today()
+    eski = eski_tr.get("terminal", {}) or {}
+    t = tr["terminal"] = {}
+    m = evds_cek(tv.MEVDUAT_KODLAR, bugun - timedelta(days=120))
+    t["mevduat_egrisi"] = (tv.mevduat_egrisi(iso(m)) if m else None) or eski.get("mevduat_egrisi")
+    r = evds_cek([tv.TLREF_KOD], bugun - timedelta(days=20))
+    t["tlref"] = (tv.tlref(iso(r)) if r else None) or eski.get("tlref")
+    te = evds_cek([sv.TUFE_ESKI], date(2012, 12, 1))
+    ty = evds_cek([sv.TUFE_YENI], date(2025, 1, 1))
+    b = evds_cek([tv.BEKLENTI_KOD], date(2013, 1, 1))
+    zin = sv.tufe_zincir(iso(te).get(sv.TUFE_ESKI, []), iso(ty).get(sv.TUFE_YENI, [])) if te and ty else None
+    t["enf_surpriz"] = (tv.enf_surpriz(zin, iso(b).get(tv.BEKLENTI_KOD, [])) if zin and b else None) or eski.get("enf_surpriz")
+    # PPF fon sepeti (2026-12-15, Baris kararı: her sabah TEFAS'tan). Alınamazsa önceki değer korunur.
+    t["ppf"] = ppf_verisi() or eski.get("ppf")
+    # VİOP vadeli kurlardan zımni TL faizi (yalnız oran yayımlanır, kontrat fiyatı yayımlanmaz)
+    try:
+        import terminal_zimni as tz
+        t["zimni"] = tz.zimni_faiz() or eski.get("zimni")
+    except Exception as e:
+        print(f"zimni faiz: alınamadı ({e}); önceki değer korunur")
+        t["zimni"] = eski.get("zimni")
+    for k in [k for k, v in t.items() if not v]:
+        del t[k]
+    if not t:
+        del tr["terminal"]
+
+
+def ppf_verisi():
+    """Banka PPF sepeti (TI1, TZL, GTL, YLB, TKM): TEFAS fiyatları ve EVDS gösterge USD/TL ile 52 haftalık getiri."""
+    try:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "ppf"))
+        import ppf_fon as pf
+        fon = pf.tefas_cek()
+        kur = pf.evds_kur_cek(min(fon) - timedelta(days=10))
+        out = pf.hesapla(fon, kur)
+        print(f"ppf: {out['son_tarih']}, sepet USD 52h %{out['sepet']['usd_52h']}")
+        return out
+    except Exception as e:  # ağ veya veri hatası: önceki site.json değeri korunur
+        print(f"ppf: alınamadı ({e}); önceki değer korunur")
+        return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--os", required=True, help="macrolenz-os deposunun yolu")
@@ -610,6 +659,7 @@ def main():
     tr.update(rezerv_hesaplari(eski_tr))
     tr.update(ek_grafikler(eski_tr))
     sayfa_verileri(tr, eski_tr)
+    terminal_verisi(tr, eski_tr)
 
     Path(a.cikti).parent.mkdir(parents=True, exist_ok=True)
     Path(a.cikti).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
