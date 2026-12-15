@@ -481,6 +481,13 @@ def terminal_verisi(tr, eski_tr):
     t["enf_surpriz"] = (tv.enf_surpriz(zin, iso(b).get(tv.BEKLENTI_KOD, [])) if zin and b else None) or eski.get("enf_surpriz")
     # PPF fon sepeti (2026-12-15, Baris kararı: her sabah TEFAS'tan). Alınamazsa önceki değer korunur.
     t["ppf"] = ppf_verisi() or eski.get("ppf")
+    # VİOP vadeli kurlardan zımni TL faizi (yalnız oran yayımlanır, kontrat fiyatı yayımlanmaz)
+    try:
+        import terminal_zimni as tz
+        t["zimni"] = tz.zimni_faiz() or eski.get("zimni")
+    except Exception as e:
+        print(f"zimni faiz: alınamadı ({e}); önceki değer korunur")
+        t["zimni"] = eski.get("zimni")
     for k in [k for k, v in t.items() if not v]:
         del t[k]
     if not t:
