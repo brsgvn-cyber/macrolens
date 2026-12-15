@@ -23198,6 +23198,313 @@
      "getiri": 8.506
     }
    ]
+  },
+  "terminal": {
+   "mevduat_egrisi": {
+    "tarih": "2026-12-04",
+    "tarih_once": "2026-11-06",
+    "vadeler": [
+     "1 aya kadar",
+     "3 aya kadar",
+     "6 aya kadar",
+     "1 yıla kadar",
+     "1 yıl ve üzeri"
+    ],
+    "tl": [
+     43.16,
+     43.73,
+     42.0,
+     41.88,
+     34.9
+    ],
+    "usd": [
+     3.07,
+     2.83,
+     2.77,
+     2.77,
+     2.41
+    ],
+    "tl_once": [
+     41.87,
+     42.47,
+     41.64,
+     40.24,
+     38.12
+    ],
+    "fark": [
+     40.09,
+     40.9,
+     39.23,
+     39.11,
+     32.49
+    ],
+    "kaynak": "TCMB EVDS, mevduat faiz oranları (akım, haftalık): TP.TRY.MT01-05, TP.USD.MT01-05"
+   },
+   "tlref": {
+    "deger": 38.99,
+    "tarih": "2026-12-14",
+    "onceki": 38.99,
+    "kaynak": "TCMB EVDS (TP.BISTTLREF.ORAN, Borsa İstanbul)"
+   },
+   "enf_surpriz": {
+    "seri": [
+     {
+      "t": "2023-12",
+      "gercek": 2.93,
+      "beklenti": 3.26,
+      "fark": -0.33,
+      "z": -0.49
+     },
+     {
+      "t": "2024-01",
+      "gercek": 6.7,
+      "beklenti": 5.41,
+      "fark": 1.29,
+      "z": 0.19
+     },
+     {
+      "t": "2024-02",
+      "gercek": 4.53,
+      "beklenti": 3.8,
+      "fark": 0.73,
+      "z": -0.06
+     },
+     {
+      "t": "2024-03",
+      "gercek": 3.16,
+      "beklenti": 3.43,
+      "fark": -0.27,
+      "z": -0.47
+     },
+     {
+      "t": "2024-04",
+      "gercek": 3.18,
+      "beklenti": 3.25,
+      "fark": -0.07,
+      "z": -0.39
+     },
+     {
+      "t": "2024-05",
+      "gercek": 3.37,
+      "beklenti": 3.04,
+      "fark": 0.33,
+      "z": -0.23
+     },
+     {
+      "t": "2024-06",
+      "gercek": 1.64,
+      "beklenti": 2.52,
+      "fark": -0.88,
+      "z": -0.72
+     },
+     {
+      "t": "2024-07",
+      "gercek": 3.23,
+      "beklenti": 2.77,
+      "fark": 0.46,
+      "z": -0.15
+     },
+     {
+      "t": "2024-08",
+      "gercek": 2.47,
+      "beklenti": 2.55,
+      "fark": -0.08,
+      "z": -0.37
+     },
+     {
+      "t": "2024-09",
+      "gercek": 2.97,
+      "beklenti": 2.22,
+      "fark": 0.75,
+      "z": -0.03
+     },
+     {
+      "t": "2024-10",
+      "gercek": 2.88,
+      "beklenti": 2.39,
+      "fark": 0.49,
+      "z": -0.14
+     },
+     {
+      "t": "2024-11",
+      "gercek": 2.24,
+      "beklenti": 2.01,
+      "fark": 0.23,
+      "z": -0.23
+     },
+     {
+      "t": "2024-12",
+      "gercek": 1.03,
+      "beklenti": 1.72,
+      "fark": -0.69,
+      "z": -0.67
+     },
+     {
+      "t": "2025-01",
+      "gercek": 5.03,
+      "beklenti": 4.07,
+      "fark": 0.96,
+      "z": 0.36
+     },
+     {
+      "t": "2025-02",
+      "gercek": 2.27,
+      "beklenti": 3.23,
+      "fark": -0.96,
+      "z": -0.8
+     },
+     {
+      "t": "2025-03",
+      "gercek": 2.46,
+      "beklenti": 2.27,
+      "fark": 0.19,
+      "z": -0.07
+     },
+     {
+      "t": "2025-04",
+      "gercek": 3.0,
+      "beklenti": 3.07,
+      "fark": -0.07,
+      "z": -0.19
+     },
+     {
+      "t": "2025-05",
+      "gercek": 1.53,
+      "beklenti": 2.36,
+      "fark": -0.83,
+      "z": -0.69
+     },
+     {
+      "t": "2025-06",
+      "gercek": 1.37,
+      "beklenti": 1.61,
+      "fark": -0.24,
+      "z": -0.28
+     },
+     {
+      "t": "2025-07",
+      "gercek": 2.06,
+      "beklenti": 2.11,
+      "fark": -0.05,
+      "z": -0.17
+     },
+     {
+      "t": "2025-08",
+      "gercek": 2.04,
+      "beklenti": 1.69,
+      "fark": 0.35,
+      "z": 0.06
+     },
+     {
+      "t": "2025-09",
+      "gercek": 3.23,
+      "beklenti": 2.04,
+      "fark": 1.19,
+      "z": 0.61
+     },
+     {
+      "t": "2025-10",
+      "gercek": 2.55,
+      "beklenti": 2.34,
+      "fark": 0.21,
+      "z": -0.05
+     },
+     {
+      "t": "2025-11",
+      "gercek": 0.87,
+      "beklenti": 1.59,
+      "fark": -0.72,
+      "z": -0.66
+     },
+     {
+      "t": "2025-12",
+      "gercek": 0.89,
+      "beklenti": 1.08,
+      "fark": -0.19,
+      "z": -0.34
+     },
+     {
+      "t": "2026-01",
+      "gercek": 4.84,
+      "beklenti": 3.76,
+      "fark": 1.08,
+      "z": 0.64
+     },
+     {
+      "t": "2026-02",
+      "gercek": 2.96,
+      "beklenti": 2.54,
+      "fark": 0.42,
+      "z": 0.14
+     },
+     {
+      "t": "2026-03",
+      "gercek": 1.94,
+      "beklenti": 2.18,
+      "fark": -0.24,
+      "z": -0.36
+     },
+     {
+      "t": "2026-04",
+      "gercek": 4.18,
+      "beklenti": 2.93,
+      "fark": 1.25,
+      "z": 0.72
+     },
+     {
+      "t": "2026-05",
+      "gercek": 1.71,
+      "beklenti": 1.89,
+      "fark": -0.18,
+      "z": -0.41
+     },
+     {
+      "t": "2026-06",
+      "gercek": 0.99,
+      "beklenti": 1.36,
+      "fark": -0.37,
+      "z": -0.54
+     },
+     {
+      "t": "2026-07",
+      "gercek": 1.78,
+      "beklenti": 1.68,
+      "fark": 0.1,
+      "z": -0.05
+     },
+     {
+      "t": "2026-08",
+      "gercek": 1.84,
+      "beklenti": 1.67,
+      "fark": 0.17,
+      "z": 0.19
+     },
+     {
+      "t": "2026-09",
+      "gercek": 1.84,
+      "beklenti": 2.12,
+      "fark": -0.28,
+      "z": -0.53
+     },
+     {
+      "t": "2026-10",
+      "gercek": 2.58,
+      "beklenti": 2.11,
+      "fark": 0.47,
+      "z": 0.61
+     },
+     {
+      "t": "2026-11",
+      "gercek": 1.11,
+      "beklenti": 1.09,
+      "fark": 0.02,
+      "z": -0.17
+     }
+    ],
+    "pencere_ay": 36,
+    "yontem": "Fark = aylık TÜFE değişimi - anketin cari ay aylık TÜFE beklentisi; z = (fark - 36 aylık ortalama) / 36 aylık standart sapma",
+    "kaynak": "TÜİK TÜFE (TCMB EVDS TP.FG.J0, TP.TUKFIY2025.GENEL), TCMB Piyasa Katılımcıları Anketi (TP.PKAUO.S01.A.U); MacroLenz hesabı"
+   }
   }
  },
  "merkez_bankalari": {

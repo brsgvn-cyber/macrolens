@@ -461,6 +461,30 @@ def sayfa_verileri(tr, eski_tr):
     k["kaynak"] = "TCMB EVDS (bie_hpbitablo6, bie_fdvy, TP.KTF18, TP.KTF17.USD, bie_hpbitablo3, bie_hpbitablo4)"
 
 
+def terminal_verisi(tr, eski_tr):
+    """Terminal Görünümü ek verileri (2026-12-15): mevduat faiz eğrisi, TLREF, enflasyon sürpriz z-skoru.
+    Her parça EVDS'den alınamazsa önceki site.json değeri korunur."""
+    import sayfa_verileri as sv
+    import terminal_veri as tv
+    iso = lambda d: {k: [(t.isoformat(), v) for t, v in s] for k, s in (d or {}).items()}
+    bugun = date.today()
+    eski = eski_tr.get("terminal", {}) or {}
+    t = tr["terminal"] = {}
+    m = evds_cek(tv.MEVDUAT_KODLAR, bugun - timedelta(days=120))
+    t["mevduat_egrisi"] = (tv.mevduat_egrisi(iso(m)) if m else None) or eski.get("mevduat_egrisi")
+    r = evds_cek([tv.TLREF_KOD], bugun - timedelta(days=20))
+    t["tlref"] = (tv.tlref(iso(r)) if r else None) or eski.get("tlref")
+    te = evds_cek([sv.TUFE_ESKI], date(2012, 12, 1))
+    ty = evds_cek([sv.TUFE_YENI], date(2025, 1, 1))
+    b = evds_cek([tv.BEKLENTI_KOD], date(2013, 1, 1))
+    zin = sv.tufe_zincir(iso(te).get(sv.TUFE_ESKI, []), iso(ty).get(sv.TUFE_YENI, [])) if te and ty else None
+    t["enf_surpriz"] = (tv.enf_surpriz(zin, iso(b).get(tv.BEKLENTI_KOD, [])) if zin and b else None) or eski.get("enf_surpriz")
+    for k in [k for k, v in t.items() if not v]:
+        del t[k]
+    if not t:
+        del tr["terminal"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--os", required=True, help="macrolenz-os deposunun yolu")
@@ -610,6 +634,7 @@ def main():
     tr.update(rezerv_hesaplari(eski_tr))
     tr.update(ek_grafikler(eski_tr))
     sayfa_verileri(tr, eski_tr)
+    terminal_verisi(tr, eski_tr)
 
     Path(a.cikti).parent.mkdir(parents=True, exist_ok=True)
     Path(a.cikti).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

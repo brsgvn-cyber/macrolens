@@ -51,6 +51,7 @@
 
   .desk-tabs { display: flex; gap: 4px; background: var(--bg-base); padding: 3px; border-radius: 5px; border: 1px solid var(--border-subtle); flex-wrap: wrap; }
   .desk-tab { background: transparent; border: 1px solid transparent; color: var(--text-secondary); font-family: var(--font-sans); font-size: 11px; font-weight: 700; padding: 5px 11px; border-radius: 4px; cursor: pointer; }
+  .desk-tab[hidden] { display: none; }
   .desk-tab:hover { color: #fff; background: var(--bg-panel-alt); }
   .desk-tab.active { background: var(--accent-gold-dim); color: var(--accent-gold2); border-color: rgba(201,168,76,0.45); }
   .topbar-right { display: flex; align-items: center; gap: 12px; color: var(--text-secondary); font-size: 11px; }
@@ -139,7 +140,7 @@
     <button class="desk-tab active" data-desk="alm">1. ALM ve FAİZ MASASI</button>
     <button class="desk-tab" data-desk="fx">2. KUR ve CARRY MASASI</button>
     <button class="desk-tab" data-desk="macro">3. TÜRKİYE DETAY ve MAKRO</button>
-    <button class="desk-tab" data-desk="corp">4. KURUMSAL RADAR ve EMTİA</button>
+    <button class="desk-tab" data-desk="corp">4. EMTİA</button>
   </nav>
   <div class="topbar-right mono">
     <a class="view-switch" href="/">Klasik görünüm</a>
@@ -228,7 +229,7 @@
       <div id="almViewRealPath" class="chart-wrap tall"><canvas id="realYieldPathChart"></canvas></div>
       <div id="almViewNimSpread" class="table-wrap" style="display:none;">
         <table class="desk-table">
-          <thead><tr><th>Fonlama / Aktif Kalemi</th><th class="num">Oran</th><th class="num">Politika Farkı</th><th class="num">Durasyon</th></tr></thead>
+          <thead><tr><th>Fonlama / Aktif Kalemi</th><th class="num">Oran</th><th class="num">Politika Farkı</th><th class="num">Durasyon (varsayım)</th></tr></thead>
           <tbody id="nimBody"></tbody>
         </table>
       </div>
@@ -257,7 +258,7 @@
       <div class="panel-header">
         <div>
           <div class="panel-title">Türkiye Enflasyon Sürpriz Endeksi (Z-Skor)</div>
-          <div class="panel-subtitle">TCMB Anketi beklentisi ile gerçekleşen TÜFE sapması (36 ay Z-Skor)</div>
+          <div class="panel-subtitle" id="surpriseSub">Aylık TÜFE ile Piyasa Katılımcıları Anketi cari ay beklentisi farkı, 36 aylık pencerede z-skor</div>
           <div class="stamp" data-stamp="surprise"></div>
         </div>
       </div>
@@ -305,8 +306,8 @@
     <div class="panel col-7" data-panel="implied">
       <div class="panel-header">
         <div>
-          <div class="panel-title">USD/TL Swap Zımni Faiz Eğrisi ile TL Mevduat Faizi</div>
-          <div class="panel-subtitle">Gecelik, 1 hafta, 1 ay, 3 ay, 6 ay ve 1 yıl vadeli zımni faiz ve arbitraj farkı</div>
+          <div class="panel-title" id="impliedTitle">TL ve USD Mevduat Faiz Eğrisi, TLREF ve Politika Faizi</div>
+          <div class="panel-subtitle" id="impliedSub">Vade dilimlerine göre mevduat faizi (akım, haftalık); TL ile USD faiz farkı mevduata dayalı zımni getiri farkını gösterir</div>
           <div class="stamp" data-stamp="implied"></div>
         </div>
       </div>
@@ -337,8 +338,8 @@
     <div class="panel col-6" data-panel="hunger">
       <div class="panel-header">
         <div>
-          <div class="panel-title">Açlık Sınırı ile Net Asgari Ücret (TL)</div>
-          <div class="panel-subtitle">Türk-İş 4 kişilik aile açlık sınırı ve net asgari ücret, Ocak ve Temmuz dönemleri</div>
+          <div class="panel-title">Gelirler ve Açlık Sınırı (TL)</div>
+          <div class="panel-subtitle">Açlık sınırı, net asgari ücret, en düşük emekli aylığı ve memur maaşı; Ocak ve Temmuz dönemleri, 2017-2026</div>
           <div class="stamp" data-stamp="hunger"></div>
         </div>
       </div>
@@ -349,7 +350,7 @@
       <div class="panel-header">
         <div>
           <div class="panel-title" id="miseryTitle">Türkiye Barro Sefalet Endeksi (Çeyreklik)</div>
-          <div class="panel-subtitle">Formül: (Enflasyon + İşsizlik + Politika Faizi) - GSYH Büyüme Oranı</div>
+          <div class="panel-subtitle">Formül: (Enflasyon + İşsizlik + Politika Faizi) - GSYH Büyüme Oranı · Sağ eksende TÜFE bazlı reel efektif döviz kuru (REDK)</div>
           <div class="stamp" data-stamp="misery"></div>
         </div>
       </div>
@@ -394,7 +395,7 @@
 <!-- MASA 4: KURUMSAL RADAR ve EMTİA -->
 <main class="workspace" id="desk-corp">
   <div class="grid-12">
-    <div class="panel col-6" data-panel="commodity">
+    <div class="panel col-12" data-panel="commodity">
       <div class="panel-header">
         <div>
           <div class="panel-title">Emtia ve Sanayi Girdi Maliyeti Takibi (Brent, Ons Altın)</div>
@@ -405,21 +406,6 @@
       <div class="chart-wrap tall"><canvas id="commodityChart"></canvas></div>
     </div>
 
-    <div class="panel col-6" data-panel="radar">
-      <div class="panel-header">
-        <div>
-          <div class="panel-title">Kurumsal Radar: Sektörel Kredi Riski ve Nakit Akışı Matrisi</div>
-          <div class="panel-subtitle">Yüksek faiz ve ters eğri döneminde sektör dayanıklılığı, nitel değerlendirme</div>
-          <div class="stamp" data-stamp="radar"></div>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table class="desk-table">
-          <thead><tr><th>Sektör</th><th class="num">FAVÖK Marj Baskısı</th><th class="num">YP Açık Pozisyon</th><th class="num">Kredi Risk Rejimi</th></tr></thead>
-          <tbody id="radarBody"></tbody>
-        </table>
-      </div>
-    </div>
   </div>
 </main>
 
@@ -509,9 +495,9 @@ window.TERMINAL_DATA = {
     usdReturn52W: [24.8, 24.5, 25.1, 24.9, 25.3]
   },
   impliedYield: {
-    tenors: ['Gecelik', '1 Hafta', '1 Ay', '3 Ay', '6 Ay', '1 Yıl'],
-    impliedPct: [35.4, 35.9, 36.8, 37.9, 38.6, 39.2],
-    depositPct: [34.0, 36.2, 39.4, 40.1, 38.8, 36.5]
+    // Varsayılan değerler temsilidir; canlıda site.json turkiye.terminal.mevduat_egrisi (EVDS) kullanılır.
+    tenors: ['1 aya kadar', '3 aya kadar', '6 aya kadar', '1 yıla kadar', '1 yıl ve üzeri'],
+    depositPct: [39.4, 40.1, 38.8, 36.5, 34.0], depositPrevPct: null, usdPct: null, farkPct: null, tarih: null, tarihOnce: null
   },
   hungerWage: {
     labels: ['2023 H1','2023 H2','2024 H1','2024 H2','2025 H1','2025 H2','2026 H1','Kas 2026'],
@@ -541,15 +527,7 @@ window.TERMINAL_DATA = {
     labels: ['Oca 26','Şub 26','Mar 26','Nis 26','May 26','Haz 26','Tem 26','Ağu 26','Eyl 26','Eki 26','Kas 26','Ara 26'],
     brent: [76.2, 78.4, 80.1, 82.5, 79.8, 77.4, 81.2, 84.0, 83.1, 85.4, 84.8, 81.49],
     gold: [2889, 3006, 3128, 3204, 3285, 3366, 3443, 3551, 3605, 3663, 3690, 3740.6]
-  },
-  radar: [
-    ['İhracatçı Otomotiv ve Beyaz Eşya', 'Orta (AB PMI 50 altı)', 'warn', 'Doğal Hedge', 'pos', 'Düşük / Seçici', 'pos'],
-    ['Petrokimya ve Plastik Sanayi', 'Yüksek (Nafta/PP)', 'neg', 'Dengeli', 'warn', 'İzleme (Marj Daralması)', 'warn'],
-    ['Gıda Perakende ve Hızlı Tüketim', 'Düşük (Nakit Döngüsü)', 'pos', 'Düşük', 'pos', 'Güçlü Nakit Akışı', 'pos'],
-    ['Tekstil ve Hazır Giyim', 'Yüksek (Kur / Maliyet)', 'neg', 'Orta', 'warn', 'Yüksek İşletme Sermayesi', 'neg'],
-    ['Enerji Üretim ve Dağıtım', 'Brent ve Tarifeye Bağlı', 'warn', 'Uzun Vadeli YP', 'neg', 'DSCR Yakın Takip', 'warn'],
-    ['İnşaat ve Gayrimenkul', 'Yüksek Fonlama Maliyeti', 'neg', 'Düşük', 'pos', 'Stok Devir Yavaşlaması', 'neg']
-  ]
+  }
 };
 
 /* Panel durumları: her panelin verisinin nereden geldiği ve son gözlem tarihi.
@@ -559,7 +537,6 @@ const DURUM = {};
 ['eurobond','realPath','nim','surprise','carry','ppf','implied','fxTable','hunger','misery','twin','ipgdp','pmi','commodity']
   .forEach(p => DURUM[p] = { tip: 'temsili', tarih: VT, kaynak: 'TERMINAL_DATA varsayılan değeri' });
 DURUM.gap = { tip: 'temsili', tarih: VT, kaynak: 'Temsili banka bilançosu; şok sonucu varsayımsal duyarlılıktır' };
-DURUM.radar = { tip: 'nitel', tarih: VT, kaynak: 'MacroLenz nitel değerlendirmesi' };
 DURUM.signals = { tip: 'temsili', tarih: VT, kaynak: 'Panellerdeki veriden üretilir' };
 const KPI = {};   // kpi tarih satırları
 ['policy', 'cpi', 'exp', 'slope', 'cds', 'fx', 'comm'].forEach(k => KPI[k] = `Varsayılan değer (${VT.split('-').reverse().join('.')})`);
@@ -633,6 +610,22 @@ Chart.defaults.plugins.legend.labels.filter = (item, data) => (data.datasets[ite
 const C = { gold: '#C9A84C', gold2: '#E3CB82', cyan: '#7FA7D9', green: '#4CAF82', red: '#D9605A', grey: '#7A86A0', violet: '#9C8FD9' };
 const yuzdeEksen = (d = 0) => ({ ticks: { callback: v => pct(v, d) } });
 const CH = {};
+// Dikey işaret çizgisi: options.plugins.dikey.cizgiler = [{ i, etiket, renk, kesik }]
+const dikeyCizgi = { id: 'dikey', afterDatasetsDraw(ch, _a, o) {
+  const { ctx, chartArea: { top, bottom }, scales: { x } } = ch;
+  (o.cizgiler || []).forEach(c => {
+    if (c.i == null || c.i < 0) return; const px = x.getPixelForValue(c.i);
+    ctx.save(); ctx.strokeStyle = c.renk; ctx.lineWidth = c.kalin || 1.2; ctx.setLineDash(c.kesik || []);
+    ctx.beginPath(); ctx.moveTo(px, top); ctx.lineTo(px, bottom); ctx.stroke(); ctx.setLineDash([]);
+    if (c.etiket) {
+      ctx.font = "bold 10px Arial"; const sat = c.etiket.split('\n'); const w = Math.max(...sat.map(t => ctx.measureText(t).width)) + 8;
+      const sag = px + w + 4 > ch.chartArea.right; const h = sat.length * 12 + 4; const bx = sag ? px - w - 4 : px + 4, by = c.alt ? bottom - h - 22 - (c.y || 0) : top + 4 + (c.y || 0);
+      ctx.fillStyle = c.zemin || 'rgba(6,13,30,0.85)'; ctx.fillRect(bx, by, w, h);
+      ctx.fillStyle = c.yazi || c.renk; ctx.textAlign = 'left'; sat.forEach((t, k) => ctx.fillText(t, bx + 4, by + 12 + k * 12));
+    }
+    ctx.restore();
+  });
+} };
 function ciz(id, cfg) { if (CH[id]) CH[id].destroy(); CH[id] = new Chart($(id), cfg); return CH[id]; }
 
 /* ---------- Panel damgası (son güncelleme tarihi) ---------- */
@@ -644,12 +637,20 @@ function damgalar() {
     const etiket = d.tip === 'temsili' ? 'Varsayılan değer tarihi' : d.tip === 'nitel' ? 'Değerlendirme' : 'Son gözlem';
     el.innerHTML = `${tag}${etiket}: <b>${tarihTR(d.tarih)}</b> · ${d.kaynak}`;
   });
-  // Kaynaklı verisi olmayan paneller (stres testi ve nitel radar hariç) ayara göre gizlenir
+  // Kaynaklı verisi olmayan paneller (stres testi hariç) ayara göre gizlenir
   ['surprise', 'ppf', 'implied', 'pmi', 'commodity', 'eurobond', 'carry', 'hunger', 'misery', 'twin', 'ipgdp'].forEach(p => {
     const el = document.querySelector(`[data-panel="${p}"]`);
     if (el) el.hidden = !goster && DURUM[p].tip === 'temsili';
   });
   document.querySelectorAll('[data-kpi]').forEach(el => { el.textContent = KPI[el.dataset.kpi] || ''; });
+  // Gizlenen panelin yanındaki panel satırı doldurur; paneli kalmayan masanın sekmesi gizlenir
+  const gorunur = p => { const el = document.querySelector(`[data-panel="${p}"]`); return el && !el.hidden; };
+  const genislik = (p, col) => { const el = document.querySelector(`[data-panel="${p}"]`); if (el) el.className = el.className.replace(/col-\d+/, 'col-' + col); };
+  genislik('carry', gorunur('ppf') ? 6 : 12);
+  const satir3 = ['twin', 'ipgdp', 'pmi'].filter(gorunur); satir3.forEach(p => genislik(p, 12 / satir3.length));
+  const satir1 = ['gap', 'surprise', 'signals'].filter(gorunur); if (satir1.length === 2) { genislik('gap', 6); genislik('signals', 6); } else { genislik('gap', 5); genislik('surprise', 4); genislik('signals', 3); }
+  document.querySelectorAll('.desk-tab').forEach(b => { b.hidden = ![...document.querySelectorAll(`#desk-${b.dataset.desk} .panel`)].some(x => !x.hidden); });
+  const aktif = document.querySelector('.desk-tab.active'); if (aktif && aktif.hidden) masaAc('alm');
 }
 
 /* =========================================================
@@ -748,7 +749,8 @@ function nimCiz() {
   $('nimBody').innerHTML =
     satir('TCMB Politika Faizi (1H Repo)', M.policyRate, du.politika) +
     satir('AOFM (TCMB ağırlıklı ort. fonlama)', M.aofm, du.aofm) +
-    satir('1-3 Ay Vadeli TL Mevduat Maliyeti', N.mevduat13Ay, du.mevduat, vt) +
+    (M.tlref != null ? satir('TLREF (BIST gecelik referans)', M.tlref, du.aofm) : '') +
+    satir('3 Aya Kadar Vadeli TL Mevduat (akım)', N.mevduat13Ay, du.mevduat, N.mevduatKaynakli ? '' : vt) +
     satir('Ticari Kredi Faizi (TL, akım)', N.ticariKredi, du.kredi, N.ticariKrediDate ? '' : vt) +
     satir('2Y Gösterge DİBS', M.tr2y, du.tr2y) +
     satir('10Y Sabit Kuponlu DİBS', M.tr10y, du.tr10y) +
@@ -792,12 +794,21 @@ $('rateShockSlider').addEventListener('input', stresGuncelle);
 function surpriseCiz() {
   const D = window.TERMINAL_DATA.inflationSurprise;
   ciz('inflationSurpriseChart', { type: 'bar',
-    data: { labels: D.labels, datasets: [{ label: 'Enflasyon Sürpriz Z-Skor', data: D.zScore, backgroundColor: D.zScore.map(v => v > 0 ? C.red : C.cyan) }] },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { maxRotation: 0, autoSkip: true } } } } });
+    data: { labels: D.labels, datasets: [{ label: 'Enflasyon sürpriz z-skoru', data: D.zScore, backgroundColor: D.zScore.map(v => v > 0 ? C.red : C.cyan) }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: {
+      label: c => `Z-skor: ${num(c.parsed.y, 2)}`,
+      afterLabel: c => D.gercek ? [`Gerçekleşen aylık TÜFE: ${pct(D.gercek[c.dataIndex])}`, `Anket beklentisi: ${pct(D.beklenti[c.dataIndex])}`, `Fark: ${sNum(D.fark[c.dataIndex], 2)} puan`] : '' } } },
+      scales: { x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 9 } }, y: { ticks: { callback: v => num(v, 1) } } } } });
+  if (D.gercek) { const i = D.zScore.length - 1;
+    $('surpriseSub').textContent = `Son ay (${D.labels[i]}): gerçekleşen ${pct(D.gercek[i])}, beklenti ${pct(D.beklenti[i])}, z ${num(D.zScore[i], 2)}. Pozitif: enflasyon beklentinin üzerinde.`; }
 }
 
 function sinyalCiz() {
   const D = window.TERMINAL_DATA, M = D.meta, out = [];
+  const I = D.inflationSurprise;
+  if (I.gercek && DURUM.surprise.tip === 'kaynak') { const i = I.zScore.length - 1, f = I.fark[i];
+    out.push({ t: f > 0 ? 'risk' : 'opp', m: `ENFLASYON SÜRPRİZİ · ${I.labels[i].toLocaleUpperCase('tr-TR')}`,
+      x: `Aylık TÜFE (${pct(I.gercek[i])}) anket beklentisinin (${pct(I.beklenti[i])}) ${Math.abs(f) < 0.05 ? 'yakınında gerçekleşti' : f > 0 ? 'üzerinde gerçekleşti' : 'altında gerçekleşti'}; z-skor ${num(I.zScore[i], 2)}.` }); }
   const slope = Math.round((M.tr10y - M.tr2y) * 100);
   out.push({ t: slope < 0 ? 'risk' : 'opp', m: `EĞRİ EĞİMİ · ${sNum(slope)} BPS`,
     x: slope < 0 ? `10Y-2Y DİBS eğrisi ters: 2 yıllık getiri (${pct(M.tr2y)}) 10 yıllığın (${pct(M.tr10y)}) üzerinde. Kısa vadeli fonlama maliyeti uzun vadeli getiriyi aşıyor.`
@@ -822,16 +833,29 @@ function sinyalCiz() {
 function carryCiz() {
   const D = window.TERMINAL_DATA.carryData, k = D.kesitIndex;
   const kesik = ctx => (k != null && ctx.p0DataIndex >= k) ? [6, 4] : undefined;
+  const nokta = D.labels.map((_, j) => j === k ? 5 : 0);
+  const cizgiler = [];
+  if (k != null) cizgiler.push({ i: k, etiket: `SON VERİ: ${D.labels[k]}\nBirikmiş ${pct(D.cumulativeUsdCarryPct[k], 1)} · Kalan ${pct(D.remainingBufferPct[k], 1)}`, renk: C.gold2, kalin: 2 });
+  (D.secimler || []).forEach((sc, n) => cizgiler.push({ i: sc.i, etiket: sc.ad, renk: '#A9B3C7', kesik: [3, 3], alt: true, y: n * 18 }));
   ciz('carryReturnChart', { type: 'line',
     data: { labels: D.labels, datasets: [
-      { label: 'Birikmiş USD getirisi', data: D.cumulativeUsdCarryPct, borderColor: C.green, backgroundColor: 'rgba(76,175,130,0.14)', fill: true, tension: 0.2, pointRadius: 0, borderWidth: 2, segment: { borderDash: kesik } },
-      { label: D.secimEtiketi ? `Seçime kalan getiri (${D.secimEtiketi})` : 'Dönem sonu kalan kur tamponu', data: D.remainingBufferPct, borderColor: C.gold, borderDash: [4, 3], tension: 0.2, pointRadius: 0, borderWidth: 2 } ] },
+      { label: 'Birikmiş USD getirisi', data: D.cumulativeUsdCarryPct, borderColor: C.green, backgroundColor: 'rgba(76,175,130,0.14)', pointBackgroundColor: C.green, pointBorderColor: '#fff', pointBorderWidth: 2, fill: true, tension: 0.2, pointRadius: nokta, borderWidth: 2, segment: { borderDash: kesik } },
+      { label: D.secimEtiketi ? `Seçime kalan getiri (${D.secimEtiketi})` : 'Dönem sonu kalan kur tamponu', data: D.remainingBufferPct, borderColor: C.gold, pointBackgroundColor: C.gold, pointBorderColor: '#fff', pointBorderWidth: 2, tension: 0.2, pointRadius: nokta, borderWidth: 2, segment: { borderDash: ctx => (k != null && ctx.p0DataIndex >= k) ? [6, 4] : undefined } },
+    ] },
     options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
-      plugins: { tooltip: { filter: c => c.parsed.y != null, callbacks: {
+      plugins: { dikey: { cizgiler }, tooltip: { filter: c => c.parsed.y != null, callbacks: {
         title: c => (D.labels[c[0].dataIndex] || '') + (k != null && c[0].dataIndex > k ? ' (senaryo varsayımı)' : ''),
         label: c => `${c.dataset.label}: ${pct(c.parsed.y, 1)}` } } },
-      scales: { x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 9 } }, y: yuzdeEksen(0) } } });
+      scales: { x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 9 } }, y: yuzdeEksen(0) } },
+    plugins: [dikeyCizgi, senaryoGolge] });
 }
+// Son veriden sonrası (senaryo varsayımı) hafif gölgeli
+const senaryoGolge = { id: 'senaryoGolge', beforeDatasetsDraw(ch) {
+  const k = window.TERMINAL_DATA.carryData.kesitIndex; if (k == null) return;
+  const { ctx, chartArea: { top, bottom, right }, scales: { x } } = ch; const px = x.getPixelForValue(k);
+  ctx.save(); ctx.fillStyle = 'rgba(169,179,199,0.06)'; ctx.fillRect(px, top, right - px, bottom - top);
+  ctx.fillStyle = '#7A86A0'; ctx.font = '10px Arial'; ctx.textAlign = 'right'; ctx.fillText('Senaryo varsayımı, tahmin değildir', right - 6, bottom - 6); ctx.restore();
+} };
 
 function ppfCiz() {
   const D = window.TERMINAL_DATA.ppfBanks;
@@ -842,12 +866,18 @@ function ppfCiz() {
 }
 
 function impliedCiz() {
-  const D = window.TERMINAL_DATA.impliedYield;
-  ciz('impliedYieldChart', { type: 'line',
-    data: { labels: D.tenors, datasets: [
-      { label: 'USD/TL Swap Zımni Faiz', data: D.impliedPct, borderColor: C.cyan, tension: 0.2 },
-      { label: 'TL Mevduat Faizi', data: D.depositPct, borderColor: C.gold, tension: 0.2 } ] },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { tooltip: { callbacks: { label: c => `${c.dataset.label}: ${pct(c.parsed.y, 1)}` } } }, scales: { y: yuzdeEksen(0) } } });
+  const D = window.TERMINAL_DATA.impliedYield, M = window.TERMINAL_DATA.meta;
+  const yatay = (label, v, renk) => ({ label, data: D.tenors.map(() => v), borderColor: renk, borderDash: [2, 3], borderWidth: 1.2, pointRadius: 0, yAxisID: 'y' });
+  const ds = [{ label: `TL mevduat${D.tarih ? ' (' + tarihTR(D.tarih) + ')' : ''}`, data: D.depositPct, borderColor: C.gold, backgroundColor: C.gold, tension: 0.2, pointRadius: 3, borderWidth: 2.2, yAxisID: 'y' }];
+  if (D.depositPrevPct) ds.push({ label: `TL mevduat, 4 hafta önce (${tarihTR(D.tarihOnce)})`, data: D.depositPrevPct, borderColor: C.grey, borderDash: [4, 3], tension: 0.2, pointRadius: 2, borderWidth: 1.5, yAxisID: 'y' });
+  ds.push(yatay(`Politika faizi ${pct(M.policyRate)}`, M.policyRate, 'rgba(169,179,199,0.7)'));
+  if (M.tlref != null) ds.push(yatay(`TLREF ${pct(M.tlref)}`, M.tlref, C.cyan));
+  if (D.usdPct) ds.push({ label: 'USD mevduat (sağ eksen)', data: D.usdPct, borderColor: C.green, backgroundColor: C.green, tension: 0.2, pointRadius: 3, borderWidth: 2, yAxisID: 'y2' });
+  ciz('impliedYieldChart', { type: 'line', data: { labels: D.tenors, datasets: ds },
+    options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+      plugins: { tooltip: { callbacks: { label: c => `${c.dataset.label}: ${pct(c.parsed.y, 2)}`,
+        afterBody: c => D.farkPct && D.farkPct[c[0].dataIndex] != null ? `TL - USD faiz farkı: ${num(D.farkPct[c[0].dataIndex], 2)} puan` : '' } } },
+      scales: { y: yuzdeEksen(0), y2: { display: !!D.usdPct, position: 'right', grid: { drawOnChartArea: false }, ticks: { callback: v => pct(v, 1) } } } } });
 }
 
 function fxTabloCiz() {
@@ -866,23 +896,29 @@ function fxTabloCiz() {
 
 function hungerCiz() {
   const D = window.TERMINAL_DATA.hungerWage;
+  const seri = (label, data, renk, ek = {}) => ({ label, data, borderColor: renk, backgroundColor: renk, borderWidth: 2.2, pointRadius: 2.4, pointHoverRadius: 5, stepped: 'after', spanGaps: false, ...ek });
+  const ds = [seri('Açlık sınırı (Türk-İş, 4 kişilik aile)', D.hungerTl, C.red, { borderDash: [6, 4], borderWidth: 2.6 }), seri('Net asgari ücret', D.minWageTl, '#E9EDF5')];
+  if (D.emekliTl) ds.push(seri('En düşük emekli aylığı', D.emekliTl, C.gold));
+  if (D.memurTl) ds.push(seri('En düşük memur maaşı (evli, 2 çocuklu)', D.memurTl, C.green));
   ciz('hungerWageChart', { type: 'line',
-    data: { labels: D.labels, datasets: [
-      { label: 'Açlık Sınırı (TL)', data: D.hungerTl, borderColor: C.red, tension: 0.2, pointRadius: 2 },
-      { label: 'Net Asgari Ücret (TL)', data: D.minWageTl, borderColor: C.green, stepped: true, pointRadius: 2 } ] },
+    data: { labels: D.labels, datasets: ds },
     options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
-      plugins: { tooltip: { callbacks: { label: c => `${c.dataset.label}: ${num(c.parsed.y, 0)}` +
-        (c.datasetIndex === 1 && D.hungerTl[c.dataIndex] ? ` (açlık sınırının %${num(c.parsed.y / D.hungerTl[c.dataIndex] * 100, 0)}'i)` : '') } } },
+      plugins: { tooltip: { filter: c => c.parsed.y != null, itemSort: (a, b) => b.parsed.y - a.parsed.y, callbacks: { label: c => `${c.dataset.label}: ${num(c.parsed.y, 0)} TL` +
+        (c.datasetIndex > 0 && D.hungerTl[c.dataIndex] ? ` (açlık sınırının %${num(c.parsed.y / D.hungerTl[c.dataIndex] * 100, 0)}'i)` : '') } } },
       scales: { x: { ticks: { maxRotation: 0, autoSkip: true } }, y: { ticks: { callback: v => num(v, 0) } } } } });
 }
 
 function miseryCiz() {
   const D = window.TERMINAL_DATA.miseryIndex;
   ciz('miseryIndexChart', { type: 'line',
-    data: { labels: D.labels, datasets: [{ label: 'Barro Sefalet Endeksi', data: D.indexVal, borderColor: C.gold, backgroundColor: 'rgba(201,168,76,0.14)', fill: true, tension: 0.25, pointRadius: 0, borderWidth: 2 }] },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => num(c.parsed.y, 1) } } },
-      scales: { x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } } } } });
-  if (D.labels.length) $('miseryTitle').textContent = `Türkiye Barro Sefalet Endeksi (Çeyreklik, ${String(D.labels[0]).slice(0, 4)} - ${String(son(D.labels)).slice(0, 4)})`;
+    data: { labels: D.labels, datasets: [
+      { label: 'Barro sefalet endeksi', data: D.indexVal, borderColor: C.red, backgroundColor: 'rgba(217,96,90,0.12)', fill: true, tension: 0.25, pointRadius: 0, borderWidth: 2, yAxisID: 'y' },
+      ...(D.redk ? [{ label: 'TÜFE bazlı REDK, 2025=100 (sağ eksen)', data: D.redk, borderColor: C.gold, backgroundColor: C.gold, tension: 0.15, pointRadius: 0, borderWidth: 2.2, yAxisID: 'y2' }] : []) ] },
+    options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { display: !!D.redk }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${num(c.parsed.y, 1)}` } } },
+      scales: { x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } }, y: { position: 'left' },
+        y2: { display: !!D.redk, position: 'right', grid: { drawOnChartArea: false } } } } });
+  if (D.labels.length) $('miseryTitle').textContent = `Türkiye Barro Sefalet Endeksi ve REDK (Çeyreklik, ${String(D.labels[0]).slice(0, 4)} - ${String(son(D.labels)).slice(0, 4)})`;
 }
 
 function twinCiz() {
@@ -933,13 +969,8 @@ function emtiaCiz() {
         y1: { position: 'right', grid: { drawOnChartArea: false }, ticks: { callback: v => '$' + num(v, 0) } } } } });
 }
 
-function radarCiz() {
-  $('radarBody').innerHTML = window.TERMINAL_DATA.radar.map(r =>
-    `<tr><td><strong>${r[0]}</strong></td><td class="num ${r[2]}">${r[1]}</td><td class="num ${r[4]}">${r[3]}</td><td class="num ${r[6]}">${r[5]}</td></tr>`).join('');
-}
-
 function hepsiniCiz() {
-  const adimlar = [kpiCiz, eurobondCiz, realPathCiz, nimCiz, gapCiz, surpriseCiz, sinyalCiz, carryCiz, ppfCiz, impliedCiz, fxTabloCiz, hungerCiz, miseryCiz, twinCiz, ipCiz, pmiCiz, emtiaCiz, radarCiz];
+  const adimlar = [kpiCiz, eurobondCiz, realPathCiz, nimCiz, gapCiz, surpriseCiz, sinyalCiz, carryCiz, ppfCiz, impliedCiz, fxTabloCiz, hungerCiz, miseryCiz, twinCiz, ipCiz, pmiCiz, emtiaCiz];
   for (const f of adimlar) { try { f(); } catch (e) { console.warn('[terminal]', f.name, e); } }
   damgalar();
 }
@@ -960,7 +991,9 @@ document.getElementById('toggleUstCurve').addEventListener('click', function () 
 const GELIR = {
   donem: (() => { const d = []; for (let y = 2017; y <= 2026; y++) { d.push(`${y}-01`); d.push(`${y}-07`); } return d; })(),
   aclik: [1479.18, 1479.66, 1615.49, 1738.37, 2008.66, 2075.24, 2219.45, 2406.46, 2651.87, 2903.41, 4249.95, 6839.64, 8864.48, 11658.10, 15048.89, 19234.43, 22131.06, 26413.17, 31223.88, 36939.87],
-  asgari: [1404.06, 1404.06, 1603.12, 1603.12, 2020.90, 2020.90, 2324.71, 2324.71, 2825.90, 2825.90, 4253.40, 5500.35, 8506.80, 11402.32, 17002.12, 17002.12, 22104.67, 22104.67, 28075.50, 28075.50]
+  asgari: [1404.06, 1404.06, 1603.12, 1603.12, 2020.90, 2020.90, 2324.71, 2324.71, 2825.90, 2825.90, 4253.40, 5500.35, 8506.80, 11402.32, 17002.12, 17002.12, 22104.67, 22104.67, 28075.50, 28075.50],
+  emekli: [null, null, null, null, 1000, 1000, 1000, 1500, 1500, 1500, 2500, 3500, 5500, 7500, 10000, 12500, 14469, 16881, 20000, 23552],
+  memur: [2558, 2721, 2893, 3133, 3512, 3747, 4000, 4230, 4500, 4881, 6429, 9105, 11848, 22017, 32861, 39177, 43726, 50503, 61890, 70224]
 };
 
 function besle(src) {
@@ -993,7 +1026,7 @@ function besle(src) {
       kay('realPath', s[s.length - 1].t, 'Tahvil: doviz.com (ay sonu) · TÜFE: TÜİK (TCMB EVDS)'); } });
     ok('kredi', () => { const k = S.tl_kredi; if (k?.deger != null) { D.nim.ticariKredi = k.deger; D.nim.ticariKrediDate = k.tarih;
       const sr = k.seri || []; D.nim.ticariKrediOnceki4H = sr.length > 4 ? sr[sr.length - 5].v : null;
-      kay('nim', k.tarih, 'Politika faizi, AOFM, ticari kredi (TP.KTF18), DİBS: site verisi · Mevduat ve durasyonlar: varsayılan'); } });
+      kay('nim', k.tarih, 'Politika faizi, AOFM, TLREF, mevduat (TP.TRY.MT02), ticari kredi (TP.KTF18), DİBS: TCMB EVDS ve site verisi · Durasyonlar: varsayım'); } });
   }
 
   ok('carry', () => { const c = src.carry; const s = c?.senaryolar?.[1] || c?.senaryolar?.[0]; if (!s) return;
@@ -1001,12 +1034,13 @@ function besle(src) {
     const kes = s.tarih.indexOf(s.kesit), sec = s.tarih.indexOf(s.ozet[nis].secim_tarihi);
     const bitis = sec > 0 ? sec + 1 : s.tarih.length;
     D.carryData = { labels: s.tarih.slice(0, bitis).map(t => tarihTR(t)), cumulativeUsdCarryPct: s.R.slice(0, bitis).map(v => +(v * 100).toFixed(2)),
-      remainingBufferPct: s.K[nis].slice(0, bitis).map(v => v == null ? null : +(v * 100).toFixed(2)), kesitIndex: kes, secimEtiketi: nis.replace(/ \(.*\)/, '') };
+      remainingBufferPct: s.K[nis].slice(0, bitis).map(v => v == null ? null : +(v * 100).toFixed(2)), kesitIndex: kes, secimEtiketi: nis.replace(/ \(.*\)/, ''),
+      secimler: Object.entries(s.ozet).map(([ad, o]) => ({ i: s.tarih.indexOf(o.secim_tarihi), ad: ad.replace(/ \((.*)\)/, ', $1') })).filter(x => x.i >= 0 && x.i < bitis) };
     $('carrySub').textContent = `Eylül 2023'ten bu yana birikmiş getiri ${pct(s.R[kes] * 100, 1)} (${tarihTR(s.kesit)}). Seçime kalan getiri: Nisan 2028 ${pct(s.ozet[nis].K_bugun * 100, 1)}. Kesikli bölüm senaryo varsayımıdır.`;
     kay('carry', s.kesit, 'TCMB EVDS (USD/TL, AOFM), politika faizi kararları; MacroLenz hesabı'); });
 
   ok('makro', () => { const m = src.makro; if (!m) return;
-    if (m.barro?.length) { D.miseryIndex = { labels: m.barro.map(o => o.c.replace('-Ç', ' Ç')), indexVal: m.barro.map(o => o.bmi) };
+    if (m.barro?.length) { D.miseryIndex = { labels: m.barro.map(o => o.c.replace('-Ç', ' Ç')), indexVal: m.barro.map(o => o.bmi), redk: m.barro.map(o => o.redk ?? null) };
       kay('misery', son(m.barro).c.replace('-Ç', ' Ç'), 'TÜİK, TCMB (MacroLenz hesabı, data/makro_seriler.json)'); }
     if (m.ikiz?.length) { const s = m.ikiz.filter(o => +o.d.slice(0, 2) >= 10 && o.d6);
       const et = d => `20${d.slice(0, 2)} ${d.slice(3) === '1' ? '1Y' : '2Y'}`;
@@ -1019,9 +1053,9 @@ function besle(src) {
         kay('ipgdp', `${son(yil)}-${String(m.sanayi[son(yil)].ay).padStart(2, '0')}`, 'Sanayi üretimi: TÜİK (TCMB EVDS) · Kişi başı GSYH: varsayılan (TÜİK verisi bekleniyor)'); } }
   });
 
-  ok('gelir', () => { const i0 = GELIR.donem.indexOf('2021-01');
-    D.hungerWage = { labels: GELIR.donem.slice(i0).map(t => `${t.endsWith('01') ? 'Oca' : 'Tem'} ${t.slice(2, 4)}`), hungerTl: GELIR.aclik.slice(i0), minWageTl: GELIR.asgari.slice(i0) };
-    kay('hunger', '2026-07', 'Türk-İş açlık sınırı, ÇSGB net asgari ücret (Türkiye Detay sayfasıyla aynı seri)'); });
+  ok('gelir', () => {
+    D.hungerWage = { labels: GELIR.donem.map(t => `${t.endsWith('01') ? 'Oca' : 'Tem'} ${t.slice(2, 4)}`), hungerTl: GELIR.aclik, minWageTl: GELIR.asgari, emekliTl: GELIR.emekli, memurTl: GELIR.memur };
+    kay('hunger', '2026-07', 'Türk-İş açlık sınırı; net asgari ücret; SGK en düşük emekli aylığı; Hazine ve Maliye Bakanlığı memur maaşı (Türkiye Detay sayfasıyla aynı seri)'); });
 
   ok('piyasa', () => { const it = src.market?.items; if (!it) return;
     const q = k => it[k]?.price != null ? it[k] : null;
@@ -1037,6 +1071,21 @@ function besle(src) {
     if (zt('BRENT')) KPI.comm = `${it.BRENT.source || 'Yahoo Finance'} · ${zt('BRENT')}`;
     const t = Object.values(it).map(x => x.time).filter(Boolean).sort().pop();
     if (t) kay('fxTable', t.slice(0, 10), 'Yahoo Finance (kur, DXY, VIX) · FRED (ABD eğrisi) · Fed kararı');
+  });
+
+  ok('terminalEk', () => { const T = S?.terminal; if (!T) return;
+    const m = T.mevduat_egrisi;
+    if (m?.tl?.some(v => v != null)) {
+      D.impliedYield = { tenors: m.vadeler, depositPct: m.tl, depositPrevPct: m.tl_once, usdPct: m.usd, farkPct: m.fark, tarih: m.tarih, tarihOnce: m.tarih_once };
+      if (m.tl[1] != null) { D.nim.mevduat13Ay = m.tl[1]; D.nim.mevduatKaynakli = true; D.nim.mevduatDate = m.tarih; }
+      kay('implied', m.tarih, 'TCMB EVDS mevduat faizleri (TP.TRY.MT01-05, TP.USD.MT01-05), TLREF (TP.BISTTLREF.ORAN)');
+    }
+    if (T.tlref?.deger != null) { M.tlref = T.tlref.deger; M.tlrefDate = T.tlref.tarih; }
+    const e = T.enf_surpriz;
+    if (e?.seri?.length) {
+      D.inflationSurprise = { labels: e.seri.map(o => ayEt(o.t)), zScore: e.seri.map(o => o.z), gercek: e.seri.map(o => o.gercek), beklenti: e.seri.map(o => o.beklenti), fark: e.seri.map(o => o.fark) };
+      kay('surprise', son(e.seri).t, 'TÜİK TÜFE, TCMB Piyasa Katılımcıları Anketi (cari ay beklentisi); MacroLenz hesabı');
+    }
   });
 
   ok('fed', () => { const f = src.site?.merkez_bankalari?.Fed; if (f) { M.fedRange = f.metin; M.fedDecision = f.karar; M.fedDate = f.karar_tarihi; } });
