@@ -11,25 +11,26 @@
   const YERLESIM = {
     'index.html': [
       ['chartTrfaiz', 'faiz', 12], ['chartPrime', 'faiz', 6], ['chartEuro', 'faiz', 6],
-      ['chartAofm', 'faiz', 6], ['chartPolTufe', 'faiz', 6], ['chartTahvilTufe', 'faiz', 6], ['chartUst', 'faiz', 6], ['chartFed10', 'faiz', 12],
-      ['chartRedk', 'fx', 6], ['chartCds', 'fx', 6], ['chartVix', 'fx', 6], ['chartYab', 'fx', 6],
-      ['chartBeklenti', 'macro', 6], ['chartM2', 'macro', 6], ['chartRezervH', 'macro', 8], ['chartRezervIthalat', 'macro', 4], ['chartFyGsyh', 'macro', 12],
-      ['chartTurev', 'corp', 6]
+      ['chartAofm', 'faiz', 6], ['chartPolTufe', 'faiz', 6], ['chartUst', 'faiz', 6], ['chartFed10', 'faiz', 6], ['chartTahvilTufe', 'faiz', 12],
+      ['chartYab', 'fx', 12, 'bas'], ['chartCds', 'fx', 6, 'bas'], ['chartVix', 'fx', 6, 'bas'], ['chartRedk', 'fx', 12],
+      ['chartRezervH', 'macro', 8], ['chartRezervIthalat', 'macro', 4], ['chartFyGsyh', 'macro', 12], ['chartBeklenti', 'macro', 6],
+      ['chartM2', 'macro', 12],
+      ['chartTurev', 'corp', 12]
     ],
-    'turkiye.html': [['tbl-pka', 'macro', 12], ['ch-yorunge', 'macro', 6]],
-    'kurumsal.html': [['ch-npl', 'corp', 6], ['ch-rk', 'corp', 6], ['ch-fd', 'corp', 6], ['ch-ml', 'corp', 6], ['ch-mv', 'corp', 6]]
+    'turkiye.html': [['tbl-pka', 'macro', 12, 'once:chartBeklenti'], ['ch-yorunge', 'macro', 6, 'once:chartM2']],
+    'kurumsal.html': [['ch-npl', 'corp', 6, 'once:chartTurev'], ['ch-rk', 'corp', 6, 'once:chartTurev'], ['ch-fd', 'corp', 6, 'once:chartTurev'], ['ch-ml', 'corp', 6, 'once:chartTurev'], ['ch-mv', 'corp', 12, 'once:chartTurev']]
   };
 
   /* ---------- Renk çevirisi: klasik (açık zemin) renkler koyu zemine ---------- */
   const RENK = {
-    '#0b1c3f': '#e9edf5', '#1a2e57': '#c5cfe3', '#5e6678': '#a9b3c7', '#eeebe3': 'rgba(28,49,96,0.75)', '#e4e1d8': '#1c3160',
+    '#0b1c3f': '#e9edf5', '#1a2e57': '#7fa7d9', '#5e6678': '#a9b3c7', '#eeebe3': 'rgba(28,49,96,0.75)', '#e4e1d8': '#1c3160',
     '#b0413e': '#d9605a', '#b3403a': '#d9605a', '#2e7d5b': '#4caf82', '#8c7330': '#e3cb82', '#fff': '#0b1c3f', '#ffffff': '#0b1c3f',
     '#fafaf7': '#12264d', '#1b2333': '#f1f3f8', '#9aa0ae': '#8a96b0',
     'rgba(11,28,63,0.12)': 'rgba(233,237,245,0.10)', 'rgba(11,28,63,0.75)': 'rgba(233,237,245,0.70)', 'rgba(11,28,63,0.08)': 'rgba(233,237,245,0.07)',
     'rgba(94,102,120,0.10)': 'rgba(169,179,199,0.12)', 'rgba(94,102,120,0.35)': 'rgba(169,179,199,0.40)'
   };
   // Aynı tonun saydam sürümleri: lacivert açık renge, beyaz ve krem zemin lacivert zemine (saydamlık korunur)
-  const SAYDAM = { '11,28,63': '233,237,245', '250,250,247': '11,28,63', '255,255,255': '11,28,63', '26,46,87': '197,207,227' };
+  const SAYDAM = { '11,28,63': '233,237,245', '250,250,247': '11,28,63', '255,255,255': '11,28,63', '26,46,87': '127,167,217' };
   const cevir = v => {
     if (typeof v !== 'string') return v;
     const k = v.replace(/\s+/g, '').toLowerCase();
@@ -61,7 +62,9 @@
         if (r.type === 1) {
           const sec = r.selectorText.split(',').map(s => s.trim()).filter(s => !DISLA.test(s)).map(s => `.${kapsam} ${s}, .${kapsam}${s.startsWith('.card') ? s : '.__yok'}`);
           if (!sec.length) continue;
-          let govde = r.style.cssText.replace(/#[0-9a-fA-F]{3,6}\b|rgba?\([^)]*\)/g, m => cevir(m));
+          // CSSOM renkleri rgb(...) olarak verir; önce onaltılık karşılığına çevrilip eşlenir
+          const hex = m => { const x = m.match(/^rgb\(\s*(\d+),\s*(\d+),\s*(\d+)\s*\)$/); return x ? '#' + x.slice(1).map(n => (+n).toString(16).padStart(2, '0')).join('') : m; };
+          let govde = r.style.cssText.replace(/#[0-9a-fA-F]{3,6}\b|rgba?\([^)]*\)/g, m => { const h = hex(m), c = cevir(h); return c === h ? m : c; });
           out.push(sar(`${sec.join(', ')} { ${govde} }`));
         } else if (r.type === 4) {
           isle(r.cssRules, x => sar(`@media ${r.conditionText || r.media.mediaText} { ${x} }`));
@@ -87,7 +90,7 @@
     stilEkle([...doc.querySelectorAll('style')].map(s => s.textContent).join('\n'), kapsam);
     const kartlar = [...doc.querySelectorAll('main .card')];
     const yerlesen = new Set();
-    for (const [anahtar, masa, col] of YERLESIM[sayfa]) {
+    for (const [anahtar, masa, col, konum] of YERLESIM[sayfa]) {
       const el = doc.getElementById(anahtar); const kart = el && el.closest('.card');
       const hedef = document.querySelector(`#desk-${masa} .grid-12`);
       if (!kart || !hedef || yerlesen.has(kart)) continue;
@@ -95,7 +98,10 @@
       const k = document.importNode(kart, true);
       k.classList.add('klasik', kapsam, 'col-' + col);
       k.dataset.klasik = anahtar;
-      hedef.appendChild(k);
+      // 'bas': masanın başına (önceki 'bas' kartlarından sonra), diğerleri sona
+      if (konum === 'bas') { k.classList.add('kl-bas'); hedef.insertBefore(k, hedef.querySelector(':scope > :not(.kl-bas)')); }
+      else if (konum && konum.startsWith('once:')) { const ref = hedef.querySelector(`[data-klasik="${konum.slice(5)}"]`); hedef.insertBefore(k, ref || null); }
+      else hedef.appendChild(k);
     }
     // Masada olmayan kartlar görünmez alana (betik bu elemanlara yazar)
     const s = sink();

@@ -60,6 +60,13 @@
   .klasik.card h2, .klasik.card h3, .klasik.card .card-title { color: var(--accent-gold2) !important; font-size: 13px !important; font-weight: 700; }
   .klasik.card a { color: var(--accent-gold2); }
   .klasik.card .chart-wrap { min-height: 0; }
+  .kl-turkiye #tbl-pka td.son { background: rgba(201,168,76,0.14) !important; color: var(--accent-gold2) !important; }
+  .kl-turkiye #tbl-pka td.son:empty { background: transparent !important; }
+  .kl-turkiye #tbl-pka svg polyline { stroke: #C5CFE3; }
+  .klasik .secici { border-color: var(--border-accent) !important; }
+  .klasik .secici button { background: var(--bg-panel-alt) !important; color: var(--text-secondary) !important; font-size: 11px !important; padding: 4px 10px !important; }
+  .klasik .secici button + button { border-left-color: var(--border-accent) !important; }
+  .klasik .secici button.on { background: var(--accent-gold-dim) !important; color: var(--accent-gold2) !important; font-weight: 700; }
   .klasik-damga { font-size: 10px; color: var(--text-muted); margin-top: 6px; }
   .klasik-damga .tag { margin-right: 6px; }
   .desk-tab:hover { color: #fff; background: var(--bg-panel-alt); }
@@ -162,28 +169,22 @@
 
 <section class="kpi-strip" id="kpiStrip">
   <div class="kpi-card alert-gold">
-    <div class="kpi-label"><span>TCMB Politika</span><span>1H Repo</span></div>
+    <div class="kpi-label"><span>TCMB Politika Faizi</span><span>1H Repo</span></div>
     <div class="kpi-value mono" id="kpiPolicy">-</div>
     <div class="kpi-sub"><span id="kpiPolicySub1">-</span><span class="mono" id="kpiPolicySub2">-</span></div>
     <div class="kpi-date" data-kpi="policy"></div>
   </div>
-  <div class="kpi-card alert-green" id="kpiCardExPost">
-    <div class="kpi-label"><span>Reel Faiz (Gerç.)</span><span>Ex-Post</span></div>
-    <div class="kpi-value mono" id="kpiRealExPost">-</div>
-    <div class="kpi-sub"><span id="kpiRealExPostSub1">-</span><span id="kpiRealExPostSub2">-</span></div>
-    <div class="kpi-date" data-kpi="cpi"></div>
+  <div class="kpi-card alert-gold">
+    <div class="kpi-label"><span>TLREF Faizi</span><span>BIST Gecelik</span></div>
+    <div class="kpi-value mono" id="kpiTlref">-</div>
+    <div class="kpi-sub"><span id="kpiTlrefSub1">-</span><span id="kpiTlrefSub2">-</span></div>
+    <div class="kpi-date" data-kpi="tlref"></div>
   </div>
   <div class="kpi-card alert-green" id="kpiCardExAnte">
-    <div class="kpi-label"><span>Reel Faiz (Bekl.)</span><span>Ex-Ante</span></div>
+    <div class="kpi-label"><span>Ex Ante Reel Faiz</span><span>PKA</span></div>
     <div class="kpi-value mono" id="kpiRealExAnte">-</div>
-    <div class="kpi-sub"><span id="kpiRealExAnteSub1">-</span><span>TCMB Anketi</span></div>
+    <div class="kpi-sub"><span id="kpiRealExAnteSub1">-</span><span id="kpiRealExAnteSub2">-</span></div>
     <div class="kpi-date" data-kpi="exp"></div>
-  </div>
-  <div class="kpi-card alert-red" id="kpiCardSlope">
-    <div class="kpi-label"><span>Getiri Eğrisi</span><span>10Y - 2Y</span></div>
-    <div class="kpi-value mono" id="kpiSlope">-</div>
-    <div class="kpi-sub"><span id="kpiSlopeSub1">-</span><span id="kpiSlopeSub2">-</span></div>
-    <div class="kpi-date" data-kpi="slope"></div>
   </div>
   <div class="kpi-card alert-red">
     <div class="kpi-label"><span>Türkiye 5Y CDS</span><span>Risk Primi</span></div>
@@ -191,17 +192,23 @@
     <div class="kpi-sub"><span id="kpiCdsSub1">-</span><span id="kpiCdsSub2">-</span></div>
     <div class="kpi-date" data-kpi="cds"></div>
   </div>
+  <div class="kpi-card" id="kpiCardVix">
+    <div class="kpi-label"><span>VIX</span><span>Küresel Risk</span></div>
+    <div class="kpi-value mono" id="kpiVix">-</div>
+    <div class="kpi-sub"><span id="kpiVixSub1">-</span><span id="kpiVixSub2">-</span></div>
+    <div class="kpi-date" data-kpi="vix"></div>
+  </div>
   <div class="kpi-card">
-    <div class="kpi-label"><span>USD/TL</span><span>Spot / DXY</span></div>
+    <div class="kpi-label"><span>USD/TL</span><span>Spot</span></div>
     <div class="kpi-value mono" id="kpiUsdTl">-</div>
     <div class="kpi-sub"><span id="kpiUsdTlSub1">-</span><span id="kpiUsdTlSub2">-</span></div>
     <div class="kpi-date" data-kpi="fx"></div>
   </div>
   <div class="kpi-card">
-    <div class="kpi-label"><span>Brent / Ons Altın</span><span>Emtia</span></div>
-    <div class="kpi-value mono" id="kpiComm">-</div>
-    <div class="kpi-sub"><span id="kpiCommSub1">-</span><span id="kpiCommSub2">-</span></div>
-    <div class="kpi-date" data-kpi="comm"></div>
+    <div class="kpi-label"><span>EUR/USD</span><span>Parite</span></div>
+    <div class="kpi-value mono" id="kpiEurUsd">-</div>
+    <div class="kpi-sub"><span id="kpiEurUsdSub1">-</span><span id="kpiEurUsdSub2">-</span></div>
+    <div class="kpi-date" data-kpi="eurusd"></div>
   </div>
 </section>
 
@@ -311,9 +318,13 @@
     <div class="panel col-6" data-panel="ppf">
       <div class="panel-header">
         <div>
-          <div class="panel-title">Banka Para Piyasası Fonları (PPF) Bileşik USD Getirisi (52 Hafta)</div>
-          <div class="panel-subtitle">İşbankası, Ziraat, Garanti, Yapı Kredi, QNB · USD ile girip USD ile çıkış</div>
+          <div class="panel-title">Banka Para Piyasası Fonları (PPF): USD Bazında 52 Haftalık Getiri</div>
+          <div class="panel-subtitle" id="ppfSub">İşbankası, Ziraat, Garanti, Yapı Kredi, TEB · USD ile girip USD ile çıkış</div>
           <div class="stamp" data-stamp="ppf"></div>
+        </div>
+        <div class="panel-controls">
+          <button class="mini-btn active" data-ppf="fon">Fon bazında</button>
+          <button class="mini-btn" data-ppf="sepet">Sepet, zaman içinde</button>
         </div>
       </div>
       <div class="chart-wrap tall"><canvas id="ppfUsdChart"></canvas></div>
@@ -508,8 +519,8 @@ window.TERMINAL_DATA = {
     kesitIndex: null, secimEtiketi: null
   },
   ppfBanks: {
-    labels: ['İşbankası (TI1)', 'Ziraat (TZL)', 'Garanti (GTL)', 'Yapı Kredi (YPP)', 'QNB (QPP)'],
-    usdReturn52W: [24.8, 24.5, 25.1, 24.9, 25.3]
+    labels: ['İşbankası (TI1)', 'Ziraat (TZL)', 'Garanti (GTL)', 'Yapı Kredi (YLB)', 'TEB (TKM)'],
+    usdReturn52W: [24.8, 24.5, 25.1, 24.9, 25.3], tlReturn52W: null, sepet: null
   },
   impliedYield: {
     // Varsayılan değerler temsilidir; canlıda site.json turkiye.terminal.mevduat_egrisi (EVDS) kullanılır.
@@ -556,7 +567,7 @@ const DURUM = {};
 DURUM.gap = { tip: 'temsili', tarih: VT, kaynak: 'Temsili banka bilançosu; şok sonucu varsayımsal duyarlılıktır' };
 DURUM.signals = { tip: 'temsili', tarih: VT, kaynak: 'Panellerdeki veriden üretilir' };
 const KPI = {};   // kpi tarih satırları
-['policy', 'cpi', 'exp', 'slope', 'cds', 'fx', 'comm'].forEach(k => KPI[k] = `Varsayılan değer (${VT.split('-').reverse().join('.')})`);
+['policy', 'tlref', 'cpi', 'exp', 'slope', 'cds', 'vix', 'fx', 'eurusd', 'comm'].forEach(k => KPI[k] = `Varsayılan değer (${VT.split('-').reverse().join('.')})`);
 
 /* ---------- Biçim yardımcıları (Türkçe sayı, % solda) ---------- */
 const AY = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
@@ -623,6 +634,15 @@ Chart.defaults.font.size = 10;
 Chart.defaults.animation = false;
 Chart.defaults.devicePixelRatio = Math.max(2, window.devicePixelRatio || 1);
 Chart.defaults.plugins.legend.labels.boxWidth = 10;
+// Bilgi kutucukları (tooltip) tüm grafiklerde aynı: koyu gri zemin, beyaz yazı (klasik sayfalardan gelenler dahil)
+const IPUCU = { backgroundColor: 'rgba(43,48,59,0.97)', titleColor: '#FEFEFE', bodyColor: '#FEFEFE', footerColor: '#FEFEFE', borderColor: '#5A6275', borderWidth: 1, padding: 9, cornerRadius: 4,
+  titleFont: { weight: 'bold', size: 11 }, bodyFont: { size: 11 }, boxPadding: 4, multiKeyBackground: 'rgba(43,48,59,0.97)' };
+Object.assign(Chart.defaults.plugins.tooltip, IPUCU);
+Chart.register({ id: 'koyuIpucu', beforeUpdate(chart) {
+  const t = chart.options?.plugins?.tooltip; if (!t || t.external) return;
+  for (const [k, v] of Object.entries(IPUCU)) { try { t[k] = v; } catch (e) {} }
+  if (t.callbacks && t.callbacks.labelTextColor) t.callbacks.labelTextColor = () => '#FEFEFE';
+} });
 // Verisi olmayan seriler göstergede listelenmez
 Chart.defaults.plugins.legend.labels.filter = (item, data) => (data.datasets[item.datasetIndex]?.data || []).some(v => v != null && (typeof v !== 'object' || v.y != null));
 const C = { gold: '#C9A84C', gold2: '#E3CB82', cyan: '#7FA7D9', green: '#4CAF82', red: '#D9605A', grey: '#7A86A0', violet: '#9C8FD9' };
@@ -676,31 +696,34 @@ function damgalar() {
    ========================================================= */
 function kpiCiz() {
   const M = window.TERMINAL_DATA.meta;
-  $('kpiPolicy').textContent = pct(M.policyRate);
-  $('kpiPolicySub1').textContent = `${tarihTR(M.policyDecisionDate).replace(/ \d{4}$/, '')} PPK: ${M.policyDecision ? M.policyDecision[0].toLocaleUpperCase('tr-TR') + M.policyDecision.slice(1) : '-'}`;
-  $('kpiPolicySub2').textContent = `AOFM ${pct(M.aofm)}`;
-  const exPost = M.policyRate - M.cpiYoY, exAnte = M.policyRate - M.cpiExp12M;
-  $('kpiRealExPost').textContent = sNum(exPost, 2) + 'p'; $('kpiRealExPost').className = 'kpi-value mono ' + cls(exPost);
-  $('kpiCardExPost').className = 'kpi-card ' + (exPost >= 0 ? 'alert-green' : 'alert-red');
-  $('kpiRealExPostSub1').textContent = `TÜFE: ${pct(M.cpiYoY)}`; $('kpiRealExPostSub2').textContent = M.cpiPeriod;
-  $('kpiRealExAnte').textContent = sNum(exAnte, 2) + 'p'; $('kpiRealExAnte').className = 'kpi-value mono ' + cls(exAnte);
+  const yaz = (id, metin, sinif) => { const el = $(id); el.textContent = metin; if (sinif !== undefined) el.className = sinif; };
+  yaz('kpiPolicy', pct(M.policyRate));
+  yaz('kpiPolicySub1', `${tarihTR(M.policyDecisionDate).replace(/ \d{4}$/, '')} PPK: ${M.policyDecision ? M.policyDecision[0].toLocaleUpperCase('tr-TR') + M.policyDecision.slice(1) : '-'}`);
+  yaz('kpiPolicySub2', `AOFM ${pct(M.aofm)}`);
+  const tf = M.tlref != null ? M.tlref - M.policyRate : null;
+  yaz('kpiTlref', M.tlref != null ? pct(M.tlref) : '-');
+  yaz('kpiTlrefSub1', tf != null ? `Pol. farkı ${sNum(tf, 2)}p` : 'Veri bekleniyor');
+  yaz('kpiTlrefSub2', M.aofm != null && M.tlref != null ? `AOFM farkı ${sNum(M.tlref - M.aofm, 2)}p` : '');
+  const exAnte = M.policyRate - M.cpiExp12M;
+  yaz('kpiRealExAnte', sNum(exAnte, 2) + 'p', 'kpi-value mono ' + cls(exAnte));
   $('kpiCardExAnte').className = 'kpi-card ' + (exAnte >= 0 ? 'alert-green' : 'alert-red');
-  $('kpiRealExAnteSub1').textContent = `12A Bekl.: ${pct(M.cpiExp12M)}`;
-  const slope = Math.round((M.tr10y - M.tr2y) * 100);
-  $('kpiSlope').textContent = sNum(slope) + ' bps'; $('kpiSlope').className = 'kpi-value mono ' + cls(slope);
-  $('kpiCardSlope').className = 'kpi-card ' + (slope >= 0 ? 'alert-green' : 'alert-red');
-  $('kpiSlopeSub1').textContent = `2Y: ${pct(M.tr2y)} | 10Y: ${pct(M.tr10y)}`;
-  $('kpiSlopeSub2').textContent = slope < 0 ? 'Ters Eğri' : 'Pozitif Eğim'; $('kpiSlopeSub2').className = cls(slope);
-  $('kpiCds').textContent = num(M.cds5y, 1) + ' bps';
+  yaz('kpiRealExAnteSub1', `12A Bekl.: ${pct(M.cpiExp12M)}`);
+  yaz('kpiRealExAnteSub2', `Ex post: ${sNum(M.policyRate - M.cpiYoY, 2)}p`);
+  yaz('kpiCds', num(M.cds5y, 1) + ' bps');
   const dc = M.cds5yPrevWeek != null ? M.cds5y - M.cds5yPrevWeek : null;
-  $('kpiCdsSub1').textContent = `1H önce: ${num(M.cds5yPrevWeek, 2)}`;
-  $('kpiCdsSub2').textContent = `${sNum(dc, 2)} bps (1H)`; $('kpiCdsSub2').className = cls(-dc);
-  $('kpiUsdTl').textContent = num(M.usdTl, 4);
-  $('kpiUsdTlSub1').textContent = sPct(M.usdTlChg); $('kpiUsdTlSub1').className = '';
-  $('kpiUsdTlSub2').textContent = `DXY: ${num(M.dxy, 2)}`;
-  $('kpiComm').textContent = '$' + num(M.brent, 2);
-  $('kpiCommSub1').textContent = sPct(M.brentChg); $('kpiCommSub1').className = cls(M.brentChg);
-  $('kpiCommSub2').textContent = `XAU: $${num(M.gold, 1)}`;
+  yaz('kpiCdsSub1', `1H önce: ${num(M.cds5yPrevWeek, 2)}`);
+  yaz('kpiCdsSub2', `${sNum(dc, 2)} bps (1H)`, cls(-dc));
+  const vd = M.vix != null && M.vixPrev != null ? M.vix - M.vixPrev : null;
+  yaz('kpiVix', num(M.vix, 2));
+  yaz('kpiVixSub1', `Önceki: ${num(M.vixPrev, 2)}`);
+  yaz('kpiVixSub2', vd != null ? `${sNum(vd, 2)} puan` : '', cls(-vd));
+  $('kpiCardVix').className = 'kpi-card ' + (M.vix >= 20 ? 'alert-red' : 'alert-green');
+  yaz('kpiUsdTl', num(M.usdTl, 4));
+  yaz('kpiUsdTlSub1', sPct(M.usdTlChg), '');
+  yaz('kpiUsdTlSub2', `EUR/TL: ${num(M.eurTl, 4)}`);
+  yaz('kpiEurUsd', num(M.eurUsd, 4));
+  yaz('kpiEurUsdSub1', sPct(M.eurUsdChg), '');
+  yaz('kpiEurUsdSub2', `DXY: ${num(M.dxy, 2)}`);
   $('lastUpdateText').textContent = 'Veri: ' + M.lastUpdated;
 }
 
@@ -875,21 +898,38 @@ const senaryoGolge = { id: 'senaryoGolge', beforeDatasetsDraw(ch) {
   ctx.fillStyle = '#7A86A0'; ctx.font = '10px Arial'; ctx.textAlign = 'right'; ctx.fillText('Senaryo varsayımı, tahmin değildir', right - 6, bottom - 6); ctx.restore();
 } };
 
+let ppfMod = 'fon';
 function ppfCiz() {
   const D = window.TERMINAL_DATA.ppfBanks;
+  document.querySelectorAll('[data-ppf]').forEach(b => { b.classList.toggle('active', b.dataset.ppf === ppfMod); b.hidden = b.dataset.ppf === 'sepet' && !D.sepet; });
+  if (ppfMod === 'sepet' && D.sepet) {
+    const s = D.sepet;
+    ciz('ppfUsdChart', { type: 'line',
+      data: { labels: s.map(p => tarihTR(p.t)), datasets: [
+        { label: 'Sepet, USD bazında 52 haftalık getiri', data: s.map(p => p.usd), borderColor: C.gold, backgroundColor: 'rgba(201,168,76,0.12)', fill: 'origin', borderWidth: 2, pointRadius: 0, tension: 0.15 },
+        { label: 'Sepet, TL bazında 52 haftalık getiri', data: s.map(p => p.tl), borderColor: C.cyan, borderDash: [5, 4], borderWidth: 1.6, pointRadius: 0, tension: 0.15 } ] },
+      options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+        plugins: { tooltip: { callbacks: { label: c => `${c.dataset.label}: ${pct(c.parsed.y, 1)}` } } },
+        scales: { x: { ticks: { maxTicksLimit: 8, maxRotation: 0 } }, y: yuzdeEksen(0) } } });
+    return;
+  }
+  const ds = [{ label: 'USD bazında 52 haftalık getiri', data: D.usdReturn52W, backgroundColor: C.gold, borderRadius: 2 }];
+  if (D.tlReturn52W) ds.push({ label: 'TL bazında 52 haftalık getiri', data: D.tlReturn52W, backgroundColor: C.cyan, borderRadius: 2 });
+  const tum = ds.flatMap(d => d.data);
   ciz('ppfUsdChart', { type: 'bar',
-    data: { labels: D.labels, datasets: [{ label: '52 Haftalık Bileşik USD Getirisi', data: D.usdReturn52W, backgroundColor: [C.cyan, C.red, C.green, C.violet, C.gold] }] },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => pct(c.parsed.y, 1) } } },
-      scales: { y: { min: Math.floor(Math.min(...D.usdReturn52W) - 3), max: Math.ceil(Math.max(...D.usdReturn52W) + 2), ...yuzdeEksen(0) } } } });
+    data: { labels: D.labels, datasets: ds },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: ds.length > 1 }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${pct(c.parsed.y, 2)}` } } },
+      scales: { y: { min: Math.min(0, Math.floor(Math.min(...tum) - 3)), ...yuzdeEksen(0) } } } });
 }
+document.querySelectorAll('[data-ppf]').forEach(b => b.addEventListener('click', () => { ppfMod = b.dataset.ppf; ppfCiz(); }));
 
 function impliedCiz() {
   const D = window.TERMINAL_DATA.impliedYield, M = window.TERMINAL_DATA.meta;
   const yatay = (label, v, renk) => ({ label, data: D.tenors.map(() => v), borderColor: renk, borderDash: [2, 3], borderWidth: 1.2, pointRadius: 0, yAxisID: 'y' });
   const ds = [{ label: `TL mevduat${D.tarih ? ' (' + tarihTR(D.tarih) + ')' : ''}`, data: D.depositPct, borderColor: C.gold, backgroundColor: C.gold, tension: 0.2, pointRadius: 3, borderWidth: 2.2, yAxisID: 'y' }];
-  if (D.depositPrevPct) ds.push({ label: `TL mevduat, 4 hafta önce (${tarihTR(D.tarihOnce)})`, data: D.depositPrevPct, borderColor: C.grey, borderDash: [4, 3], tension: 0.2, pointRadius: 2, borderWidth: 1.5, yAxisID: 'y' });
-  ds.push(yatay(`Politika faizi ${pct(M.policyRate)}`, M.policyRate, 'rgba(169,179,199,0.7)'));
-  if (M.tlref != null) ds.push(yatay(`TLREF ${pct(M.tlref)}`, M.tlref, C.cyan));
+  if (D.depositPrevPct) ds.push({ label: `TL mevduat, 4 hafta önce (${tarihTR(D.tarihOnce)})`, data: D.depositPrevPct, borderColor: C.cyan, backgroundColor: C.cyan, borderDash: [5, 4], tension: 0.2, pointRadius: 2.5, borderWidth: 1.8, yAxisID: 'y' });
+  ds.push({ ...yatay(`Politika faizi ${pct(M.policyRate)}`, M.policyRate, '#F1F3F8'), borderDash: [8, 4], borderWidth: 1.8 });
+  if (M.tlref != null) ds.push({ ...yatay(`TLREF ${pct(M.tlref)}`, M.tlref, C.red), borderDash: [2, 3], borderWidth: 2 });
   if (D.usdPct) ds.push({ label: 'USD mevduat (sağ eksen)', data: D.usdPct, borderColor: C.green, backgroundColor: C.green, tension: 0.2, pointRadius: 3, borderWidth: 2, yAxisID: 'y2' });
   ciz('impliedYieldChart', { type: 'line', data: { labels: D.tenors, datasets: ds },
     options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
@@ -1047,6 +1087,10 @@ function besle(src) {
       kay('nim', k.tarih, 'Politika faizi, AOFM, TLREF, mevduat (TP.TRY.MT02), ticari kredi (TP.KTF18), DİBS: TCMB EVDS ve site verisi · Durasyonlar: varsayım'); } });
   }
 
+  ok('ppf', () => { const P = src.ppf; if (!P?.fonlar?.length) return;
+    D.ppfBanks = { labels: P.fonlar.map(f => `${f.banka} (${f.kod})`), usdReturn52W: P.fonlar.map(f => f.usd_52h), tlReturn52W: P.fonlar.map(f => f.tl_52h), sepet: P.sepet?.seri || null };
+    $('ppfSub').textContent = `${tarihTR(P.baslangic_52h)} ile ${tarihTR(P.son_tarih)} arası. Sepet ortalaması USD bazında ${pct(P.sepet.usd_52h, 1)}, TL bazında ${pct(P.sepet.tl_52h, 1)}; aynı dönemde USD/TL ${pct(P.usdtl_52h_degisim, 1)} değişti. Stopaj ve kur makası hariç, geçmiş getiridir.`;
+    kay('ppf', P.son_tarih, 'TEFAS fon fiyatları; TCMB EVDS gösterge USD/TL; MacroLenz hesabı'); });
   ok('carry', () => { const c = src.carry; const s = c?.senaryolar?.[1] || c?.senaryolar?.[0]; if (!s) return;
     const nis = Object.keys(s.K).find(k => k.startsWith('Nisan')) || Object.keys(s.K)[0];
     const kes = s.tarih.indexOf(s.kesit), sec = s.tarih.indexOf(s.ozet[nis].secim_tarihi);
@@ -1087,6 +1131,8 @@ function besle(src) {
     const zt = k => it[k]?.time ? new Date(it[k].time).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : null;
     if (zt('USDTL')) KPI.fx = `${it.USDTL.source || 'Yahoo Finance'} · ${zt('USDTL')}`;
     if (zt('BRENT')) KPI.comm = `${it.BRENT.source || 'Yahoo Finance'} · ${zt('BRENT')}`;
+    if (zt('VIX')) KPI.vix = `${it.VIX.source || 'Yahoo Finance'} · ${zt('VIX')}`;
+    if (zt('EURUSD')) KPI.eurusd = `${it.EURUSD.source || 'Yahoo Finance'} · ${zt('EURUSD')}`;
     const t = Object.values(it).map(x => x.time).filter(Boolean).sort().pop();
     if (t) kay('fxTable', t.slice(0, 10), 'Yahoo Finance (kur, DXY, VIX) · FRED (ABD eğrisi) · Fed kararı');
   });
@@ -1098,7 +1144,7 @@ function besle(src) {
       if (m.tl[1] != null) { D.nim.mevduat13Ay = m.tl[1]; D.nim.mevduatKaynakli = true; D.nim.mevduatDate = m.tarih; }
       kay('implied', m.tarih, 'TCMB EVDS mevduat faizleri (TP.TRY.MT01-05, TP.USD.MT01-05), TLREF (TP.BISTTLREF.ORAN)');
     }
-    if (T.tlref?.deger != null) { M.tlref = T.tlref.deger; M.tlrefDate = T.tlref.tarih; }
+    if (T.tlref?.deger != null) { M.tlref = T.tlref.deger; M.tlrefDate = T.tlref.tarih; KPI.tlref = `Borsa İstanbul (TCMB EVDS), ${tarihTR(T.tlref.tarih)}`; }
     const e = T.enf_surpriz;
     if (e?.seri?.length) {
       D.inflationSurprise = { labels: e.seri.map(o => ayEt(o.t)), zScore: e.seri.map(o => o.z), gercek: e.seri.map(o => o.gercek), beklenti: e.seri.map(o => o.beklenti), fark: e.seri.map(o => o.fark) };
@@ -1136,8 +1182,8 @@ async function getJson(url, ms = 9000) {
 }
 
 async function yukle() {
-  const adlar = ['site', 'makro', 'carry', 'market', 'abd', 'emtia', 'fred'];
-  const r = await Promise.allSettled(['/data/site.json', '/data/makro_seriler.json', '/data/carry.json', '/api/market', '/api/abd_egri', '/api/emtia_gecmis', '/api/fred'].map(u => getJson(u)));
+  const adlar = ['site', 'makro', 'carry', 'market', 'abd', 'emtia', 'fred', 'ppf'];
+  const r = await Promise.allSettled(['/data/site.json', '/data/makro_seriler.json', '/data/carry.json', '/api/market', '/api/abd_egri', '/api/emtia_gecmis', '/api/fred', '/data/ppf.json'].map(u => getJson(u)));
   const src = {}; adlar.forEach((a, i) => { if (r[i].status === 'fulfilled') src[a] = r[i].value; });
   besle(src);
   hepsiniCiz();
