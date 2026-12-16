@@ -1,6 +1,6 @@
 {
- "olusturma_zamani": "2026-12-15T05:44:58+00:00",
- "kaynak_donem": "2026-12-15",
+ "olusturma_zamani": "2026-12-16T05:41:15+00:00",
+ "kaynak_donem": "2026-12-16",
  "turkiye": {
   "politika_faizi": {
    "deger": 36.0,
@@ -28,19 +28,19 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "cds_5y": {
-   "deger": 282.18,
-   "tarih": "2026-12-14",
-   "onceki": 282.82,
+   "deger": 292.44,
+   "tarih": "2026-12-15",
+   "onceki": 282.18,
    "kaynak": "worldgovernmentbonds.com",
    "url": "https://www.worldgovernmentbonds.com/cds-historical-data/turkey/5-year/",
-   "degisim_1_hafta": -6.13,
-   "hafta_once_tarih": "2026-12-07",
-   "hafta_once_deger": 288.31
+   "degisim_1_hafta": 0.49,
+   "hafta_once_tarih": "2026-12-08",
+   "hafta_once_deger": 291.95
   },
   "tr_2y": {
-   "deger": 41.65,
-   "tarih": "2026-12-14",
-   "onceki": 41.81,
+   "deger": 41.62,
+   "tarih": "2026-12-15",
+   "onceki": 41.65,
    "ad": "Türkiye 2 Yıllık Tahvil Faizi",
    "kaynak": "doviz.com",
    "url": "https://www.doviz.com/tahvil/tr-2-yillik-tahvil/tarihsel-veri"
@@ -950,6 +950,10 @@
     {
      "t": "2026-12-14",
      "v": 41.65
+    },
+    {
+     "t": "2026-12-15",
+     "v": 41.62
     }
    ],
    "kaynak": "doviz.com",
@@ -3485,8 +3489,8 @@
      "v": 41.81
     },
     {
-     "t": "2026-12-14",
-     "v": 41.65
+     "t": "2026-12-15",
+     "v": 41.62
     }
    ],
    "kaynak": "doviz.com",
@@ -4123,8 +4127,8 @@
      "v": 282.82
     },
     {
-     "t": "2026-12-14",
-     "v": 282.18
+     "t": "2026-12-15",
+     "v": 292.44
     }
    ],
    "kaynak": "worldgovernmentbonds.com",
@@ -8354,12 +8358,12 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "net_rezerv": {
-   "deger": 35.74,
-   "swap_haric": 3.53,
-   "tarih": "2026-12-11",
-   "onceki": 37.67,
-   "onceki_swap_haric": 5.09,
-   "onceki_tarih": "2026-12-10",
+   "deger": 33.41,
+   "swap_haric": 1.61,
+   "tarih": "2026-12-14",
+   "onceki": 35.74,
+   "onceki_swap_haric": 3.53,
+   "onceki_tarih": "2026-12-11",
    "kalibrasyon_tarihi": "2026-11-13",
    "kaynak": "TCMB analitik bilanço ve swap verisi (EVDS); MacroLenz hesaplaması",
    "url": "https://evds3.tcmb.gov.tr"
@@ -9953,7 +9957,7 @@
      },
      {
       "t": "2026-12",
-      "v": 50.8962
+      "v": 50.9184
      }
     ]
    },
@@ -19028,6 +19032,10 @@
     {
      "t": "2026-12-14",
      "v": 39.0
+    },
+    {
+     "t": "2026-12-15",
+     "v": 39.0
     }
    ],
    "kaynak": "TCMB EVDS (TP.APIFON4)",
@@ -22084,9 +22092,9 @@
      "t": "2025-12",
      "tl": 46.45,
      "usd_faiz": 7.37,
-     "kur_degisim": 19.51,
-     "doviz_tl": 28.32,
-     "fark": 18.13
+     "kur_degisim": 19.57,
+     "doviz_tl": 28.38,
+     "fark": 18.07
     }
    ],
    "mevduat": [
@@ -22854,9 +22862,9 @@
     },
     {
      "t": "2026-12-04",
-     "tl_mlr_usd": 96.46,
+     "tl_mlr_usd": 96.42,
      "yp_mlr_usd": 90.03,
-     "yp_pay": 48.28
+     "yp_pay": 48.29
     }
    ],
    "kaynak": "TCMB EVDS (bie_hpbitablo6, bie_fdvy, TP.KTF18, TP.KTF17.USD, bie_hpbitablo3, bie_hpbitablo4)"
@@ -23001,203 +23009,6 @@
    "son_butce_ayi": "2026-10",
    "son_gsyh_ceyrek": "2026-07",
    "kaynak": "TCMB EVDS: Merkezi Yönetim Bütçe Gerçekleşmeleri (Hazine ve Maliye Bakanlığı; TP.KB.GID001, TP.KB.GID002, TP.KB.GEL003), GSYH cari fiyatlarla (TÜİK; TP.GSYIH20.BY.B1GQ)"
-  },
-  "eurobond": {
-   "tarih": "2026-12-11",
-   "tahviller": [
-    {
-     "isin": "US900123CL22",
-     "vade": "2027-03-25",
-     "kupon": 6.0,
-     "getiri": 5.476
-    },
-    {
-     "isin": "USM88269US88",
-     "vade": "2027-09-24",
-     "kupon": 8.6,
-     "getiri": 5.968
-    },
-    {
-     "isin": "US900123DF45",
-     "vade": "2028-01-15",
-     "kupon": 9.875,
-     "getiri": 6.632
-    },
-    {
-     "isin": "US900123CP36",
-     "vade": "2028-02-17",
-     "kupon": 5.125,
-     "getiri": 6.575
-    },
-    {
-     "isin": "US900123CQ19",
-     "vade": "2028-10-24",
-     "kupon": 6.125,
-     "getiri": 6.895
-    },
-    {
-     "isin": "US900123DH01",
-     "vade": "2029-03-14",
-     "kupon": 9.375,
-     "getiri": 7.186
-    },
-    {
-     "isin": "US900123CT57",
-     "vade": "2029-04-26",
-     "kupon": 7.625,
-     "getiri": 7.216
-    },
-    {
-     "isin": "US900123AL40",
-     "vade": "2030-01-15",
-     "kupon": 11.875,
-     "getiri": 6.825
-    },
-    {
-     "isin": "US900123CY43",
-     "vade": "2030-03-13",
-     "kupon": 5.25,
-     "getiri": 7.499
-    },
-    {
-     "isin": "US900123DJ66",
-     "vade": "2030-07-13",
-     "kupon": 9.125,
-     "getiri": 7.521
-    },
-    {
-     "isin": "US900123DA57",
-     "vade": "2031-01-15",
-     "kupon": 5.95,
-     "getiri": 7.575
-    },
-    {
-     "isin": "US900123DV94",
-     "vade": "2031-05-22",
-     "kupon": 6.375,
-     "getiri": 7.59
-    },
-    {
-     "isin": "US900123DC14",
-     "vade": "2031-06-26",
-     "kupon": 5.875,
-     "getiri": 7.623
-    },
-    {
-     "isin": "US900123DP27",
-     "vade": "2032-02-12",
-     "kupon": 7.125,
-     "getiri": 7.737
-    },
-    {
-     "isin": "US900123DQ00",
-     "vade": "2032-05-29",
-     "kupon": 7.25,
-     "getiri": 7.832
-    },
-    {
-     "isin": "US900123DL13",
-     "vade": "2032-07-17",
-     "kupon": 7.125,
-     "getiri": 7.776
-    },
-    {
-     "isin": "US900123DG28",
-     "vade": "2033-01-19",
-     "kupon": 9.375,
-     "getiri": 7.94
-    },
-    {
-     "isin": "US900123DT49",
-     "vade": "2033-03-14",
-     "kupon": 6.3,
-     "getiri": 7.897
-    },
-    {
-     "isin": "US900123DD96",
-     "vade": "2033-09-20",
-     "kupon": 6.5,
-     "getiri": 7.826
-    },
-    {
-     "isin": "US900123AT75",
-     "vade": "2034-02-14",
-     "kupon": 8.0,
-     "getiri": 7.656
-    },
-    {
-     "isin": "US900123DK30",
-     "vade": "2034-05-15",
-     "kupon": 7.625,
-     "getiri": 7.947
-    },
-    {
-     "isin": "US900123DN78",
-     "vade": "2035-01-03",
-     "kupon": 6.5,
-     "getiri": 7.985
-    },
-    {
-     "isin": "US900123DR82",
-     "vade": "2035-09-16",
-     "kupon": 6.95,
-     "getiri": 8.015
-    },
-    {
-     "isin": "US900123AY60",
-     "vade": "2036-03-17",
-     "kupon": 6.875,
-     "getiri": 7.948
-    },
-    {
-     "isin": "US900123DS65",
-     "vade": "2036-11-04",
-     "kupon": 6.8,
-     "getiri": 8.064
-    },
-    {
-     "isin": "US900123DU12",
-     "vade": "2038-01-14",
-     "kupon": 6.875,
-     "getiri": 8.152
-    },
-    {
-     "isin": "US900123BB58",
-     "vade": "2038-03-05",
-     "kupon": 7.25,
-     "getiri": 7.828
-    },
-    {
-     "isin": "US900123BG46",
-     "vade": "2040-05-30",
-     "kupon": 6.75,
-     "getiri": 8.103
-    },
-    {
-     "isin": "US900123BJ84",
-     "vade": "2041-01-14",
-     "kupon": 6.0,
-     "getiri": 8.403
-    },
-    {
-     "isin": "US900123CB40",
-     "vade": "2043-04-16",
-     "kupon": 4.875,
-     "getiri": 8.438
-    },
-    {
-     "isin": "US900123CG37",
-     "vade": "2045-02-17",
-     "kupon": 6.625,
-     "getiri": 8.503
-    },
-    {
-     "isin": "US900123CM05",
-     "vade": "2047-05-11",
-     "kupon": 5.75,
-     "getiri": 8.506
-    }
-   ]
   },
   "terminal": {
    "mevduat_egrisi": {
@@ -23506,57 +23317,57 @@
     "kaynak": "TÜİK TÜFE (TCMB EVDS TP.FG.J0, TP.TUKFIY2025.GENEL), TCMB Piyasa Katılımcıları Anketi (TP.PKAUO.S01.A.U); MacroLenz hesabı"
    },
    "ppf": {
-    "olusturma_zamani": "2026-12-15T20:42:15+00:00",
-    "son_tarih": "2026-12-15",
-    "baslangic_52h": "2025-12-16",
-    "kur_son": 51.1844,
-    "kur_baslangic": 42.6594,
-    "usdtl_52h_degisim": 19.98,
+    "olusturma_zamani": "2026-12-16T05:41:42+00:00",
+    "son_tarih": "2026-12-16",
+    "baslangic_52h": "2025-12-17",
+    "kur_son": 51.2093,
+    "kur_baslangic": 42.6701,
+    "usdtl_52h_degisim": 20.01,
     "fonlar": [
      {
       "kod": "TI1",
       "ad": "İş Portföy PPF",
       "banka": "İşbankası",
       "tl_52h": 44.26,
-      "usd_52h": 20.23,
-      "fiyat": 1862.503685
+      "usd_52h": 20.21,
+      "fiyat": 1864.414617
      },
      {
       "kod": "TZL",
       "ad": "Ziraat Portföy PPF",
       "banka": "Ziraat",
-      "tl_52h": 44.74,
-      "usd_52h": 20.63,
-      "fiyat": 0.154492
+      "tl_52h": 44.75,
+      "usd_52h": 20.61,
+      "fiyat": 0.154657
      },
      {
       "kod": "GTL",
       "ad": "Garanti Portföy PPF",
       "banka": "Garanti",
       "tl_52h": 43.89,
-      "usd_52h": 19.92,
-      "fiyat": 0.150413
+      "usd_52h": 19.89,
+      "fiyat": 0.150563
      },
      {
       "kod": "YLB",
       "ad": "Yapı Kredi Portföy PPF",
       "banka": "Yapı Kredi",
-      "tl_52h": 44.28,
-      "usd_52h": 20.25,
-      "fiyat": 2.032879
+      "tl_52h": 44.29,
+      "usd_52h": 20.23,
+      "fiyat": 2.034956
      },
      {
       "kod": "TKM",
       "ad": "TEB Portföy PPF",
       "banka": "TEB",
-      "tl_52h": 44.72,
-      "usd_52h": 20.62,
-      "fiyat": 0.240944
+      "tl_52h": 44.74,
+      "usd_52h": 20.6,
+      "fiyat": 0.241203
      }
     ],
     "sepet": {
-     "tl_52h": 44.38,
-     "usd_52h": 20.33,
+     "tl_52h": 44.39,
+     "usd_52h": 20.31,
      "seri": [
       {
        "t": "2022-12-16",
@@ -24604,9 +24415,9 @@
        "usd": 20.41
       },
       {
-       "t": "2026-12-15",
+       "t": "2026-12-16",
        "tl": 44.38,
-       "usd": 20.33
+       "usd": 20.31
       }
      ]
     },
@@ -24676,6 +24487,203 @@
     ],
     "kaynak": "VİOP USD/TL vadeli kontratları (Borsa İstanbul; borsapy ile), SOFR (FRED); MacroLenz hesabı. Kontrat fiyatı yayımlanmaz."
    }
+  },
+  "eurobond": {
+   "tarih": "2026-12-11",
+   "tahviller": [
+    {
+     "isin": "US900123CL22",
+     "vade": "2027-03-25",
+     "kupon": 6.0,
+     "getiri": 5.476
+    },
+    {
+     "isin": "USM88269US88",
+     "vade": "2027-09-24",
+     "kupon": 8.6,
+     "getiri": 5.968
+    },
+    {
+     "isin": "US900123DF45",
+     "vade": "2028-01-15",
+     "kupon": 9.875,
+     "getiri": 6.632
+    },
+    {
+     "isin": "US900123CP36",
+     "vade": "2028-02-17",
+     "kupon": 5.125,
+     "getiri": 6.575
+    },
+    {
+     "isin": "US900123CQ19",
+     "vade": "2028-10-24",
+     "kupon": 6.125,
+     "getiri": 6.895
+    },
+    {
+     "isin": "US900123DH01",
+     "vade": "2029-03-14",
+     "kupon": 9.375,
+     "getiri": 7.186
+    },
+    {
+     "isin": "US900123CT57",
+     "vade": "2029-04-26",
+     "kupon": 7.625,
+     "getiri": 7.216
+    },
+    {
+     "isin": "US900123AL40",
+     "vade": "2030-01-15",
+     "kupon": 11.875,
+     "getiri": 6.825
+    },
+    {
+     "isin": "US900123CY43",
+     "vade": "2030-03-13",
+     "kupon": 5.25,
+     "getiri": 7.499
+    },
+    {
+     "isin": "US900123DJ66",
+     "vade": "2030-07-13",
+     "kupon": 9.125,
+     "getiri": 7.521
+    },
+    {
+     "isin": "US900123DA57",
+     "vade": "2031-01-15",
+     "kupon": 5.95,
+     "getiri": 7.575
+    },
+    {
+     "isin": "US900123DV94",
+     "vade": "2031-05-22",
+     "kupon": 6.375,
+     "getiri": 7.59
+    },
+    {
+     "isin": "US900123DC14",
+     "vade": "2031-06-26",
+     "kupon": 5.875,
+     "getiri": 7.623
+    },
+    {
+     "isin": "US900123DP27",
+     "vade": "2032-02-12",
+     "kupon": 7.125,
+     "getiri": 7.737
+    },
+    {
+     "isin": "US900123DQ00",
+     "vade": "2032-05-29",
+     "kupon": 7.25,
+     "getiri": 7.832
+    },
+    {
+     "isin": "US900123DL13",
+     "vade": "2032-07-17",
+     "kupon": 7.125,
+     "getiri": 7.776
+    },
+    {
+     "isin": "US900123DG28",
+     "vade": "2033-01-19",
+     "kupon": 9.375,
+     "getiri": 7.94
+    },
+    {
+     "isin": "US900123DT49",
+     "vade": "2033-03-14",
+     "kupon": 6.3,
+     "getiri": 7.897
+    },
+    {
+     "isin": "US900123DD96",
+     "vade": "2033-09-20",
+     "kupon": 6.5,
+     "getiri": 7.826
+    },
+    {
+     "isin": "US900123AT75",
+     "vade": "2034-02-14",
+     "kupon": 8.0,
+     "getiri": 7.656
+    },
+    {
+     "isin": "US900123DK30",
+     "vade": "2034-05-15",
+     "kupon": 7.625,
+     "getiri": 7.947
+    },
+    {
+     "isin": "US900123DN78",
+     "vade": "2035-01-03",
+     "kupon": 6.5,
+     "getiri": 7.985
+    },
+    {
+     "isin": "US900123DR82",
+     "vade": "2035-09-16",
+     "kupon": 6.95,
+     "getiri": 8.015
+    },
+    {
+     "isin": "US900123AY60",
+     "vade": "2036-03-17",
+     "kupon": 6.875,
+     "getiri": 7.948
+    },
+    {
+     "isin": "US900123DS65",
+     "vade": "2036-11-04",
+     "kupon": 6.8,
+     "getiri": 8.064
+    },
+    {
+     "isin": "US900123DU12",
+     "vade": "2038-01-14",
+     "kupon": 6.875,
+     "getiri": 8.152
+    },
+    {
+     "isin": "US900123BB58",
+     "vade": "2038-03-05",
+     "kupon": 7.25,
+     "getiri": 7.828
+    },
+    {
+     "isin": "US900123BG46",
+     "vade": "2040-05-30",
+     "kupon": 6.75,
+     "getiri": 8.103
+    },
+    {
+     "isin": "US900123BJ84",
+     "vade": "2041-01-14",
+     "kupon": 6.0,
+     "getiri": 8.403
+    },
+    {
+     "isin": "US900123CB40",
+     "vade": "2043-04-16",
+     "kupon": 4.875,
+     "getiri": 8.438
+    },
+    {
+     "isin": "US900123CG37",
+     "vade": "2045-02-17",
+     "kupon": 6.625,
+     "getiri": 8.503
+    },
+    {
+     "isin": "US900123CM05",
+     "vade": "2047-05-11",
+     "kupon": 5.75,
+     "getiri": 8.506
+    }
+   ]
   }
  },
  "merkez_bankalari": {
