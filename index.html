@@ -1348,10 +1348,12 @@ function besle(src) {
       D.twinDeficit = { labels: s.map(o => et(o.d)), cari: s.map(o => o.d6.cari), butce: s.map(o => o.d6.butce), pctGdp: s.map(o => +(o.d6.cari + o.d6.butce).toFixed(2)) };
       kay('twin', et(son(s).d), 'TCMB ödemeler dengesi, Hazine ve Maliye Bakanlığı bütçe, TÜİK GSYH'); }
     if (m.sanayi) { const yil = Object.keys(m.sanayi).sort(); const b = m.sanayi['2011']?.ort;
+      // Kişi başı USD GSYH: TÜİK (data/tuik.json, 2026-12-17); yoksa önceki varsayılan dizi
+      const kb = {}; (src.tuik?.kisi_basi?.yillik || []).forEach(x => kb[x.y] = x.usd); const kb11 = kb[2011];
       if (b) { const g = D.ipVsGdp, eski = {}; g.labels.forEach((l, i) => eski[l] = g.usdGdpCapitaIndex[i]);
         D.ipVsGdp = { labels: yil.map(y => m.sanayi[y].ay < 12 ? `${y} (${m.sanayi[y].ay} ay)` : y), ipIndex: yil.map(y => +(m.sanayi[y].ort / b * 100).toFixed(1)),
-          usdGdpCapitaIndex: yil.map(y => eski[y] ?? null), gdpKaynakli: false };
-        kay('ipgdp', `${son(yil)}-${String(m.sanayi[son(yil)].ay).padStart(2, '0')}`, 'Sanayi üretimi: TÜİK (TCMB EVDS) · Kişi başı GSYH: varsayılan (TÜİK verisi bekleniyor)'); } }
+          usdGdpCapitaIndex: kb11 ? yil.map(y => kb[y] != null ? +(kb[y] / kb11 * 100).toFixed(1) : null) : yil.map(y => eski[y] ?? null), gdpKaynakli: !!kb11 };
+        kay('ipgdp', `${son(yil)}-${String(m.sanayi[son(yil)].ay).padStart(2, '0')}`, 'Sanayi üretimi: TÜİK (TCMB EVDS) · Kişi başı GSYH: ' + (kb11 ? `TÜİK, cari fiyatlarla ABD doları (son veri ${src.tuik.kisi_basi.son_yil})` : 'varsayılan (TÜİK verisi bekleniyor)')); } }
   });
 
   ok('gelir', () => {
@@ -1421,8 +1423,8 @@ async function getJson(url, ms = 9000) {
 }
 
 async function yukle() {
-  const adlar = ['site', 'makro', 'carry', 'market', 'abd', 'emtia', 'fred', 'ppf', 'pmi'];
-  const r = await Promise.allSettled(['/data/site.json', '/data/makro_seriler.json', '/data/carry.json', '/api/market', '/api/abd_egri', '/api/emtia_gecmis', '/api/fred', '/data/ppf.json', '/data/pmi.json'].map(u => getJson(u)));
+  const adlar = ['site', 'makro', 'carry', 'market', 'abd', 'emtia', 'fred', 'ppf', 'pmi', 'tuik'];
+  const r = await Promise.allSettled(['/data/site.json', '/data/makro_seriler.json', '/data/carry.json', '/api/market', '/api/abd_egri', '/api/emtia_gecmis', '/api/fred', '/data/ppf.json', '/data/pmi.json', '/data/tuik.json'].map(u => getJson(u)));
   const src = {}; adlar.forEach((a, i) => { if (r[i].status === 'fulfilled') src[a] = r[i].value; });
   besle(src);
   hepsiniCiz();

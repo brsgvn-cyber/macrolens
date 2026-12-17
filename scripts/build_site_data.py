@@ -665,6 +665,11 @@ def main():
         reelkur_ticaret.guncelle()
     except Exception as e:  # noqa: BLE001
         print(f"reelkur_ticaret atlandı: {e}")
+    try:  # TÜİK grafikleri (macrolenz-os data/tuik, GitHub Actions ile güncellenir; alınamazsa önceki data/tuik.json korunur)
+        import tuik_veri
+        tuik_veri.guncelle(os_kok)
+    except Exception as e:  # noqa: BLE001
+        print(f"tuik_veri atlandı: {e}")
 
     Path(a.cikti).parent.mkdir(parents=True, exist_ok=True)
     Path(a.cikti).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
