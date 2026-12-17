@@ -205,7 +205,9 @@
   .tema-normal #liveClock { color: #E3CB82 !important; }
   .tema-normal .view-switch { color: #E3CB82; border-color: rgba(201,168,76,0.6); font-size: 13px; padding: 5px 12px; }
   .tema-normal .view-switch:hover { color: #0B1C3F; background: #C9A84C; }
-  .tema-normal .desk-tabs { order: 3; flex-basis: 100%; background: transparent; border: 0; border-top: 1px solid rgba(255,255,255,0.12); border-radius: 0; padding: 0; gap: 0; overflow-x: auto; flex-wrap: nowrap; }
+  .tema-normal .desk-tabs { order: 3; flex-basis: 100%; background: transparent; border: 0; border-top: 1px solid rgba(255,255,255,0.12); border-radius: 0; padding: 0; gap: 0; overflow-x: auto; flex-wrap: wrap; scrollbar-width: none; }
+  .tema-normal .desk-tabs::-webkit-scrollbar { display: none; }
+  @media (max-width: 640px) { .tema-normal .desk-tabs { flex-wrap: nowrap; } }
   .tema-normal .desk-tab { color: #C5CFE3; font-size: 15px; font-weight: 400; padding: 11px 16px 10px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; white-space: nowrap; margin-bottom: -3px; }
   .tema-normal .desk-tab:hover { color: #fff; background: rgba(255,255,255,0.06); }
   .tema-normal .desk-tab.active { background: transparent; color: #fff; font-weight: 700; border-bottom-color: #C9A84C; }
@@ -214,7 +216,7 @@
   .tema-normal .sayfa-baslik h1 { font-size: 30px; color: #0B1C3F; font-weight: 700; line-height: 1.2; }
   .tema-normal .sayfa-baslik p { font-size: 16px; color: #5E6678; margin-top: 4px; }
   .tema-normal .kpi-strip, .tema-normal .workspace, .tema-normal .footer-note { max-width: 1440px; margin-left: auto; margin-right: auto; }
-  .tema-normal .kpi-strip { gap: 12px; padding: 16px 28px 8px; grid-template-columns: repeat(7, minmax(160px, 1fr)); }
+  .tema-normal .kpi-strip { gap: 12px; padding: 16px 28px 8px; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); overflow-x: visible; }
   .tema-normal .kpi-card { border-radius: 8px; padding: 12px 14px; box-shadow: 0 1px 3px rgba(11,28,63,0.06); }
   .tema-normal .kpi-label { font-size: 12.5px; letter-spacing: 0.2px; text-transform: none; color: #3F4859; }
   .tema-normal .kpi-value { font-size: 24px; color: #0B1C3F; margin: 6px 0 4px; }
