@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<!-- KAYNAK MODÜL (2026-12-17): bu sayfa herkese açık değildir. Kartları, stilleri ve grafik kodu kökteki index.html (Normal ve Terminal görünümü) tarafından assets/klasik.js ile okunur. Yeni kart eklenince assets/klasik.js YERLESIM listesine satır yazılır. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MacroLenz Research: Piyasa Katılımcıları Anketi beklentileri, açlık sınırı, asgari ücret, emekli ve memur maaşları.">
+<meta property="og:site_name" content="MacroLenz Research">
+<title>MacroLenz Research | Türkiye Detay</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1C3F;
+    --navy2: #1A2E57;
+    --gold: #C9A84C;
+    --gold2: #E3CB82;
+    --cream: #FAFAF7;
+    --card: #FFFFFF;
+    --line: #E4E1D8;
+    --text: #1B2333;
+    --muted: #5E6678;
+    --dim: #9AA0AE;
+    --up: #2E7D5B;
+    --down: #B3403A;
+    --font-h: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+    --font-b: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+    --font-m: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--cream); color: var(--text); font-variant-numeric: tabular-nums; font-family: var(--font-b); font-size: 15px; line-height: 1.5; }
+  a { color: var(--navy2); }
+
+  header { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
+  .head-in { max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .logo { display: flex; flex-direction: column; }
+  .logo-mark { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 700; letter-spacing: 0.3px; }
+  .logo-mark span { color: var(--gold); }
+  .logo-sub { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold2); }
+  .head-right { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #D5DAE5; }
+  .refresh-btn { background: transparent; border: 1px solid var(--gold); color: var(--gold2); padding: 6px 12px; border-radius: 4px; cursor: pointer; font-family: var(--font-b); font-size: 13px; }
+  .refresh-btn:hover { background: var(--gold); color: var(--navy); }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 24px; }
+  .sec-head { display: flex; align-items: flex-end; gap: 12px; margin: 34px 0 14px; }
+  .sec-head .sec-line { margin-bottom: 7px; }
+  .sec-head:first-child { margin-top: 0; }
+  .sec-title { font-family: var(--font-h); font-size: 23px; color: var(--navy); line-height: 1.2; }
+  .sec-line { flex: 1; height: 1px; background: var(--line); }
+  .sec-meta { font-size: 12px; color: var(--muted); }
+  .sec-titles { display: flex; flex-direction: column; }
+  .sec-subtitle { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .redk-esd { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; }
+  .redk-esd:empty { display: none; }
+  .esd-title { font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .esd-tablo { overflow-x: auto; }
+  .esd-not { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  @media (max-width: 520px) { .redk-esd .donem { display: none; } .redk-esd td, .redk-esd th { padding: 6px 4px; } }
+
+  .summary { background: var(--card); border-left: 4px solid var(--gold); border-radius: 4px; padding: 16px 20px; box-shadow: 0 1px 2px rgba(11,28,63,0.06); font-size: 16px; }
+  .summary strong { color: var(--navy); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card-son { text-align: right; white-space: nowrap; }
+  .card-son-val { font-family: var(--font-m); font-size: 26px; color: var(--navy); line-height: 1.1; }
+  .card-son-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-left: 4px; }
+  .card-son-dt { font-size: 11px; color: var(--dim); margin-top: 2px; }
+  @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; position: relative; min-width: 0; }
+  .kpi::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 6px 0 0 6px; background: var(--gold); }
+  .kpi.up::before { background: var(--up); }
+  .kpi.down::before { background: var(--down); }
+  .kpi[hidden] { display: none; }
+  .kpi-lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-val { font-family: var(--font-m); font-size: 24px; color: var(--navy); margin: 6px 0 2px; white-space: nowrap; }
+  .kpi-chg { font-size: 13px; }
+  .kpi-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-left: 4px; }
+  .kpi-src { font-size: 11px; color: var(--dim); margin-top: 6px; }
+  .pos { color: var(--up); }
+  .neg { color: var(--down); }
+
+  .card + .card { margin-top: 12px; }
+  .grid2 + .card, .card + .grid2 { margin-top: 12px; }
+  .grid2 > .card { margin-top: 0; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+  .card[hidden] { display: none; }
+  .card-title { font-weight: 700; color: var(--navy); }
+  .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .chart-wrap { position: relative; height: 210px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); border-bottom: 2px solid var(--gold); padding: 6px 8px; }
+  td { padding: 8px; border-bottom: 1px solid var(--line); }
+  td.num, th.num { text-align: right; font-family: var(--font-m); }
+  tr:last-child td { border-bottom: none; }
+
+  .src { font-size: 11px; color: var(--dim); margin-top: 10px; }
+
+  footer { background: var(--navy); color: #C9CFDC; margin-top: 40px; border-top: 3px solid var(--gold); }
+  .foot-in { max-width: 1240px; margin: 0 auto; padding: 26px 24px; font-size: 13px; }
+  .foot-in h3 { font-family: var(--font-h); color: var(--gold2); font-size: 16px; margin-bottom: 8px; }
+  .foot-in p { margin-bottom: 8px; }
+  .foot-in a { color: var(--gold2); }
+  .foot-brand { margin-top: 14px; color: var(--gold2); }
+
+  .nav { display: flex; gap: 18px; font-size: 14px; }
+  .nav a { color: #D5DAE5; text-decoration: none; padding-bottom: 3px; border-bottom: 2px solid transparent; }
+  .nav a:hover, .nav a.aktif { color: var(--gold2); border-bottom-color: var(--gold); }
+  .secici { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+  .secici button { background: #fff; border: none; padding: 6px 12px; font-family: var(--font-b); font-size: 13px; color: var(--muted); cursor: pointer; }
+  .secici button + button { border-left: 1px solid var(--line); }
+  .secici button.on { background: var(--navy); color: #fff; }
+  .toplamlar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .top-kutu { border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 4px; padding: 10px 12px; background: var(--cream); }
+  .top-ad { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; }
+  .top-val { font-family: var(--font-m); font-size: 22px; margin-top: 2px; }
+  .top-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); }
+  .top-alt { font-size: 12px; color: var(--muted); }
+  .yorum { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; font-size: 14px; }
+  .toplamlar.carry-kutular { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .toplamlar.carry-kutular { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .toplamlar.carry-kutular { grid-template-columns: 1fr; } }
+  .pka-tablo { overflow-x: auto; }
+  #tbl-pka { font-size: 13px; }
+  #tbl-pka th, #tbl-pka td { padding: 6px 6px; white-space: nowrap; }
+  #tbl-pka tr.grup-ilk td { border-top: 2px solid var(--line); }
+  #tbl-pka td.g-ad { font-weight: 700; color: var(--navy); white-space: normal; min-width: 150px; }
+  #tbl-pka td.g-dnm { color: var(--muted); }
+  #tbl-pka td.son { background: #F3EEDD; font-weight: 600; color: var(--navy); }
+  #tbl-pka td.fark { color: var(--muted); }
+  @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head { flex-direction: column; } #tbl-pka .eski { display: none; } #tbl-pka td.g-ad { min-width: 90px; } #tbl-pka svg { width: 70px; } #tbl-pka th, #tbl-pka td { padding: 6px 4px; } }
+  .hero { background: var(--cream); border-bottom: 1px solid var(--line); }
+  .hero-in { max-width: 1240px; margin: 0 auto; padding: 20px 24px 14px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
+  .hero h1 { font-family: var(--font-b); font-size: 24px; font-weight: 700; line-height: 1.25; color: var(--navy); }
+  .hero-sub { flex-basis: 100%; order: 3; font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .guncel { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .guncel span.ayr { color: var(--dim); margin: 0 6px; }
+  @media (max-width: 700px) { .guncel { white-space: normal; } .hero h1 { font-size: 21px; } .hero-sub { font-size: 14px; } .sec-head { flex-wrap: wrap; } .sec-line { display: none; } }
+  details.yasal { border: 1px solid rgba(201,168,76,0.4); border-radius: 6px; padding: 10px 14px; background: rgba(255,255,255,0.03); }
+  details.yasal summary { cursor: pointer; list-style: none; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  details.yasal summary::-webkit-details-marker { display: none; }
+  details.yasal summary::before { content: '+'; color: var(--gold2); font-family: var(--font-m); width: 12px; }
+  details.yasal[open] summary::before { content: '\2212'; }
+  .yasal-bas { font-family: var(--font-h); color: var(--gold2); font-size: 15px; }
+  .yasal-kisa { font-size: 12.5px; color: #AEB6C7; }
+  details.yasal p { font-size: 12.5px; margin-top: 8px; color: #C9CFDC; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .bolum > .kpi-grid + .card { margin-top: 12px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card-son { text-align: right; white-space: nowrap; }
+  .card-son-val { font-family: var(--font-m); font-size: 26px; color: var(--navy); line-height: 1.1; }
+  .card-son-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); }
+  .card-son-dt { font-size: 11px; color: var(--dim); margin-top: 2px; }
+  @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; position: relative; min-width: 0; }
+  .kpi::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 6px 0 0 6px; background: var(--gold); }
+  .kpi.up::before { background: var(--up); }
+  .kpi.down::before { background: var(--down); }
+  .kpi[hidden] { display: none; }
+  .kpi-lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-val { font-family: var(--font-m); font-size: 24px; color: var(--navy); margin: 6px 0 2px; white-space: nowrap; }
+  .kpi-chg { font-size: 13px; }
+  .kpi-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); }
+  .kpi-src { font-size: 11px; color: var(--dim); margin-top: 6px; }
+  .pos { color: var(--up); }
+  .neg { color: var(--down); }
+
+  .card + .card { margin-top: 12px; }
+  .grid2 + .card, .card + .grid2 { margin-top: 12px; }
+  .grp-title + .card, .grp-title + .grid2 { margin-top: 0; }
+  .grid2 > .card { margin-top: 0; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+  .card[hidden] { display: none; }
+  .card-title { font-weight: 700; color: var(--navy); }
+  .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .chart-wrap { position: relative; height: 210px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); border-bottom: 2px solid var(--gold); padding: 6px 8px; }
+  td { padding: 8px; border-bottom: 1px solid var(--line); }
+  td.num, th.num { text-align: right; font-family: var(--font-m); }
+  .td-alt { font-family: var(--font-b); font-size: 11px; color: var(--dim); }
+  tr.satir-vurgu td { border-top: 1px solid var(--gold); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  .src { font-size: 11px; color: var(--dim); margin-top: 10px; }
+
+  footer { background: var(--navy); color: #C9CFDC; margin-top: 40px; border-top: 3px solid var(--gold); }
+  .foot-in { max-width: 1240px; margin: 0 auto; padding: 26px 24px; font-size: 13px; }
+  .foot-in h3 { font-family: var(--font-h); color: var(--gold2); font-size: 16px; margin-bottom: 8px; }
+  .foot-in p { margin-bottom: 8px; }
+  .foot-in a { color: var(--gold2); }
+  .foot-brand { margin-top: 14px; color: var(--gold2); }
+  .nav { display: flex; gap: 18px; font-size: 14px; }
+  .nav a { color: #D5DAE5; text-decoration: none; padding-bottom: 3px; border-bottom: 2px solid transparent; }
+  .nav a:hover, .nav a.aktif { color: var(--gold2); border-bottom-color: var(--gold); }
+  .secici { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+  .secici button { background: #fff; border: none; padding: 6px 12px; font-family: var(--font-b); font-size: 13px; color: var(--muted); cursor: pointer; }
+  .secici button + button { border-left: 1px solid var(--line); }
+  .secici button.on { background: var(--navy); color: #fff; }
+  .toplamlar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .top-kutu { border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 4px; padding: 10px 12px; background: var(--cream); }
+  .top-ad { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; }
+  .top-val { font-family: var(--font-m); font-size: 22px; margin-top: 2px; }
+  .top-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); }
+  .top-alt { font-size: 12px; color: var(--muted); }
+  .yorum { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; font-size: 14px; }
+  @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head { flex-direction: column; } #tbl-pka .eski { display: none; } }
+  @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head.sarmal { flex-direction: column; } }
+  .makro-tablo { overflow-x: auto; margin-top: 12px; }
+  .makro-tablo table { font-size: 13px; }
+  .makro-tablo th, .makro-tablo td { padding: 5px 8px; white-space: nowrap; }
+  .makro-tablo tr.uc td { background: #F3EEDD; }
+  .bekliyor { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div class="logo">
+      <div class="logo-mark">MacroLenz <span>Research</span></div>
+    </div>
+    <nav class="nav" aria-label="Sayfalar"><a href="/">Normal görünüm</a><a href="/terminal">Terminal görünümü</a></nav>
+  </div>
+</header>
+<div class="hero">
+  <div class="hero-in">
+    <h1>Türkiye Detay</h1>
+    <p class="hero-sub">Piyasa Katılımcıları Anketi beklentileri, gelirler ve açlık sınırı göstergeleri</p>
+    <p class="guncel" id="guncel-veri"></p>
+  </div>
+</div>
+<main>
+
+  <div class="sec-head"><div class="sec-titles"><h2 class="sec-title">Piyasa Katılımcıları Anketi</h2><p class="sec-subtitle">TCMB anketinde katılımcıların beklentileri, son 12 ay</p></div><span class="sec-line"></span><span class="sec-meta" id="pka-meta"></span></div>
+  <div class="card" id="card-pka">
+    <div class="pka-tablo"><table id="tbl-pka"><thead></thead><tbody></tbody></table></div>
+    <div class="esd-not">Kaynak: TCMB Piyasa Katılımcıları Anketi (EVDS, bie_pkauo, uygun ortalamalar). Tablodaki tüm rakamlar anket katılımcılarının beklentileridir; <b>TCMB anketi sonucudur, MacroLenz tahmini değildir.</b> Cari işlemler dengesi milyon dolardan milyar dolara çevrilmiştir. Eğilim sütunu aynı 12 ayın seyrini gösterir.</div>
+  </div>
+
+  <div class="sec-head"><div class="sec-titles"><h2 class="sec-title">Carry Getirisi ve Seçim Takvimi</h2><p class="sec-subtitle">Eylül 2023'te doları TL'ye çevirip politika faizinde tutanın birikmiş USD getirisi ve seçime kadar kalan getiri</p></div><span class="sec-line"></span><span class="sec-meta" id="carry-meta"></span></div>
+  <div class="card" id="card-carry">
+    <div class="card-head">
+      <div><div class="card-title">Kazanç büyüdükçe kalan zaman kısalıyor (%)</div>
+      <div class="card-sub">Düz çizgi gerçekleşen, kesikli çizgi senaryo varsayımı. Gölgeli alan birikmiş getirinin seçime kalan getiriyi aştığı dönem.</div></div>
+      <div class="secici" id="carry-sec"><button data-i="1" class="on">Kur temposu %19,5</button><button data-i="2">Son 52 hafta temposu</button></div>
+    </div>
+    <div class="chart-wrap" style="height:440px"><canvas id="ch-carry"></canvas></div>
+    <div class="toplamlar carry-kutular" id="carry-kutu"></div>
+    <div class="yorum" id="carry-yorum"></div>
+    <div class="src" id="carry-kaynak"></div>
+  </div>
+
+  <div class="sec-head"><div class="sec-titles"><h2 class="sec-title">Gelirler ve Açlık Sınırı</h2><p class="sec-subtitle">Açlık sınırı, net asgari ücret, en düşük emekli aylığı ve memur maaşı, 2017-2026</p></div><span class="sec-line"></span></div>
+  <div class="card" id="card-gelir">
+    <div class="card-head">
+      <div><div class="card-title">Aylık net tutarlar (TL)</div>
+      <div class="card-sub">Her yıl Ocak ve Temmuz dönemi; ara zam olmayan yıllarda Temmuz değeri Ocak ile aynıdır. Seriyi gizlemek için gösterge adına tıklayın.</div></div>
+      <div class="secici" id="gelir-sec"><button data-k="linear" class="on">Lineer</button><button data-k="logarithmic">Logaritmik</button></div>
+    </div>
+    <div class="chart-wrap" style="height:460px"><canvas id="ch-gelir"></canvas></div>
+    <div class="yorum" id="gelir-yorum"></div>
+    <div class="src" id="gelir-kaynak"></div>
+  </div>
+  <div class="sec-head" id="makro"><div class="sec-titles"><h2 class="sec-title">Makro Yapı Göstergeleri</h2><p class="sec-subtitle">Uzun dönemli refah, dış denge ve işgücü göstergeleri</p></div><span class="sec-line"></span><span class="sec-meta" id="makro-meta"></span></div>
+  <div class="card" id="card-barro">
+    <div class="card-title">Barro Sefalet Endeksi ve TÜFE Bazlı Reel Efektif Döviz Kuru</div>
+    <div class="card-sub">Çeyreklik. Sefalet endeksi = yıllık TÜFE + işsizlik oranı + politika faizi - yıllık reel GSYH büyümesi (sol eksen, puan). REDK, 2025=100 (sağ eksen); endeksin yükselmesi TL'nin reel olarak değer kazanması anlamına gelir.</div>
+    <div class="chart-wrap" style="height:400px"><canvas id="ch-barro"></canvas></div>
+    <div class="makro-tablo"><table id="tbl-barro"><thead><tr><th>Çeyrek</th><th class="num">TÜFE (yıllık %)</th><th class="num">İşsizlik (%)</th><th class="num">Politika faizi (%)</th><th class="num">Büyüme (yıllık %)</th><th class="num">Sefalet endeksi</th><th class="num">REDK</th></tr></thead><tbody></tbody></table></div>
+    <div class="src">Kaynak: TÜİK ve TCMB, EVDS üzerinden. TÜFE 2003=100 genel endeks, çeyrek sonu ayının yıllık değişimi; işsizlik mevsim etkisinden arındırılmış oranın çeyrek ortalaması; politika faizi çeyrek sonu (BIS derlemesi, EVDS bie_bispolfaiz); büyüme zincirlenmiş hacim GSYH'nin önceki yılın aynı çeyreğine göre değişimi; REDK çeyrek sonu ayı. Tablo son 8 çeyreği ve dönemin en yüksek ve en düşük sefalet endeksi çeyreklerini gösterir. Mevsim etkisinden arındırılmış aylık işsizlik serisi 2005'te başladığı için grafik 2005'ten başlar.</div>
+  </div>
+  <div class="card" id="card-ikiz">
+    <div class="card-head">
+      <div><div class="card-title">Türkiye İkiz Açık (6 aylık dönemler, GSYH'ye oran, %)</div>
+      <div class="card-sub">Cari işlemler dengesi ve bütçe dengesinin GSYH'ye oranı; çizgi ikisinin toplamı (ikiz açık). Negatif değer açık, pozitif değer fazla gösterir.</div></div>
+      <div class="secici" id="ikiz-sec"><button data-k="k12" class="on">Son 12 ay</button><button data-k="d6">6 aylık dönem</button></div>
+    </div>
+    <div class="chart-wrap" style="height:440px"><canvas id="ch-ikiz"></canvas></div>
+    <div class="src">Kaynak: TCMB ödemeler dengesi (cari işlemler hesabı, milyon dolar, aylık ortalama USD/TL alış kuruyla TL'ye çevrildi), Hazine ve Maliye Bakanlığı bütçe gerçekleşmeleri, TÜİK cari fiyatlarla GSYH; tümü EVDS üzerinden. "Son 12 ay" her Haziran ve Aralık sonunda son 12 ayın toplamını son 4 çeyreğin GSYH'sine böler; "6 aylık dönem" yalnız ilgili yarıyılın akımını aynı yarıyılın GSYH'sine böler. Bütçe 2006'dan itibaren merkezi yönetim, öncesinde konsolide bütçe tanımıdır; 2006'da tanım değişikliği nedeniyle seride kırılma vardır. Etiketler dönemi gösterir: 25-2 = 2025 Temmuz-Aralık.</div>
+  </div>
+  <div class="card" id="card-yorunge">
+    <div class="card-title">İşsizlik Oranı ve İstihdam Oranı (mevsim etkisinden arındırılmış, 2020'den bugüne)</div>
+    <div class="card-sub">Her nokta bir ay; çizgi aylar boyunca izlenen yolu gösterir. Yatay eksen istihdam oranı, dikey eksen işsizlik oranı (%). Kırmızı bölüm son 12 ay; üçgenler dönemin en yüksek ve en düşük işsizlik ayları ile son veriyi işaretler.</div>
+    <div class="chart-wrap" style="height:460px"><canvas id="ch-yorunge"></canvas></div>
+    <div class="src">Kaynak: TÜİK Temel İşgücü Göstergeleri (15+ yaş, mevsim etkisinden arındırılmış), EVDS bie_tisguc.</div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <h3>Kaynaklar</h3>
+    <p>TCMB, TÜİK, TCMB EVDS, FRED (St. Louis Fed), ECB Data Portal, Yahoo Finance, ECB referans kurları (Frankfurter), worldgovernmentbonds.com, doviz.com ve merkez bankalarının karar metinleri ve toplantı takvimleri. Her değerin yanında gözlem tarihi ve kaynağı yer alır.</p>
+    <details class="yasal">
+      <summary><span class="yasal-bas">Yasal Uyarı</span><span class="yasal-kisa">Bu sayfa genel bilgilendirme amaçlıdır; yatırım danışmanlığı veya alım satım tavsiyesi değildir. Ayrıntı için tıklayın.</span></summary>
+      <p>Bu rapor, MacroLenz Research tarafından genel bilgilendirme amacıyla hazırlanmıştır; kişisel mali durum, yatırım hedefi veya risk ve getiri tercihlerini dikkate almaz. Yatırım danışmanlığı niteliğinde değildir; finansal varlık veya ürünlerin alım, satım ya da elde tutulmasına yönelik tavsiye, teklif veya işlem çağrısı içermez.</p>
+      <p>Bilgiler, güvenilir kabul edilen kamuya açık kaynaklardan derlenmiştir. Her raporun kaynak dökümü saklanır ve talep üzerine paylaşılabilir. Doğruluk, eksiksizlik ve güncellik garanti edilmez; kaynaklar bilgileri güncelleyebilir veya düzeltebilir. Aktarılan beklenti ve tahminler ilgili kaynaklara aittir, gerçekleşmeleri garanti edilmez.</p>
+      <p>Veriler belirtilen gözlem tarihleri; görüş ve değerlendirmeler yayımlanma tarihleri itibarıyla geçerlidir ve değişebilir. MacroLenz Research güncelleme yükümlülüğü üstlenmez. Rapordaki bilgiler tek başına yatırım kararına dayanak olmamalıdır. Raporun hazırlanması ve kullanımına ilişkin mevzuattan doğan sorumluluklar saklıdır.</p>
+    </details>
+    <p class="foot-brand">MacroLenz Research &middot; <a href="mailto:info@macrolenzresearch.com">info@macrolenzresearch.com</a></p>
+  </div>
+</footer>
+
+<script>
+const KESKINLIK = Math.max(2, Math.ceil(window.devicePixelRatio || 1));
+Chart.defaults.font.family = 'Arial, Helvetica, sans-serif';
+const AY_KISA = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const AY_UZUN = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const sayi = (v, d = 1) => v == null ? '' : v.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const ayEt = t => { const p = t.split('-').map(Number); return `${AY_KISA[p[1]-1]} ${String(p[0]).slice(2)}`; };
+
+// ---------- Piyasa Katılımcıları Anketi ----------
+function spark(v, renk = '#0B1C3F') {
+  const w = 110, h = 30, p = 3, a = v.filter(x => x != null);
+  if (a.length < 2) return '';
+  const mn = Math.min(...a), mx = Math.max(...a), r = mx - mn || 1;
+  const pt = v.map((x, i) => x == null ? null : [p + i * (w - 2 * p) / (v.length - 1), h - p - (x - mn) / r * (h - 2 * p)]).filter(Boolean);
+  const son = pt[pt.length - 1];
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="${renk}" stroke-width="1.6" points="${pt.map(q => q.map(z => z.toFixed(1)).join(',')).join(' ')}"/><circle cx="${son[0].toFixed(1)}" cy="${son[1].toFixed(1)}" r="2.6" fill="#C9A84C"/></svg>`;
+}
+function anket(a) {
+  const aylar = a.aylar.slice(-12), n = a.aylar.length;
+  document.getElementById('pka-meta').textContent = `Son anket: ${AY_UZUN[+aylar[11].slice(5) - 1]} ${aylar[11].slice(0, 4)}`;
+  document.querySelector('#tbl-pka thead').innerHTML = `<tr><th>Gösterge</th><th>Dönem</th>${aylar.map((t, i) => `<th class="num${i < 11 ? ' eski' : ''}">${ayEt(t)}</th>`).join('')}<th class="num">Aylık fark</th><th>Eğilim</th></tr>`;
+  const fmt = (b, v) => v == null ? '' : b === 'kur' ? sayi(v, 2) : b === 'milyar' ? sayi(v, 1) : sayi(v, 2);
+  let html = '';
+  for (const g of a.gruplar) {
+    g.satirlar.forEach((s, i) => {
+      const v = s.deger.slice(-12), f = v[11] != null && v[10] != null ? v[11] - v[10] : null;
+      const fs = f == null ? '' : `${f > 0 ? '+' : f < 0 ? '−' : ''}${fmt(g.birim, Math.abs(f))}`;
+      html += `<tr class="${i === 0 ? 'grup-ilk' : ''}"><td class="g-ad">${i === 0 ? g.ad : ''}</td><td class="g-dnm">${s.etiket}</td>` +
+        v.map((x, j) => `<td class="num${j < 11 ? ' eski' : ''}${j === 11 ? ' son' : ''}">${fmt(g.birim, x)}</td>`).join('') +
+        `<td class="num fark">${fs}</td><td>${spark(v)}</td></tr>`;
+    });
+  }
+  document.querySelector('#tbl-pka tbody').innerHTML = html;
+}
+
+// ---------- Gelirler ve açlık sınırı ----------
+// Dönem: yıl ve ay (1 = Ocak, 7 = Temmuz). null = o dönemde kaynaklı değer yok.
+const DONEM = [];
+for (let y = 2017; y <= 2026; y++) { DONEM.push(`${y}-01`); DONEM.push(`${y}-07`); }
+const G = {
+  aclik: { ad: 'Açlık sınırı (Türk-İş, 4 kişilik aile)', renk: '#B3403A', kesik: [6, 4],
+    v: [1479.18, 1479.66, 1615.49, 1738.37, 2008.66, 2075.24, 2219.45, 2406.46, 2651.87, 2903.41, 4249.95, 6839.64, 8864.48, 11658.10, 15048.89, 19234.43, 22131.06, 26413.17, 31223.88, 36939.87] },
+  asgari: { ad: 'Net asgari ücret', renk: '#0B1C3F',
+    v: [1404.06, 1404.06, 1603.12, 1603.12, 2020.90, 2020.90, 2324.71, 2324.71, 2825.90, 2825.90, 4253.40, 5500.35, 8506.80, 11402.32, 17002.12, 17002.12, 22104.67, 22104.67, 28075.50, 28075.50] },
+  emekli: { ad: 'En düşük emekli aylığı', renk: '#C9A84C',
+    v: [null, null, null, null, 1000, 1000, 1000, 1500, 1500, 1500, 2500, 3500, 5500, 7500, 10000, 12500, 14469, 16881, 20000, 23552] },
+  memur: { ad: 'En düşük memur maaşı (evli, eşi çalışmayan, 2 çocuklu)', renk: '#2E7D5B',
+    v: [2558, 2721, 2893, 3133, 3512, 3747, 4000, 4230, 4500, 4881, 6429, 9105, 11848, 22017, 32861, 39177, 43726, 50503, 61890, 70224] },
+};
+const donemAd = t => `${t.slice(5) === '01' ? 'Ocak' : 'Temmuz'} ${t.slice(0, 4)}`;
+let gelirChart;
+function gelir(olcek) {
+  if (gelirChart) gelirChart.destroy();
+  gelirChart = new Chart(document.getElementById('ch-gelir'), {
+    type: 'line',
+    data: { labels: DONEM.map(t => `${t.slice(5) === '01' ? 'Oca' : 'Tem'} ${t.slice(2, 4)}`), datasets: Object.values(G).map(s => ({
+      label: s.ad, data: s.v, borderColor: s.renk, backgroundColor: s.renk, borderWidth: s.kesik ? 2.6 : 2.2, borderDash: s.kesik || [],
+      pointRadius: 2.6, pointHoverRadius: 5, stepped: 'after', spanGaps: false })) },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { boxWidth: 12, color: '#5E6678' } },
+        tooltip: { filter: c => c.parsed.y != null, itemSort: (a, b) => b.parsed.y - a.parsed.y,
+          callbacks: { title: c => donemAd(DONEM[c[0].dataIndex]), label: c => {
+            const a = G.aclik.v[c.dataIndex], y = c.parsed.y;
+            const ek = c.dataset.label.startsWith('Açlık') ? '' : `  (açlık sınırının %${sayi(y / a * 100, 0)}'i)`;
+            return `${c.dataset.label}: ${sayi(y, 2)} TL${ek}`; } } } },
+      scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } },
+        y: { type: olcek, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => olcek === 'logarithmic' && ![1000, 2000, 5000, 10000, 20000, 50000, 100000].includes(v) ? '' : sayi(v, 0) + ' TL' } } } }
+  });
+}
+function altinda(k) {
+  return DONEM.filter((t, i) => G[k].v[i] != null && G[k].v[i] < G.aclik.v[i]);
+}
+function aralik(liste) {
+  // ardışık dönemleri "Temmuz 2017 - Ocak 2018" biçiminde birleştir
+  const idx = liste.map(t => DONEM.indexOf(t)); const out = []; let bas = null, onc = null;
+  for (const i of idx) { if (bas == null) { bas = onc = i; continue; } if (i === onc + 1) { onc = i; continue; } out.push([bas, onc]); bas = onc = i; }
+  if (bas != null) out.push([bas, onc]);
+  return out.map(([a, b]) => a === b ? donemAd(DONEM[a]) : `${donemAd(DONEM[a])} - ${donemAd(DONEM[b])}`).join('; ');
+}
+function gelirMetin() {
+  const asg = altinda('asgari'), em = altinda('emekli'), me = altinda('memur');
+  const emDolu = G.emekli.v.filter(v => v != null).length;
+  document.getElementById('gelir-yorum').innerHTML =
+    `<b>Kısa değerlendirme.</b> Net asgari ücret incelenen 20 dönemin ${asg.length}'inde Türk-İş açlık sınırının altında kaldı: ${aralik(asg)}. ` +
+    `Ocak zammıyla açlık sınırının üzerine çıktığı yıllar: ${DONEM.filter((t, i) => t.endsWith('-01') && G.asgari.v[i] >= G.aclik.v[i]).map(t => t.slice(0, 4)).join(', ')}. Bu yıllarda da Temmuz'a gelindiğinde gıda fiyatlarındaki artış farkı yeniden açtı. ` +
+    `Ocak döneminde bile açlık sınırının altında başlanan yıllar: ${DONEM.filter((t, i) => t.endsWith('-01') && G.asgari.v[i] < G.aclik.v[i]).map(t => t.slice(0, 4)).join(', ')}. ` +
+    `En düşük emekli aylığı, uygulamanın başladığı 2019'dan bu yana ${emDolu} dönemin ${em.length === emDolu ? 'tamamında' : em.length + "'inde"} açlık sınırının altında kaldı. ` +
+    `En düşük memur maaşı (aile yardımı dahil) ${me.length ? 'şu dönemlerde açlık sınırının altına indi: ' + aralik(me) : 'incelenen dönemlerin hiçbirinde açlık sınırının altına inmedi'}; Temmuz 2023'teki seyyanen ödemeyle fark belirgin biçimde açıldı. ` +
+    `Türk-İş'e göre açlık sınırı Ekim 2026'da 38.024,03 TL oldu.`;
+  document.getElementById('gelir-kaynak').innerHTML =
+    `Kaynaklar: ` +
+    `<b>Açlık sınırı:</b> Türk-İş Açlık ve Yoksulluk Sınırı araştırması, ilgili yılın Ocak ve Temmuz ayı açıklamaları (4 kişilik aile, aylık gıda harcaması). ` +
+    `<b>Net asgari ücret:</b> Çalışma ve Sosyal Güvenlik Bakanlığı, bekar işçi, net tutar (2022 ve 2023'te Temmuz ara zammı). Temmuz 2026'da ara zam yapılmadı. ` +
+    `<b>En düşük emekli aylığı:</b> SGK alt sınır düzenlemeleri; 2019 öncesinde yasal bir alt sınır yoktu. Nisan 2020'deki 1.500 TL ve Nisan 2023'teki 7.500 TL düzenlemeleri Temmuz dönemine yazıldı. ` +
+    `<b>Memur:</b> Hazine ve Maliye Bakanlığı'nın her Ocak ve Temmuz'da açıkladığı zamlı maaş tablosu (aile yardımı dahil, eşi çalışmayan, biri 0-6 yaş iki çocuklu memur; bölgesel ödemeler, ek ders, döner sermaye hariç). Ocak 2017 değeri Temmuz 2017 açıklamasındaki önceki dönem rakamıdır (aynı tanım). Bekar memur için bütün dönemleri kapsayan tutarlı ve kaynaklı bir seri bulunamadığı için gösterilmedi.`;
+}
+
+// ---------- Carry getirisi ve seçim takvimi ----------
+// Veri: data/carry.json (macrolenz carry_getirisi.py çıktısı). Kur seviyesi içermez; yalnız yüzde getiriler.
+const yzC = (v, d = 1) => v == null ? '' : '%' + sayi(v * 100, d);
+const tarihUzun = t => { const p = t.split('-').map(Number); return `${p[2]} ${AY_UZUN[p[1]-1]} ${p[0]}`; };
+const dikeyCizgi = {
+  id: 'dikeyCizgi',
+  afterDatasetsDraw(ch, _a, o) {
+    const { ctx, chartArea: { top, bottom } } = ch, x = ch.scales.x;
+    (o.cizgiler || []).forEach(c => {
+      const dar = ch.width < 600, et = dar ? c.kisa : c.etiket;
+      if (c.i < 0) return; const px = x.getPixelForValue(c.i);
+      ctx.save(); ctx.strokeStyle = c.renk; ctx.lineWidth = 1; ctx.setLineDash(c.kesik || []);
+      ctx.beginPath(); ctx.moveTo(px, top); ctx.lineTo(px, bottom); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#5E6678'; ctx.font = '11px Arial'; ctx.textAlign = c.hiza || 'center';
+      if (!et) { ctx.restore(); return; } const sat = et.split('\n'); sat.forEach((s, k) => ctx.fillText(s, px + (c.hiza === 'right' ? -4 : c.hiza === 'left' ? 4 : 0), bottom - 8 - (dar ? c.kisaY || 0 : 0) - (sat.length - 1 - k) * 13));
+      ctx.restore();
+    });
+  }
+};
+let carryVeri, carryChart;
+function carry(i) {
+  const s = carryVeri.senaryolar[i], T = s.tarih, n = T.length;
+  const kesit = T.indexOf(s.kesit), kas = 'Kasım 2027 (erken seçim)', nis = 'Nisan 2028 (normal takvim)';
+  const kesitten = ctx => ctx.p0DataIndex >= kesit ? [6, 4] : undefined;
+  const ozN = s.ozet[nis], ozK = s.ozet[kas], kesisim = T.indexOf(ozN.kesisim);
+  if (carryChart) carryChart.destroy();
+  carryChart = new Chart(document.getElementById('ch-carry'), {
+    type: 'line',
+    data: { labels: T, datasets: [
+      { label: 'Birikmiş USD getirisi', data: s.R.map(v => v * 100), borderColor: '#0B1C3F', backgroundColor: '#0B1C3F', borderWidth: 2.4,
+        pointRadius: T.map((_, j) => j === kesisim || j === kesit ? 4 : 0), pointBackgroundColor: '#fff', pointBorderWidth: 2,
+        segment: { borderDash: kesitten }, fill: { target: 1, above: 'rgba(11,28,63,0.08)', below: 'rgba(0,0,0,0)' } },
+      { label: 'Seçime kalan getiri, Nisan 2028', data: s.K[nis].map(v => v == null ? null : v * 100), borderColor: '#B3403A', backgroundColor: '#B3403A',
+        borderWidth: 2.2, pointRadius: 0, segment: { borderDash: kesitten } },
+      { label: 'Seçime kalan getiri, Kasım 2027', data: s.K[kas].map(v => v == null ? null : v * 100), borderColor: '#D98A7E', backgroundColor: '#D98A7E',
+        borderWidth: 1.8, borderDash: [3, 3], pointRadius: 0, spanGaps: false },
+    ] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { boxWidth: 12, color: '#5E6678' } },
+        dikeyCizgi: { cizgiler: [
+          { i: kesit, etiket: 'Son veri', kisa: '', renk: '#9AA0AE', kesik: [2, 3], hiza: 'right' },
+          { i: T.indexOf(ozK.secim_tarihi), etiket: 'Erken seçim\nKasım 2027', kisa: 'Kas 27', kisaY: 16, renk: '#1A2E57', hiza: 'right' },
+          { i: T.indexOf(ozN.secim_tarihi), etiket: 'Seçim\nNisan 2028', kisa: 'Nis 28', renk: '#1A2E57', hiza: 'right' } ] },
+        tooltip: { filter: c => c.parsed.y != null, callbacks: {
+          title: c => tarihUzun(T[c[0].dataIndex]) + (c[0].dataIndex > kesit ? '  (senaryo varsayımı)' : ''),
+          label: c => `${c.dataset.label}: %${sayi(c.parsed.y, 1)}` } } },
+      scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: false,
+          callback: function (v, j) { const t = T[j], p = t.split('-'); const onc = j ? T[j - 1].split('-') : null;
+            const ayOk = this.chart.width < 600 ? p[1] === '01' : (p[1] === '01' || p[1] === '07');
+            return ayOk && (!onc || onc[1] !== p[1]) ? ayEt(t) : ''; } } },
+        y: { grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', stepSize: 10, autoSkip: false, callback: v => '%' + sayi(v, 0) } } } },
+    plugins: [dikeyCizgi]
+  });
+  const R0 = s.R[kesit], C = carryVeri.carry_mlr_usd;
+  const kutu = (ad, val, alt) => `<div class="top-kutu"><div class="top-ad">${ad}</div><div class="top-val">${val}</div><div class="top-alt">${alt}</div></div>`;
+  document.getElementById('carry-kutu').innerHTML =
+    kutu('Birikmiş USD getirisi', yzC(R0), `${tarihUzun(s.kesit)} haftalık kapanış`) +
+    kutu('Seçime kalan getiri', `${yzC(ozN.K_bugun)} <small>/ ${yzC(ozK.K_bugun)}</small>`, 'Nisan 2028 / Kasım 2027, senaryo varsayımı') +
+    kutu('Kazancı silen kur şoku', `${yzC(ozN.olcu1_G_bolu_C)} <small>/ ${yzC(ozK.olcu1_G_bolu_C)}</small>`, 'G / C: senaryodaki seçim kuruna ek sıçrama') +
+    kutu('Kazancın cüzdan payı', `${yzC(ozN.olcu2_G_bolu_C_arti_G)} <small>/ ${yzC(ozK.olcu2_G_bolu_C_arti_G)}</small>`, 'G / (C + G): seçim günü toplam cüzdan içinde');
+  const kesAd = t => { const p = t.split('-').map(Number); return `${AY_UZUN[p[1]-1]} ${p[0]}`; };
+  document.getElementById('carry-meta').textContent = `Son veri: ${tarihUzun(s.kesit)}`;
+  document.getElementById('carry-yorum').innerHTML =
+    `<b>Kısa değerlendirme.</b> Eylül 2023'te dolarını TL'ye çevirip politika faizinde tutan bir yatırımcının birikmiş USD getirisi ${tarihUzun(s.kesit)} itibarıyla ${yzC(R0)} oldu. ` +
+    `Birikmiş getiri, seçime kadar kazanılabilecek kalan getiriyi Nisan 2028 senaryosunda ilk kez ${kesAd(ozN.kesisim)}, Kasım 2027 senaryosunda ${kesAd(ozK.kesisim)} döneminde geçti. ` +
+    `O tarihten bu yana pozisyonu korumanın getirisi, şimdiye kadar biriken kazanca göre giderek küçülüyor; bu da kur tarafındaki bir sarsıntıya duyarlılığın arttığına işaret ediyor. ` +
+    `Yabancının carry cüzdanı ${sayi(C, 1)} milyar USD kabul edildiğinde seçime kalan carry kazancı Nisan 2028 için yaklaşık ${sayi(ozN.G_mlr_usd, 1)}, Kasım 2027 için ${sayi(ozK.G_mlr_usd, 1)} milyar USD. ` +
+    `Bu kazancı silmeye yeten kur şoku iki farklı ölçüyle gösterildi: USD/TL kotasyonunda ek sıçrama olarak ${yzC(ozN.olcu1_G_bolu_C)} / ${yzC(ozK.olcu1_G_bolu_C)}, seçim günündeki toplam cüzdan içindeki pay olarak ${yzC(ozN.olcu2_G_bolu_C_arti_G)} / ${yzC(ozK.olcu2_G_bolu_C_arti_G)}. ` +
+    `<b>Seçime uzanan kesikli bölüm senaryo varsayımıdır, tahmin değildir;</b> MacroLenz kur veya faiz için seviye ya da hedef vermez.`;
+  const yol = carryVeri.faiz_yolu.map(f => `${f[0] === 'kesit' ? 'son veri' : tarihUzun(f[0])} %${sayi(f[1] * 100, 1)}`).join(', ');
+  document.getElementById('carry-kaynak').innerHTML =
+    `Kaynak ve yöntem: TCMB EVDS USD/TL gösterge kuru (alış ve satış ortalaması, haftanın son iş günü), TCMB politika faizi kararları; haftalık repo ihalesine ara verilen dönemlerde TCMB ağırlıklı ortalama fonlama maliyeti (AOFM). ` +
+    `Başlangıç 1 Eylül 2023, kur 26,61. Her faiz oranının geçerli olduğu gün sayısı için %${sayi(carryVeri.stopaj * 100, 2)} stopaj sonrası basit faiz uygulanır, dönem çarpanları birbirine çarpılır. ` +
+    `Kalan getiri = (1 + seçim günündeki birikmiş getiri) / (1 + bugünkü birikmiş getiri) - 1. ` +
+    `Senaryo varsayımları: faiz yolu ${yol} (Ocak 2027 dışındaki PPK günleri ve ara oranlar varsayımdır); kur yıllık %${sayi(s.kur_temposu * 100, 1)} tempoyla değer kaybeder; seçim günleri ${tarihUzun(ozK.secim_tarihi)} ve ${tarihUzun(ozN.secim_tarihi)} kabul edildi. ` +
+    `Yabancı carry cüzdanı: TCMB Finansal İstikrar Raporu 2026-II, Tablo IV.1 (Kasım 2026); kaldıraçsız ve cüzdanın tamamı aynı getiriye tabi varsayılır. Mevduat faizleri politika faizinin üzerinde seyrettiği için hesap muhafazakârdır.`;
+}
+fetch('/data/carry.json', { cache: 'no-store' }).then(r => r.json()).then(d => { carryVeri = d; carry(1); })
+  .catch(() => { document.getElementById('card-carry').hidden = true; });
+document.getElementById('carry-sec').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !carryVeri) return;
+  document.querySelectorAll('#carry-sec button').forEach(x => x.classList.toggle('on', x === b)); carry(+b.dataset.i);
+});
+
+const gncl = z => { if (!z) return; const d = new Date(z); const t = d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false }).replace(':', '.'); document.getElementById('guncel-veri').innerHTML = `Son veri güncellemesi: ${t}`; };
+fetch('/data/site.json', { cache: 'no-store' }).then(r => r.json()).then(d => { gncl(d.olusturma_zamani); if (d.turkiye?.anket) anket(d.turkiye.anket); else document.getElementById('card-pka').hidden = true; });
+gelir('linear'); gelirMetin();
+document.getElementById('gelir-sec').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#gelir-sec button').forEach(x => x.classList.toggle('on', x === b)); gelir(b.dataset.k);
+});
+
+// ---- Makro yapı göstergeleri (data/makro_seriler.json) ----
+const yz = (v, d = 1) => v == null ? '' : '%' + sayi(v, d);
+const AY_TAM = t => { const [y, m] = t.split('-').map(Number); return `${AY_UZUN[m - 1]} ${y}`; };
+function barroCiz(rows) {
+  new Chart(document.getElementById('ch-barro'), {
+    type: 'line',
+    data: { labels: rows.map(r => r.c.replace('-Ç', ' Ç')), datasets: [
+      { label: 'Barro sefalet endeksi (sol eksen)', data: rows.map(r => r.bmi), borderColor: '#0B1C3F', backgroundColor: '#0B1C3F', borderWidth: 2.4, pointRadius: 0, pointHoverRadius: 4, yAxisID: 'y', tension: 0.15 },
+      { label: 'TÜFE bazlı REDK, 2025=100 (sağ eksen)', data: rows.map(r => r.redk), borderColor: '#C9A84C', backgroundColor: '#C9A84C', borderWidth: 2.4, pointRadius: 0, pointHoverRadius: 4, yAxisID: 'y2', tension: 0.15 } ] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { boxWidth: 12, color: '#5E6678' } },
+        tooltip: { callbacks: { afterBody: c => { const r = rows[c[0].dataIndex];
+          return [`TÜFE ${yz(r.enf)}  İşsizlik ${yz(r.iss)}`, `Politika faizi ${yz(r.faiz)}  Büyüme ${yz(r.buy)}`]; },
+          label: c => `${c.dataset.label.split(' (')[0]}: ${sayi(c.parsed.y, 1)}` } } },
+      scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: true, maxTicksLimit: 12 } },
+        y: { position: 'left', grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678' }, title: { display: true, text: 'Sefalet endeksi (puan)', color: '#5E6678' } },
+        y2: { position: 'right', grid: { display: false }, ticks: { color: '#5E6678' }, title: { display: true, text: 'REDK (2025=100)', color: '#5E6678' } } } }
+  });
+  const enY = rows.reduce((a, b) => b.bmi > a.bmi ? b : a), enD = rows.reduce((a, b) => b.bmi < a.bmi ? b : a);
+  const sec = [...rows.slice(-8)].reverse();
+  const tablo = [...sec.map(r => [r, '']), [enY, 'Dönemin en yüksek'], [enD, 'Dönemin en düşük']];
+  document.querySelector('#tbl-barro tbody').innerHTML = tablo.map(([r, not]) =>
+    `<tr class="${not ? 'uc' : ''}"><td>${r.c.replace('-Ç', ' Ç')}${not ? ` <span class="td-alt">${not}</span>` : ''}</td><td class="num">${sayi(r.enf)}</td><td class="num">${sayi(r.iss)}</td><td class="num">${sayi(r.faiz)}</td><td class="num">${sayi(r.buy)}</td><td class="num"><b>${sayi(r.bmi)}</b></td><td class="num">${sayi(r.redk)}</td></tr>`).join('');
+}
+let ikizChart, IKIZ;
+function ikizCiz(k) {
+  if (ikizChart) ikizChart.destroy();
+  const r = IKIZ, cari = r.map(x => x[k].cari), butce = r.map(x => x[k].butce), top = r.map(x => x[k].cari + x[k].butce);
+  ikizChart = new Chart(document.getElementById('ch-ikiz'), {
+    data: { labels: r.map(x => x.d), datasets: [
+      { type: 'line', label: 'İkiz açık (tasarruf açığı) / GSYH', data: top, borderColor: '#B3403A', backgroundColor: '#B3403A', borderWidth: 2.4, pointRadius: 2, pointHoverRadius: 4, order: 0 },
+      { type: 'bar', label: 'Cari işlemler dengesi / GSYH', data: cari, backgroundColor: '#0B1C3F', stack: 's', order: 1, categoryPercentage: 0.8, barPercentage: 0.9 },
+      { type: 'bar', label: 'Bütçe dengesi / GSYH', data: butce, backgroundColor: '#C9A84C', stack: 's', order: 1, categoryPercentage: 0.8, barPercentage: 0.9 } ] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, color: '#5E6678' } },
+        tooltip: { callbacks: { title: c => { const [y, h] = r[c[0].dataIndex].d.split('-'); return `20${y} ${h === '1' ? 'Ocak-Haziran' : 'Temmuz-Aralık'}${k === 'k12' ? ' sonu, son 12 ay' : ''}`; },
+          label: c => `${c.dataset.label}: ${sayi(c.parsed.y, 1)}` } } },
+      scales: { x: { stacked: true, grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 90, minRotation: 90, autoSkip: window.innerWidth < 700, maxTicksLimit: window.innerWidth < 700 ? 14 : undefined, font: { size: 10 } } },
+        y: { stacked: true, grid: { color: c => c.tick.value === 0 ? '#5E6678' : '#EEEBE3' }, ticks: { color: '#5E6678', stepSize: k === 'k12' ? 1 : 2, callback: v => sayi(v, 0) }, title: { display: true, text: "GSYH'ye oran (%)", color: '#5E6678' } } } }
+  });
+}
+function yorungeCiz(n) {
+  const enY = n.reduce((a, b) => b.y > a.y ? b : a), enD = n.reduce((a, b) => b.y < a.y ? b : a), son = n[n.length - 1];
+  const kirmizi = n.slice(-13);
+  const isaret = [[enY, 'En yüksek işsizlik'], [enD, 'En düşük işsizlik'], [son, 'Son veri']];
+  const etiket = { id: 'etiket', afterDatasetsDraw(ch) {
+    const c = ch.ctx, xs = ch.scales.x, ys = ch.scales.y; c.save(); c.font = '12px Arial'; c.fillStyle = '#1B2333';
+    isaret.forEach(([p, ad], i) => {
+      const x = xs.getPixelForValue(p.x), y = ys.getPixelForValue(p.y);
+      const sag = x < ch.chartArea.left + (ch.chartArea.right - ch.chartArea.left) * 0.6;
+      const dx = sag ? 10 : -10, dy = p === enD ? 22 : (p === son ? -58 : -26);
+      const dar = ch.width < 600, s1 = AY_TAM(p.t), s2 = dar ? `${yz(p.x)} / ${yz(p.y)}` : `${ad}: istihdam ${yz(p.x)}, işsizlik ${yz(p.y)}`;
+      c.font = '12px Arial'; const w = Math.max(c.measureText(s2).width, (c.font = 'bold 12px Arial', c.measureText(s1).width));
+      const x0 = sag ? x + dx : x + dx - w;
+      c.fillStyle = 'rgba(255,255,255,0.92)'; c.fillRect(x0 - 3, y + dy - 13, w + 6, 34);
+      if (p === son) { c.strokeStyle = '#9AA0AE'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y - 8); c.lineTo(x + (sag ? 6 : -6), y + dy + 22); c.stroke(); }
+      c.fillStyle = '#1B2333'; c.textAlign = 'left';
+      c.font = 'bold 12px Arial'; c.fillText(s1, x0, y + dy); c.fillRect(x0, y + dy + 2, c.measureText(s1).width, 1);
+      c.font = '12px Arial'; c.fillText(s2, x0, y + dy + 15);
+    }); c.restore(); } };
+  new Chart(document.getElementById('ch-yorunge'), {
+    type: 'scatter',
+    data: { datasets: [
+      { label: 'Ocak 2020 sonrası', data: n, showLine: true, borderColor: '#1A2E57', backgroundColor: '#1A2E57', borderWidth: 2.2, borderJoinStyle: 'round', pointRadius: 1.8, pointHoverRadius: 4, tension: 0, order: 2 },
+      { label: 'Son 12 ay', data: kirmizi, showLine: true, borderColor: '#B3403A', backgroundColor: '#B3403A', borderWidth: 2.8, borderJoinStyle: 'round', pointRadius: 1.8, pointHoverRadius: 4, tension: 0, order: 1 },
+      { label: 'Öne çıkan aylar', data: isaret.map(x => x[0]), pointStyle: 'triangle', pointRadius: 7, pointHoverRadius: 8, backgroundColor: '#FFFFFF', borderColor: '#B3403A', borderWidth: 1.6, order: 0 } ] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, layout: { padding: { right: 8 } },
+      plugins: { legend: { labels: { boxWidth: 12, color: '#5E6678', usePointStyle: true } },
+        tooltip: { callbacks: { label: c => `${AY_TAM(c.raw.t)}: istihdam ${yz(c.raw.x)}, işsizlik ${yz(c.raw.y)}` } } },
+      scales: { x: { min: Math.floor(Math.min(...n.map(p => p.x)) * 2) / 2 - 0.5, max: Math.ceil(Math.max(...n.map(p => p.x)) * 2) / 2 + 0.5, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', stepSize: 0.5, callback: v => sayi(v, 1) }, title: { display: true, text: 'İstihdam oranı (%)', color: '#5E6678' } },
+        y: { min: Math.floor(Math.min(...n.map(p => p.y)) * 2) / 2 - 0.5, max: Math.ceil(Math.max(...n.map(p => p.y)) * 2) / 2 + 0.5, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', stepSize: 0.5, callback: v => sayi(v, 1) }, title: { display: true, text: 'İşsizlik oranı (%)', color: '#5E6678' } } } },
+    plugins: [etiket]
+  });
+}
+fetch('/data/makro_seriler.json', { cache: 'no-store' }).then(r => r.json()).then(m => {
+  barroCiz(m.barro); IKIZ = m.ikiz; ikizCiz('k12'); yorungeCiz(m.yorunge);
+  document.getElementById('makro-meta').textContent = `Son gözlemler: ${m.barro[m.barro.length - 1].c.replace('-Ç', ' Ç')}, ${AY_TAM(m.yorunge[m.yorunge.length - 1].t)}`;
+}).catch(() => { document.getElementById('makro').hidden = true; ['card-barro', 'card-ikiz', 'card-yorunge'].forEach(i => document.getElementById(i).hidden = true); });
+document.getElementById('ikiz-sec').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#ikiz-sec button').forEach(x => x.classList.toggle('on', x === b)); ikizCiz(b.dataset.k);
+});
+</script>
+</body>
+</html>

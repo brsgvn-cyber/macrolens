@@ -1,15 +1,23 @@
 /* =========================================================
-   KLASİK GRAFİKLER KÖPRÜSÜ (Terminal Görünümü)
-   Klasik sayfalardaki (ana sayfa, Türkiye Detay, Kurumsal Radar) grafik kartları
-   terminal masalarına taşınır. Kartların HTML'i, stilleri ve grafik kodu her açılışta
-   klasik sayfalardan okunur; klasik sayfada yapılan her değişiklik terminale de yansır,
-   kod kopyalanmaz. Açık renkli grafik renkleri tuval düzeyinde koyu temaya çevrilir.
+   KAYNAK KART KÖPRÜSÜ (Normal ve Terminal görünümü, 2026-12-17)
+   Sitenin tek içerik sayfası kökteki index.html'dir; Normal görünüm (/) ve Terminal
+   görünümü (/terminal) aynı sayfayı açar, yalnız tema (renk, yazı tipi, düzen) değişir.
+   kaynak/ klasöründeki sayfalar (ana, turkiye, kurumsal) grafik kaynak modülleridir:
+   kartların HTML'i, stilleri ve grafik kodu her açılışta oradan okunur, kod kopyalanmaz.
+   YENİ GRAFİK: kaynak sayfaya kart olarak eklenir ve aşağıdaki YERLESIM'e bir satır yazılır
+   (kart kimliği, masa, sütun genişliği). Satırı olmayan kart görünmez alanda kalır.
+   Terminal temasında açık renkli kaynak grafik renkleri tuval düzeyinde koyu temaya,
+   Normal temada terminalin koyu renkli kendi grafikleri açık temaya çevrilir.
    ========================================================= */
 (function () {
   // Kart yerleşimi: kartı bulmak için kart içindeki bir eleman kimliği, hedef masa ve sütun genişliği.
   // Aynı sırayla eklenir. Masada olmayan kartlar görünmez bir alana konur (sayfa betiklerinin çalışması için).
   const YERLESIM = {
-    'index.html': [
+    'ana.html': [
+      ['card-ozet', 'alm', 12], ['card-nabiz', 'alm', 12],
+      ['tbl-mb', 'faiz', 12, 'bas'],
+      ['tbl-emtia', 'corp', 12],
+      ['card-metod-kaynak', 'metod', 6], ['card-metod-tanim', 'metod', 6],
       ['chartTrfaiz', 'faiz', 12], ['chartPrime', 'faiz', 6], ['chartEuro', 'faiz', 6],
       ['chartAofm', 'faiz', 6], ['chartPolTufe', 'faiz', 6], ['chartUst', 'faiz', 6], ['chartFed10', 'faiz', 6], ['chartTahvilTufe', 'faiz', 12],
       ['chartYab', 'fx', 12, 'bas'], ['chartCds', 'fx', 6, 'bas'], ['chartVix', 'fx', 6, 'bas'], ['chartRedk', 'fx', 12],
@@ -39,6 +47,24 @@
     if (m && SAYDAM[m[1]] && !(m[1] === '255,255,255' && +m[2] < 0.1)) return `rgba(${SAYDAM[m[1]]},${m[2]})`;
     return v;
   };
+  /* ---------- Normal tema: terminalin koyu renkli kendi grafikleri açık zemine ---------- */
+  const NORMAL = document.documentElement.classList.contains('tema-normal');
+  const ACIK = {
+    '#c9a84c': '#A8892F', '#e3cb82': '#8C7330', '#7fa7d9': '#2F5D9E', '#4caf82': '#2E7D5B', '#d9605a': '#B0413E',
+    '#7a86a0': '#5E6678', '#9c8fd9': '#6A5AAE', '#f1f3f8': '#0B1C3F', '#e9edf5': '#0B1C3F', '#a9b3c7': '#4A5368',
+    '#c5cfe3': '#1A2E57', '#0b1c3f': '#FFFFFF', '#12264d': '#F4F2EC', '#060d1e': '#FFFFFF',
+    'rgba(28,49,96,0.75)': 'rgba(11,28,63,0.10)', 'rgba(28,49,96,0.6)': 'rgba(11,28,63,0.10)', 'rgba(6,13,30,0.85)': 'rgba(255,255,255,0.94)'
+  };
+  const ACIK_SAYDAM = { '217,96,90': '176,65,62', '76,175,130': '46,125,91', '201,168,76': '168,137,47', '127,167,217': '47,93,158', '169,179,199': '94,102,120', '233,237,245': '11,28,63', '156,143,217': '106,90,174' };
+  const acikCevir = v => {
+    if (typeof v !== 'string') return v;
+    const k = v.replace(/\s+/g, '').toLowerCase();
+    if (ACIK[k]) return ACIK[k];
+    const m = k.match(/^rgba\((\d+,\d+,\d+),([\d.]+)\)$/);
+    if (m && ACIK_SAYDAM[m[1]]) return `rgba(${ACIK_SAYDAM[m[1]]},${m[2]})`;
+    return v;
+  };
+  window.temaRenk = v => NORMAL ? acikCevir(v) : v;   // HTML içinde üretilen renkler için
   const C2D = CanvasRenderingContext2D.prototype;
   const tuvalBelleği = new WeakMap();
   const klasikTuval = c => {
@@ -46,14 +72,25 @@
     let v = tuvalBelleği.get(c); if (v === undefined) { v = !!(c.closest && c.closest('.klasik, #klasikSink')); tuvalBelleği.set(c, v); }
     return v;
   };
+  // Bilgi kutucuğu (koyu gri zemin, beyaz yazı #FEFEFE) iki temada da aynı kalır; bu renkler eşlemelerde yoktur
   for (const ozellik of ['fillStyle', 'strokeStyle']) {
     const d = Object.getOwnPropertyDescriptor(C2D, ozellik);
-    // Yalnız klasik kartlardaki (ve görünmez alandaki) tuvaller çevrilir; terminalin kendi grafikleri etkilenmez
-    if (d && d.set) Object.defineProperty(C2D, ozellik, { configurable: true, enumerable: d.enumerable, get: d.get, set(v) { d.set.call(this, klasikTuval(this.canvas) ? cevir(v) : v); } });
+    // Terminal temasında yalnız kaynak kartlardaki tuvaller koyuya, Normal temada yalnız terminalin kendi tuvalleri açığa çevrilir
+    if (d && d.set) Object.defineProperty(C2D, ozellik, { configurable: true, enumerable: d.enumerable, get: d.get, set(v) {
+      const kl = klasikTuval(this.canvas);
+      d.set.call(this, NORMAL ? (kl ? v : acikCevir(v)) : (kl ? cevir(v) : v));
+    } });
+  }
+  // Normal temada tüm grafik yazıları Times New Roman (boyut ve kalınlık korunur)
+  if (NORMAL) {
+    const f = Object.getOwnPropertyDescriptor(C2D, 'font');
+    if (f && f.set) Object.defineProperty(C2D, 'font', { configurable: true, enumerable: f.enumerable, get: f.get, set(v) {
+      f.set.call(this, typeof v === 'string' ? v.replace(/(\d+(?:\.\d+)?px)(\s*\/\s*[\d.]+\w*)?\s+.+$/, '$1 "Times New Roman", Times, serif') : v);
+    } });
   }
 
   /* ---------- Stil: klasik sayfanın kart stilleri sayfa sınıfı altında, koyu değişkenlerle ---------- */
-  const DISLA = /^(:root|html|body|\*|header|footer|main|a)(\b|$|:)|\.(hero|nav|logo|head-|kpi|bolum|foot|yasal|refresh|grp|ozet|sec-|summary|guncel)/;
+  const DISLA = /^(:root|html|body|\*|header|footer|main|a)(\b|$|:)|\.(hero|nav|logo|head-|bolum|foot|yasal|refresh|sec-|summary|guncel)/;
   function stilEkle(css, kapsam) {
     let sheet; try { sheet = new CSSStyleSheet(); sheet.replaceSync(css); } catch (e) { return; }
     const out = [];
@@ -64,7 +101,7 @@
           if (!sec.length) continue;
           // CSSOM renkleri rgb(...) olarak verir; önce onaltılık karşılığına çevrilip eşlenir
           const hex = m => { const x = m.match(/^rgb\(\s*(\d+),\s*(\d+),\s*(\d+)\s*\)$/); return x ? '#' + x.slice(1).map(n => (+n).toString(16).padStart(2, '0')).join('') : m; };
-          let govde = r.style.cssText.replace(/#[0-9a-fA-F]{3,6}\b|rgba?\([^)]*\)/g, m => { const h = hex(m), c = cevir(h); return c === h ? m : c; });
+          let govde = r.style.cssText.replace(/#[0-9a-fA-F]{3,6}\b|rgba?\([^)]*\)/g, m => { const h = hex(m), c = NORMAL ? h : cevir(h); return c === h ? m : c; });
           out.push(sar(`${sec.join(', ')} { ${govde} }`));
         } else if (r.type === 4) {
           isle(r.cssRules, x => sar(`@media ${r.conditionText || r.media.mediaText} { ${x} }`));
@@ -84,9 +121,9 @@
   }
 
   async function sayfaYukle(sayfa) {
-    const html = await (await fetch('/' + sayfa, { cache: 'no-store' })).text();
+    const html = await (await fetch('/kaynak/' + sayfa, { cache: 'no-store' })).text();
     const doc = new DOMParser().parseFromString(html, 'text/html');
-    const kapsam = 'kl-' + sayfa.replace('.html', '');
+    const kapsam = 'kl-' + (sayfa === 'ana.html' ? 'index' : sayfa.replace('.html', ''));
     stilEkle([...doc.querySelectorAll('style')].map(s => s.textContent).join('\n'), kapsam);
     const kartlar = [...doc.querySelectorAll('main .card')];
     const yerlesen = new Set();
@@ -115,13 +152,18 @@
     const sonuc = {};
     // Ana sayfa: grafik fonksiyonları sayfa verisiyle çağrılır (sayfanın kendi KPI ve tablo kısmı çalıştırılmaz)
     try {
-      const kod = await sayfaYukle('index.html');
-      const f = new Function(kod + '\n;return { veri: (s, m, f, u, e) => { site = s; market = m; fred = f; abdEgri = u; enfl = e; }, renderCharts, EK, faizYuku, ustEgri, charts };');
+      const kod = await sayfaYukle('ana.html');
+      const f = new Function(kod + '\n;return { veri: (s, m, f, u, e) => { site = s; market = m; fred = f; abdEgri = u; enfl = e; }, render, renderCharts, EK, faizYuku, ustEgri, charts };');
       const A = f();
-      A.veri(src.site || null, src.market || null, src.fred || null, src.abd || null, null);
+      if (src.enfl === undefined) { try { const r = await fetch('/api/enflasyon', { cache: 'no-store' }); src.enfl = r.ok ? await r.json() : null; } catch (e) { src.enfl = null; } }
+      A.veri(src.site || null, src.market || null, src.fred || null, src.abd?.egriler?.length ? src.abd : null, src.enfl || null);
       const tr = src.site?.turkiye || {}, fd = src.fred?.data || {};
-      for (const [ad, fn] of [['renderCharts', () => A.renderCharts(tr, fd)], ['EK', () => A.EK(tr)], ['faizYuku', () => A.faizYuku(tr)], ['ustEgri', () => src.abd?.egriler?.length && A.ustEgri(src.abd)]]) {
-        try { fn(); } catch (e) { console.warn('[klasik index]', ad, e); }
+      // Tam çizim: özet, nabız göstergeleri, merkez bankası ve emtia tabloları, grafikler. Hata olursa grafikler tek tek çizilir.
+      try { A.render(); } catch (e) {
+        console.warn('[kaynak ana] render', e);
+        for (const [ad, fn] of [['renderCharts', () => A.renderCharts(tr, fd)], ['EK', () => A.EK(tr)], ['faizYuku', () => A.faizYuku(tr)], ['ustEgri', () => src.abd?.egriler?.length && A.ustEgri(src.abd)]]) {
+          try { fn(); } catch (e2) { console.warn('[kaynak ana]', ad, e2); }
+        }
       }
       sonuc.index = A;
     } catch (e) { console.warn('[klasik index]', e); }
