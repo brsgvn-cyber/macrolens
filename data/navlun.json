@@ -1,0 +1,19 @@
+{
+ "baslik": "Şanghay çıkışlı konteyner spot navlunları",
+ "birim": "ABD doları, 40 fitlik konteyner başına (spot)",
+ "kalkis": "Şanghay",
+ "kaynak": "The Loadstar ve Money-Link Taiwan (haftalık)",
+ "rotalar": [
+  {"k": "akdeniz", "ad": "Akdeniz"},
+  {"k": "kuzey_avrupa", "ad": "Kuzey Avrupa"},
+  {"k": "abd_dogu", "ad": "ABD doğu kıyısı"},
+  {"k": "abd_bati", "ad": "ABD batı kıyısı"},
+  {"k": "guney_amerika", "ad": "Güney Amerika"}
+ ],
+ "haftalar": [
+  {"hafta": "2026-12-11",
+   "fiyat": {"abd_dogu": 8115, "akdeniz": 6639, "abd_bati": 5899, "guney_amerika": 4925, "kuzey_avrupa": 4707},
+   "degisim": {"abd_dogu": 0.23, "akdeniz": 9.48, "abd_bati": -3.15, "guney_amerika": 16.27, "kuzey_avrupa": 15.85},
+   "not": "İlk kayıt: haftalık değişimler kaynağın yayımladığı değerdir."}
+ ]
+}
