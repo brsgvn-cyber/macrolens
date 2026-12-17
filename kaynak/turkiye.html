@@ -315,6 +315,21 @@
     <div class="yorum" id="navlun-yorum"></div>
     <div class="src" id="navlun-kaynak"></div>
   </div>
+  <div class="card" id="card-birimdeger">
+    <div class="card-title">Dış Ticaret Fiyatları: Birim Değer Endeksleri ve Dış Ticaret Hadleri</div>
+    <div class="card-sub">Aylık, ABD doları bazında, 2015=100. Birim değer endeksi ihraç ve ithal edilen malların ortalama dolar fiyatındaki değişimi ölçer. Dış ticaret hadleri, ihracat birim değerinin ithalat birim değerine oranıdır; 100'ün altı ihraç fiyatlarının ithal fiyatlarına göre daha zayıf kaldığını gösterir.</div>
+    <div class="secici" id="bde-sec"><button data-k="fiyat" class="on">Birim değer ve hadler</button><button data-k="miktar">Miktar endeksleri</button></div>
+    <div class="chart-wrap" style="height:420px"><canvas id="ch-birimdeger"></canvas></div>
+    <div class="yorum" id="birimdeger-yorum"></div>
+    <div class="src" id="birimdeger-kaynak"></div>
+  </div>
+  <div class="card" id="card-kbgsyh">
+    <div class="card-title">Kişi Başı Gayrisafi Yurt İçi Hasıla</div>
+    <div class="card-sub">Türkiye, yıllık, cari fiyatlarla, ABD doları. Çubuğun üzerine gelindiğinde TL karşılığı ve yıllık değişim görünür.</div>
+    <div class="chart-wrap" style="height:380px"><canvas id="ch-kbgsyh"></canvas></div>
+    <div class="yorum" id="kbgsyh-yorum"></div>
+    <div class="src" id="kbgsyh-kaynak"></div>
+  </div>
 </main>
 
 <footer>
@@ -707,6 +722,82 @@ function navlunCiz(d) {
 }
 fetch('/data/navlun.json', { cache: 'no-store' }).then(r => r.json()).then(navlunCiz)
   .catch(() => { document.getElementById('card-navlun').hidden = true; });
+
+// ---- TÜİK: dış ticaret birim değer ve miktar endeksleri, kişi başı GSYH (data/tuik.json; 2026-12-17) ----
+let tkVeri = null, tkBdeGrafik = null;
+function tkAyEt(t) { const [y, m] = t.split('-'); return `${AY_UZUN[+m - 1]} ${y}`; }
+function tkOrt12(a, k, i) { if (i < 11) return null; let t = 0; for (let j = i - 11; j <= i; j++) { if (a[j][k] == null) return null; t += a[j][k]; } return t / 12; }
+function tkBdeCiz(gorunum) {
+  const a = tkVeri.dis_ticaret.aylik, mobil = window.innerWidth < 700;
+  if (tkBdeGrafik) tkBdeGrafik.destroy();
+  const ds = gorunum === 'miktar'
+    ? [{ label: 'İhracat miktar endeksi', data: a.map(x => x.ihr_mik), borderColor: '#0B1C3F', backgroundColor: '#0B1C3F', borderWidth: 2.2, pointRadius: 0, pointHoverRadius: 4, yAxisID: 'y' },
+       { label: 'İthalat miktar endeksi', data: a.map(x => x.ith_mik), borderColor: '#C9A84C', backgroundColor: '#C9A84C', borderWidth: 2.2, pointRadius: 0, pointHoverRadius: 4, yAxisID: 'y' }]
+    : [{ label: 'İhracat birim değer endeksi (sol eksen)', data: a.map(x => x.ihr_bde), borderColor: '#0B1C3F', backgroundColor: '#0B1C3F', borderWidth: 2.2, pointRadius: 0, pointHoverRadius: 4, yAxisID: 'y' },
+       { label: 'İthalat birim değer endeksi (sol eksen)', data: a.map(x => x.ith_bde), borderColor: '#C9A84C', backgroundColor: '#C9A84C', borderWidth: 2.2, pointRadius: 0, pointHoverRadius: 4, yAxisID: 'y' },
+       { label: 'Dış ticaret hadleri, 12 aylık ortalama (sağ eksen)', data: a.map((x, i) => tkOrt12(a, 'hadler', i)), borderColor: '#B3403A', backgroundColor: '#B3403A', borderWidth: 2.4, pointRadius: 0, pointHoverRadius: 4, yAxisID: 'y2' }];
+  const yuz = { id: 'yuzCizgi', afterDatasetsDraw(ch) { if (gorunum === 'miktar') return; const ys = ch.scales.y2, ar = ch.chartArea, y = ys.getPixelForValue(100), c = ch.ctx;
+    c.save(); c.strokeStyle = '#9AA0AE'; c.lineWidth = 1; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(ar.left, y); c.lineTo(ar.right, y); c.stroke(); c.restore(); } };
+  tkBdeGrafik = new Chart(document.getElementById('ch-birimdeger'), {
+    type: 'line',
+    data: { labels: a.map(x => x.d), datasets: ds },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, color: '#5E6678' } },
+        tooltip: { callbacks: { title: c => tkAyEt(a[c[0].dataIndex].d),
+          label: c => `${c.dataset.label.split(' (')[0]}: ${sayi(c.parsed.y, 1)}`,
+          afterBody: c => gorunum === 'miktar' ? [] : [`Aylık dış ticaret hadleri: ${sayi(a[c[0].dataIndex].hadler, 1)}`] } } },
+      scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: false,
+          callback: function (v, i) { const [y, m] = a[i].d.split('-'); return m === '01' && (!mobil || +y % 3 === 1) ? y : null; } } },
+        y: { position: 'left', grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678' }, title: { display: true, text: gorunum === 'miktar' ? 'Miktar endeksi, 2015=100' : 'Birim değer endeksi, 2015=100', color: '#5E6678' } },
+        ...(gorunum === 'miktar' ? {} : { y2: { position: 'right', grid: { display: false }, ticks: { color: '#5E6678' }, title: { display: true, text: 'Dış ticaret hadleri', color: '#5E6678' } } }) } },
+    plugins: [yuz]
+  });
+}
+function tkCiz(d) {
+  tkVeri = d; tkBdeCiz('fiyat');
+  // Kısa değerlendirme: yalnız gerçekleşen veri; seviye veya hedef verilmez
+  const a = d.dis_ticaret.aylik, n = a.length - 1, son = a[n], yil = a[n - 12];
+  const h12 = i => tkOrt12(a, 'hadler', i), hSon = h12(n), hOnce = h12(n - 12);
+  const enDus = a.map((x, i) => ({ d: x.d, h: h12(i) })).filter(x => x.h != null).reduce((p, q) => q.h < p.h ? q : p);
+  const yd = (x, y) => (x / y - 1) * 100;
+  let m = `<b>Kısa değerlendirme.</b> ${tkAyEt(son.d)} itibarıyla ihracat birim değer endeksi bir yıl öncesine göre %${sayi(Math.abs(yd(son.ihr_bde, yil.ihr_bde)), 1)} ${son.ihr_bde >= yil.ihr_bde ? 'yükseldi' : 'geriledi'}, ithalat birim değer endeksi %${sayi(Math.abs(yd(son.ith_bde, yil.ith_bde)), 1)} ${son.ith_bde >= yil.ith_bde ? 'yükseldi' : 'geriledi'}. `;
+  m += `12 aylık ortalama dış ticaret hadleri ${sayi(hSon, 1)} ile bir yıl önceki ${sayi(hOnce, 1)} düzeyinin ${hSon >= hOnce ? 'üzerinde' : 'altında'}; serinin en zayıf dönemi ${tkAyEt(enDus.d)} (${sayi(enDus.h, 1)}). `;
+  m += hSon < hOnce
+    ? `Hadlerdeki zayıflama sürerse aynı miktarda ithalatı karşılamak için daha fazla ihracat gerekebilir; bu da dış ticaret dengesi ve cari denge üzerinde baskı oluşturabilir. Enerji ve emtia fiyatlarının yönü ithal fiyatlarını belirleyen başlıca etken olmaya devam edebilir.`
+    : `Hadlerdeki iyileşme sürerse ihraç fiyatlarındaki görece güç dış ticaret dengesini destekleyebilir; enerji ve emtia fiyatlarının yönü bu desteği güçlendirebilir ya da sınırlayabilir.`;
+  document.getElementById('birimdeger-yorum').innerHTML = m;
+  document.getElementById('birimdeger-kaynak').innerHTML = `Kaynak: TÜİK, Dış Ticaret Endeksleri (resmî SDMX API, veriportali.tuik.gov.tr). Dış ticaret hadleri MacroLenz hesabıdır: ihracat birim değer endeksi / ithalat birim değer endeksi x 100; grafikte 12 aylık hareketli ortalama gösterilir, kesikli çizgi 100 düzeyidir. Son veri: ${tkAyEt(son.d)}.`;
+
+  const k = d.kisi_basi.yillik, ks = k[k.length - 1], mobil = window.innerWidth < 700;
+  const zirve = k.slice(0, -1).reduce((p, q) => q.usd > p.usd ? q : p);
+  new Chart(document.getElementById('ch-kbgsyh'), {
+    type: 'bar',
+    data: { labels: k.map(x => String(x.y)), datasets: [{ label: 'Kişi başı GSYH, ABD doları', data: k.map(x => x.usd),
+      backgroundColor: k.map(x => x === ks ? '#C9A84C' : '#0B1C3F'), borderRadius: 2, barPercentage: 0.8, categoryPercentage: 0.9 }] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK,
+      plugins: { legend: { display: false }, tooltip: { callbacks: {
+        label: c => `${sayi(c.parsed.y, 0)} $`,
+        afterLabel: c => { const i = c.dataIndex, x = k[i], o = k[i - 1]; const s = [];
+          if (x.tl != null) s.push(`${sayi(x.tl, 0)} TL`);
+          if (o) s.push(`Dolar bazında yıllık değişim: %${sayi((x.usd / o.usd - 1) * 100, 1)}`);
+          return s; } } } },
+      scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: true, maxTicksLimit: mobil ? 6 : 22 } },
+        y: { beginAtZero: true, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => sayi(v, 0) }, title: { display: true, text: 'ABD doları', color: '#5E6678' } } } }
+  });
+  const ko = k[k.length - 2];
+  let km = `<b>Kısa değerlendirme.</b> Kişi başı GSYH ${ks.y}'te ${sayi(ks.usd, 0)} dolar oldu; bir önceki yıla göre dolar bazında %${sayi((ks.usd / ko.usd - 1) * 100, 1)} ${ks.usd >= ko.usd ? 'arttı' : 'azaldı'}. `;
+  km += ks.usd > zirve.usd ? `Bu, serinin en yüksek değeri; önceki zirve ${zirve.y}'teki ${sayi(zirve.usd, 0)} dolardı. ` : `Serinin zirvesi ${zirve.y}'teki ${sayi(zirve.usd, 0)} dolar. `;
+  km += `Dolar bazlı kişi başı gelir reel büyümenin yanında TL'nin reel değerinden de etkilenir: TL'nin reel olarak değer kazandığı dönemlerde dolar bazlı gelir hızlı artabilir, reel değer kaybı dönemlerinde ise gerileyebilir.`;
+  document.getElementById('kbgsyh-yorum').innerHTML = km;
+  document.getElementById('kbgsyh-kaynak').innerHTML = `Kaynak: TÜİK, Bölgesel Gayrisafi Yurt İçi Hasıla, Türkiye toplamı (resmî SDMX API, veriportali.tuik.gov.tr). Cari fiyatlarla; son veri ${ks.y}. TÜİK yeni yıl verisini yayımladıkça eklenir.`;
+  const meta = document.getElementById('dis-ticaret-meta'); if (meta && !meta.textContent) meta.textContent = `TÜİK: ${tkAyEt(son.d)}`;
+}
+document.getElementById('bde-sec').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !tkVeri) return;
+  document.querySelectorAll('#bde-sec button').forEach(x => x.classList.toggle('on', x === b)); tkBdeCiz(b.dataset.k);
+});
+fetch('/data/tuik.json', { cache: 'no-store' }).then(r => r.json()).then(tkCiz)
+  .catch(() => { document.getElementById('card-birimdeger').hidden = true; document.getElementById('card-kbgsyh').hidden = true; });
 </script>
 </body>
 </html>
