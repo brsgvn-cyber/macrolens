@@ -1,0 +1,320 @@
+{
+ "uretim": "2026-12-17T19:05:03+00:00",
+ "son_ay": {
+  "ticaret": "2026-10",
+  "redk": "2026-11",
+  "ito": "2026-11",
+  "tufe": "2026-11"
+ },
+ "yillik": [
+  {
+   "y": 1999,
+   "oran": 65.5,
+   "ihr_mlr": 26.5,
+   "ith_mlr": 40.5,
+   "redk_tufe": 130.1,
+   "redk_ito": 114.0,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2000,
+   "oran": 51.4,
+   "ihr_mlr": 27.9,
+   "ith_mlr": 54.2,
+   "redk_tufe": 145.1,
+   "redk_ito": 125.8,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2001,
+   "oran": 75.0,
+   "ihr_mlr": 31.3,
+   "ith_mlr": 41.8,
+   "redk_tufe": 117.9,
+   "redk_ito": 101.8,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2002,
+   "oran": 70.4,
+   "ihr_mlr": 35.9,
+   "ith_mlr": 51.0,
+   "redk_tufe": 129.1,
+   "redk_ito": 112.1,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2003,
+   "oran": 68.4,
+   "ihr_mlr": 47.2,
+   "ith_mlr": 69.0,
+   "redk_tufe": 140.9,
+   "redk_ito": 125.6,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2004,
+   "oran": 64.3,
+   "ihr_mlr": 62.4,
+   "ith_mlr": 97.1,
+   "redk_tufe": 145.5,
+   "redk_ito": 132.1,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2005,
+   "oran": 63.3,
+   "ihr_mlr": 73.1,
+   "ith_mlr": 115.6,
+   "redk_tufe": 160.1,
+   "redk_ito": 146.3,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2006,
+   "oran": 61.2,
+   "ihr_mlr": 85.5,
+   "ith_mlr": 139.6,
+   "redk_tufe": 158.7,
+   "redk_ito": 146.7,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2007,
+   "oran": 63.5,
+   "ihr_mlr": 107.4,
+   "ith_mlr": 169.3,
+   "redk_tufe": 171.9,
+   "redk_ito": 162.1,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2008,
+   "oran": 65.4,
+   "ihr_mlr": 132.0,
+   "ith_mlr": 201.8,
+   "redk_tufe": 174.0,
+   "redk_ito": 167.7,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2009,
+   "oran": 72.7,
+   "ihr_mlr": 101.8,
+   "ith_mlr": 140.0,
+   "redk_tufe": 162.9,
+   "redk_ito": 160.2,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2010,
+   "oran": 61.4,
+   "ihr_mlr": 113.9,
+   "ith_mlr": 185.7,
+   "redk_tufe": 179.5,
+   "redk_ito": 179.3,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2011,
+   "oran": 56.3,
+   "ihr_mlr": 134.9,
+   "ith_mlr": 239.6,
+   "redk_tufe": 158.7,
+   "redk_ito": 158.1,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2012,
+   "oran": 64.7,
+   "ihr_mlr": 152.3,
+   "ith_mlr": 235.3,
+   "redk_tufe": 164.6,
+   "redk_ito": 165.5,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2013,
+   "oran": 62.0,
+   "ihr_mlr": 162.0,
+   "ith_mlr": 261.3,
+   "redk_tufe": 162.4,
+   "redk_ito": 164.0,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2014,
+   "oran": 66.2,
+   "ihr_mlr": 166.2,
+   "ith_mlr": 250.9,
+   "redk_tufe": 153.2,
+   "redk_ito": 155.0,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2015,
+   "oran": 70.7,
+   "ihr_mlr": 150.3,
+   "ith_mlr": 212.7,
+   "redk_tufe": 149.8,
+   "redk_ito": 154.1,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2016,
+   "oran": 73.9,
+   "ihr_mlr": 149.4,
+   "ith_mlr": 202.3,
+   "redk_tufe": 147.1,
+   "redk_ito": 151.8,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2017,
+   "oran": 69.0,
+   "ihr_mlr": 164.0,
+   "ith_mlr": 237.9,
+   "redk_tufe": 131.1,
+   "redk_ito": 133.1,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2018,
+   "oran": 76.8,
+   "ihr_mlr": 177.1,
+   "ith_mlr": 230.8,
+   "redk_tufe": 111.9,
+   "redk_ito": 111.2,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2019,
+   "oran": 85.9,
+   "ihr_mlr": 180.8,
+   "ith_mlr": 210.5,
+   "redk_tufe": 110.7,
+   "redk_ito": 110.4,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2020,
+   "oran": 76.9,
+   "ihr_mlr": 168.3,
+   "ith_mlr": 218.8,
+   "redk_tufe": 100.0,
+   "redk_ito": 100.0,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2021,
+   "oran": 83.0,
+   "ihr_mlr": 225.5,
+   "ith_mlr": 271.8,
+   "redk_tufe": 89.9,
+   "redk_ito": 89.7,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2022,
+   "oran": 70.0,
+   "ihr_mlr": 254.0,
+   "ith_mlr": 362.8,
+   "redk_tufe": 82.4,
+   "redk_ito": 89.3,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2023,
+   "oran": 71.0,
+   "ihr_mlr": 255.5,
+   "ith_mlr": 359.9,
+   "redk_tufe": 85.4,
+   "redk_ito": 102.3,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2024,
+   "oran": 75.8,
+   "ihr_mlr": 261.1,
+   "ith_mlr": 344.3,
+   "redk_tufe": 96.0,
+   "redk_ito": 122.4,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2025,
+   "oran": 74.7,
+   "ihr_mlr": 272.0,
+   "ith_mlr": 364.0,
+   "redk_tufe": 102.7,
+   "redk_ito": 139.4,
+   "ay_ticaret": 12,
+   "ay_redk": 12,
+   "ay_ito": 12
+  },
+  {
+   "y": 2026,
+   "oran": 75.4,
+   "ihr_mlr": 239.0,
+   "ith_mlr": 316.8,
+   "redk_tufe": 108.1,
+   "redk_ito": 154.4,
+   "ay_ticaret": 10,
+   "ay_redk": 11,
+   "ay_ito": 11
+  }
+ ],
+ "kaynak": "OECD ve BIS (FRED üzerinden: XTEXVA01TRM667S, XTIMVA01TRM667S, RBTRBIS), İTO İstanbul Ücretliler Geçinme Endeksi (1995=100) ve TÜİK TÜFE (TCMB EVDS: TP.FG.B01.95, TP.FG.J0 ve TP.TUKFIY2025.GENEL; 2003 öncesi OECD TURCPIALLMINMEI)"
+}

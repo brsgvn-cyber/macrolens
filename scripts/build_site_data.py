@@ -660,6 +660,11 @@ def main():
     tr.update(ek_grafikler(eski_tr))
     sayfa_verileri(tr, eski_tr)
     terminal_verisi(tr, eski_tr)
+    try:  # Reel kur ve dış ticaret karşılama oranı (data/reelkur_ticaret.json; alınamazsa önceki dosya korunur)
+        import reelkur_ticaret
+        reelkur_ticaret.guncelle()
+    except Exception as e:  # noqa: BLE001
+        print(f"reelkur_ticaret atlandı: {e}")
 
     Path(a.cikti).parent.mkdir(parents=True, exist_ok=True)
     Path(a.cikti).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
