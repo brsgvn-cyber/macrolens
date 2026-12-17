@@ -1,4 +1,4 @@
-"""Terminal Görünümü (terminal/index.html) için ek EVDS verileri (2026-12-15, Baris isteği).
+"""Terminal Görünümü (kökteki index.html, Normal ve Terminal görünümü) için ek EVDS verileri (2026-12-15, Baris isteği).
 Saf hesaplama: girdiler {kod: [(tarih_iso, değer)]}. EVDS çekimi build_site_data.py terminal_verisi() içindedir.
 
 - mevduat_egrisi: TL ve USD mevduat faizleri vade dilimlerine göre (akım, haftalık, TP.TRY.MT01-05, TP.USD.MT01-05)

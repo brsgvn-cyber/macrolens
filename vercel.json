@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/terminal", "destination": "/index.html" },
+    { "source": "/terminal/", "destination": "/index.html" }
+  ],
+  "redirects": [
+    { "source": "/terminal/index.html", "destination": "/terminal", "permanent": false }
+  ]
+}
