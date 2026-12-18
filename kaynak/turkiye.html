@@ -223,6 +223,12 @@
   @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head.sarmal { flex-direction: column; } }
   /* TCMB bilançosu önizlemesi (örnek veri rozeti ve tablo vurguları, 2026-12-18) */
   .ornek-rozet { display: inline-block; background: #B3403A; color: #FFFFFF; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; padding: 3px 8px; border-radius: 3px; margin-bottom: 8px; }
+  .okuma { margin-top: 12px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--navy2); border-radius: 4px; padding: 10px 14px; font-size: 13.5px; line-height: 1.55; }
+  .okuma b { color: var(--navy); }
+  .selale-efsane { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .selale-efsane i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .selale-efsane i.sv { background: #0B1C3F; } .selale-efsane i.ar { background: #2E7D5B; } .selale-efsane i.az { background: #B3403A; }
+  .selale-not { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
   #tbl-tcmb-ozet td { padding: 6px 8px; }
   #tbl-tcmb-ozet tr.tcmb-alt td:first-child { padding-left: 22px; color: var(--muted); }
   #tbl-tcmb-ozet tr.tcmb-ana td { font-weight: 700; color: var(--navy); }
@@ -344,14 +350,18 @@
     <div class="card-title">TCMB Analitik Bilanço Özeti</div>
     <div class="card-sub" id="tcmb-ozet-alt">Haftalık, milyar TL. Net dış varlıklar ile net iç varlıkların toplamı rezerv parayı verir. Yıllık değişim 52 hafta önceki değere göredir; değişim sütunlarında artış yeşil, azalış kırmızıdır.</div>
     <div class="makro-tablo"><table id="tbl-tcmb-ozet"><thead><tr><th>Kalem</th><th class="num">Son hafta</th><th class="num">Haftalık değişim</th><th class="num">4 haftalık değişim</th><th class="num">Yıllık değişim</th></tr></thead><tbody></tbody></table></div>
+    <div class="okuma"><b>Nasıl okunur?</b> Analitik bilanço, TCMB'nin elindeki döviz ve TL varlıklarını ve piyasaya ne kadar TL verdiğini sade bir çerçevede gösterir. <b>Net dış varlıklar</b>, TCMB'nin dövizdeki varlıklarından döviz borçları düşüldükten sonra kalan kısımdır; artması döviz tarafının güçlendiği anlamına gelir. <b>Net iç varlıklar</b>, TCMB'nin Hazine, bankalar ve değerleme kalemleri üzerinden yarattığı TL'dir. <b>Rezerv para</b> ikisinin toplamıdır ve piyasadaki TL bolluğunun ana göstergesidir. Eksi işaretli bir kalem, TCMB'nin o kesime borçlu olduğunu gösterir: Hazine satırının eksi olması kamunun TCMB'de mevduat tuttuğunu, açık piyasa işlemlerinin eksi olması TCMB'nin bankalardan TL çektiğini (sterilizasyon) anlatır.</div>
     <div class="yorum" id="tcmb-yorum"></div>
     <div class="src" id="tcmb-ozet-kaynak"></div>
   </div>
   <div class="card" id="card-tcmb-selale">
     <div class="ornek-rozet">ÖRNEK VERİ, GERÇEK DEĞİL</div>
-    <div class="card-title">Rezerv Paradaki Haftalık Değişimin Kaynağı</div>
-    <div class="card-sub" id="tcmb-selale-alt">Milyar TL. Her çubuk bir kalemin bu haftaki katkısıdır; yeşil rezerv parayı artıran, kırmızı azaltan kalemdir. Son çubuk toplam değişimdir.</div>
-    <div class="chart-wrap" style="height:340px"><canvas id="ch-tcmb-selale"></canvas></div>
+    <div class="card-title">Rezerv Para Nasıl Değişti?</div>
+    <div class="card-sub">Haftalık değişimin bileşenleri, milyar TL.</div>
+    <div class="chart-wrap" style="height:360px"><canvas id="ch-tcmb-selale"></canvas></div>
+    <div class="selale-efsane" id="tcmb-selale-efsane"></div>
+    <div class="selale-not" id="tcmb-selale-not"></div>
+    <div class="okuma"><b>Nasıl okunur?</b> Soldaki koyu çubuk geçen haftanın, sağdaki bu haftanın rezerv parasıdır. Aradaki çubuklar farkı hangi kalemin yarattığını gösterir: yeşil artırır, kırmızı azaltır. Net dış varlıklardan gelen artış çoğunlukla TCMB'nin döviz almasından kaynaklanır ve piyasaya TL verir. Açık piyasa işlemlerinden gelen azalış ise TCMB'nin bu TL'nin bir kısmını geri çektiğini gösterebilir. Kamuya net kredideki azalış, Hazine'nin TCMB'deki mevduatının arttığına, yani piyasadan TL çekildiğine işaret eder.</div>
     <div class="src">Rakamlar tasarım önizlemesi için uydurulmuştur; TCMB verisi değildir.</div>
   </div>
   <div class="card" id="card-tcmb-ndv">
@@ -359,7 +369,18 @@
     <div class="card-title">Net Dış Varlıklar ve Net İç Varlıklar</div>
     <div class="card-sub">Haftalık, milyar TL, son 52 hafta. Net dış varlıklar TCMB'nin dövizdeki net durumunu, net iç varlıklar Hazine, bankacılık sistemi ve değerleme kalemleri üzerinden yaratılan TL'yi gösterir.</div>
     <div class="chart-wrap" style="height:340px"><canvas id="ch-tcmb-ndv"></canvas></div>
+    <div class="okuma"><b>Nasıl okunur?</b> İki çizginin birlikte hareketi TCMB'nin tutumunu anlatır. Net dış varlıklar artarken net iç varlıklar azalıyorsa TCMB döviz alıp karşılığında piyasaya verdiği TL'yi geri çekiyor (sterilize ediyor) demektir; bu, rezervlerin TL bolluğu yaratmadan güçlendiğine işaret edebilir. İki çizgi birlikte yükseliyorsa piyasadaki TL likiditesi genişliyor olabilir. Net dış varlıklar düşerken net iç varlıklar yükseliyorsa TCMB döviz satıp piyasaya TL desteği veriyor olabilir.</div>
     <div class="src">Rakamlar tasarım önizlemesi için uydurulmuştur; TCMB verisi değildir.</div>
+  </div>
+  <div class="card" id="card-tcmb-nur">
+    <div class="ornek-rozet">ÖRNEK VERİ, GERÇEK DEĞİL</div>
+    <div class="card-title">Net Uluslararası Rezervler: Haftalık Değişim</div>
+    <div class="card-sub">Haftalık değişimin bileşenleri, milyar ABD doları.</div>
+    <div class="chart-wrap" style="height:380px"><canvas id="ch-tcmb-nur"></canvas></div>
+    <div class="selale-efsane" id="tcmb-nur-efsane"></div>
+    <div class="selale-not" id="tcmb-nur-not"></div>
+    <div class="okuma"><b>Nasıl okunur?</b> Net uluslararası rezerv, TCMB'nin brüt rezervinden kısa vadeli döviz yükümlülükleri düşüldükten sonra kalan, gerçekten kullanılabilir döviz tamponudur. Bankalardan döviz alımı rezervi artırır; kamunun dış borç ödemeleri ve piyasaya döviz satışı azaltır. Altın fiyatı ve parite etkisi TCMB bir işlem yapmadan, yalnız fiyat değişimiyle oluşan farktır: altın ve euro dolara karşı değer kazandığında rezerv dolar cinsinden büyür. Swap stokundaki değişim, bankalarla yapılan döviz takaslarının rezerve etkisidir. Döviz alımı ve giriş kalemleri ağır bastığında rezerv tamponu güçlenebilir; artışta fiyat etkilerinin payı büyükse bu güçlenme piyasa koşullarına daha duyarlı kalabilir.</div>
+    <div class="src">Rakamlar tasarım önizlemesi için uydurulmuştur; TCMB verisi değildir. TCMB bu kırılımı doğrudan yayımlamaz; gerçek sürümde kalemler analitik bilanço, swap ve dış borç verilerinden tahminle ayrıştırılacaktır.</div>
   </div>
 </main>
 
@@ -888,36 +909,67 @@ fetch('/data/tuik.json', { cache: 'no-store' }).then(r => r.json()).then(tkCiz)
     return `<tr class="${tip ? 'tcmb-' + tip : 'tcmb-alt'}"><td>${ad}</td><td class="num">${yer(s[k])}</td><td class="num ${renk(d1)}">${isaretli(d1)}</td><td class="num ${renk(d4)}">${isaretli(d4)}</td><td class="num ${renk(d52)}">${isaretli(d52)}</td></tr>`;
   }).join('');
 
-  // ---- 2) Şelale: rezerv paradaki haftalık değişimin kaynakları ----
-  const KAL = [['ndv', 'Net dış varlıklar'], ['haz', 'Kamuya net kredi'], ['api', 'Açık piyasa işlemleri'], ['deg', 'Değerleme hesabı'], ['dig', 'Diğer kalemler']];
-  let kum = 0; const bar = [], katki = [];
-  for (const [k] of KAL) { const d = s[k] - o1[k]; bar.push([kum, kum + d]); katki.push(d); kum += d; }
-  const top = s.rp - o1.rp; bar.push([0, top]); katki.push(top);
-  const etiketler = [...KAL.map(x => x[1]), 'Rezerv para değişimi'];
-  const IKI_SATIR = [['Net dış', 'varlıklar'], ['Kamuya', 'net kredi'], ['Açık piyasa', 'işlemleri'], ['Değerleme', 'hesabı'], ['Diğer', 'kalemler'], ['Rezerv para', 'değişimi']];
-  const renkler = katki.map((d, i) => i === katki.length - 1 ? '#0B1C3F' : d >= 0 ? '#2E7D5B' : '#B3403A');
-  const degerYazi = { id: 'tcmbDeger', afterDatasetsDraw(ch) {
-    const c = ch.ctx, m = ch.getDatasetMeta(0); c.save(); c.textAlign = 'center'; c.font = `bold ${dar ? 11 : 12}px Arial, Helvetica, sans-serif`;
-    m.data.forEach((b, i) => { const d = katki[i], yukari = d >= 0; c.fillStyle = '#1B2333'; c.textBaseline = yukari ? 'bottom' : 'top';
-      c.fillText(isaretli(d), b.x, yukari ? Math.min(b.y, b.base) - 4 : Math.max(b.y, b.base) + 4); });
-    c.restore(); } };
-  const baglanti = { id: 'tcmbBaglanti', beforeDatasetsDraw(ch) {
-    const c = ch.ctx, m = ch.getDatasetMeta(0), y = ch.scales.y; c.save(); c.strokeStyle = '#9AA0AE'; c.lineWidth = 1; c.setLineDash([3, 3]);
-    for (let i = 0; i < m.data.length - 1; i++) { const b = m.data[i], n = m.data[i + 1], yy = y.getPixelForValue(bar[i][1]);
-      c.beginPath(); c.moveTo(b.x + b.width / 2, yy); c.lineTo(n.x - n.width / 2, yy); c.stroke(); }
-    c.restore(); } };
-  const uc = Math.max(...bar.flat().map(Math.abs)) * 1.2;
-  const adim = [10, 20, 25, 50, 100, 200, 250, 500].find(x => uc / x <= 4) || 1000;
-  new Chart(document.getElementById('ch-tcmb-selale'), {
-    type: 'bar',
-    data: { labels: etiketler, datasets: [{ label: 'Haftalık katkı', data: bar, backgroundColor: renkler, borderRadius: 2, barPercentage: 0.72, categoryPercentage: 0.9 }] },
-    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: DPR, layout: { padding: { top: 8 } },
-      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => `${isaretli(katki[c.dataIndex])} milyar TL` } } },
-      scales: { x: { grid: { display: false }, ticks: { color: '#1B2333', maxRotation: 0, autoSkip: false, font: { size: dar ? 10 : 12 },
-          callback: (v, i) => IKI_SATIR[i] } },
-        y: { min: -adim * Math.ceil(uc / adim), max: adim * Math.ceil(uc / adim), grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', stepSize: adim, callback: v => yer(v) }, title: { display: !dar, text: 'Milyar TL', color: '#5E6678' } } } },
-    plugins: [baglanti, degerYazi, filigran]
-  });
+  // ---- Ortak şelale çizimi: önceki hafta seviyesi, kalem katkıları, bu hafta seviyesi ----
+  // Dikey eksen sıfırdan başlamaz (seviyeler büyük, değişimler küçük); bu, kart notunda yazılır.
+  function selaleCiz(id, o) {
+    const { onceki, kalemler, birim, ondalik = 0 } = o;
+    const f = v => v.toLocaleString('tr-TR', { minimumFractionDigits: ondalik, maximumFractionDigits: ondalik });
+    const fi = v => (v > 0 ? '+' : v < 0 ? '-' : '') + f(Math.abs(v));
+    let kum = onceki; const yol = [onceki], adimlar = [];
+    for (const [, d] of kalemler) { adimlar.push([kum, kum + d]); kum += d; yol.push(kum); }
+    const sonra = kum, enAz = Math.min(...yol), enCok = Math.max(...yol), aralik = Math.max(enCok - enAz, 1e-9);
+    const ham = aralik / 4, us = Math.pow(10, Math.floor(Math.log10(ham))), adim = [1, 2, 2.5, 5, 10].map(x => x * us).find(x => x >= ham);
+    const tab = Math.floor((enAz - aralik * 0.35) / adim) * adim, tavan = Math.ceil((enCok + aralik * 0.2) / adim) * adim;
+    const bar = [[tab, onceki], ...adimlar, [tab, sonra]];
+    const deger = [onceki, ...kalemler.map(k => k[1]), sonra];
+    const seviye = i => i === 0 || i === bar.length - 1;
+    const etiket = [['Önceki', 'hafta'], ...kalemler.map(k => k[0]), ['Bu', 'hafta']];
+    const kisa = ['Önceki hafta', ...kalemler.map(k => k[2] || k[0].join(' ')), 'Bu hafta'];   // telefonda eğik yazılan kısa adlar
+    const renk = bar.map((b, i) => seviye(i) ? '#0B1C3F' : deger[i] >= 0 ? '#2E7D5B' : '#B3403A');
+    const yazi = { id: 'selaleYazi', afterDatasetsDraw(ch) {
+      const c = ch.ctx, m = ch.getDatasetMeta(0); c.save(); c.textAlign = 'center'; c.fillStyle = '#1B2333';
+      m.data.forEach((b, i) => { const d = deger[i], ust = seviye(i) || d >= 0;
+        c.font = `${seviye(i) ? 'bold ' : ''}${dar ? 10.5 : 12.5}px Arial, Helvetica, sans-serif`; c.textBaseline = ust ? 'bottom' : 'top';
+        c.fillText(seviye(i) ? f(d) : fi(d), b.x, ust ? Math.min(b.y, b.base) - 4 : Math.max(b.y, b.base) + 4); });
+      c.restore(); } };
+    const bag = { id: 'selaleBag', beforeDatasetsDraw(ch) {
+      const c = ch.ctx, m = ch.getDatasetMeta(0), y = ch.scales.y; c.save(); c.strokeStyle = '#9AA0AE'; c.lineWidth = 1; c.setLineDash([3, 3]);
+      for (let i = 0; i < m.data.length - 1; i++) { const b = m.data[i], n = m.data[i + 1], yy = y.getPixelForValue(bar[i][1]);
+        c.beginPath(); c.moveTo(b.x + b.width / 2, yy); c.lineTo(n.x - n.width / 2, yy); c.stroke(); }
+      c.restore(); } };
+    new Chart(document.getElementById(id), {
+      type: 'bar',
+      data: { labels: etiket.map(e => e.join(' ')), datasets: [{ data: bar, backgroundColor: renk, borderRadius: 2, barPercentage: 0.74, categoryPercentage: 0.9 }] },
+      options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: DPR, layout: { padding: { top: 10 } },
+        plugins: { legend: { display: false }, tooltip: { callbacks: { title: c => etiket[c[0].dataIndex].join(' '),
+          label: c => seviye(c.dataIndex) ? `Seviye: ${f(deger[c.dataIndex])} ${birim}` : `Katkı: ${fi(deger[c.dataIndex])} ${birim}` } } },
+        scales: { x: { grid: { display: false }, ticks: { color: '#1B2333', autoSkip: false, font: { size: dar ? 9.5 : 12 }, ...(dar && bar.length > 7 ? { minRotation: 60, maxRotation: 60, callback: (v, i) => kisa[i] } : { maxRotation: 0, callback: (v, i) => etiket[i] }) } },
+          y: { min: tab, max: tavan, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', stepSize: adim, callback: v => f(v) }, title: { display: !dar, text: birim.charAt(0).toUpperCase() + birim.slice(1), color: '#5E6678' } } } },
+      plugins: [bag, yazi, filigran]
+    });
+    return { onceki, sonra, net: sonra - onceki, tab, f, fi };
+  }
+  const efsane = id => { const e = document.getElementById(id); if (e) e.innerHTML =
+    '<span><i class="sv"></i>Seviye</span><span><i class="ar"></i>Artış katkısı</span><span><i class="az"></i>Azalış katkısı</span>'; };
+
+  // ---- 2) Şelale: rezerv para nasıl değişti? ----
+  const KAL = [['ndv', ['Net dış', 'varlıklar']], ['haz', ['Kamuya', 'net kredi']], ['api', ['Açık piyasa', 'işlemleri']], ['deg', ['Değerleme', 'hesabı']], ['dig', ['Diğer', 'kalemler']]];
+  const rpS = selaleCiz('ch-tcmb-selale', { onceki: o1.rp, kalemler: KAL.map(([k, ad]) => [ad, s[k] - o1[k]]), birim: 'milyar TL' });
+  efsane('tcmb-selale-efsane');
+  document.getElementById('tcmb-selale-not').textContent =
+    `Net değişim ${rpS.fi(rpS.net)} milyar TL. Dikey eksen ${rpS.f(rpS.tab)}'dan başlar; çubuk boyları seviyeyi değil, değişimin büyüklüğünü gösterir.`;
+
+  // ---- 2b) Net uluslararası rezerv: haftalık değişim (milyar dolar, örnek veri) ----
+  // Not: TCMB bu kırılımı yayımlamaz; gerçek sürümde kalemler bilanço, swap ve dış borç verilerinden tahminle ayrıştırılır.
+  const nr = (() => { let t = 1812; const r = () => { t = (t * 16807) % 2147483647; return t / 2147483647 - 0.5; };
+    const k = [[['Bankalardan', 'döviz alımı'], 2.1 + r()], [['Kamu dış borç', 'ödemeleri'], -0.8 + r() * 0.4], [['Altın fiyatı', 'etkisi'], 1.1 + r()],
+      [['Swap stoku', 'değişimi'], -0.6 + r() * 0.4], [['Parite', 'etkisi'], 0.4 + r() * 0.6], [['Piyasaya', 'döviz satışı'], -0.9 + r() * 0.4], [['Diğer', 'kalemler'], 0.5 + r() * 0.6]];
+    const ks = ['Döviz alımı', 'Dış borç', 'Altın etkisi', 'Swap', 'Parite', 'Döviz satışı', 'Diğer'];
+    return { onceki: 58.6, kalemler: k.map(([a, d], i) => [a, Math.round(d * 10) / 10, ks[i]]) }; })();
+  const nrS = selaleCiz('ch-tcmb-nur', { onceki: nr.onceki, kalemler: nr.kalemler, birim: 'milyar dolar', ondalik: 1 });
+  efsane('tcmb-nur-efsane');
+  document.getElementById('tcmb-nur-not').textContent =
+    `Net değişim ${nrS.fi(nrS.net)} milyar dolar. Dikey eksen ${nrS.f(nrS.tab)}'dan başlar; çubuk boyları seviyeyi değil, değişimin büyüklüğünü gösterir.`;
 
   // ---- 3) Net dış ve net iç varlıklar ----
   new Chart(document.getElementById('ch-tcmb-ndv'), {
@@ -935,7 +987,7 @@ fetch('/data/tuik.json', { cache: 'no-store' }).then(r => r.json()).then(tkCiz)
   });
 
   // ---- Kısa değerlendirme (yalnız yön; seviye ve hedef yok) ----
-  const enBuyuk = KAL.map(([k, ad]) => ({ ad, d: s[k] - o1[k] })).reduce((a, b) => Math.abs(b.d) > Math.abs(a.d) ? b : a);
+  const enBuyuk = KAL.map(([k, ad]) => ({ ad: ad.join(' '), d: s[k] - o1[k] })).reduce((a, b) => Math.abs(b.d) > Math.abs(a.d) ? b : a);
   const ndv4 = s.ndv - o4.ndv, niv4 = s.niv - o4.niv, api4 = s.api - o4.api;
   document.getElementById('tcmb-yorum').innerHTML =
     `<b>Kısa değerlendirme (örnek metin).</b> Bu hafta rezerv paradaki değişimin en büyük kaynağı ${enBuyuk.ad.toLocaleLowerCase('tr-TR')} kalemi oldu. ` +
