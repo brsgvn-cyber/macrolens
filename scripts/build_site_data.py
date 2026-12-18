@@ -660,6 +660,14 @@ def main():
     tr.update(ek_grafikler(eski_tr))
     sayfa_verileri(tr, eski_tr)
     terminal_verisi(tr, eski_tr)
+    try:  # TCMB Bilanço sekmesi: analitik bilanço ve net rezerv değişimi (alınamazsa önceki değer korunur)
+        import tcmb_bilanco
+        tb = tcmb_bilanco.hesapla()
+    except Exception as e:  # noqa: BLE001
+        tb = None
+        print(f"tcmb_bilanco atlandı: {e}")
+    if tb or eski_tr.get("tcmb_bilanco"):
+        tr["tcmb_bilanco"] = tb or eski_tr["tcmb_bilanco"]
     try:  # Reel kur ve dış ticaret karşılama oranı (data/reelkur_ticaret.json; alınamazsa önceki dosya korunur)
         import reelkur_ticaret
         reelkur_ticaret.guncelle()
