@@ -221,6 +221,18 @@
   .yorum { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; font-size: 14px; }
   @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head { flex-direction: column; } #tbl-pka .eski { display: none; } }
   @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head.sarmal { flex-direction: column; } }
+  /* TCMB Bilanço kartları (2026-12-19) */
+  .okuma { margin-top: 12px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--navy2); border-radius: 4px; padding: 10px 14px; font-size: 13.5px; line-height: 1.55; }
+  .okuma b { color: var(--navy); }
+  .selale-efsane { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .selale-efsane i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .selale-efsane i.sv { background: #0B1C3F; } .selale-efsane i.ar { background: #2E7D5B; } .selale-efsane i.az { background: #B3403A; }
+  .selale-not { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  #tbl-tcmb-ozet td { padding: 6px 8px; }
+  #tbl-tcmb-ozet tr.tcmb-alt td:first-child { padding-left: 22px; color: var(--muted); }
+  #tbl-tcmb-ozet tr.tcmb-ana td { font-weight: 700; color: var(--navy); }
+  @media (max-width: 700px) { #tbl-tcmb-ozet { font-size: 12.5px; } #tbl-tcmb-ozet th, #tbl-tcmb-ozet td { padding: 6px 3px; white-space: normal; } #tbl-tcmb-ozet th { font-size: 10px; letter-spacing: 0.3px; } #tbl-tcmb-ozet tr.tcmb-alt td:first-child { padding-left: 10px; } }
+  #tbl-tcmb-ozet tr.tcmb-toplam td { font-weight: 700; color: var(--navy); border-top: 2px solid var(--gold); }
   .makro-tablo { overflow-x: auto; margin-top: 12px; }
   .makro-tablo table { font-size: 13px; }
   .makro-tablo th, .makro-tablo td { padding: 5px 8px; white-space: nowrap; }
@@ -329,6 +341,41 @@
     <div class="chart-wrap" style="height:380px"><canvas id="ch-kbgsyh"></canvas></div>
     <div class="yorum" id="kbgsyh-yorum"></div>
     <div class="src" id="kbgsyh-kaynak"></div>
+  </div>
+  <!-- TCMB BİLANÇO (2026-12-19): veri data/site.json turkiye.tcmb_bilanco (scripts/tcmb_bilanco.py, her sabah EVDS analitik bilançodan). Kartlar kökteki index.html'de "TCMB Bilanço" sekmesinde görünür. -->
+  <div class="sec-head" id="tcmb-bilanco"><div class="sec-titles"><h2 class="sec-title">TCMB Bilanço</h2><p class="sec-subtitle">Analitik bilanço: net dış varlıklar, net iç varlıklar ve rezerv paradaki değişimin kaynakları</p></div><span class="sec-line"></span><span class="sec-meta" id="tcmb-bilanco-meta"></span></div>
+  <div class="card" id="card-tcmb-ozet">
+    <div class="card-title">TCMB Analitik Bilanço Özeti</div>
+    <div class="card-sub" id="tcmb-ozet-alt">Milyar TL. Net dış varlıklar ile net iç varlıkların toplamı rezerv parayı verir. Değişim sütunlarında artış yeşil, azalış kırmızıdır.</div>
+    <div class="makro-tablo"><table id="tbl-tcmb-ozet"><thead><tr><th>Kalem</th><th class="num" id="tcmb-th-son">Son gün</th><th class="num">Haftalık değişim</th><th class="num">4 haftalık değişim</th><th class="num">Yıllık değişim</th></tr></thead><tbody></tbody></table></div>
+    <div class="okuma"><b>Nasıl okunur?</b> Analitik bilanço, TCMB'nin elindeki döviz ve TL varlıklarını ve piyasaya ne kadar TL verdiğini sade bir çerçevede gösterir. <b>Net dış varlıklar</b>, TCMB'nin dövizdeki varlıklarından döviz borçları düşüldükten sonra kalan kısımdır; artması döviz tarafının güçlendiği anlamına gelir. <b>Net iç varlıklar</b>, TCMB'nin Hazine, bankalar ve değerleme kalemleri üzerinden yarattığı TL'dir. <b>Rezerv para</b> ikisinin toplamıdır ve piyasadaki TL bolluğunun ana göstergesidir. <b>Kamuya net kredi</b> eksiye döndüğünde kamunun TCMB'deki mevduatı Hazine'nin TCMB'ye borcunu aşmış demektir. <b>Açık piyasa işlemleri (net)</b> artı olduğunda TCMB bankalara net TL fonlaması veriyor, eksi olduğunda bankalardan TL çekiyor (sterilizasyon) demektir.</div>
+    <div class="yorum" id="tcmb-yorum"></div>
+    <div class="src" id="tcmb-ozet-kaynak"></div>
+  </div>
+  <div class="card" id="card-tcmb-selale">
+    <div class="card-title">Rezerv Para Nasıl Değişti?</div>
+    <div class="card-sub" id="tcmb-selale-alt">Haftalık değişimin bileşenleri, milyar TL.</div>
+    <div class="chart-wrap" style="height:360px"><canvas id="ch-tcmb-selale"></canvas></div>
+    <div class="selale-efsane" id="tcmb-selale-efsane"></div>
+    <div class="selale-not" id="tcmb-selale-not"></div>
+    <div class="okuma"><b>Nasıl okunur?</b> Soldaki koyu çubuk bir hafta önceki, sağdaki son günün rezerv parasıdır. Aradaki çubuklar farkı hangi kalemin yarattığını gösterir: yeşil artırır, kırmızı azaltır. Net dış varlıklardaki artış çoğunlukla TCMB'nin döviz almasından kaynaklanır ve piyasaya TL verir; düşüş ise döviz satışına ya da döviz yükümlülüklerindeki artışa işaret edebilir. Açık piyasa işlemleri TCMB'nin bankalara verdiği ya da onlardan geri çektiği TL'yi gösterir. Kamuya net kredideki azalış, Hazine'nin TCMB'deki mevduatının arttığına, yani piyasadan TL çekildiğine işaret eder.</div>
+    <div class="src">Kaynak: TCMB Analitik Bilanço (EVDS).</div>
+  </div>
+  <div class="card" id="card-tcmb-ndv">
+    <div class="card-title">Net Dış Varlıklar ve Net İç Varlıklar</div>
+    <div class="card-sub">Milyar TL, son 52 hafta (her haftanın son gözlem gününe denk gelen değer).</div>
+    <div class="chart-wrap" style="height:360px"><canvas id="ch-tcmb-ndv"></canvas></div>
+    <div class="okuma"><b>Nasıl okunur?</b> İki çizginin birlikte hareketi TCMB'nin tutumunu anlatır. Net dış varlıklar artarken net iç varlıklar azalıyorsa TCMB döviz alıp karşılığında piyasaya verdiği TL'yi geri çekiyor (sterilize ediyor) demektir; bu, rezervlerin TL bolluğu yaratmadan güçlendiğine işaret edebilir. İki çizgi birlikte yükseliyorsa piyasadaki TL likiditesi genişliyor olabilir. Net dış varlıklar düşerken net iç varlıklar yükseliyorsa TCMB döviz satıp piyasaya TL desteği veriyor olabilir.</div>
+    <div class="src">Kaynak: TCMB Analitik Bilanço (EVDS).</div>
+  </div>
+  <div class="card" id="card-tcmb-nur">
+    <div class="card-title">Net Rezerv: Haftalık Değişimin Kaynağı</div>
+    <div class="card-sub" id="tcmb-nur-alt">Milyar ABD doları.</div>
+    <div class="chart-wrap" style="height:360px"><canvas id="ch-tcmb-nur"></canvas></div>
+    <div class="selale-efsane" id="tcmb-nur-efsane"></div>
+    <div class="selale-not" id="tcmb-nur-not"></div>
+    <div class="okuma"><b>Nasıl okunur?</b> Net rezerv, TCMB'nin dış varlıklarından dış yükümlülükleri ve bankaların TCMB'de tuttuğu döviz mevduatı düşüldükten sonra kalan döviz tamponudur. Dış varlıklardaki düşüş net rezervi azaltır. Dış yükümlülüklerdeki ya da bankaların döviz mevduatındaki artış da net rezervi düşürür, bu yüzden grafikte eksi katkı olarak görünür; bu kalemlerdeki azalış ise artı katkıdır. Bilanço TL cinsinden tutulduğu için kalemler o günün USD/TL kuruyla dolara çevrilir, kurdaki değişim de kalemlere yansır. Swap hariç net rezerv, bankalarla yapılan döviz takaslarından gelen kısmı da düşer ve TCMB'nin kendi döviz tamponunu gösterir.</div>
+    <div class="src" id="tcmb-nur-kaynak"></div>
   </div>
 </main>
 
@@ -798,6 +845,132 @@ document.getElementById('bde-sec').addEventListener('click', e => {
 });
 fetch('/data/tuik.json', { cache: 'no-store' }).then(r => r.json()).then(tkCiz)
   .catch(() => { document.getElementById('card-birimdeger').hidden = true; document.getElementById('card-kbgsyh').hidden = true; });
+</script>
+<script id="tcmb-bilanco">
+// ---- TCMB Bilanço (2026-12-19): data/site.json turkiye.tcmb_bilanco, scripts/tcmb_bilanco.py ile her sabah EVDS'den ----
+(function () {
+  const yer = (v, d = 0) => v == null ? '' : v.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const isaretli = (v, d = 0) => (v > 0 ? '+' : v < 0 ? '-' : '') + yer(Math.abs(v), d);
+  const AYLAR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  const tarihYaz = t => { const [y, m, g] = t.split('-').map(Number); return `${g} ${AYLAR[m - 1]} ${y}`; };
+  const tarihKisa = t => { const [, m, g] = t.split('-').map(Number); return `${g} ${AYLAR[m - 1].slice(0, 3)}`; };
+  const DPR = Math.max(2, Math.ceil(window.devicePixelRatio || 1));
+  const dar = window.innerWidth < 700;
+
+  // Ortak şelale: önceki seviye, kalem katkıları, son seviye. Dikey eksen sıfırdan başlamaz (kart notunda yazılır).
+  function selaleCiz(id, o) {
+    const { onceki, kalemler, birim, ondalik = 0, solEtiket = ['Önceki', 'hafta'], sagEtiket = ['Son', 'gün'] } = o;
+    const f = v => yer(v, ondalik), fi = v => isaretli(v, ondalik);
+    let kum = onceki; const yol = [onceki], adimlar = [];
+    for (const [, d] of kalemler) { adimlar.push([kum, kum + d]); kum += d; yol.push(kum); }
+    const sonra = kum, enAz = Math.min(...yol), enCok = Math.max(...yol), aralik = Math.max(enCok - enAz, 1e-9);
+    const ham = aralik / 4, us = Math.pow(10, Math.floor(Math.log10(ham))), adim = [1, 2, 2.5, 5, 10].map(x => x * us).find(x => x >= ham);
+    const tab = Math.floor((enAz - aralik * 0.35) / adim) * adim, tavan = Math.ceil((enCok + aralik * 0.2) / adim) * adim;
+    const bar = [[tab, onceki], ...adimlar, [tab, sonra]];
+    const deger = [onceki, ...kalemler.map(k => k[1]), sonra];
+    const seviye = i => i === 0 || i === bar.length - 1;
+    const etiket = [solEtiket, ...kalemler.map(k => k[0]), sagEtiket];
+    const kisa = [solEtiket.join(' '), ...kalemler.map(k => k[2] || k[0].join(' ')), sagEtiket.join(' ')];
+    const renk = bar.map((b, i) => seviye(i) ? '#0B1C3F' : deger[i] >= 0 ? '#2E7D5B' : '#B3403A');
+    const yazi = { id: 'selaleYazi', afterDatasetsDraw(ch) {
+      const c = ch.ctx, m = ch.getDatasetMeta(0); c.save(); c.textAlign = 'center'; c.fillStyle = '#1B2333';
+      m.data.forEach((b, i) => { const d = deger[i], ust = seviye(i) || d >= 0;
+        c.font = `${seviye(i) ? 'bold ' : ''}${dar ? 10.5 : 12.5}px Arial, Helvetica, sans-serif`; c.textBaseline = ust ? 'bottom' : 'top';
+        c.fillText(seviye(i) ? f(d) : fi(d), b.x, ust ? Math.min(b.y, b.base) - 4 : Math.max(b.y, b.base) + 4); });
+      c.restore(); } };
+    const bag = { id: 'selaleBag', beforeDatasetsDraw(ch) {
+      const c = ch.ctx, m = ch.getDatasetMeta(0), y = ch.scales.y; c.save(); c.strokeStyle = '#9AA0AE'; c.lineWidth = 1; c.setLineDash([3, 3]);
+      for (let i = 0; i < m.data.length - 1; i++) { const b = m.data[i], n = m.data[i + 1], yy = y.getPixelForValue(bar[i][1]);
+        c.beginPath(); c.moveTo(b.x + b.width / 2, yy); c.lineTo(n.x - n.width / 2, yy); c.stroke(); }
+      c.restore(); } };
+    new Chart(document.getElementById(id), {
+      type: 'bar',
+      data: { labels: kisa, datasets: [{ data: bar, backgroundColor: renk, borderRadius: 2, barPercentage: 0.74, categoryPercentage: 0.9 }] },
+      options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: DPR, layout: { padding: { top: 10 } },
+        plugins: { legend: { display: false }, tooltip: { callbacks: { title: c => kisa[c[0].dataIndex],
+          label: c => seviye(c.dataIndex) ? `Seviye: ${f(deger[c.dataIndex])} ${birim}` : `Katkı: ${fi(deger[c.dataIndex])} ${birim}` } } },
+        scales: { x: { grid: { display: false }, ticks: { color: '#1B2333', autoSkip: false, font: { size: dar ? 9.5 : 12 },
+            ...(dar && bar.length > 7 ? { minRotation: 60, maxRotation: 60, callback: (v, i) => kisa[i] } : { maxRotation: 0, callback: (v, i) => etiket[i] }) } },
+          y: { min: tab, max: tavan, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', stepSize: adim, callback: v => f(v) }, title: { display: !dar, text: birim.charAt(0).toUpperCase() + birim.slice(1), color: '#5E6678' } } } },
+      plugins: [bag, yazi]
+    });
+    return { net: sonra - onceki, tab, f, fi };
+  }
+  const efsane = id => { document.getElementById(id).innerHTML =
+    '<span><i class="sv"></i>Seviye</span><span><i class="ar"></i>Artış katkısı</span><span><i class="az"></i>Azalış katkısı</span>'; };
+
+  function ciz(V) {
+    const s = V.son, R = V.referans, o1 = R.h1, o4 = R.h4, o52 = R.y1, H = V.haftalar;
+    document.getElementById('tcmb-th-son').textContent = tarihYaz(s.t);
+    // 1) Özet tablosu
+    const SATIR = [
+      ['dis', 'Dış varlıklar'], ['yuk', 'Toplam döviz yükümlülükleri'], ['ndv', 'Net dış varlıklar', 'ana'],
+      ['haz', 'Kamuya net kredi (Hazine)'], ['api', 'Açık piyasa işlemleri (net)'], ['deg', 'Değerleme hesabı'], ['dig', 'Diğer kalemler (net)'],
+      ['niv', 'Net iç varlıklar', 'ana'], ['rp', 'Rezerv para', 'toplam']];
+    const renk = v => v > 0 ? 'pos' : v < 0 ? 'neg' : '';
+    const hucre = v => `<td class="num ${renk(v)}">${isaretli(v)}</td>`;
+    document.querySelector('#tbl-tcmb-ozet tbody').innerHTML = SATIR.map(([k, ad, tip]) =>
+      `<tr class="${tip ? 'tcmb-' + tip : 'tcmb-alt'}"><td>${ad}</td><td class="num">${yer(s[k])}</td>${hucre(s[k] - o1[k])}${hucre(s[k] - o4[k])}${hucre(s[k] - o52[k])}</tr>`).join('');
+    document.getElementById('tcmb-ozet-alt').textContent =
+      `Milyar TL, ${tarihYaz(s.t)} itibarıyla. Net dış varlıklar ile net iç varlıkların toplamı rezerv parayı verir. Değişim sütunlarında artış yeşil, azalış kırmızıdır.`;
+
+    // 2) Rezerv para şelalesi
+    const KAL = [['ndv', ['Net dış', 'varlıklar']], ['haz', ['Kamuya', 'net kredi']], ['api', ['Açık piyasa', 'işlemleri']], ['deg', ['Değerleme', 'hesabı']], ['dig', ['Diğer', 'kalemler']]];
+    const rp = selaleCiz('ch-tcmb-selale', { onceki: o1.rp, kalemler: KAL.map(([k, ad]) => [ad, s[k] - o1[k]]), birim: 'milyar TL',
+      solEtiket: [tarihKisa(o1.t), '(önceki)'], sagEtiket: [tarihKisa(s.t), '(son)'] });
+    efsane('tcmb-selale-efsane');
+    document.getElementById('tcmb-selale-alt').textContent = `${tarihYaz(o1.t)} ile ${tarihYaz(s.t)} arasındaki değişimin bileşenleri, milyar TL.`;
+    document.getElementById('tcmb-selale-not').textContent =
+      `Net değişim ${rp.fi(rp.net)} milyar TL. Dikey eksen sıfırdan başlamaz; çubuk boyları seviyeyi değil, değişimin büyüklüğünü gösterir.`;
+
+    // 3) Net dış ve net iç varlıklar
+    new Chart(document.getElementById('ch-tcmb-ndv'), {
+      type: 'line',
+      data: { labels: H.map(h => tarihKisa(h.t)), datasets: [
+        { label: 'Net dış varlıklar', data: H.map(h => h.ndv), borderColor: '#0B1C3F', backgroundColor: '#0B1C3F', borderWidth: 2.6, pointRadius: 0, pointHoverRadius: 4, tension: 0.15 },
+        { label: 'Net iç varlıklar', data: H.map(h => h.niv), borderColor: '#C9A84C', backgroundColor: '#C9A84C', borderWidth: 2.6, pointRadius: 0, pointHoverRadius: 4, tension: 0.15 } ] },
+      options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: DPR, interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, color: '#5E6678' } },
+          tooltip: { callbacks: { title: c => tarihYaz(H[c[0].dataIndex].t), label: c => `${c.dataset.label}: ${yer(c.parsed.y)} milyar TL`,
+            afterBody: c => [`Rezerv para: ${yer(H[c[0].dataIndex].rp)} milyar TL`] } } },
+        scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: true, maxTicksLimit: dar ? 5 : 9 } },
+          y: { grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => yer(v) }, title: { display: !dar, text: 'Milyar TL', color: '#5E6678' } } } }
+    });
+
+    // 4) Net rezerv şelalesi (milyar ABD doları; sitedeki net rezerv hesabıyla aynı seri)
+    const N = V.net_rezerv_degisim;
+    if (N && N.son != null) {
+      const k = N.kalemler;
+      const nr = selaleCiz('ch-tcmb-nur', { onceki: N.onceki, ondalik: 1, birim: 'milyar dolar',
+        kalemler: [[['Dış', 'varlıklar'], k.dis, 'Dış varlıklar'], [['Dış', 'yükümlülükler'], k.dyuk, 'Dış yükümlülükler'], [['Bankaların', 'döviz mevduatı'], k.bmev, 'Banka mevduatı']],
+        solEtiket: [tarihKisa(N.onceki_tarih), '(önceki)'], sagEtiket: [tarihKisa(N.son_tarih), '(son)'] });
+      efsane('tcmb-nur-efsane');
+      document.getElementById('tcmb-nur-alt').textContent = `${tarihYaz(N.onceki_tarih)} ile ${tarihYaz(N.son_tarih)} arasındaki değişimin bileşenleri, milyar ABD doları.`;
+      document.getElementById('tcmb-nur-not').textContent =
+        `Net değişim ${nr.fi(N.son - N.onceki)} milyar dolar. Swap hariç net rezerv ${yer(N.son_swap_haric, 1)} milyar dolar (önceki ${yer(N.onceki_swap_haric, 1)}). Dikey eksen sıfırdan başlamaz.`;
+      document.getElementById('tcmb-nur-kaynak').textContent =
+        `Kaynak: TCMB Analitik Bilanço ve swap verisi (EVDS); MacroLenz net rezerv hesaplaması. Kalemler bin TL'den o günün USD/TL alış kuruyla (önceki ${yer(N.kur.onceki, 4)}, son ${yer(N.kur.son, 4)}) dolara çevrildi; ufak farklar yuvarlamadandır.`;
+    } else document.getElementById('card-tcmb-nur').hidden = true;
+
+    // Kısa değerlendirme (gerçekleşmiş veri; ileriye dönük yalnız yön)
+    const enBuyuk = KAL.map(([k, ad]) => ({ ad: ad.join(' ').toLocaleLowerCase('tr-TR'), d: s[k] - o1[k] })).reduce((a, b) => Math.abs(b.d) > Math.abs(a.d) ? b : a);
+    const drp = s.rp - o1.rp, ndv4 = s.ndv - o4.ndv, ndvY = s.ndv - o52.ndv, dapi = s.api - o1.api;
+    let m = `<b>Kısa değerlendirme.</b> ${tarihYaz(s.t)} itibarıyla rezerv para bir hafta öncesine göre ${yer(Math.abs(drp))} milyar TL ${drp >= 0 ? 'arttı' : 'azaldı'}; değişimin en büyük kaynağı ${enBuyuk.ad} kalemi oldu (${isaretli(enBuyuk.d)} milyar TL). `;
+    m += `Net dış varlıklar son dört haftada ${yer(Math.abs(ndv4))} milyar TL ${ndv4 >= 0 ? 'arttı' : 'azaldı'}, bir yıl öncesine göre ise ${ndvY >= 0 ? 'yüksek' : 'düşük'}. `;
+    m += dapi < 0 ? `Açık piyasa işlemlerinde TCMB'nin bankalara verdiği net TL fonlaması haftalık bazda geriledi; bu, piyasadaki TL likiditesinin sıkılaştığına işaret edebilir. `
+                  : `Açık piyasa işlemlerinde TCMB'nin bankalara verdiği net TL fonlaması haftalık bazda arttı; bu, bankacılık sisteminin TL ihtiyacının yükseldiğine işaret edebilir. `;
+    m += ndv4 >= 0 ? `Net dış varlıklardaki toparlanmanın sürmesi rezerv tamponunu destekleyebilir.` : `Net dış varlıklardaki gerilemenin sürmesi rezerv tamponu üzerinde baskı oluşturabilir.`;
+    document.getElementById('tcmb-yorum').innerHTML = m;
+    document.getElementById('tcmb-ozet-kaynak').textContent =
+      `Kaynak: ${V.kaynak}. Haftalık değişim ${tarihYaz(o1.t)}, 4 haftalık değişim ${tarihYaz(o4.t)}, yıllık değişim ${tarihYaz(o52.t)} tarihli değere göredir. ` +
+      `Kamuya net kredi = Hazine borçları eksi kamu mevduatı; açık piyasa işlemleri (net) = bankacılık sektörüne açılan nakit krediler eksi açık piyasa işlemleri yükümlülüğü; diğer kalemler TMSF kredilerini de içerir. ` +
+      `Rakamlar gerçekleşmiş değerlerdir; MacroLenz seviye tahmini vermez.`;
+    const meta = document.getElementById('tcmb-bilanco-meta'); if (meta) meta.textContent = `Son gözlem: ${tarihYaz(s.t)}`;
+  }
+  fetch('/data/site.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
+    const V = d.turkiye && d.turkiye.tcmb_bilanco; if (!V) throw new Error('tcmb_bilanco yok'); ciz(V);
+  }).catch(e => { console.warn('[tcmb bilanço]', e); ['card-tcmb-ozet', 'card-tcmb-selale', 'card-tcmb-ndv', 'card-tcmb-nur'].forEach(i => { const el = document.getElementById(i); if (el) el.hidden = true; }); });
+})();
 </script>
 </body>
 </html>

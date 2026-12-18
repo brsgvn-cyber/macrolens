@@ -21,11 +21,13 @@
       ['chartTrfaiz', 'faiz', 12], ['chartPrime', 'faiz', 6], ['chartEuro', 'faiz', 6],
       ['chartAofm', 'faiz', 6], ['chartPolTufe', 'faiz', 6], ['chartUst', 'faiz', 6], ['chartFed10', 'faiz', 6], ['chartTahvilTufe', 'faiz', 12],
       ['chartYab', 'fx', 12, 'bas'], ['chartCds', 'fx', 6, 'bas'], ['chartVix', 'fx', 6, 'bas'], ['chartRedk', 'fx', 12],
-      ['chartRezervH', 'macro', 8], ['chartRezervIthalat', 'macro', 4], ['chartFyGsyh', 'macro', 12], ['chartBeklenti', 'macro', 6],
+      ['chartRezervH', 'tcmb', 8], ['chartRezervIthalat', 'tcmb', 4], ['chartFyGsyh', 'macro', 12], ['chartBeklenti', 'macro', 6],
       ['chartM2', 'macro', 12],
       ['chartTurev', 'corp', 12]
     ],
-    'turkiye.html': [['tbl-pka', 'macro', 12, 'once:chartBeklenti'], ['ch-yorunge', 'macro', 6, 'once:chartM2'], ['ch-reelkur', 'macro', 12], ['ch-navlun', 'macro', 12], ['ch-birimdeger', 'macro', 12], ['ch-kbgsyh', 'macro', 12]],
+    'turkiye.html': [['tbl-pka', 'macro', 12, 'once:chartBeklenti'], ['ch-yorunge', 'macro', 6, 'once:chartM2'], ['ch-reelkur', 'macro', 12], ['ch-navlun', 'macro', 12], ['ch-birimdeger', 'macro', 12], ['ch-kbgsyh', 'macro', 12],
+      // TCMB Bilanço sekmesi (2026-12-19): bilanço özeti ve iki grafik brüt rezerv grafiklerinden önce, net rezerv şelalesi sonda
+      ['tbl-tcmb-ozet', 'tcmb', 12, 'once:chartRezervH'], ['ch-tcmb-selale', 'tcmb', 6, 'once:chartRezervH'], ['ch-tcmb-ndv', 'tcmb', 6, 'once:chartRezervH'], ['ch-tcmb-nur', 'tcmb', 12]],
     'kurumsal.html': [['ch-npl', 'corp', 6, 'once:chartTurev'], ['ch-rk', 'corp', 6, 'once:chartTurev'], ['ch-fd', 'corp', 6, 'once:chartTurev'], ['ch-ml', 'corp', 6, 'once:chartTurev'], ['ch-mv', 'corp', 12, 'once:chartTurev']]
   };
 
