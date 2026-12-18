@@ -1,6 +1,6 @@
 {
- "olusturma_zamani": "2026-12-17T05:41:59+00:00",
- "kaynak_donem": "2026-12-17",
+ "olusturma_zamani": "2026-12-18T05:47:38+00:00",
+ "kaynak_donem": "2026-12-18",
  "turkiye": {
   "politika_faizi": {
    "deger": 36.0,
@@ -28,27 +28,27 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "cds_5y": {
-   "deger": 291.65,
-   "tarih": "2026-12-16",
-   "onceki": 292.44,
+   "deger": 291.49,
+   "tarih": "2026-12-17",
+   "onceki": 291.65,
    "kaynak": "worldgovernmentbonds.com",
    "url": "https://www.worldgovernmentbonds.com/cds-historical-data/turkey/5-year/",
-   "degisim_1_hafta": -0.66,
-   "hafta_once_tarih": "2026-12-09",
-   "hafta_once_deger": 292.31
+   "degisim_1_hafta": 2.62,
+   "hafta_once_tarih": "2026-12-10",
+   "hafta_once_deger": 288.87
   },
   "tr_2y": {
    "deger": 41.82,
-   "tarih": "2026-12-16",
-   "onceki": 41.62,
+   "tarih": "2026-12-17",
+   "onceki": 41.82,
    "ad": "Türkiye 2 Yıllık Tahvil Faizi",
    "kaynak": "doviz.com",
    "url": "https://www.doviz.com/tahvil/tr-2-yillik-tahvil/tarihsel-veri"
   },
   "tr_10y": {
-   "deger": 37.69,
-   "tarih": "2026-12-16",
-   "onceki": 37.44,
+   "deger": 37.58,
+   "tarih": "2026-12-17",
+   "onceki": 37.69,
    "ad": "Türkiye 10 Yıllık Tahvil Faizi",
    "kaynak": "doviz.com",
    "url": "https://www.doviz.com/tahvil/tr-10-yillik-tahvil/tarihsel-veri"
@@ -958,6 +958,10 @@
     {
      "t": "2026-12-16",
      "v": 41.82
+    },
+    {
+     "t": "2026-12-17",
+     "v": 41.82
     }
    ],
    "kaynak": "doviz.com",
@@ -1588,10 +1592,14 @@
     {
      "t": "2026-12-04",
      "v": 8.67
+    },
+    {
+     "t": "2026-12-11",
+     "v": 8.61
     }
    ],
-   "deger": 8.67,
-   "tarih": "2026-12-04",
+   "deger": 8.61,
+   "tarih": "2026-12-11",
    "ad": "Türkiye USD ticari kredi faizi (ağırlıklı ortalama, akım, haftalık)",
    "kaynak": "TCMB EVDS (TP.KTF17.USD)",
    "url": "https://evds3.tcmb.gov.tr"
@@ -2221,10 +2229,14 @@
     {
      "t": "2026-12-04",
      "v": 47.91
+    },
+    {
+     "t": "2026-12-11",
+     "v": 46.86
     }
    ],
-   "deger": 47.91,
-   "tarih": "2026-12-04",
+   "deger": 46.86,
+   "tarih": "2026-12-11",
    "ad": "Türkiye ticari TL kredi faizi (KMH ve kart hariç, akım, haftalık)",
    "kaynak": "TCMB EVDS (TP.KTF18)",
    "url": "https://evds3.tcmb.gov.tr"
@@ -2854,10 +2866,14 @@
     {
      "t": "2026-12-04",
      "v": 7.09
+    },
+    {
+     "t": "2026-12-11",
+     "v": 7.74
     }
    ],
-   "deger": 7.09,
-   "tarih": "2026-12-04",
+   "deger": 7.74,
+   "tarih": "2026-12-11",
    "ad": "Türkiye EUR ticari kredi faizi (ağırlıklı ortalama, akım, haftalık)",
    "kaynak": "TCMB EVDS (TP.KTF17.EUR)",
    "url": "https://evds3.tcmb.gov.tr"
@@ -3493,7 +3509,7 @@
      "v": 41.81
     },
     {
-     "t": "2026-12-16",
+     "t": "2026-12-17",
      "v": 41.82
     }
    ],
@@ -4131,8 +4147,8 @@
      "v": 282.82
     },
     {
-     "t": "2026-12-16",
-     "v": 291.65
+     "t": "2026-12-17",
+     "v": 291.49
     }
    ],
    "kaynak": "worldgovernmentbonds.com",
@@ -5043,7 +5059,7 @@
     },
     {
      "t": "2026-12",
-     "tahvil": 37.69,
+     "tahvil": 37.58,
      "tufe": null
     }
    ],
@@ -7633,10 +7649,10 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "brut_rezerv": {
-   "deger": 140.25,
-   "tarih": "2026-12-04",
-   "onceki": 136.66,
-   "onceki_tarih": "2026-11-27",
+   "deger": 144.3,
+   "tarih": "2026-12-11",
+   "onceki": 140.25,
+   "onceki_tarih": "2026-12-04",
    "ad": "TCMB resmi brüt rezervleri (haftalık)",
    "kaynak": "TCMB EVDS (TP.AB.TOPLAM)",
    "url": "https://evds3.tcmb.gov.tr"
@@ -8362,12 +8378,12 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "net_rezerv": {
-   "deger": 37.44,
-   "swap_haric": 4.83,
-   "tarih": "2026-12-15",
-   "onceki": 33.41,
-   "onceki_swap_haric": 1.61,
-   "onceki_tarih": "2026-12-14",
+   "deger": 36.72,
+   "swap_haric": 4.45,
+   "tarih": "2026-12-16",
+   "onceki": 37.44,
+   "onceki_swap_haric": 4.83,
+   "onceki_tarih": "2026-12-15",
    "kalibrasyon_tarihi": "2026-11-13",
    "kaynak": "TCMB analitik bilanço ve swap verisi (EVDS); MacroLenz hesaplaması",
    "url": "https://evds3.tcmb.gov.tr"
@@ -9961,7 +9977,7 @@
      },
      {
       "t": "2026-12",
-      "v": 50.9392
+      "v": 50.9587
      }
     ]
    },
@@ -10998,6 +11014,10 @@
     {
      "t": "2026-12-04",
      "v": 85795.9717
+    },
+    {
+     "t": "2026-12-11",
+     "v": 87604.9158
     }
    ],
    "doviz": [
@@ -12028,6 +12048,10 @@
     {
      "t": "2026-12-04",
      "v": 54453.1078
+    },
+    {
+     "t": "2026-12-11",
+     "v": 56695.5999
     }
    ],
    "toplam": [
@@ -13058,6 +13082,10 @@
     {
      "t": "2026-12-04",
      "v": 140249.0795
+    },
+    {
+     "t": "2026-12-11",
+     "v": 144300.5157
     }
    ],
    "kaynak": "TCMB EVDS (TP.AB.TOPLAM, TP.AB.C1, TP.AB.C2)",
@@ -19044,6 +19072,10 @@
     {
      "t": "2026-12-16",
      "v": 39.0
+    },
+    {
+     "t": "2026-12-17",
+     "v": 39.0
     }
    ],
    "kaynak": "TCMB EVDS (TP.APIFON4)",
@@ -19704,6 +19736,11 @@
      "t": "2026-12-04",
      "hisse": -456.55,
      "dibs": -634.55
+    },
+    {
+     "t": "2026-12-11",
+     "hisse": 298.41,
+     "dibs": -235.46
     }
    ],
    "kaynak": "TCMB EVDS (TP.MKNETHAR.M7, TP.MKNETHAR.M8), milyon $"
@@ -20683,6 +20720,12 @@
      "ticari": 2.884,
      "bireysel": 5.549,
      "ticari_takip_mlr": 619.1
+    },
+    {
+     "t": "2026-12-11",
+     "ticari": 2.903,
+     "bireysel": 5.602,
+     "ticari_takip_mlr": 626.0
     }
    ],
    "doviz_poz": [
@@ -22100,9 +22143,9 @@
      "t": "2025-12",
      "tl": 46.45,
      "usd_faiz": 7.37,
-     "kur_degisim": 19.61,
-     "doviz_tl": 28.43,
-     "fark": 18.02
+     "kur_degisim": 19.66,
+     "doviz_tl": 28.48,
+     "fark": 17.97
     }
    ],
    "mevduat": [
@@ -22776,12 +22819,12 @@
      "t": "2026-08-14",
      "tl_mlr_usd": 95.8,
      "yp_mlr_usd": 83.65,
-     "yp_pay": 46.61
+     "yp_pay": 46.62
     },
     {
      "t": "2026-08-21",
      "tl_mlr_usd": 95.21,
-     "yp_mlr_usd": 84.71,
+     "yp_mlr_usd": 84.72,
      "yp_pay": 47.08
     },
     {
@@ -22793,7 +22836,7 @@
     {
      "t": "2026-09-04",
      "tl_mlr_usd": 91.06,
-     "yp_mlr_usd": 82.13,
+     "yp_mlr_usd": 82.14,
      "yp_pay": 47.42
     },
     {
@@ -22806,18 +22849,18 @@
      "t": "2026-09-18",
      "tl_mlr_usd": 98.7,
      "yp_mlr_usd": 86.01,
-     "yp_pay": 46.56
+     "yp_pay": 46.57
     },
     {
      "t": "2026-09-25",
      "tl_mlr_usd": 101.99,
      "yp_mlr_usd": 85.96,
-     "yp_pay": 45.73
+     "yp_pay": 45.74
     },
     {
      "t": "2026-10-02",
      "tl_mlr_usd": 97.29,
-     "yp_mlr_usd": 85.83,
+     "yp_mlr_usd": 85.84,
      "yp_pay": 46.87
     },
     {
@@ -22859,7 +22902,7 @@
     {
      "t": "2026-11-20",
      "tl_mlr_usd": 98.77,
-     "yp_mlr_usd": 90.36,
+     "yp_mlr_usd": 90.37,
      "yp_pay": 47.78
     },
     {
@@ -22870,9 +22913,15 @@
     },
     {
      "t": "2026-12-04",
-     "tl_mlr_usd": 96.38,
-     "yp_mlr_usd": 90.03,
+     "tl_mlr_usd": 96.34,
+     "yp_mlr_usd": 90.01,
      "yp_pay": 48.3
+    },
+    {
+     "t": "2026-12-11",
+     "tl_mlr_usd": 98.01,
+     "yp_mlr_usd": 90.37,
+     "yp_pay": 47.97
     }
    ],
    "kaynak": "TCMB EVDS (bie_hpbitablo6, bie_fdvy, TP.KTF18, TP.KTF17.USD, bie_hpbitablo3, bie_hpbitablo4)"
@@ -23020,8 +23069,8 @@
   },
   "terminal": {
    "mevduat_egrisi": {
-    "tarih": "2026-12-04",
-    "tarih_once": "2026-11-06",
+    "tarih": "2026-12-11",
+    "tarih_once": "2026-11-13",
     "vadeler": [
      "1 aya kadar",
      "3 aya kadar",
@@ -23030,38 +23079,38 @@
      "1 yıl ve üzeri"
     ],
     "tl": [
-     43.16,
-     43.73,
-     42.0,
-     41.88,
-     34.9
+     43.44,
+     44.04,
+     42.89,
+     41.04,
+     37.74
     ],
     "usd": [
-     3.07,
-     2.83,
-     2.77,
-     2.77,
-     2.41
+     3.1,
+     2.94,
+     1.24,
+     1.28,
+     0.67
     ],
     "tl_once": [
-     41.87,
-     42.47,
-     41.64,
-     40.24,
-     38.12
+     41.59,
+     41.97,
+     40.19,
+     39.51,
+     37.16
     ],
     "fark": [
-     40.09,
-     40.9,
-     39.23,
-     39.11,
-     32.49
+     40.34,
+     41.1,
+     41.65,
+     39.76,
+     37.07
     ],
     "kaynak": "TCMB EVDS, mevduat faiz oranları (akım, haftalık): TP.TRY.MT01-05, TP.USD.MT01-05"
    },
    "tlref": {
     "deger": 38.99,
-    "tarih": "2026-12-15",
+    "tarih": "2026-12-16",
     "onceki": 38.99,
     "kaynak": "TCMB EVDS (TP.BISTTLREF.ORAN, Borsa İstanbul)"
    },
@@ -23325,63 +23374,58 @@
     "kaynak": "TÜİK TÜFE (TCMB EVDS TP.FG.J0, TP.TUKFIY2025.GENEL), TCMB Piyasa Katılımcıları Anketi (TP.PKAUO.S01.A.U); MacroLenz hesabı"
    },
    "ppf": {
-    "olusturma_zamani": "2026-12-17T05:42:25+00:00",
-    "son_tarih": "2026-12-17",
-    "baslangic_52h": "2025-12-18",
-    "kur_son": 51.2344,
-    "kur_baslangic": 42.69,
-    "usdtl_52h_degisim": 20.01,
+    "olusturma_zamani": "2026-12-18T05:48:11+00:00",
+    "son_tarih": "2026-12-18",
+    "baslangic_52h": "2025-12-19",
+    "kur_son": 51.2592,
+    "kur_baslangic": 42.697,
+    "usdtl_52h_degisim": 20.05,
     "fonlar": [
      {
       "kod": "TI1",
       "ad": "İş Portföy PPF",
       "banka": "İşbankası",
       "tl_52h": 44.26,
-      "usd_52h": 20.2,
-      "fiyat": 1866.185833
+      "usd_52h": 20.16,
+      "fiyat": 1868.119685
      },
      {
       "kod": "TZL",
       "ad": "Ziraat Portföy PPF",
       "banka": "Ziraat",
       "tl_52h": 44.75,
-      "usd_52h": 20.61,
-      "fiyat": 0.154807
+      "usd_52h": 20.57,
+      "fiyat": 0.154966
      },
      {
       "kod": "GTL",
       "ad": "Garanti Portföy PPF",
       "banka": "Garanti",
-      "tl_52h": 43.88,
-      "usd_52h": 19.88,
-      "fiyat": 0.150705
+      "tl_52h": 43.87,
+      "usd_52h": 19.84,
+      "fiyat": 0.150851
      },
      {
       "kod": "YLB",
       "ad": "Yapı Kredi Portföy PPF",
       "banka": "Yapı Kredi",
       "tl_52h": 44.26,
-      "usd_52h": 20.2,
-      "fiyat": 2.036795
+      "usd_52h": 20.16,
+      "fiyat": 2.038835
      },
      {
       "kod": "TKM",
       "ad": "TEB Portföy PPF",
       "banka": "TEB",
-      "tl_52h": 44.75,
-      "usd_52h": 20.61,
-      "fiyat": 0.241451
+      "tl_52h": 44.74,
+      "usd_52h": 20.57,
+      "fiyat": 0.241693
      }
     ],
     "sepet": {
      "tl_52h": 44.38,
-     "usd_52h": 20.3,
+     "usd_52h": 20.26,
      "seri": [
-      {
-       "t": "2022-12-16",
-       "tl": 18.08,
-       "usd": -3.56
-      },
       {
        "t": "2022-12-23",
        "tl": 18.19,
@@ -24423,9 +24467,9 @@
        "usd": 20.41
       },
       {
-       "t": "2026-12-17",
+       "t": "2026-12-18",
        "tl": 44.38,
-       "usd": 20.3
+       "usd": 20.26
       }
      ]
     },
@@ -24741,11 +24785,10 @@
    "karar_tarihi": "2026-10-29",
    "karar": "sabit",
    "aciklama": "Mevduat faizi %2,50, ana refinansman %2,65, marjinal borç verme %2,90'da sabit tutuldu.",
-   "sonraki_toplanti": "2026-12-17",
+   "sonraki_toplanti": "2027-02-04",
    "kaynak": "XTB piyasa analizi (ECB kararı)",
    "url": "https://www.xtb.com/en/market-analysis/ecb-holds-rates-unchanged-eurusd-down",
    "toplantilar": [
-    "2026-12-17",
     "2027-02-04",
     "2027-03-18",
     "2027-04-29",
@@ -24764,11 +24807,10 @@
    "karar_tarihi": "2026-11-05",
    "karar": "artırım",
    "aciklama": "Politika faizi %3,75'ten %4,00'e yükseltildi.",
-   "sonraki_toplanti": "2026-12-17",
+   "sonraki_toplanti": "2027-02-04",
    "kaynak": "MoneyWeek (İngiltere Merkez Bankası kararı)",
    "url": "https://moneyweek.com/economy/news/live/uk-interest-rates-november-bank-of-england",
    "toplantilar": [
-    "2026-12-17",
     "2027-02-04",
     "2027-03-18",
     "2027-04-29",
@@ -24778,7 +24820,7 @@
     "2027-11-04",
     "2027-12-16"
    ],
-   "takvim_url": "https://www.bankofengland.co.uk/news/2024/december/mpc-dates-for-2026"
+   "takvim_url": "https://www.bankofengland.co.uk/news/2026/september/monetary-policy-committee-dates-for-2027"
   },
   "Japonya Merkez Bankası": {
    "ulke": "Japonya",
