@@ -25,7 +25,9 @@
       ['chartM2', 'macro', 12],
       ['chartTurev', 'corp', 12]
     ],
-    'turkiye.html': [['tbl-pka', 'macro', 12, 'once:chartBeklenti'], ['ch-yorunge', 'macro', 6, 'once:chartM2'], ['ch-reelkur', 'macro', 12], ['ch-navlun', 'macro', 12], ['ch-birimdeger', 'macro', 12], ['ch-kbgsyh', 'macro', 12]],
+    'turkiye.html': [['tbl-pka', 'macro', 12, 'once:chartBeklenti'], ['ch-yorunge', 'macro', 6, 'once:chartM2'], ['ch-reelkur', 'macro', 12], ['ch-navlun', 'macro', 12], ['ch-birimdeger', 'macro', 12], ['ch-kbgsyh', 'macro', 12],
+      // TCMB bilançosu önizlemesi (ÖRNEK VERİ, 2026-12-18): rezerv grafiklerinin hemen ardından
+      ['tbl-tcmb-ozet', 'macro', 12, 'once:chartFyGsyh'], ['ch-tcmb-selale', 'macro', 6, 'once:chartFyGsyh'], ['ch-tcmb-ndv', 'macro', 6, 'once:chartFyGsyh']],
     'kurumsal.html': [['ch-npl', 'corp', 6, 'once:chartTurev'], ['ch-rk', 'corp', 6, 'once:chartTurev'], ['ch-fd', 'corp', 6, 'once:chartTurev'], ['ch-ml', 'corp', 6, 'once:chartTurev'], ['ch-mv', 'corp', 12, 'once:chartTurev']]
   };
 
