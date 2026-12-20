@@ -718,6 +718,14 @@ def main():
     except Exception as e:  # noqa: BLE001
         print(f"tuik_veri atlandı: {e}")
 
+    try:  # Günlük Hazine Özeti (ana sayfa): yukarıdaki verilerden şablonla, en sonda üretilir (alınamazsa önceki korunur)
+        import hazine_ozeti
+        tr["hazine_ozeti"] = hazine_ozeti.hesapla(out, os_kok)
+    except Exception as e:  # noqa: BLE001
+        print(f"hazine_ozeti atlandı: {e}")
+        if eski_tr.get("hazine_ozeti"):
+            tr["hazine_ozeti"] = eski_tr["hazine_ozeti"]
+
     Path(a.cikti).parent.mkdir(parents=True, exist_ok=True)
     Path(a.cikti).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"yazıldı: {a.cikti}  ({', '.join(tr.keys())})")

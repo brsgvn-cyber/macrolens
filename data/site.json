@@ -26209,6 +26209,198 @@
     "aylik_son": "2026-10",
     "ceyreklik_son": "2026-Ç3"
    }
+  },
+  "hazine_ozeti": {
+   "tarih": "2026-12-20",
+   "uretim": "2026-12-20T18:30:30+00:00",
+   "gun_ozeti": "Türkiye piyasa göstergelerinde (CDS ve tahvil) son bir haftada belirgin bir bozulma görülmüyor; buna karşın TCMB rezervlerindeki erime, kısa vadeli dış borcun rezervi aşması ve TCMB bilançosunda net dış varlıkların azalması (ve 2 başlık daha) dikkat gerektiriyor.",
+   "ne_oldu": [
+    {
+     "baslik": "Politika faizi ve enflasyon",
+     "metin": "TCMB politika faizi %36,00 (10 Aralık toplantısında sabit tutuldu). Ağırlıklı ortalama fonlama maliyeti (AOFM) %39,00, politika faizinin 3,00 puan üzerinde. Kasım ayı yıllık TÜFE %30,08, piyasa katılımcılarının 12 ay sonrası beklentisi %24,11."
+    },
+    {
+     "baslik": "Tahvil faizleri ve getiri eğrisi",
+     "metin": "2 yıllık tahvil faizi %41,82, 10 yıllık %37,58. Getiri eğrisi ters: kısa vade, uzun vadenin 424 baz puan üzerinde; kısa vadeli borçlanma maliyeti uzun vadeye göre yüksek. 2 yıllık faiz bir haftada 21 baz puan geriledi."
+    },
+    {
+     "baslik": "Risk primi ve küresel piyasalar",
+     "metin": "Türkiye 5 yıllık CDS primi 291,49 baz puan; bir haftada 2,62 baz puan arttı.",
+     "canli_ek": true
+    }
+   ],
+   "riskler": [
+    {
+     "baslik": "TCMB rezervleri",
+     "metin": "Swap hariç net rezerv son bir ayda 24,1 milyar dolar azaldı (17 Aralık itibarıyla 3,8 milyar dolar). Rezervdeki hızlı erime, olası bir dış şokta TCMB'nin kullanabileceği tamponu daraltıyor.",
+     "seviye": "yuksek",
+     "esikler": [
+      "rezerv_swaphar_ay",
+      "rezerv_swaphar_dusuk"
+     ]
+    },
+    {
+     "baslik": "Kısa vadeli dış borç",
+     "metin": "Kalan vadesine göre kısa vadeli dış borcun brüt rezerve oranı %149,5 (Ekim 2026); oran bir ayda 4,8 puan arttı. Oranın 100'ün üzerinde olması, dış finansman koşulları sıkılaşırsa ülkenin kırılganlığının yüksek olduğunu gösterir.",
+     "seviye": "yuksek",
+     "esikler": [
+      "kvdb_rezerv"
+     ]
+    },
+    {
+     "baslik": "TCMB bilançosu",
+     "metin": "TCMB analitik bilançosunda net dış varlıklar son bir ayda %17,9 azaldı (17 Aralık). Aynı dönemde net iç varlıklar arttı; piyasaya verilen TL likidite giderek daha çok iç kaynaklardan sağlanıyor. Bu yapı, döviz talebinin sürmesi halinde bilançonun dış şoklara duyarlılığını artırabilir.",
+     "seviye": "dikkat",
+     "esikler": [
+      "ndv_ay_yuzde"
+     ]
+    },
+    {
+     "baslik": "Cari denge",
+     "metin": "12 aylık cari açık 38,4 milyar dolar (Ekim 2026). Açık son üç ayda 2,7 milyar dolar daraldı. Açığın ana kaynağı enerji: 12 aylık enerji dengesi -56,6 milyar dolar; petrol fiyatlarındaki artış cari dengeye doğrudan yansır. Açığın finansmanı dış kaynak girişine bağlı kaldıkça küresel koşullardaki sıkılaşma risk oluşturur.",
+     "seviye": "dikkat",
+     "esikler": [
+      "cari12_acik"
+     ]
+    },
+    {
+     "baslik": "İmalat sanayi (PMI)",
+     "metin": "İstanbul Sanayi Odası Türkiye İmalat PMI sektör kırılımında Kasım 2026 ayında 10 sektörün tamamı 50 eşiğinin altında kaldı; imalat sanayinde zayıflık geniş tabana yayılmış durumda. Bu tablo istihdam ve ihracat tarafında risk oluşturuyor.",
+     "seviye": "dikkat",
+     "esikler": [
+      "pmi_sektor_pay"
+     ]
+    }
+   ],
+   "izlenecekler": [
+    {
+     "tarih": "2026-12-24",
+     "metin": "TCMB haftalık rezerv verisi"
+    },
+    {
+     "tarih": "2027-01-21",
+     "metin": "TCMB faiz kararı (PPK)"
+    },
+    {
+     "tarih": null,
+     "metin": "İstanbul Sanayi Odası Türkiye İmalat PMI, Aralık 2026 verisi (ayın ilk iş günü)"
+    }
+   ],
+   "veri_tarihleri": [
+    {
+     "ad": "Politika faizi",
+     "tarih": "10 Aralık 2026 PPK kararı"
+    },
+    {
+     "ad": "AOFM",
+     "tarih": "17 Aralık 2026"
+    },
+    {
+     "ad": "TÜFE",
+     "tarih": "Kasım 2026"
+    },
+    {
+     "ad": "TÜFE beklentisi",
+     "tarih": "Aralık 2026 Piyasa Katılımcıları Anketi"
+    },
+    {
+     "ad": "Tahvil",
+     "tarih": "17 Aralık 2026 kapanışı"
+    },
+    {
+     "ad": "CDS",
+     "tarih": "17 Aralık 2026 kapanışı"
+    },
+    {
+     "ad": "Net rezerv",
+     "tarih": "17 Aralık 2026"
+    },
+    {
+     "ad": "Brüt rezerv",
+     "tarih": "11 Aralık 2026 haftası"
+    },
+    {
+     "ad": "Dış borç ve cari denge",
+     "tarih": "Ekim 2026"
+    },
+    {
+     "ad": "PMI",
+     "tarih": "Kasım 2026"
+    }
+   ],
+   "esikler": {
+    "rezerv_brut_hafta": {
+     "deger": -3.0,
+     "aciklama": "Brüt rezerv bir haftada en az 3 milyar dolar azalırsa"
+    },
+    "rezerv_swaphar_hafta": {
+     "deger": -2.0,
+     "aciklama": "Swap hariç net rezerv bir haftada en az 2 milyar dolar azalırsa"
+    },
+    "rezerv_swaphar_ay": {
+     "deger": -5.0,
+     "aciklama": "Swap hariç net rezerv bir ayda en az 5 milyar dolar azalırsa"
+    },
+    "rezerv_swaphar_dusuk": {
+     "deger": 10.0,
+     "aciklama": "Swap hariç net rezerv 10 milyar doların altındaysa"
+    },
+    "ndv_ay_yuzde": {
+     "deger": -10.0,
+     "aciklama": "TCMB bilançosunda net dış varlıklar bir ayda en az %10 azalırsa"
+    },
+    "kvdb_rezerv": {
+     "deger": 100.0,
+     "aciklama": "Kısa vadeli dış borç (kalan vade) brüt rezervin %100'ünü aşarsa"
+    },
+    "cari12_acik": {
+     "deger": -30.0,
+     "aciklama": "12 aylık cari açık 30 milyar doları aşarsa"
+    },
+    "cari12_3ay": {
+     "deger": -3.0,
+     "aciklama": "12 aylık cari açık son 3 ayda en az 3 milyar dolar genişlerse"
+    },
+    "pmi_genel": {
+     "deger": 50.0,
+     "aciklama": "İstanbul Sanayi Odası Türkiye İmalat PMI 50 eşiğinin altındaysa"
+    },
+    "pmi_sektor_pay": {
+     "deger": 0.6,
+     "aciklama": "PMI sektörlerinin en az %60'ı 50 eşiğinin altındaysa"
+    },
+    "cds_hafta": {
+     "deger": 25.0,
+     "aciklama": "5 yıllık CDS bir haftada en az 25 baz puan artarsa"
+    },
+    "tr2y_hafta": {
+     "deger": 100.0,
+     "aciklama": "2 yıllık tahvil faizi bir haftada en az 100 baz puan artarsa"
+    },
+    "beklenti_artis": {
+     "deger": 0.25,
+     "aciklama": "12 ay sonrası TÜFE beklentisi bir önceki ankete göre en az 0,25 puan artarsa"
+    },
+    "reel_faiz": {
+     "deger": 0.0,
+     "aciklama": "Politika faizi 12 ay sonrası TÜFE beklentisinin altına inerse (ex ante reel faiz negatif)"
+    }
+   },
+   "istemci_esikleri": {
+    "vix_seviye": {
+     "deger": 25.0,
+     "aciklama": "VIX 25'in üzerindeyse"
+    },
+    "vix_hafta_yuzde": {
+     "deger": 20.0,
+     "aciklama": "VIX bir haftada en az %20 artarsa"
+    },
+    "brent_hafta_yuzde": {
+     "deger": 10.0,
+     "aciklama": "Brent petrol bir haftada en az %10 yükselirse"
+    }
+   },
+   "not": "Bu özet sitedeki verilerden her sabah otomatik derlenir. Yön veya seviye tahmini ve yatırım tavsiyesi içermez."
   }
  },
  "merkez_bankalari": {

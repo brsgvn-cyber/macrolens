@@ -68,13 +68,26 @@
   .esd-not { font-size: 12px; color: var(--muted); margin-top: 8px; }
   @media (max-width: 520px) { .redk-esd .donem { display: none; } .redk-esd td, .redk-esd th { padding: 6px 4px; } }
 
-  .ozet { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .ozet li { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 6px; padding: 14px 16px; font-size: 14.5px; line-height: 1.55; box-shadow: 0 1px 2px rgba(11,28,63,0.05); }
-  .ozet-bas { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--navy2); margin-bottom: 6px; }
-  .ozet strong { color: var(--navy); font-weight: 700; font-variant-numeric: tabular-nums; }
-  .ozet .ozet-cumle { display: block; }
-  .ozet .ozet-cumle + .ozet-cumle { margin-top: 5px; }
-  @media (max-width: 900px) { .ozet { grid-template-columns: 1fr; } }
+  /* Günlük Hazine Özeti (2026-12-20): tek kart, sade düzen */
+  .hoz-gun { font-size: 16px; line-height: 1.5; color: var(--navy); font-weight: 700; border-left: 4px solid var(--gold); padding: 4px 0 4px 12px; margin: 4px 0 14px; }
+  .hoz-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+  .hoz-kol[hidden], .hoz-izle[hidden] { display: none; }
+  .hoz-grid .hoz-kol:only-of-type { grid-column: 1 / -1; }
+  .hoz-bas { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--navy2); margin: 0 0 8px; padding-bottom: 5px; border-bottom: 1px solid var(--line); }
+  .hoz-ipucu { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .hoz-liste { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .hoz-liste li { font-size: 14px; line-height: 1.55; color: var(--text); }
+  .hoz-liste b { color: var(--navy); }
+  .hoz-risk li { border-left: 3px solid var(--gold); padding-left: 10px; }
+  .hoz-risk li.yuksek { border-left-color: var(--down); }
+  .hoz-etiket { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; margin-right: 6px; vertical-align: 1px; color: var(--gold); border: 1px solid var(--gold); }
+  .hoz-risk li.yuksek .hoz-etiket { color: var(--down); border-color: var(--down); }
+  .hoz-bos { color: var(--muted); font-size: 14px; }
+  .hoz-izle { margin-top: 16px; }
+  .hoz-izle ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; }
+  .hoz-izle li b { color: var(--navy); }
+  .hoz-not { margin-top: 14px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 900px) { .hoz-grid { grid-template-columns: 1fr; } .hoz-izle ul { flex-direction: column; } }
 
   .hero { background: var(--cream); border-bottom: 1px solid var(--line); }
   .hero-in { max-width: 1240px; margin: 0 auto; padding: 20px 24px 14px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
@@ -225,7 +238,7 @@
 
 <nav class="bolum-menu" id="bolum-menu" aria-label="Bölümler">
   <div class="bolum-menu-in">
-    <a href="#ozet" class="aktif">Günün Makro Özeti</a>
+    <a href="#ozet" class="aktif">Günlük Hazine Özeti</a>
     <a href="#nabiz">Piyasa ve Makro Nabız</a>
     <a href="#reel">Türkiye Reel Faiz ve Getiri Eğrisi</a>
     <a href="#trend">Tarihsel Trend Grafikleri</a>
@@ -236,13 +249,17 @@
 
 <main>
   <section class="bolum" id="ozet" aria-labelledby="h-ozet">
-    <div class="sec-head"><div class="sec-titles"><h2 class="sec-title" id="h-ozet">Günün Makro Özeti</h2><p class="sec-subtitle">Öne çıkan politika, enflasyon ve risk sinyalleri</p></div><span class="sec-line"></span></div>
-    <div class="card kart-ozet" id="card-ozet"><div class="card-title">Günün Makro Özeti</div><div class="card-sub">Öne çıkan politika, enflasyon ve risk sinyalleri</div>
-    <ul class="ozet" id="summary">
-      <li id="oz-politika"><span class="ozet-bas">Politika ve Enflasyon</span><span class="ozet-metin">Veriler yükleniyor.</span></li>
-      <li id="oz-tahvil"><span class="ozet-bas">Türkiye Tahvil ve CDS</span><span class="ozet-metin">Veriler yükleniyor.</span></li>
-      <li id="oz-kuresel"><span class="ozet-bas">Küresel Faiz ve Emtia</span><span class="ozet-metin">Veriler yükleniyor.</span></li>
-    </ul></div>
+    <div class="sec-head"><div class="sec-titles"><h2 class="sec-title" id="h-ozet">Günlük Hazine Özeti</h2><p class="sec-subtitle">Gün özeti ve dikkat edilecek riskler</p></div><span class="sec-line"></span></div>
+    <div class="card kart-ozet" id="card-ozet"><div class="card-title">Günlük Hazine Özeti</div>
+    <div class="card-sub" id="hoz-sub">Sitedeki verilerden her sabah derlenir. Yön veya seviye tahmini içermez; risklere dikkat çeker.</div>
+    <p class="hoz-gun" id="hoz-gun">Veriler yükleniyor.</p>
+    <div class="hoz-grid">
+      <div class="hoz-kol" id="hoz-ne-kol" hidden><div class="hoz-bas" role="heading" aria-level="3">Bugün ne oldu</div><ul class="hoz-liste" id="hoz-ne"></ul></div>
+      <div class="hoz-kol" id="hoz-risk-kol" hidden><div class="hoz-bas" role="heading" aria-level="3">Dikkat edilecek riskler <span class="hoz-ipucu">yön değil, uyarı</span></div><ul class="hoz-liste hoz-risk" id="hoz-risk"></ul></div>
+    </div>
+    <div class="hoz-izle" id="hoz-izle-kutu" hidden><div class="hoz-bas" role="heading" aria-level="3">Önümüzdeki günlerde izlenecekler</div><ul id="hoz-izle"></ul></div>
+    <p class="hoz-not" id="hoz-not"></p>
+    </div>
   </section>
 
   <section class="bolum" id="nabiz" aria-labelledby="h-nabiz">
@@ -428,6 +445,64 @@ function trDate(s) {
 }
 const cls = v => v > 0 ? 'pos' : v < 0 ? 'neg' : '';
 
+// Günlük Hazine Özeti (2026-12-20). Kural: her cümle bir veri alanına bağlı; alan yoksa satır görünmez; yön veya seviye tahmini yok.
+const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const gunAy = t => { const p = t.slice(0, 10).split('-').map(Number); return `${p[2]} ${AYLAR[p[1] - 1]}`; };
+function hazineOzeti(tr, it) {
+  const kart = document.getElementById('card-ozet'), H = tr.hazine_ozeti;
+  if (!kart) return;
+  if (!H || !H.gun_ozeti) { kart.hidden = true; return; }
+  kart.hidden = false;
+  const E = H.istemci_esikleri || {}, esik = k => E[k]?.deger;
+  // Canlı veriler: haftalık değişim (api/market week alanı; VIX için vix_history yedek)
+  const hafta = k => {
+    const q = it[k]; if (!q || q.price == null) return null;
+    if (q.week?.changePct != null) return q.week.changePct;
+    if (k === 'VIX') { const vs = market?.vix_history?.seri || []; if (vs.length > 6) { const son = vs[vs.length - 1], h0 = gunEkle(son.t, -7); let b = null; for (const p of vs) if (p.t <= h0) b = p; if (b) return (son.v - b.v) / b.v * 100; } }
+    return null;
+  };
+  const AD = { VIX: 'VIX', BRENT: 'Brent petrol', GOLD: 'ons altın' };
+  const canli = ['VIX', 'BRENT', 'GOLD'].map(k => [k, hafta(k)]).filter(([, v]) => v != null);
+  const canliCumle = canli.length ? 'Bir haftada ' + canli.map(([k, v]) => `${AD[k]} ${yuv(v, 1) === 0 ? 'yatay' : `%${num(Math.abs(v), 1)} ${v > 0 ? 'yükseldi' : 'geriledi'}`}`).join(', ').replace(/, ([^,]+)$/, ' ve $1') + '.' : '';
+  // Canlı eşikler
+  const ekRisk = [];
+  const vix = it.VIX?.price, vixH = hafta('VIX'), brH = hafta('BRENT');
+  if (vix != null && ((esik('vix_seviye') != null && vix >= esik('vix_seviye')) || (vixH != null && esik('vix_hafta_yuzde') != null && vixH >= esik('vix_hafta_yuzde'))))
+    ekRisk.push({ baslik: 'Küresel risk iştahı', kisa: 'küresel oynaklıktaki artış', seviye: 'dikkat',
+      metin: `VIX ${num(vix, 1)}${vixH != null ? `, bir haftada %${num(Math.abs(vixH), 1)} ${vixH > 0 ? 'yükseldi' : 'geriledi'}` : ''}. Küresel oynaklıktaki artış gelişmekte olan ülke varlıklarından çıkış riskini artırabilir.` });
+  if (brH != null && esik('brent_hafta_yuzde') != null && brH >= esik('brent_hafta_yuzde'))
+    ekRisk.push({ baslik: 'Petrol fiyatları', kisa: 'petrol fiyatlarındaki sert artış', seviye: 'dikkat',
+      metin: `Brent petrol bir haftada %${num(brH, 1)} yükseldi. Enerji ithalatçısı olan Türkiye için bu artış cari denge ve enflasyon üzerinde baskı oluşturabilir.` });
+
+  let gun = H.gun_ozeti;
+  if (ekRisk.length) gun += ` Küresel tarafta ${ekRisk.map(r => r.kisa).join(' ve ')} de izlenmeli.`;
+  document.getElementById('hoz-gun').textContent = gun;
+  const bugun = bugunTR();
+  document.getElementById('hoz-sub').textContent = `Sitedeki verilerden her sabah derlenir${H.tarih ? ` (${trDate(H.tarih)})` : ''}. Yön veya seviye tahmini içermez; risklere dikkat çeker.`;
+
+  const ne = (H.ne_oldu || []).map(m => `<li><b>${esc(m.baslik)}.</b> ${esc(m.metin)}${m.canli_ek && canliCumle ? ' ' + esc(canliCumle) : ''}</li>`);
+  document.getElementById('hoz-ne').innerHTML = ne.join('');
+  document.getElementById('hoz-ne-kol').hidden = !ne.length;
+
+  const riskler = [...(H.riskler || []), ...ekRisk];
+  document.getElementById('hoz-risk').innerHTML = riskler.length
+    ? riskler.map(r => `<li class="${r.seviye === 'yuksek' ? 'yuksek' : ''}"><span class="hoz-etiket">${r.seviye === 'yuksek' ? 'Yüksek' : 'Dikkat'}</span><b>${esc(r.baslik)}.</b> ${esc(r.metin)}</li>`).join('')
+    : '<li class="hoz-bos">Bugün eşiği aşan bir risk başlığı yok.</li>';
+  document.getElementById('hoz-risk-kol').hidden = false;
+
+  const izle = (H.izlenecekler || []).filter(o => !o.tarih || o.tarih >= bugun);
+  document.getElementById('hoz-izle').innerHTML = izle.map(o => `<li>${o.tarih ? `<b>${o.tarih === bugun ? 'Bugün' : gunAy(o.tarih)}</b> ` : ''}${esc(o.metin)}</li>`).join('');
+  document.getElementById('hoz-izle-kutu').hidden = !izle.length;
+
+  // Veri tarihleri: farklı tarihli veriler otomatik dipnot olarak yazılır
+  const notlar = (H.veri_tarihleri || []).map(v => `${v.ad}: ${v.tarih}`);
+  const zam = canli.map(([k]) => it[k].time).filter(Boolean).sort().pop();
+  if (canli.length) notlar.push(`Kur, VIX ve emtia canlı (Yahoo Finance${zam ? ', ' + saatTR(zam) : ''})`);
+  let not = notlar.length ? 'Veri tarihleri: ' + notlar.join('; ') + '. ' : '';
+  if (H.tarih && H.tarih < bugun) not += `Özet ${trDate(H.tarih)} tarihli verilerle derlendi. `;
+  document.getElementById('hoz-not').textContent = not + (H.not || '');
+}
+
 function setKpi(id, val, chgHtml, src, dir) {
   const el = document.getElementById('kpi-' + id);
   if (!el || val == null || !el.querySelector('.kpi-val')) return;
@@ -561,39 +636,8 @@ function render() {
       `MacroLenz hesaplaması &middot; ${trDate(tr.tr_10y.tarih)}`, 0);
   }
 
-  // Günün makro özeti: üç kısa madde
-  const yaz = (id, cumleler) => { const c2 = cumleler.filter(Boolean); if (c2.length) document.querySelector(`#${id} .ozet-metin`).innerHTML = c2.map(x => `<span class="ozet-cumle">${x}</span>`).join(''); };
-  const p = tr.politika_faizi, t = tr.tufe_yillik;
-  yaz('oz-politika', [
-    p && `TCMB politika faizi <strong>${pct(p.deger)}</strong>; ${trDate(p.karar_tarihi)} toplantısında ${p.karar === 'sabit' ? 'sabit tutuldu' : p.karar === 'indirim' ? 'indirildi' : 'artırıldı'}.`,
-    t && `Yıllık TÜFE ${t.donem ? t.donem + ' ayında ' : ''}<strong>${pct(t.deger)}</strong>.`,
-    (reelG != null || reelB != null) && `Reel politika faizi gerçekleşen enflasyona göre ${reelG != null ? `<strong>${sgnNum(reelG)}</strong> puan` : ''}${reelG != null && reelB != null ? ', ' : ''}${reelB != null ? `12 ay sonrası beklentiye göre <strong>${sgnNum(reelB)}</strong> puan` : ''}.`,
-  ]);
-  const cdsCumle = (() => {
-    if (!c || (c.hafta_once_deger == null && c.degisim_1_hafta == null)) return c ? `5 yıllık CDS <strong>${num(c.deger)} baz puan</strong> (${trDate(c.tarih)}).` : null;
-    const c0 = c.hafta_once_deger ?? c.deger - c.degisim_1_hafta;
-    const t0 = c.hafta_once_tarih || gunEkle(c.tarih, -7);
-    let cumle = `5 yıllık CDS primi son bir haftada <strong>${num(c0)} baz puan</strong> düzeyinden <strong>${num(c.deger)} baz puana</strong> ${yon(c0, c.deger)}`;
-    const vs = market?.vix_history?.seri || [];
-    const vixAt = x => { let b = null; for (const q of vs) if (q.t <= x) b = q; return b; };
-    const v0 = vixAt(t0), v1 = vixAt(c.tarih);
-    if (v0 && v1 && v0.t !== v1.t) cumle += `; aynı dönemde VIX <strong>${num(v0.v)}</strong> düzeyinden <strong>${num(v1.v)}</strong> düzeyine ${yon(v0.v, v1.v)}`;
-    return cumle + ` (${trDate(t0)} ile ${trDate(c.tarih)} arası).`;
-  })();
-  yaz('oz-tahvil', [
-    tr.tr_2y && tr.tr_10y && `2 yıllık gösterge tahvil faizi <strong>${pct(tr.tr_2y.deger)}</strong>, 10 yıllık <strong>${pct(tr.tr_10y.deger)}</strong> (${trDate(tr.tr_10y.tarih)}).`,
-    egim != null && `Eğri ${egim < 0 ? 'ters' : 'pozitif eğimli'}: 10 yıllık ile 2 yıllık arasındaki fark <strong>${sgnNum(egim, 0)} baz puan</strong>.`,
-    cdsCumle,
-  ]);
-  const fb = site?.merkez_bankalari?.Fed, ui = fd.abd_issizlik, u2 = fd.ust_2y, u10 = fd.ust_10y;
-  const emt = ['GOLD', 'BRENT'].map(k => it[k]).filter(q => q && q.price != null)
-    .map(q => `${q.key === 'GOLD' ? 'ons altın' : 'Brent petrol'} <strong>${num(q.price)} dolar</strong>${q.changePct != null ? ` (önceki kapanışa göre ${sgnPct(q.changePct)})` : ''}`);
-  yaz('oz-kuresel', [
-    fb && `Fed hedef aralığı <strong>%${String(fb.metin).replace('-', '-%')}</strong>; ${trDate(fb.karar_tarihi)} toplantısında ${fb.karar === 'sabit' ? 'sabit tutuldu' : fb.karar === 'indirim' ? 'indirildi' : 'artırıldı'}.`,
-    ui && `ABD işsizlik oranı <strong>${pct(ui.value, 1)}</strong> (${trDate(ui.date.slice(0, 7))}).`,
-    u2 && u10 && `ABD Hazine eğrisinde 10 yıllık ile 2 yıllık arasındaki fark <strong>${sgnNum((u10.value - u2.value) * 100, 0)} baz puan</strong> (${trDate(u10.date)}).`,
-    emt.length && emt.join(', ').replace(/^./, x => x.toUpperCase()) + '.',
-  ]);
+  // Günlük Hazine Özeti: metin sabah build_site_data (scripts/hazine_ozeti.py) ile üretilir; kur, VIX ve emtia haftalık değişimi canlı veriyle eklenir
+  hazineOzeti(tr, it);
 
   renderTables(tr, it, fd);
   renderCharts(tr, fd);

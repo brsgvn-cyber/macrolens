@@ -42,7 +42,17 @@ function quoteFromChart(res) {
   // Önceki kapanış: günlük kapanış serisinin sondan bir önceki değeri; yoksa meta alanları.
   const closes = (res.indicators?.quote?.[0]?.close || []).filter(v => v != null);
   const prev = closes.length >= 2 ? closes[closes.length - 2] : (m.chartPreviousClose ?? m.previousClose ?? null);
+  // Haftalık değişim (Günlük Hazine Özeti): son işlem gününden 7 takvim günü önceki veya daha eski son kapanış
+  const ts = res.timestamp || [], cl = res.indicators?.quote?.[0]?.close || [];
+  let week = null;
+  const sonT = m.regularMarketTime || ts[ts.length - 1];
+  if (sonT && price != null) {
+    for (let i = ts.length - 1; i >= 0; i--) {
+      if (ts[i] <= sonT - 7 * 86400 && cl[i] != null) { week = { date: new Date(ts[i] * 1000).toISOString().slice(0, 10), close: cl[i], changePct: (price - cl[i]) / cl[i] * 100 }; break; }
+    }
+  }
   return {
+    week,
     price,
     prevClose: prev,
     changePct: price != null && prev ? (price - prev) / prev * 100 : null,
@@ -87,12 +97,12 @@ export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   if (req.method === 'OPTIONS') return res.status(200).end();
 
-  const results = await Promise.allSettled(SYMBOLS.map(s => yahooChart(s.symbol)));
+  const results = await Promise.allSettled(SYMBOLS.map(s => yahooChart(s.symbol, '1mo')));
   const items = {};
   SYMBOLS.forEach((s, i) => {
     const q = results[i].status === 'fulfilled' ? quoteFromChart(results[i].value) : null;
     items[s.key] = { key: s.key, symbol: s.symbol, label: s.label, group: s.group, unit: s.unit || null,
-      ...(q || { price: null, prevClose: null, changePct: null, time: null, source: null }) };
+      ...(q || { price: null, prevClose: null, changePct: null, week: null, time: null, source: null }) };
   });
 
   const fxMissing = ['USDTL', 'EURTL', 'EURUSD'].some(k => items[k].price == null);

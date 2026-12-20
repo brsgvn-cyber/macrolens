@@ -14,7 +14,7 @@
   // Aynı sırayla eklenir. Masada olmayan kartlar görünmez bir alana konur (sayfa betiklerinin çalışması için).
   const YERLESIM = {
     'ana.html': [
-      ['card-ozet', 'alm', 12], ['card-nabiz', 'alm', 12],
+      ['card-ozet', 'alm', 12, 'bas'], ['card-nabiz', 'alm', 12],
       ['tbl-mb', 'faiz', 12, 'bas'],
       ['tbl-emtia', 'corp', 12],
       ['card-metod-kaynak', 'metod', 6], ['card-metod-tanim', 'metod', 6],
