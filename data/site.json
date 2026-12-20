@@ -24738,7 +24738,7 @@
    ]
   },
   "tcmb_bilanco": {
-   "guncelleme": "2026-12-18T21:15:26+00:00",
+   "guncelleme": "2026-12-20T17:53:44+00:00",
    "birim": "milyar TL",
    "son": {
     "t": "2026-12-17",
@@ -24788,6 +24788,18 @@
      "ndv": 3019.8,
      "niv": 1220.1,
      "rp": 4239.9
+    },
+    "a1": {
+     "t": "2026-11-17",
+     "dis": 8066.9,
+     "yuk": 6286.9,
+     "haz": 257.8,
+     "api": 462.3,
+     "deg": -867.5,
+     "dig": 3280.9,
+     "ndv": 1779.9,
+     "niv": 3133.4,
+     "rp": 4913.4
     }
    },
    "haftalar": [
@@ -25444,6 +25456,141 @@
     "onceki": 37.67,
     "son_swap_haric": 3.82,
     "onceki_swap_haric": 5.09
+   },
+   "akis": {
+    "satirlar": [
+     {
+      "k": "brut",
+      "ad": "Brüt rezerv",
+      "birim": "milyar dolar",
+      "t": "2026-12-11",
+      "son": 144.3,
+      "dh1": 4.05,
+      "t_h1": "2026-12-04",
+      "da1": -16.76,
+      "t_a1": "2026-11-06",
+      "dy1": -46.5,
+      "t_y1": "2025-12-12"
+     },
+     {
+      "k": "net",
+      "ad": "Net rezerv",
+      "birim": "milyar dolar",
+      "t": "2026-12-17",
+      "son": 34.53,
+      "dh1": -3.14,
+      "t_h1": "2026-12-10",
+      "da1": -5.72,
+      "t_a1": "2026-11-17",
+      "dy1": -46.06,
+      "t_y1": "2025-12-18"
+     },
+     {
+      "k": "swap_haric",
+      "ad": "Swap hariç net rezerv",
+      "birim": "milyar dolar",
+      "t": "2026-12-17",
+      "son": 3.82,
+      "dh1": -1.27,
+      "t_h1": "2026-12-10",
+      "da1": -24.13,
+      "t_a1": "2026-11-17",
+      "dy1": -63.94,
+      "t_y1": "2025-12-18"
+     },
+     {
+      "k": "ndv",
+      "ad": "Net dış varlıklar",
+      "birim": "milyar TL",
+      "t": "2026-12-17",
+      "son": 1460.6,
+      "dh1": -154.0,
+      "t_h1": "2026-12-10",
+      "da1": -319.4,
+      "t_a1": "2026-11-17",
+      "dy1": -1559.2,
+      "t_y1": "2025-12-18"
+     },
+     {
+      "k": "haz",
+      "ad": "Kamuya net kredi (Hazine)",
+      "birim": "milyar TL",
+      "t": "2026-12-17",
+      "son": 35.1,
+      "dh1": 572.2,
+      "t_h1": "2026-12-10",
+      "da1": -222.7,
+      "t_a1": "2026-11-17",
+      "dy1": 523.5,
+      "t_y1": "2025-12-18"
+     },
+     {
+      "k": "api",
+      "ad": "Açık piyasa işlemleri (net fonlama)",
+      "birim": "milyar TL",
+      "t": "2026-12-17",
+      "son": 644.3,
+      "dh1": -779.9,
+      "t_h1": "2026-12-10",
+      "da1": 182.0,
+      "t_a1": "2026-11-17",
+      "dy1": 418.7,
+      "t_y1": "2025-12-18"
+     },
+     {
+      "k": "deg",
+      "ad": "Değerleme hesabı",
+      "birim": "milyar TL",
+      "t": "2026-12-17",
+      "son": -745.2,
+      "dh1": 57.2,
+      "t_h1": "2026-12-10",
+      "da1": 122.3,
+      "t_a1": "2026-11-17",
+      "dy1": 271.8,
+      "t_y1": "2025-12-18"
+     },
+     {
+      "k": "dig",
+      "ad": "Diğer kalemler (net)",
+      "birim": "milyar TL",
+      "t": "2026-12-17",
+      "son": 3371.1,
+      "dh1": 12.9,
+      "t_h1": "2026-12-10",
+      "da1": 90.2,
+      "t_a1": "2026-11-17",
+      "dy1": 871.2,
+      "t_y1": "2025-12-18"
+     },
+     {
+      "k": "niv",
+      "ad": "Net iç varlıklar",
+      "birim": "milyar TL",
+      "t": "2026-12-17",
+      "son": 3305.3,
+      "dh1": -137.6,
+      "t_h1": "2026-12-10",
+      "da1": 171.9,
+      "t_a1": "2026-11-17",
+      "dy1": 2085.2,
+      "t_y1": "2025-12-18"
+     },
+     {
+      "k": "rp",
+      "ad": "Rezerv para",
+      "birim": "milyar TL",
+      "t": "2026-12-17",
+      "son": 4765.9,
+      "dh1": -291.6,
+      "t_h1": "2026-12-10",
+      "da1": -147.5,
+      "t_a1": "2026-11-17",
+      "dy1": 526.0,
+      "t_y1": "2025-12-18"
+     }
+    ],
+    "kaynak": "TCMB EVDS: Analitik Bilanço (bie_abanlbil), brüt rezerv (TP.AB.TOPLAM), swap stoku (TP.SWAPTEKTAR); net ve swap hariç net rezerv MacroLenz hesaplaması"
    },
    "kaynak": "TCMB Analitik Bilanço (EVDS bie_abanlbil: TP.AB.A02, A05, A06, A061, A07, A08, A10, A11, A14, A16, A24, A25) ve USD/TL alış kuru (TP.DK.USD.A.YTL)",
    "url": "https://evds3.tcmb.gov.tr"
