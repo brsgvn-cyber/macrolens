@@ -474,7 +474,8 @@ function guncellik() {
 const bugunTR = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' });
 const gunEkle = (t, g) => new Date(Date.parse(t + 'T00:00:00Z') + g * 86400000).toISOString().slice(0, 10);
 const yon = (a, b) => b > a ? 'yükseldi' : b < a ? 'düştü' : 'değişmedi';
-const saatMetni = t => new Date(t).toLocaleString('tr-TR', { day: '2-digit', month: 'long', hour: '2-digit', minute: '2-digit' });
+// Ana panelde (index.html) piyasa saatine duyarlı zaman: açıkken TSİ saat, kapalıyken son kapanış. Tek başına açılırsa TSİ saat.
+const saatMetni = (t, k) => window.piyasaZamani ? window.piyasaZamani({ time: t, key: k }, k).metin : new Date(t).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: '2-digit', month: 'long', hour: '2-digit', minute: '2-digit' }) + ' TSİ';
 const yahooUrl = sym => sym ? `https://finance.yahoo.com/quote/${encodeURIComponent(sym)}` : null;
 const YAHOO = { USDTL: 'USDTRY=X', EURTL: 'EURTRY=X', EURUSD: 'EURUSD=X', GOLD: 'GC=F', SILVER: 'SI=F', BRENT: 'BZ=F', WTI: 'CL=F', NATGAS: 'NG=F', VIX: '^VIX', DXY: 'DX-Y.NYB' };
 
@@ -502,7 +503,7 @@ function render() {
     const t = tr[k];
     if (!t) continue;
     const ch = t.onceki != null ? (t.deger - t.onceki) * 100 : null;
-    setKpi(id, pct(t.deger), ch != null ? `Önceki güne göre <span class="${cls(yuv(ch, 0))}">${sgnNum(ch, 0)} baz puan</span>` : '', kaynakEtiket(t.kaynak, t.url, trDate(t.tarih)), 0);
+    setKpi(id, pct(t.deger), ch != null ? `Önceki güne göre <span class="${cls(yuv(ch, 0))}">${sgnNum(ch, 0)} baz puan</span>` : '', kaynakEtiket(t.kaynak, t.url, trDate(t.tarih) + ', günlük kapanış'), 0);
   }
 
   // Kurlar, emtia, VIX ve dolar endeksi (Yahoo Finance, canlı)
@@ -512,7 +513,7 @@ function render() {
     if (!q || q.price == null) continue;
     setKpi(k, num(q.price, d) + (birim ? `<small> ${birim}</small>` : ''),
       q.changePct != null ? `<span class="${cls(yuv(q.changePct, 2))}">${sgnPct(q.changePct)}</span> önceki kapanışa göre` : BEKLE,
-      `${q.source === 'Yahoo Finance' ? link('Yahoo Finance', yahooUrl(q.symbol || YAHOO[k])) : (q.source || '')}${q.time ? ' &middot; ' + saatMetni(q.time) : ''}`, 0);
+      `${q.source === 'Yahoo Finance' ? link('Yahoo Finance', yahooUrl(q.symbol || YAHOO[k])) : (q.source || '')}${q.time ? ' &middot; ' + saatMetni(q.time, k) : ''}`, 0);
   }
 
   // Türkiye 5 yıllık CDS
@@ -552,8 +553,9 @@ function render() {
   const ttS = (tr.tahvil10_tufe?.seri || []).filter(p => p.tahvil != null && p.tufe != null);
   if (ttS.length) {
     const s = ttS[ttS.length - 1], r = s.tahvil - s.tufe;
-    setKpi('reel10', `${sgnNum(r)}<small> puan</small>`, `10 yıllık tahvil (${pct(s.tahvil)}) eksi yıllık TÜFE (${pct(s.tufe)})`,
-      `MacroLenz hesaplaması &middot; ${trDate(s.t.slice(0, 7))}, aylık`, 0);
+    const ayAd = trDate(s.t.slice(0, 7)).split(' ')[0];
+    setKpi('reel10', `${sgnNum(r)}<small> puan</small>`, `10 yıllık tahvil ${ayAd} ay sonu (${pct(s.tahvil)}) eksi ${ayAd} yıllık TÜFE (${pct(s.tufe)})`,
+      `MacroLenz hesaplaması &middot; ${trDate(s.t.slice(0, 7))}, ay sonu; günlük 10Y kutusundan farklı gözlemdir`, 0);
   }
   if (tr.tr_2y && tr.tr_10y) {
     egim = (tr.tr_10y.deger - tr.tr_2y.deger) * 100;
@@ -593,6 +595,7 @@ function render() {
     ui && `ABD işsizlik oranı <strong>${pct(ui.value, 1)}</strong> (${trDate(ui.date.slice(0, 7))}).`,
     u2 && u10 && `ABD Hazine eğrisinde 10 yıllık ile 2 yıllık arasındaki fark <strong>${sgnNum((u10.value - u2.value) * 100, 0)} baz puan</strong> (${trDate(u10.date)}).`,
     emt.length && emt.join(', ').replace(/^./, x => x.toUpperCase()) + '.',
+    it.VIX?.price != null && `VIX son değeri <strong>${num(it.VIX.price)}</strong> (${saatMetni(it.VIX.time, 'VIX')}); yukarıdaki haftalık VIX karşılaştırması CDS ile aynı tarihleri kullanır.`,
   ]);
 
   renderTables(tr, it, fd);
@@ -615,8 +618,12 @@ function renderTables(tr, it, fd) {
   };
   const bugun = bugunTR();
   const rows = [];
+  // Enflasyon ayı diğer satırlardan eski olan satır yıldızla işaretlenir (gecikmeli veri)
+  const enSonAy = Object.values(enf).filter(Boolean).map(e => String(e.t).slice(0, 7)).sort().pop();
+  let gecikmeli = false;
   for (const [banka, k] of Object.entries(mb)) {
     const e = enf[banka];
+    const gec = e && enSonAy && String(e.t).slice(0, 7) < enSonAy; if (gec) gecikmeli = true;
     const real = e ? k.deger - e.v : null;
     const sonraki = [k.sonraki_toplanti, ...(k.toplantilar || [])].filter(t => t && t >= bugun && t > k.karar_tarihi).sort()[0];
     const sonrakiMetin = sonraki ? (sonraki === bugun ? `Bugün (${trDate(sonraki)})` : trDate(sonraki)) : '<span class="bekleniyor">Takvim bekleniyor</span>';
@@ -624,18 +631,23 @@ function renderTables(tr, it, fd) {
       `<td class="num">%${k.metin.replace('-', '-%')}</td>` +
       `<td>${link(trDate(k.karar_tarihi), k.url)}, ${k.karar}</td>` +
       `<td>${sonraki && k.takvim_url ? link(sonrakiMetin, k.takvim_url) : sonrakiMetin}</td>` +
-      `<td class="num">${e ? `${pct(e.v, 1)}<div class="td-alt">${e.et || trDate(String(e.t).slice(0, 7))}</div>` : BEKLE}</td>` +
+      `<td class="num">${e ? `${pct(e.v, 1)}${gec ? '<sup title="Gecikmeli: bu satırın son enflasyon verisi diğer satırlardan eski aya aittir">*</sup>' : ''}<div class="td-alt">${e.et || trDate(String(e.t).slice(0, 7))}</div>` : BEKLE}</td>` +
       `<td class="num ${real != null ? cls(real) : ''}">${real != null ? sgnNum(real, 1) + ' puan' : BEKLE}</td></tr>`);
   }
   document.querySelector('#tbl-mb tbody').innerHTML = rows.length ? rows.join('') : `<tr><td colspan="6">${BEKLE}</td></tr>`;
-  document.getElementById('src-mb').textContent = 'Kaynak: merkez bankalarının karar metinleri ve resmi toplantı takvimleri; enflasyon TÜİK, FRED (ABD TÜFE CPIAUCSL, Euro Bölgesi HICP), ONS (İngiltere TÜFE), Japonya İstatistik Bürosu (ulusal TÜFE). Reel faiz, politika faizi (aralıkta üst sınır) eksi yıllık enflasyondur.';
+  document.getElementById('src-mb').textContent = (gecikmeli ? `* Gecikmeli: yıldızlı satırın en son enflasyon verisi diğer ülkelerden (${trDate(enSonAy)}) daha eski aya aittir. ` : '') + 'Kaynak: merkez bankalarının karar metinleri ve resmi toplantı takvimleri; enflasyon TÜİK, FRED (ABD TÜFE CPIAUCSL, Euro Bölgesi HICP), ONS (İngiltere TÜFE), Japonya İstatistik Bürosu (ulusal TÜFE). Reel faiz, politika faizi (aralıkta üst sınır) eksi yıllık enflasyondur.';
 
   const emtia = ['GOLD', 'SILVER', 'BRENT', 'WTI', 'NATGAS'].map(k => it[k]).filter(q => q && q.price != null);
+  // TL karşılığı: son fiyat x son USD/TL (gerçekleşmiş fiyatlar; sanayi ve ithalatçı için maliyet bağlamı)
+  const usdtl = it.USDTL?.price ?? null;
+  const thead = document.querySelector('#tbl-emtia thead');
+  if (thead) thead.innerHTML = `<tr><th>Emtia</th><th class="num">Son fiyat</th><th class="num">Önceki kapanışa göre</th>${usdtl ? '<th class="num">TL karşılığı</th>' : ''}<th>Kaynak</th></tr>`;
   document.querySelector('#tbl-emtia tbody').innerHTML = emtia.length ? emtia.map(q =>
     `<tr><td>${link(q.label, yahooUrl(q.symbol || YAHOO[q.key]))}</td><td class="num">${num(q.price)} dolar</td>` +
     `<td class="num ${q.changePct != null ? cls(yuv(q.changePct, 2)) : ''}">${q.changePct != null ? sgnPct(q.changePct) : BEKLE}</td>` +
-    `<td style="font-size:12px;color:var(--muted)">${q.source === 'Yahoo Finance' ? link('Yahoo Finance', yahooUrl(q.symbol || YAHOO[q.key])) : q.source}${q.time ? ', ' + saatMetni(q.time) : ''}</td></tr>`).join('')
-    : `<tr><td colspan="4">${BEKLE}</td></tr>`;
+    (usdtl ? `<td class="num">${num(q.price * usdtl)} TL</td>` : '') +
+    `<td style="font-size:12px;color:var(--muted)">${q.source === 'Yahoo Finance' ? link('Yahoo Finance', yahooUrl(q.symbol || YAHOO[q.key])) : q.source}${q.time ? ', ' + saatMetni(q.time, q.key) : ''}</td></tr>`).join('')
+    : `<tr><td colspan="5">${BEKLE}</td></tr>`;
 
   // ABD Hazine getiri eğrisi: son gözlem, 1 hafta, 1 ay (gölge) ve 1 yıl önce (api/abd_egri). Alınamazsa FRED tek gün tablosu.
   if (abdEgri) ustEgri(abdEgri);
@@ -815,7 +827,7 @@ function renderCharts(tr, fd) {
     cizim('chartVix', sv.map(p => etiket(p.t)), [{ label: 'VIX', data: sv.map(p => p.v), borderColor: '#5E6678', backgroundColor: 'rgba(94,102,120,0.10)', fill: true, borderWidth: 2, pointRadius: 0, tension: 0.2 }], v => num(v, 1));
     const deger = q?.price ?? sv[sv.length - 1].v;
     document.getElementById('sub-vix').textContent = 'Haftalık kapanış.';
-    document.getElementById('son-vix').innerHTML = `<div class="card-son-val">${num(deger, 2)}</div><div class="card-son-dt">${q?.time ? saatMetni(q.time) : trDate(sv[sv.length - 1].t)}</div>`;
+    document.getElementById('son-vix').innerHTML = `<div class="card-son-val">${num(deger, 2)}</div><div class="card-son-dt">${q?.time ? saatMetni(q.time, 'VIX') : trDate(sv[sv.length - 1].t)}</div>`;
     const not = document.getElementById('not-vix');
     not.textContent = 'Kaynak: '; not.appendChild(a(yahooUrl('^VIX'), vx.source));
     not.append('. VIX, S&P 500 opsiyon fiyatlarından hesaplanan ve önümüzdeki 30 güne ilişkin beklenen oynaklığı gösteren endekstir; yükselmesi küresel piyasalarda kaygının arttığına işaret eder.');
