@@ -9,8 +9,23 @@ const VADELER = [
   ['5 yıl', 'DGS5'], ['7 yıl', 'DGS7'], ['10 yıl', 'DGS10'], ['20 yıl', 'DGS20'], ['30 yıl', 'DGS30'],
 ];
 
+const KEY = process.env.FRED_API_KEY || null;
 async function csv(id, bas) {
-  const r = await fetch(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=${bas}`, { headers: { 'User-Agent': UA } });
+  // FRED_API_KEY varsa resmi API (api/fred.js ile aynı yol); anahtarsız fredgraph.csv Vercel'den 403 verebiliyor (2026-12-20)
+  if (KEY) {
+    const r = await fetch(`https://api.stlouisfed.org/fred/series/observations?series_id=${id}&api_key=${KEY}&file_type=json&observation_start=${bas}`);
+    if (r.ok) {
+      const j = await r.json();
+      return (j.observations || []).filter(o => o.value !== '.' && o.value !== '').map(o => ({ t: o.date, v: parseFloat(o.value) })).filter(o => !isNaN(o.v));
+    }
+  }
+  // FRED aynı anda çok istekte zaman zaman 403/429 döner: kısa beklemeyle en fazla 3 deneme (2026-12-20)
+  let r;
+  for (let d = 0; d < 3; d++) {
+    r = await fetch(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=${bas}`, { headers: { 'User-Agent': UA } });
+    if (r.ok || ![403, 429, 500, 502, 503].includes(r.status)) break;
+    await new Promise(z => setTimeout(z, 400 * (d + 1) + Math.random() * 300));
+  }
   if (!r.ok) throw new Error(`${id} HTTP ${r.status}`);
   const t = await r.text();
   return t.trim().split('\n').slice(1).map(l => l.split(','))
@@ -44,9 +59,13 @@ export function egriler(seriler) {
 export default async function handler(req, res) {
   try {
     const bas = ayEkle(new Date().toISOString().slice(0, 10), -13);
-    const sonuc = await Promise.allSettled(VADELER.map(([, id]) => csv(id, bas)));
+    // İkişerli gruplar halinde çekilir (FRED eşzamanlı isteklerde 403 verebiliyor)
     const seriler = {};
-    VADELER.forEach(([, id], i) => { if (sonuc[i].status === 'fulfilled') seriler[id] = sonuc[i].value; });
+    for (let i = 0; i < VADELER.length; i += 2) {
+      const grup = VADELER.slice(i, i + 2);
+      const sonuc = await Promise.allSettled(grup.map(([, id]) => csv(id, bas)));
+      grup.forEach(([, id], j) => { if (sonuc[j].status === 'fulfilled') seriler[id] = sonuc[j].value; });
+    }
     const e = egriler(seriler);
     res.setHeader('Cache-Control', 's-maxage=21600, stale-while-revalidate=86400');
     res.status(200).json({
@@ -55,6 +74,7 @@ export default async function handler(req, res) {
       vadeler: VADELER.map(v => v[0]), egriler: e,
     });
   } catch (e) {
+    res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=600');
     res.status(502).json({ hata: String(e.message || e) });
   }
 }
