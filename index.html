@@ -314,6 +314,27 @@
   .yukleniyor .kpi-date, .yukleniyor [data-stamp] { font-style: italic; }
   /* Veri alınamadıysa yedek (varsayılan) değer soluk ve küçük yazılır */
   .kpi-card.kpi-varsayilan .kpi-value { opacity: 0.5; font-size: 0.8em; }
+  /* =========================================================
+     ZİHNİSİNİR (2026-12-20): TL Carry / Risk Primi Rejim Sinyali. Yalnız sitenin değişkenleri; yeni renk yoktur.
+     ========================================================= */
+  .zs-ozet { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 7px; font-size: 11px; color: var(--text-secondary); }
+  .zs-rozet { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 3px; border: 1px solid var(--border-accent); background: var(--bg-panel-alt); color: var(--text-primary); }
+  .zs-rozet.carry { color: var(--accent-green); background: var(--accent-green-dim); border-color: var(--accent-green); }
+  .zs-rozet.baski { color: var(--accent-red); background: var(--accent-red-dim); border-color: var(--accent-red); }
+  .zs-rozet.notr { color: var(--accent-gold2); background: var(--accent-gold-dim); border-color: var(--accent-gold); }
+  .zs-rozet.ince { font-weight: 400; font-size: 10px; color: var(--text-secondary); }
+  .zs-rozet.proxy { font-weight: 700; font-size: 10px; color: var(--accent-gold2); border-style: dashed; }
+  .zs-secici { display: flex; gap: 4px; }
+  .zs-grafik { height: 360px; }
+  @media (max-width: 640px) { .zs-grafik { height: 300px; } }
+  .zs-bos { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; color: var(--text-muted); font-size: 13px; }
+  .zs-bos.on { display: flex; }
+  .zs-kural { font-size: 10.5px; color: var(--text-secondary); margin-top: 8px; padding: 6px 8px; background: var(--bg-panel-alt); border-radius: 3px; }
+  .tema-normal .zs-grafik { height: 420px; }
+  @media (max-width: 640px) { .tema-normal .zs-grafik { height: 330px; } }
+  .tema-normal .zs-ozet, .tema-normal .zs-kural { font-size: 13px; }
+  .tema-normal .zs-rozet { font-family: Arial, Helvetica, sans-serif; font-size: 12px; }
+  .tema-normal .zs-rozet.ince, .tema-normal .zs-rozet.proxy { font-size: 11px; }
 </style>
 </head>
 <body class="yukleniyor">
@@ -332,7 +353,8 @@
     <button class="desk-tab" data-desk="tcmb">5. TCMB BİLANÇO</button>
     <button class="desk-tab" data-desk="odemeler">6. ÖDEMELER DENGESİ ve ÜLKE BİLANÇOSU</button>
     <button class="desk-tab" data-desk="corp">7. KURUMSAL RADAR ve EMTİA</button>
-    <button class="desk-tab" data-desk="metod">8. KAYNAKLAR ve METODOLOJİ</button>
+    <button class="desk-tab" data-desk="zihnisinir">8. ZİHNİSİNİR</button>
+    <button class="desk-tab" data-desk="metod">9. KAYNAKLAR ve METODOLOJİ</button>
   </nav>
   <div class="topbar-right mono">
     <a class="view-switch" id="viewSwitch" href="/terminal">Terminal Görünümü</a>
@@ -739,6 +761,29 @@
       <div class="chart-wrap tall"><canvas id="commodityChart"></canvas></div>
     </div>
 
+  </div>
+</main>
+
+<!-- MASA: ZİHNİSİNİR (2026-12-20). İlk grafik: TL Carry / Risk Primi Rejim Sinyali.
+     Veri: data/fx_regime_signal.json (scripts/fx_rejim_sinyali.py). Adres: /#zihnisinir (Terminal: /terminal#zihnisinir). -->
+<main class="workspace" id="desk-zihnisinir">
+  <div class="grid-12">
+    <div class="panel col-12 zs" data-panel="fxRejim">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">TL Carry / Risk Primi Rejim Sinyali</div>
+          <div class="panel-subtitle">Reel faiz farkının (Türkiye eksi ABD) z-skoru eksi CDS oranının (Türkiye / ABD 5Y) z-skoru · sol eksen sinyal (σ), sağ eksen USD/TL</div>
+          <div class="zs-ozet mono" id="zsOzet"><span class="zs-rozet">Veri hazırlanıyor</span></div>
+        </div>
+        <div class="zs-secici" role="group" aria-label="Kayan pencere">
+          <button class="mini-btn active" data-zs-pencere="24A">24A</button>
+          <button class="mini-btn" data-zs-pencere="36A">36A</button>
+        </div>
+      </div>
+      <div class="chart-wrap zs-grafik"><canvas id="zsRejimChart"></canvas><div class="zs-bos" id="zsBos">Veri hazırlanıyor</div></div>
+      <div class="zs-kural mono">&gt; +1,5σ: TL carry lehine · -1,5σ ile +1,5σ arası: nötr / geçiş · &lt; -1,5σ: kur baskısı / stres</div>
+      <div class="panel-note" id="zsNot"></div>
+    </div>
   </div>
 </main>
 
@@ -1721,6 +1766,109 @@ function bopYukle(src) {
   const s = bopSnapshotOku(); if (s) bopCiz(s.veri, { tip: 'onbellek', alinma: s.alinma });
 }
 
+/* =========================================================
+   ZİHNİSİNİR: TL Carry / Risk Primi Rejim Sinyali (2026-12-20)
+   Veri: data/fx_regime_signal.json (scripts/fx_rejim_sinyali.py). Signal_N = z(Real_Diff) - z(CDS_Ratio), N = 24 veya 36 ay.
+   Rejim okumasıdır; kur veya faiz için tahmin, hedef ya da seviye değildir.
+   ========================================================= */
+const ZS = { veri: null, pencere: '24A' };
+const ZS_ESIK = 1.5;
+const zsRejim = v => v == null ? null : v > ZS_ESIK ? { ad: 'TL carry lehine', k: 'carry' } : v < -ZS_ESIK ? { ad: 'Kur baskısı / stres', k: 'baski' } : { ad: 'Nötr / geçiş bölgesi', k: 'notr' };
+const zsSigma = v => (v == null || isNaN(v)) ? '-' : (v > 0 ? '+' : v < 0 ? '-' : '') + num(Math.abs(v), 2) + 'σ';
+const ZS_SIKLIK = { haftalik: 'Haftalık', gunluk: 'Günlük', aylik: 'Aylık' };
+
+// Rejim bantları ve eşik çizgileri (sol eksen): +1,5σ üstü yeşil, -1,5σ altı kırmızı, 0 kesikli nötr çizgi
+const zsBantlar = { id: 'zsBantlar', beforeDatasetsDraw(ch) {
+  const { ctx, chartArea: a, scales: { y } } = ch; if (!a || !y) return;
+  const py = v => Math.min(a.bottom, Math.max(a.top, y.getPixelForValue(v)));
+  ctx.save();
+  ctx.fillStyle = 'rgba(76,175,130,0.10)'; ctx.fillRect(a.left, a.top, a.right - a.left, py(ZS_ESIK) - a.top);
+  ctx.fillStyle = 'rgba(217,96,90,0.10)'; ctx.fillRect(a.left, py(-ZS_ESIK), a.right - a.left, a.bottom - py(-ZS_ESIK));
+  [[ZS_ESIK, 'rgba(76,175,130,0.75)', [4, 3]], [-ZS_ESIK, 'rgba(217,96,90,0.75)', [4, 3]], [0, 'rgba(169,179,199,0.75)', [2, 3]]].forEach(([v, r, d]) => {
+    if (v < y.min || v > y.max) return;
+    ctx.strokeStyle = r; ctx.lineWidth = 1; ctx.setLineDash(d); ctx.beginPath(); ctx.moveTo(a.left, py(v)); ctx.lineTo(a.right, py(v)); ctx.stroke();
+  });
+  ctx.setLineDash([]); ctx.restore();
+} };
+// Sağ eksende son USD/TL değeri etiketi (gerçekleşmiş kur, kaynaklı)
+const zsSonEtiket = { id: 'zsSonEtiket', afterDatasetsDraw(ch) {
+  const ds = ch.data.datasets[1], meta = ch.getDatasetMeta(1); if (!ds || meta.hidden) return;
+  let i = ds.data.length - 1; while (i >= 0 && ds.data[i] == null) i--; if (i < 0) return;
+  const pt = meta.data[i]; if (!pt) return;
+  const { ctx, chartArea: a } = ch, t = num(ds.data[i], 2);
+  ctx.save(); ctx.font = 'bold 10px Arial'; const w = ctx.measureText(t).width + 8;
+  const x = Math.min(pt.x + 4, a.right - w), yy = Math.max(a.top, Math.min(a.bottom - 14, pt.y - 7));
+  ctx.fillStyle = '#7FA7D9'; ctx.fillRect(x, yy, w, 14); ctx.fillStyle = '#060D1E'; ctx.fillText(t, x + 4, yy + 10.5); ctx.restore();
+} };
+
+function zsCiz() {
+  const D = ZS.veri, P = ZS.pencere, k = 'signal_' + P.replace('A', '');
+  const satir = (D?.seri || []).filter(r => r[k] != null);
+  const bos = $('zsBos');
+  document.querySelectorAll('[data-zs-pencere]').forEach(b => b.classList.toggle('active', b.dataset.zsPencere === P));
+  if (satir.length < 12) {
+    if (CH.zsRejimChart) { CH.zsRejimChart.destroy(); delete CH.zsRejimChart; }
+    bos.classList.add('on'); bos.textContent = D ? `${P} penceresi için veri hazırlanıyor` : 'Veri hazırlanıyor';
+    $('zsOzet').innerHTML = '<span class="zs-rozet">Veri hazırlanıyor</span>';
+    return;
+  }
+  bos.classList.remove('on');
+  const M = D.meta, sonS = satir[satir.length - 1], rj = zsRejim(sonS[k]);
+  const pencereBilgi = M.pencereler?.[P] || {};
+  $('zsOzet').innerHTML = `<span class="zs-rozet ${rj.k}">${zsSigma(sonS[k])} · ${rj.ad}</span>`
+    + `<span class="zs-rozet ince">Son gözlem: ${tarihTR(sonS.date)}</span>`
+    + `<span class="zs-rozet ince">${ZS_SIKLIK[M.siklik] || M.siklik} · ${P} kayan pencere (${pencereBilgi.gozlem || '-'} gözlem)</span>`
+    + (sonS.is_cds_proxy ? '<span class="zs-rozet proxy" title="Son noktada ABD veya Türkiye CDS değeri 7 günden eski ya da donuk">CDS PROXY</span>' : '');
+  const etiket = satir.map(r => r.date);
+  const ipAy = t => { const p = t.split('-'); return `${AY[+p[1] - 1]} ${p[0].slice(2)}`; };
+  const sig = satir.map(r => r[k]);
+  const renk = v => v > ZS_ESIK ? '#4CAF82' : v < -ZS_ESIK ? '#D9605A' : '#C9A84C';
+  const proxy = i => satir[i]?.is_cds_proxy;
+  const mutlak = Math.max(3, Math.ceil(Math.max(...sig.map(Math.abs)) * 2) / 2 + 0.5);
+  ciz('zsRejimChart', {
+    type: 'line',
+    data: { labels: etiket, datasets: [
+      { label: `Rejim sinyali (${P}, σ)`, data: sig, yAxisID: 'y', borderColor: '#C9A84C', borderWidth: 2, tension: 0.15, spanGaps: false,
+        pointRadius: ctx => Math.abs(ctx.raw) > ZS_ESIK ? (ctx.chart.width < 600 ? 1.5 : 2.6) : 0, pointHoverRadius: 4,
+        pointBackgroundColor: ctx => renk(ctx.raw), pointBorderColor: ctx => renk(ctx.raw),
+        segment: { borderDash: c => (proxy(c.p0DataIndex) || proxy(c.p1DataIndex)) ? [4, 3] : undefined } },
+      { label: 'USD/TL (sağ eksen)', data: satir.map(r => r.usdtry), yAxisID: 'y1', borderColor: '#7FA7D9', borderWidth: 1.4, pointRadius: 0, pointHoverRadius: 3, tension: 0.1 }
+    ] },
+    options: {
+      responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+      scales: {
+        x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 9, callback: function (v) { return ipAy(this.getLabelForValue(v)); } }, grid: { display: false } },
+        y: { position: 'left', min: -mutlak, max: mutlak, ticks: { stepSize: 1.5, callback: v => (v > 0 ? '+' : v < 0 ? '-' : '') + num(Math.abs(v), Number.isInteger(v) ? 0 : 1) + 'σ' }, title: { display: true, text: 'Sinyal (σ)' } },
+        y1: { position: 'right', grid: { display: false }, ticks: { callback: v => num(v, 0) }, title: { display: true, text: 'USD/TL' } }
+      },
+      plugins: {
+        legend: { labels: { usePointStyle: false } },
+        tooltip: { callbacks: {
+          title: it => tarihTR(it[0].label),
+          label: () => null,
+          afterBody: it => {
+            const r = satir[it[0].dataIndex]; if (!r) return [];
+            const z = zsRejim(r[k]);
+            return [`Sinyal (${P}): ${zsSigma(r[k])} · ${z ? z.ad : '-'}`, `USD/TL: ${num(r.usdtry, 4)}`,
+              `Reel faiz farkı (TR - ABD): ${sNum(r.real_diff, 2)} puan`,
+              `CDS oranı (TR / ABD 5Y): ${r.cds_ratio != null ? num(r.cds_ratio, 2) : '-'}  (${num(r.cds_tr, 0)} / ${r.cds_us != null ? num(r.cds_us, 1) : '-'} bp)`]
+              .concat(r.is_cds_proxy ? ['CDS proxy: ABD veya TR CDS değeri eski ya da donuk'] : []);
+          }
+        } }
+      }
+    },
+    plugins: [zsBantlar, zsSonEtiket]
+  });
+  const g = M.girdi_son || {};
+  $('zsNot').innerHTML = [
+    `<b>Okuma:</b> Çizgi yukarıdaysa Türkiye reel faiz farkı kendi geçmişine göre güçlü, risk primi (CDS oranı) görece düşüktür; bu, TL carry lehine bir rejim okumasıdır. Aşağıdaysa tersi geçerlidir ve kur baskısı / stres rejimine işaret eder. Bu bir rejim okumasıdır; kur veya faiz için tahmin, hedef ya da seviye değildir.`,
+    `<b>Yöntem:</b> Türkiye reel faizi = TCMB politika faizi - TÜFE yıllık; ABD reel faizi = Fed hedef aralığı orta noktası - ABD TÜFE yıllık; Real_Diff = fark. CDS_Ratio = Türkiye 5Y CDS / ABD 5Y CDS. Her ikisinin ${P === '36A' ? '36' : '24'} aylık kayan z-skoru alınır; Signal = z(Real_Diff) - z(CDS_Ratio). İlk ${P === '36A' ? '36' : '24'} ay ısınma penceresidir, sinyal üretilmez. TÜFE verisi yayımlandığı günden (ayın 3'ü), ABD TÜFE ayın 15'inden itibaren kullanılır; arada son yayımlanan değer taşınır. Kesikli çizgi: ABD veya Türkiye CDS değeri 7 günden eski ya da donuk (CDS proxy).`,
+    `<b>Kaynak:</b> TCMB (politika faizi, EVDS USD/TL), TÜİK (TÜFE), FRED (Fed hedef aralığı, ABD TÜFE), worldgovernmentbonds.com (5Y CDS geçmişi). Son girdiler: TÜFE ${tarihTR(g.tufe_ay)}, ABD TÜFE ${tarihTR(g.abd_tufe_ay)}, CDS ${tarihTR(g.cds_tr)}. MacroLenz hesaplaması.`
+  ].map(t => `<p>${t}</p>`).join('');
+}
+function zsYukle(veri) { ZS.veri = veri || null; zsCiz(); }
+document.querySelectorAll('[data-zs-pencere]').forEach(b => b.addEventListener('click', () => { ZS.pencere = b.dataset.zsPencere; zsCiz(); }));
+
 async function getJson(url, ms = 9000) {
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms);
   try { const r = await fetch(url, { cache: 'no-store', signal: ctl.signal }); if (!r.ok) throw new Error(url + ' HTTP ' + r.status); return await r.json(); }
@@ -1728,13 +1876,14 @@ async function getJson(url, ms = 9000) {
 }
 
 async function yukle() {
-  const adlar = ['site', 'makro', 'carry', 'market', 'abd', 'emtia', 'fred', 'ppf', 'pmi', 'tuik'];
-  const r = await Promise.allSettled(['/data/site.json', '/data/makro_seriler.json', '/data/carry.json', '/api/market', '/api/abd_egri', '/api/emtia_gecmis', '/api/fred', '/data/ppf.json', '/data/pmi.json', '/data/tuik.json'].map(u => getJson(u)));
+  const adlar = ['site', 'makro', 'carry', 'market', 'abd', 'emtia', 'fred', 'ppf', 'pmi', 'tuik', 'rejim'];
+  const r = await Promise.allSettled(['/data/site.json', '/data/makro_seriler.json', '/data/carry.json', '/api/market', '/api/abd_egri', '/api/emtia_gecmis', '/api/fred', '/data/ppf.json', '/data/pmi.json', '/data/tuik.json', '/data/fx_regime_signal.json'].map(u => getJson(u)));
   const src = {}; adlar.forEach((a, i) => { if (r[i].status === 'fulfilled') src[a] = r[i].value; });
   try { besle(src); } catch (e) { console.warn('[terminal besleme]', e); }
   document.body.classList.remove('yukleniyor');
   hepsiniCiz();
   try { bopYukle(src); } catch (e) { console.warn('[odemeler]', e); }
+  try { zsYukle(src.rejim); } catch (e) { console.warn('[zihnisinir]', e); }
   // Klasik sayfalardaki grafikler (Piyasa Faizleri masası ve diğer masalara eklenenler)
   if (window.klasikYukle) {
     try { await window.klasikYukle(src); } catch (e) { console.warn('[klasik]', e); }
@@ -1748,6 +1897,7 @@ async function yukle() {
 }
 
 masaAc(istenenMasa());
+try { zsCiz(); } catch (e) {}
 hepsiniCiz();   // önce yedek değerlerle çiz (veri gelmezse sayfa boş kalmaz)
 { const s = bopSnapshotOku(); if (s) try { bopCiz(s.veri, { tip: 'onbellek', alinma: s.alinma }); } catch (e) {} }   // veri gelene kadar son kayıt
 yukle();
