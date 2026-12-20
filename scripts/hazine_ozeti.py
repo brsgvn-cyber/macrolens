@@ -339,20 +339,18 @@ def gun_ozeti(risk, tr):
         once = deger_tarihte(g(tr, "tr_2y_gecmis", "seri"), (date.fromisoformat(t2["tarih"]) - timedelta(days=7)).isoformat())
         if once and abs(t2["deger"] - once["v"]) * 100 < ESIKLER["tr2y_hafta"]["deger"]:
             sakin.append("tahvil")
-    KISA = {"TCMB rezervleri": "TCMB rezervlerindeki erime", "TCMB bilançosu": "TCMB bilançosunda net dış varlıkların azalması",
-            "Kısa vadeli dış borç": "kısa vadeli dış borcun rezervi aşması", "Cari denge": "enerji kaynaklı cari açık",
+    # Gün özetinde tüm risk başlıkları kısa adlarıyla sayılır (tek cümle kalsın diye kısa tutulur)
+    KISA = {"TCMB rezervleri": "rezervlerdeki erime", "TCMB bilançosu": "TCMB bilançosundaki dış varlık kaybı",
+            "Kısa vadeli dış borç": "kısa vadeli dış borç yükü", "Cari denge": "cari açık",
             "İmalat sanayi (PMI)": "imalat sanayindeki zayıflık", "Risk primi": "risk primindeki artış",
-            "Kısa vadeli faizler": "kısa vadeli faizlerdeki hızlı yükseliş", "Enflasyon beklentileri": "enflasyon beklentilerindeki bozulma",
+            "Kısa vadeli faizler": "kısa vadeli faizlerdeki sıçrama", "Enflasyon beklentileri": "enflasyon beklentilerindeki bozulma",
             "Reel faiz": "negatif reel faiz"}
     adlar = [KISA.get(r["baslik"], r["baslik"].lower()) for r in risk]
     bas = ("Türkiye piyasa göstergelerinde (" + " ve ".join(sakin) + ") son bir haftada belirgin bir bozulma görülmüyor"
            if len(sakin) == 2 else "")
     if not adlar:
         return (bas + "; bugün eşiği aşan bir risk başlığı yok." if bas else "Bugün eşiği aşan bir risk başlığı yok.")
-    ilk = adlar[:3]   # gün özeti tek cümle kalsın: en önemli üç başlık, kalanı sayıyla
-    liste = ilk[0] if len(ilk) == 1 else ", ".join(ilk[:-1]) + " ve " + ilk[-1]
-    if len(adlar) > 3:
-        liste += f" (ve {len(adlar) - 3} başlık daha)"
+    liste = adlar[0] if len(adlar) == 1 else ", ".join(adlar[:-1]) + " ve " + adlar[-1]
     if bas:
         return f"{bas}; buna karşın {liste} dikkat gerektiriyor."
     return f"Bugün {liste} dikkat gerektiriyor."
