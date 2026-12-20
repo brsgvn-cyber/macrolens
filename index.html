@@ -385,25 +385,6 @@
       </div>
     </div>
 
-    <div class="panel col-5" data-panel="gap">
-      <div class="panel-header">
-        <div>
-          <div class="panel-title">ALM Vade Uyumsuzluğu (Repricing Gap) ve NIM Stres Testi</div>
-          <div class="panel-subtitle">Politika faizi şokunun 12 aylık Net Faiz Marjı (NIM) ve DİBS piyasa değeri etkisi</div>
-          <div class="stamp" data-stamp="gap"></div>
-        </div>
-      </div>
-      <div class="stress-box">
-        <div class="stress-row">
-          <span>Politika faizi şoku: <strong class="mono warn" id="shockBpsLabel">0 bps</strong></span>
-          <span>12A NIM etkisi: <strong class="mono" id="nimImpactLabel">0 bps</strong> · DİBS MtM: <strong class="mono" id="mtmImpactLabel">%0,00</strong></span>
-        </div>
-        <input type="range" id="rateShockSlider" min="-250" max="250" step="25" value="0" aria-label="Politika faizi şoku (baz puan)">
-        <div class="stress-note" id="stressNote"></div>
-      </div>
-      <div class="chart-wrap short"><canvas id="repricingGapChart"></canvas></div>
-    </div>
-
     <div class="panel col-4" data-panel="surprise">
       <div class="panel-header">
         <div>
@@ -453,10 +434,6 @@
           <div class="panel-title">Banka Para Piyasası Fonları (PPF): USD Bazında 52 Haftalık Getiri</div>
           <div class="panel-subtitle" id="ppfSub">İşbankası, Ziraat, Garanti, Yapı Kredi, TEB · USD ile girip USD ile çıkış</div>
           <div class="stamp" data-stamp="ppf"></div>
-        </div>
-        <div class="panel-controls">
-          <button class="mini-btn active" data-ppf="fon">Fon bazında</button>
-          <button class="mini-btn" data-ppf="sepet">Sepet, zaman içinde</button>
         </div>
       </div>
       <div class="chart-wrap tall"><canvas id="ppfUsdChart"></canvas></div>
@@ -617,7 +594,7 @@
     <span>MacroLenz Research · Hazine, ALM ve Makroekonomik Görünüm Terminali</span>
     <span>Kaynaklar: TCMB EVDS, Piyasa Katılımcıları Anketi, TÜİK, Türk-İş, Yahoo Finance, FRED, merkez bankası kararları</span>
   </div>
-  <div>"Kaynaklı" etiketli paneller gerçekleşmiş veriyi, "Varsayılan veri" etiketli paneller temsili örnek değerleri gösterir. Stres testi ve carry grafiğindeki kesikli kısım varsayımsal senaryodur, tahmin değildir. MacroLenz kur, faiz veya emtia için seviye ya da hedef vermez; içerik yatırım tavsiyesi değildir.</div>
+  <div>"Kaynaklı" etiketli paneller gerçekleşmiş veriyi, "Varsayılan veri" etiketli paneller temsili örnek değerleri gösterir. Carry grafiğindeki kesikli kısım varsayımsal senaryodur, tahmin değildir. MacroLenz kur, faiz veya emtia için seviye ya da hedef vermez; içerik yatırım tavsiyesi değildir.</div>
   <details class="yasal">
       <summary><span class="yasal-bas">Yasal Uyarı</span><span class="yasal-kisa">Bu sayfa genel bilgilendirme amaçlıdır; yatırım danışmanlığı veya alım satım tavsiyesi değildir. Ayrıntı için tıklayın.</span></summary>
       <p>Bu rapor, MacroLenz Research tarafından genel bilgilendirme amacıyla hazırlanmıştır; kişisel mali durum, yatırım hedefi veya risk ve getiri tercihlerini dikkate almaz. Yatırım danışmanlığı niteliğinde değildir; finansal varlık veya ürünlerin alım, satım ya da elde tutulmasına yönelik tavsiye, teklif veya işlem çağrısı içermez.</p>
@@ -681,15 +658,7 @@ window.TERMINAL_DATA = {
     mevduat13Ay: 39.40, ticariKredi: 45.80, ticariKrediDate: null, ticariKrediOnceki4H: null,
     durasyon: { politika: 0.02, aofm: 0.01, mevduat: 0.18, kredi: 0.85, tr2y: 1.52, tr10y: 4.45 }
   },
-  repricingGap: {
-    // Temsili banka bilançosu. NIM etkisi bu kovalardan hesaplanır:
-    // 12A NII etkisi = Σ gap_i x şok x (12 - vadeOrtaAy_i) / 12 (yalnız 12 ay içindeki kovalar); NIM = NII / faiz getiren aktif.
-    buckets: ['0-1 Ay', '1-3 Ay', '3-6 Ay', '6-12 Ay', '1-3 Yıl', '3Y+'],
-    gapBlnTl: [-185, -140, -45, 65, 160, 195],
-    vadeOrtaAy: [0.5, 2, 4.5, 9, 24, 60],
-    faizGetirenAktifMlrTl: 1100,
-    dibsDurasyonYil: 3.2
-  },
+
   inflationSurprise: {
     labels: ['Oca 25','Mar 25','May 25','Tem 25','Eyl 25','Kas 25','Oca 26','Mar 26','May 26','Tem 26','Eyl 26','Kas 26'],
     zScore: [1.45, 0.92, 0.40, -0.25, -0.60, -0.35, 0.55, 0.18, -0.42, -0.78, -0.50, -0.64]
@@ -746,7 +715,6 @@ const VT = window.TERMINAL_DATA.ayarlar.varsayilanTarih;
 const DURUM = {};
 ['eurobond','realPath','nim','surprise','carry','ppf','implied','fxTable','hunger','misery','twin','ipgdp','pmi','commodity','zimni','pmiSektor']
   .forEach(p => DURUM[p] = { tip: 'temsili', tarih: VT, kaynak: 'TERMINAL_DATA varsayılan değeri' });
-DURUM.gap = { tip: 'temsili', tarih: VT, kaynak: 'Temsili banka bilançosu; şok sonucu varsayımsal duyarlılıktır' };
 DURUM.signals = { tip: 'temsili', tarih: VT, kaynak: 'Panellerdeki veriden üretilir' };
 const KPI = {};   // kpi tarih satırları
 ['policy', 'tlref', 'cpi', 'exp', 'slope', 'cds', 'vix', 'fx', 'eurusd', 'comm'].forEach(k => KPI[k] = `Varsayılan değer (${VT.split('-').reverse().join('.')})`);
@@ -867,7 +835,7 @@ function damgalar() {
     const etiket = d.tip === 'temsili' ? 'Varsayılan değer tarihi' : d.tip === 'nitel' ? 'Değerlendirme' : 'Son gözlem';
     el.innerHTML = `${tag}${etiket}: <b>${tarihTR(d.tarih)}</b> · ${d.kaynak}`;
   });
-  // Kaynaklı verisi olmayan paneller (stres testi hariç) ayara göre gizlenir
+  // Kaynaklı verisi olmayan paneller ayara göre gizlenir
   ['surprise', 'ppf', 'implied', 'pmi', 'commodity', 'eurobond', 'carry', 'hunger', 'misery', 'twin', 'ipgdp', 'zimni', 'pmiSektor', 'pmiIsi'].forEach(p => {
     const el = document.querySelector(`[data-panel="${p}"]`);
     if (el) el.hidden = (!goster || p === 'zimni' || p === 'pmiSektor' || p === 'pmiIsi') && (DURUM[p === 'pmiIsi' ? 'pmiSektor' : p] || {}).tip === 'temsili';
@@ -878,7 +846,8 @@ function damgalar() {
   const genislik = (p, col) => { const el = document.querySelector(`[data-panel="${p}"]`); if (el) el.className = el.className.replace(/col-\d+/, 'col-' + col); };
   genislik('carry', gorunur('ppf') ? 6 : 12);
   const satir3 = ['twin', 'ipgdp', 'pmi'].filter(gorunur); satir3.forEach(p => genislik(p, 12 / satir3.length));
-  const satir1 = ['gap', 'surprise', 'signals'].filter(gorunur); if (satir1.length === 2) { genislik('gap', 6); genislik('signals', 6); } else { genislik('gap', 5); genislik('surprise', 4); genislik('signals', 3); }
+  // ALM Vade Uyumsuzluğu ve NIM Stres Testi kaldırıldı (Baris, 2026-12-20): sürpriz ve sinyal akışı yan yana
+  if (gorunur('surprise')) { genislik('surprise', 6); genislik('signals', 6); } else genislik('signals', 12);
   document.querySelectorAll('.desk-tab').forEach(b => { b.hidden = ![...document.querySelectorAll(`#desk-${b.dataset.desk} .panel, #desk-${b.dataset.desk} .klasik.card`)].some(x => !x.hidden); });
   const aktif = document.querySelector('.desk-tab.active'); if (aktif && aktif.hidden) masaAc('alm');
 }
@@ -1003,39 +972,6 @@ function nimCiz() {
     `<td class="num ${cls(kd)}">${kd != null ? `Kredi ${sNum(kd)} bps (4H)` : '-'}</td><td class="num warn">Durasyon farkı: ${sNum(du.kredi - du.mevduat, 2)}Y</td></tr>`;
 }
 
-function gapCiz() {
-  const G = window.TERMINAL_DATA.repricingGap;
-  ciz('repricingGapChart', { type: 'bar',
-    data: { labels: G.buckets, datasets: [
-      { label: 'Net Repricing Gap (milyar TL)', data: G.gapBlnTl, backgroundColor: G.gapBlnTl.map(v => v < 0 ? 'rgba(217,96,90,0.8)' : 'rgba(76,175,130,0.8)') },
-      { label: '12A NII etkisi (milyar TL)', data: G.gapBlnTl.map(() => 0), backgroundColor: 'rgba(201,168,76,0.85)', hidden: true } ] },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false },
-      tooltip: { callbacks: { label: c => `${c.dataset.label}: ${num(c.parsed.y, c.datasetIndex ? 2 : 0)}` } } },
-      scales: { y: { ticks: { callback: v => num(v, 0) } } } } });
-  stresGuncelle();
-}
-
-// NIM stres testi: gap kovalarından 12 aylık net faiz geliri (NII) etkisi ve DİBS piyasa değeri etkisi
-function stresHesap(bps) {
-  const G = window.TERMINAL_DATA.repricingGap, dr = bps / 10000;
-  const etki = G.gapBlnTl.map((g, i) => G.vadeOrtaAy[i] < 12 ? g * dr * (12 - G.vadeOrtaAy[i]) / 12 : 0);
-  const nii = etki.reduce((a, b) => a + b, 0);
-  return { etki, nii, nimBps: nii / G.faizGetirenAktifMlrTl * 10000, mtmPct: -G.dibsDurasyonYil * dr * 100 };
-}
-function stresGuncelle() {
-  const bps = parseInt($('rateShockSlider').value, 10), s = stresHesap(bps), G = window.TERMINAL_DATA.repricingGap;
-  $('shockBpsLabel').textContent = sNum(bps) + ' bps';
-  const n = Math.round(s.nimBps);
-  $('nimImpactLabel').textContent = sNum(n) + ' bps'; $('nimImpactLabel').className = 'mono ' + (n > 0 ? 'pos' : n < 0 ? 'neg' : '');
-  $('mtmImpactLabel').textContent = sPct(s.mtmPct); $('mtmImpactLabel').className = 'mono ' + cls(s.mtmPct);
-  $('stressNote').textContent = bps === 0
-    ? `Sürgüyü oynatın. Varsayım: faiz getiren aktif ${num(G.faizGetirenAktifMlrTl, 0)} milyar TL, DİBS portföy durasyonu ${num(G.dibsDurasyonYil, 1)} yıl. Temsili bilanço, varsayımsal sonuç.`
-    : `12 aylık NII etkisi: ${sNum(s.nii, 1)} milyar TL (12 ay içindeki kovalar, kalan süre ağırlıklı). Temsili bilanço, varsayımsal sonuç; tahmin değildir.`;
-  const ch = CH.repricingGapChart;
-  if (ch) { ch.data.datasets[1].data = s.etki.map(v => +v.toFixed(2)); ch.data.datasets[1].hidden = bps === 0; ch.options.plugins.legend.display = bps !== 0; ch.update(); }
-}
-$('rateShockSlider').addEventListener('input', stresGuncelle);
-
 function surpriseCiz() {
   const D = window.TERMINAL_DATA.inflationSurprise;
   ciz('inflationSurpriseChart', { type: 'bar',
@@ -1102,11 +1038,10 @@ const senaryoGolge = { id: 'senaryoGolge', beforeDatasetsDraw(ch) {
   ctx.fillStyle = '#7A86A0'; ctx.font = '10px Arial'; ctx.textAlign = 'right'; ctx.fillText('Senaryo varsayımı, tahmin değildir', right - 6, bottom - 6); ctx.restore();
 } };
 
-let ppfMod = 'fon';
 function ppfCiz() {
   const D = window.TERMINAL_DATA.ppfBanks;
-  document.querySelectorAll('[data-ppf]').forEach(b => { b.classList.toggle('active', b.dataset.ppf === ppfMod); b.hidden = b.dataset.ppf === 'sepet' && !D.sepet; });
-  if (ppfMod === 'sepet' && D.sepet) {
+  // Yalnız "Sepet, zaman içinde" görünümü (Baris, 2026-12-20); sepet serisi yoksa fon bazında çubuk grafik yedek
+  if (D.sepet) {
     const s = D.sepet;
     ciz('ppfUsdChart', { type: 'line',
       data: { labels: s.map(p => tarihTR(p.t)), datasets: [
@@ -1125,7 +1060,6 @@ function ppfCiz() {
     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: ds.length > 1 }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${pct(c.parsed.y, 2)}` } } },
       scales: { y: { min: Math.min(0, Math.floor(Math.min(...tum) - 3)), ...yuzdeEksen(0) } } } });
 }
-document.querySelectorAll('[data-ppf]').forEach(b => b.addEventListener('click', () => { ppfMod = b.dataset.ppf; ppfCiz(); }));
 
 function impliedCiz() {
   const D = window.TERMINAL_DATA.impliedYield, M = window.TERMINAL_DATA.meta;
@@ -1269,7 +1203,7 @@ function emtiaCiz() {
 }
 
 function hepsiniCiz() {
-  const adimlar = [kpiCiz, eurobondCiz, realPathCiz, nimCiz, gapCiz, surpriseCiz, sinyalCiz, carryCiz, ppfCiz, impliedCiz, fxTabloCiz, zimniCiz, hungerCiz, miseryCiz, twinCiz, ipCiz, pmiCiz, pmiSektorCiz, emtiaCiz];
+  const adimlar = [kpiCiz, eurobondCiz, realPathCiz, nimCiz, surpriseCiz, sinyalCiz, carryCiz, ppfCiz, impliedCiz, fxTabloCiz, zimniCiz, hungerCiz, miseryCiz, twinCiz, ipCiz, pmiCiz, pmiSektorCiz, emtiaCiz];
   for (const f of adimlar) { try { f(); } catch (e) { console.warn('[terminal]', f.name, e); } }
   damgalar();
 }
