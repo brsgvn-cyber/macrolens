@@ -20,11 +20,11 @@
    "url": "https://www.trthaber.com/haber/ekonomi/kasim-enflasyonu-aciklandi-965288.html"
   },
   "tufe_beklenti_12ay": {
-   "deger": 24.04,
-   "tarih": "2026-11-01",
-   "onceki": 23.89,
+   "deger": 24.11,
+   "tarih": "2026-12-01",
+   "onceki": 24.04,
    "ad": "12 ay sonrası yıllık TÜFE beklentisi (Piyasa Katılımcıları Anketi)",
-   "kaynak": "TCMB EVDS",
+   "kaynak": "TCMB EVDS (Piyasa Katılımcıları Anketi, TP.PKAUO.S01.E.U)",
    "url": "https://evds3.tcmb.gov.tr"
   },
   "cds_5y": {
@@ -5642,6 +5642,10 @@
      {
       "t": "2026-11",
       "v": 24.04
+     },
+     {
+      "t": "2026-12",
+      "v": 24.11
      }
     ],
     "reel": [

@@ -461,6 +461,36 @@ def sayfa_verileri(tr, eski_tr):
     k["kaynak"] = "TCMB EVDS (bie_hpbitablo6, bie_fdvy, TP.KTF18, TP.KTF17.USD, bie_hpbitablo3, bie_hpbitablo4)"
 
 
+def beklenti_esitle(tr):
+    """12 ay sonrası TÜFE beklentisinin tek kaynaktan, son geçerli gözlemle gösterilmesi (2026-12-20, Baris onayı).
+    Piyasa Katılımcıları Anketi tablosu (TP.PKAUO.S01.E.U) ile kart/grafik serisi (TP.ENFBEK.PKA12ENF ve
+    Faiz Monitörü) aynı anket sorusudur ama farklı günlerde güncellenir. Tablo daha yeni bir ay içeriyorsa
+    kart değeri ve grafik serisi o aya taşınır; böylece kart, ex-ante reel faiz, grafik ve tablo aynı dönemi gösterir."""
+    a = tr.get("anket") or {}
+    aylar = a.get("aylar") or []
+    satir = next((s for g in a.get("gruplar", []) for s in g.get("satirlar", [])
+                  if s.get("kod") == "TP.PKAUO.S01.E.U"), None)
+    if not satir or not aylar:
+        return
+    gozlem = [(m, v) for m, v in zip(aylar, satir.get("deger", [])) if v is not None]
+    if not gozlem:
+        return
+    son_ay, son_v = gozlem[-1]
+    b = tr.get("tufe_beklenti_12ay") or {}
+    if not b.get("tarih") or str(b["tarih"])[:7] < son_ay:
+        onceki = gozlem[-2][1] if len(gozlem) > 1 else b.get("onceki")
+        tr["tufe_beklenti_12ay"] = {**b, "deger": son_v, "tarih": son_ay + "-01", "onceki": onceki,
+                                    "ad": b.get("ad") or "12 ay sonrası yıllık TÜFE beklentisi (Piyasa Katılımcıları Anketi)",
+                                    "kaynak": "TCMB EVDS (Piyasa Katılımcıları Anketi, TP.PKAUO.S01.E.U)",
+                                    "url": b.get("url") or EVDS_SAYFA}
+    seri = (tr.get("beklenti_12ay") or {}).get("seri", {}).get("piyasa")
+    if seri is not None:
+        var = {o["t"] for o in seri}
+        for m, v in gozlem:
+            if m not in var and (not seri or m > seri[-1]["t"]):
+                seri.append({"t": m, "v": v})
+
+
 def terminal_verisi(tr, eski_tr):
     """Terminal Görünümü ek verileri (2026-12-15): mevduat faiz eğrisi, TLREF, enflasyon sürpriz z-skoru.
     Her parça EVDS'den alınamazsa önceki site.json değeri korunur."""
@@ -659,6 +689,7 @@ def main():
     tr.update(rezerv_hesaplari(eski_tr))
     tr.update(ek_grafikler(eski_tr))
     sayfa_verileri(tr, eski_tr)
+    beklenti_esitle(tr)
     terminal_verisi(tr, eski_tr)
     try:  # TCMB Bilanço sekmesi: analitik bilanço ve net rezerv değişimi (alınamazsa önceki değer korunur)
         import tcmb_bilanco
