@@ -3,7 +3,16 @@
 // Kaynak: FRED (St. Louis Fed) anahtarsız fredgraph.csv. DFEDTAR 2008-12-15'e kadar tek hedef, sonrası DFEDTARU.
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) MacroLenzFetcher/1.0';
 
+const KEY = process.env.FRED_API_KEY || null;
 async function csv(id, bas) {
+  // FRED_API_KEY varsa resmi API (api/fred.js ile aynı yol); anahtarsız fredgraph.csv Vercel'den 403 verebiliyor (2026-12-20)
+  if (KEY) {
+    const r = await fetch(`https://api.stlouisfed.org/fred/series/observations?series_id=${id}&api_key=${KEY}&file_type=json&observation_start=${bas}`);
+    if (r.ok) {
+      const j = await r.json();
+      return (j.observations || []).filter(o => o.value !== '.' && o.value !== '').map(o => ({ t: o.date, v: parseFloat(o.value) })).filter(o => !isNaN(o.v));
+    }
+  }
   // FRED aynı anda çok istekte zaman zaman 403/429 döner: kısa beklemeyle en fazla 3 deneme (2026-12-20)
   let r;
   for (let d = 0; d < 3; d++) {

@@ -9,7 +9,16 @@ const VADELER = [
   ['5 yıl', 'DGS5'], ['7 yıl', 'DGS7'], ['10 yıl', 'DGS10'], ['20 yıl', 'DGS20'], ['30 yıl', 'DGS30'],
 ];
 
+const KEY = process.env.FRED_API_KEY || null;
 async function csv(id, bas) {
+  // FRED_API_KEY varsa resmi API (api/fred.js ile aynı yol); anahtarsız fredgraph.csv Vercel'den 403 verebiliyor (2026-12-20)
+  if (KEY) {
+    const r = await fetch(`https://api.stlouisfed.org/fred/series/observations?series_id=${id}&api_key=${KEY}&file_type=json&observation_start=${bas}`);
+    if (r.ok) {
+      const j = await r.json();
+      return (j.observations || []).filter(o => o.value !== '.' && o.value !== '').map(o => ({ t: o.date, v: parseFloat(o.value) })).filter(o => !isNaN(o.v));
+    }
+  }
   // FRED aynı anda çok istekte zaman zaman 403/429 döner: kısa beklemeyle en fazla 3 deneme (2026-12-20)
   let r;
   for (let d = 0; d < 3; d++) {
