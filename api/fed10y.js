@@ -4,13 +4,7 @@
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) MacroLenzFetcher/1.0';
 
 async function csv(id, bas) {
-  // FRED aynı anda çok istekte zaman zaman 403/429 döner: kısa beklemeyle en fazla 3 deneme (2026-12-20)
-  let r;
-  for (let d = 0; d < 3; d++) {
-    r = await fetch(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=${bas}`, { headers: { 'User-Agent': UA } });
-    if (r.ok || ![403, 429, 500, 502, 503].includes(r.status)) break;
-    await new Promise(z => setTimeout(z, 400 * (d + 1) + Math.random() * 300));
-  }
+  const r = await fetch(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=${bas}`, { headers: { 'User-Agent': UA } });
   if (!r.ok) throw new Error(`${id} HTTP ${r.status}`);
   const t = await r.text();
   return t.trim().split('\n').slice(1).map(l => l.split(','))
@@ -40,7 +34,6 @@ export default async function handler(req, res) {
     res.setHeader('Cache-Control', 's-maxage=21600, stale-while-revalidate=86400');
     res.status(200).json({ kaynak: 'FRED: DGS10, DFEDTAR, DFEDTARU', nokta });
   } catch (e) {
-    res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=600');
     res.status(502).json({ hata: String(e.message || e) });
   }
 }
