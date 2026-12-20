@@ -668,6 +668,14 @@ def main():
         print(f"tcmb_bilanco atlandı: {e}")
     if tb or eski_tr.get("tcmb_bilanco"):
         tr["tcmb_bilanco"] = tb or eski_tr["tcmb_bilanco"]
+    try:  # Ödemeler Dengesi ve Ülke Bilançosu sekmesi (alınamazsa önceki değer korunur)
+        import odemeler_dengesi
+        od = odemeler_dengesi.hesapla()
+    except Exception as e:  # noqa: BLE001
+        od = None
+        print(f"odemeler_dengesi atlandı: {e}")
+    if od or eski_tr.get("odemeler_dengesi"):
+        tr["odemeler_dengesi"] = od or eski_tr["odemeler_dengesi"]
     try:  # Reel kur ve dış ticaret karşılama oranı (data/reelkur_ticaret.json; alınamazsa önceki dosya korunur)
         import reelkur_ticaret
         reelkur_ticaret.guncelle()

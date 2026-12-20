@@ -25594,6 +25594,617 @@
    },
    "kaynak": "TCMB Analitik Bilanço (EVDS bie_abanlbil: TP.AB.A02, A05, A06, A061, A07, A08, A10, A11, A14, A16, A24, A25) ve USD/TL alış kuru (TP.DK.USD.A.YTL)",
    "url": "https://evds3.tcmb.gov.tr"
+  },
+  "odemeler_dengesi": {
+   "guncelleme": "2026-12-20T18:00:01+00:00",
+   "birim": "milyar ABD doları",
+   "kaynak_url": "https://evds3.tcmb.gov.tr",
+   "eksik": [],
+   "aylik": {
+    "son": "2026-10",
+    "onceki": "2026-09",
+    "seri": [
+     {
+      "t": "2023-11",
+      "mal": -4.48,
+      "hizmet": 3.15,
+      "birincil": -1.4,
+      "ikincil": -0.02,
+      "cari": -2.75,
+      "cari12": -45.9,
+      "cekirdek12": 35.6
+     },
+     {
+      "t": "2023-12",
+      "mal": -4.54,
+      "hizmet": 2.77,
+      "birincil": -0.17,
+      "ikincil": 0.15,
+      "cari": -1.79,
+      "cari12": -41.8,
+      "cekirdek12": 36.6
+     },
+     {
+      "t": "2024-01",
+      "mal": -4.33,
+      "hizmet": 3.14,
+      "birincil": -1.19,
+      "ikincil": -0.16,
+      "cari": -2.54,
+      "cari12": -34.2,
+      "cekirdek12": 37.9
+     },
+     {
+      "t": "2024-02",
+      "mal": -4.68,
+      "hizmet": 2.33,
+      "birincil": -0.73,
+      "ikincil": -0.12,
+      "cari": -3.2,
+      "cari12": -28.6,
+      "cekirdek12": 39.2
+     },
+     {
+      "t": "2024-03",
+      "mal": -5.01,
+      "hizmet": 2.75,
+      "birincil": -1.61,
+      "ikincil": -0.21,
+      "cari": -4.07,
+      "cari12": -27.7,
+      "cekirdek12": 39.6
+     },
+     {
+      "t": "2024-04",
+      "mal": -7.67,
+      "hizmet": 3.66,
+      "birincil": -1.51,
+      "ikincil": 0.52,
+      "cari": -4.99,
+      "cari12": -27.9,
+      "cekirdek12": 39.3
+     },
+     {
+      "t": "2024-05",
+      "mal": -4.15,
+      "hizmet": 5.27,
+      "birincil": -1.82,
+      "ikincil": -0.15,
+      "cari": -0.85,
+      "cari12": -21.2,
+      "cekirdek12": 43.9
+     },
+     {
+      "t": "2024-06",
+      "mal": -4.11,
+      "hizmet": 5.96,
+      "birincil": -1.27,
+      "ikincil": 0.0,
+      "cari": 0.59,
+      "cari12": -21.7,
+      "cekirdek12": 42.7
+     },
+     {
+      "t": "2024-07",
+      "mal": -5.06,
+      "hizmet": 7.66,
+      "birincil": -1.47,
+      "ikincil": 0.09,
+      "cari": 1.23,
+      "cari12": -15.3,
+      "cekirdek12": 47.3
+     },
+     {
+      "t": "2024-08",
+      "mal": -2.89,
+      "hizmet": 9.2,
+      "birincil": -1.9,
+      "ikincil": -0.01,
+      "cari": 4.41,
+      "cari12": -11.3,
+      "cekirdek12": 49.3
+     },
+     {
+      "t": "2024-09",
+      "mal": -3.11,
+      "hizmet": 7.17,
+      "birincil": -1.45,
+      "ikincil": -0.02,
+      "cari": 2.6,
+      "cari12": -11.5,
+      "cekirdek12": 48.8
+     },
+     {
+      "t": "2024-10",
+      "mal": -3.5,
+      "hizmet": 6.85,
+      "birincil": -1.64,
+      "ikincil": -0.01,
+      "cari": 1.7,
+      "cari12": -9.7,
+      "cekirdek12": 50.9
+     },
+     {
+      "t": "2024-11",
+      "mal": -5.24,
+      "hizmet": 3.84,
+      "birincil": -2.06,
+      "ikincil": 0.02,
+      "cari": -3.45,
+      "cari12": -10.4,
+      "cekirdek12": 51.5
+     },
+     {
+      "t": "2024-12",
+      "mal": -6.23,
+      "hizmet": 2.95,
+      "birincil": -1.84,
+      "ikincil": 0.11,
+      "cari": -5.0,
+      "cari12": -13.6,
+      "cekirdek12": 49.1
+     },
+     {
+      "t": "2025-01",
+      "mal": -5.5,
+      "hizmet": 3.05,
+      "birincil": -1.39,
+      "ikincil": -0.15,
+      "cari": -4.0,
+      "cari12": -15.0,
+      "cekirdek12": 47.7
+     },
+     {
+      "t": "2025-02",
+      "mal": -5.43,
+      "hizmet": 2.16,
+      "birincil": -2.02,
+      "ikincil": 0.01,
+      "cari": -5.28,
+      "cari12": -17.1,
+      "cekirdek12": 46.9
+     },
+     {
+      "t": "2025-03",
+      "mal": -4.8,
+      "hizmet": 2.56,
+      "birincil": -2.75,
+      "ikincil": -0.01,
+      "cari": -4.99,
+      "cari12": -18.1,
+      "cekirdek12": 46.2
+     },
+     {
+      "t": "2025-04",
+      "mal": -9.86,
+      "hizmet": 3.84,
+      "birincil": -2.38,
+      "ikincil": -0.1,
+      "cari": -8.5,
+      "cari12": -21.6,
+      "cekirdek12": 43.8
+     },
+     {
+      "t": "2025-05",
+      "mal": -4.74,
+      "hizmet": 5.55,
+      "birincil": -1.84,
+      "ikincil": -0.03,
+      "cari": -1.06,
+      "cari12": -21.8,
+      "cekirdek12": 43.8
+     },
+     {
+      "t": "2025-06",
+      "mal": -6.48,
+      "hizmet": 6.11,
+      "birincil": -1.75,
+      "ikincil": -0.08,
+      "cari": -2.21,
+      "cari12": -24.6,
+      "cekirdek12": 41.4
+     },
+     {
+      "t": "2025-07",
+      "mal": -4.59,
+      "hizmet": 8.02,
+      "birincil": -1.54,
+      "ikincil": -0.15,
+      "cari": 1.74,
+      "cari12": -24.0,
+      "cekirdek12": 41.9
+     },
+     {
+      "t": "2025-08",
+      "mal": -2.8,
+      "hizmet": 9.34,
+      "birincil": -1.9,
+      "ikincil": -0.02,
+      "cari": 4.62,
+      "cari12": -23.8,
+      "cekirdek12": 42.0
+     },
+     {
+      "t": "2025-09",
+      "mal": -5.35,
+      "hizmet": 7.74,
+      "birincil": -1.89,
+      "ikincil": 0.09,
+      "cari": 0.58,
+      "cari12": -25.8,
+      "cekirdek12": 40.9
+     },
+     {
+      "t": "2025-10",
+      "mal": -5.91,
+      "hizmet": 7.93,
+      "birincil": -1.56,
+      "ikincil": -0.01,
+      "cari": 0.45,
+      "cari12": -27.1,
+      "cekirdek12": 40.9
+     },
+     {
+      "t": "2025-11",
+      "mal": -6.36,
+      "hizmet": 4.08,
+      "birincil": -1.94,
+      "ikincil": 0.01,
+      "cari": -4.21,
+      "cari12": -27.9,
+      "cekirdek12": 40.0
+     },
+     {
+      "t": "2025-12",
+      "mal": -7.48,
+      "hizmet": 2.62,
+      "birincil": -2.47,
+      "ikincil": -0.1,
+      "cari": -7.43,
+      "cari12": -30.3,
+      "cekirdek12": 37.1
+     },
+     {
+      "t": "2026-01",
+      "mal": -6.89,
+      "hizmet": 2.7,
+      "birincil": -2.23,
+      "ikincil": -0.3,
+      "cari": -6.72,
+      "cari12": -33.0,
+      "cekirdek12": 33.7
+     },
+     {
+      "t": "2026-02",
+      "mal": -7.51,
+      "hizmet": 2.28,
+      "birincil": -2.04,
+      "ikincil": -0.18,
+      "cari": -7.45,
+      "cari12": -35.2,
+      "cekirdek12": 30.9
+     },
+     {
+      "t": "2026-03",
+      "mal": -9.48,
+      "hizmet": 2.57,
+      "birincil": -2.57,
+      "ikincil": -0.23,
+      "cari": -9.72,
+      "cari12": -39.9,
+      "cekirdek12": 26.4
+     },
+     {
+      "t": "2026-04",
+      "mal": -6.95,
+      "hizmet": 3.83,
+      "birincil": -2.34,
+      "ikincil": -0.14,
+      "cari": -5.6,
+      "cari12": -37.0,
+      "cekirdek12": 29.4
+     },
+     {
+      "t": "2026-05",
+      "mal": -4.5,
+      "hizmet": 5.52,
+      "birincil": -2.22,
+      "ikincil": -0.16,
+      "cari": -1.35,
+      "cari12": -37.3,
+      "cekirdek12": 29.5
+     },
+     {
+      "t": "2026-06",
+      "mal": -8.61,
+      "hizmet": 6.76,
+      "birincil": -1.89,
+      "ikincil": -0.73,
+      "cari": -4.46,
+      "cari12": -39.6,
+      "cekirdek12": 28.3
+     },
+     {
+      "t": "2026-07",
+      "mal": -5.67,
+      "hizmet": 8.54,
+      "birincil": -2.6,
+      "ikincil": -0.06,
+      "cari": 0.21,
+      "cari12": -41.1,
+      "cekirdek12": 27.4
+     },
+     {
+      "t": "2026-08",
+      "mal": -3.81,
+      "hizmet": 10.3,
+      "birincil": -1.91,
+      "ikincil": -0.02,
+      "cari": 4.57,
+      "cari12": -41.1,
+      "cekirdek12": 27.0
+     },
+     {
+      "t": "2026-09",
+      "mal": -3.66,
+      "hizmet": 9.02,
+      "birincil": -2.48,
+      "ikincil": -0.18,
+      "cari": 2.7,
+      "cari12": -39.0,
+      "cekirdek12": 28.0
+     },
+     {
+      "t": "2026-10",
+      "mal": -5.22,
+      "hizmet": 8.54,
+      "birincil": -2.21,
+      "ikincil": -0.07,
+      "cari": 1.04,
+      "cari12": -38.4,
+      "cekirdek12": 29.1
+     }
+    ],
+    "kaynak": "TCMB EVDS, Ödemeler Dengesi Analitik Sunum (bie_odana6) ve Altın ve Enerji Hariç Cari İşlemler (bie_hariccariacik)"
+   },
+   "finansman": {
+    "donem": "2026-10",
+    "satirlar": [
+     {
+      "k": "cari",
+      "ad": "Cari işlemler dengesi",
+      "aylik": 1.04,
+      "t12": -38.4,
+      "karsilama": null
+     },
+     {
+      "k": "dy",
+      "ad": "Doğrudan yatırımlar (net giriş)",
+      "aylik": 0.14,
+      "t12": 1.2,
+      "karsilama": 3.0
+     },
+     {
+      "k": "portfoy",
+      "ad": "Portföy yatırımları (net giriş)",
+      "aylik": -2.24,
+      "t12": -6.0,
+      "karsilama": -15.6
+     },
+     {
+      "k": "port_hisse",
+      "ad": "  Yurt dışı yerleşik: hisse senedi",
+      "aylik": 2.11,
+      "t12": 4.9,
+      "karsilama": null
+     },
+     {
+      "k": "port_borc",
+      "ad": "  Yurt dışı yerleşik: borç senedi",
+      "aylik": -3.07,
+      "t12": 13.3,
+      "karsilama": null
+     },
+     {
+      "k": "diger",
+      "ad": "Diğer yatırımlar (net giriş, türev dahil)",
+      "aylik": 0.17,
+      "t12": 28.1,
+      "karsilama": 73.0
+     },
+     {
+      "k": "dg_banka",
+      "ad": "  Bankalar",
+      "aylik": -0.67,
+      "t12": 12.9,
+      "karsilama": null
+     },
+     {
+      "k": "dg_sektor",
+      "ad": "  Diğer sektörler (reel sektör dahil)",
+      "aylik": 0.53,
+      "t12": 23.1,
+      "karsilama": null
+     },
+     {
+      "k": "dg_kamu",
+      "ad": "  Genel hükümet ve merkez bankası",
+      "aylik": 0.47,
+      "t12": -3.2,
+      "karsilama": null
+     },
+     {
+      "k": "sermaye",
+      "ad": "Sermaye hesabı",
+      "aylik": -0.06,
+      "t12": -1.3,
+      "karsilama": -3.4
+     },
+     {
+      "k": "nhn",
+      "ad": "Net hata ve noksan",
+      "aylik": -1.68,
+      "t12": -16.0,
+      "karsilama": -41.6
+     },
+     {
+      "k": "rezerv",
+      "ad": "Resmi rezerv değişimi (+ artış)",
+      "aylik": -2.64,
+      "t12": -32.5,
+      "karsilama": null
+     }
+    ],
+    "karsilama_toplam": 60.5,
+    "karsilama_dy": 3.0,
+    "cari_fazla": false,
+    "kaynak": "TCMB EVDS bie_odana6 (Q12, Q14-Q29, Q31, Q34, Q37, Q38); net giriş = net yükümlülük oluşumu - net varlık edinimi",
+    "sinyal": "Son 12 ayda cari açığın karşılanma payları: doğrudan yatırım %3, portföy ve diğer yatırımlar %57, net hata ve noksan -%42. Açığın kalan bölümü resmi rezervlerdeki azalışla kapandı. Finansman ağırlıkla portföy ve kredi kaynaklı; küresel risk iştahına duyarlılık yüksek kalabilir."
+   },
+   "kopru": {
+    "donem": "2026-10",
+    "bas": "2025-11",
+    "adimlar": [
+     {
+      "k": "cari",
+      "ad": "Cari denge",
+      "v": -38.4
+     },
+     {
+      "k": "dy",
+      "ad": "Doğrudan yatırım",
+      "v": 1.2
+     },
+     {
+      "k": "portfoy",
+      "ad": "Portföy",
+      "v": -6.0
+     },
+     {
+      "k": "diger",
+      "ad": "Diğer yatırımlar*",
+      "v": 26.8
+     },
+     {
+      "k": "nhn",
+      "ad": "NHN",
+      "v": -16.0
+     }
+    ],
+    "rezerv": -32.5,
+    "dipnot": "* Finansal türevler ve sermaye hesabı dahil. Adımların toplamı resmi rezerv değişimine eşittir (TCMB kimliği)."
+   },
+   "kpi": {
+    "cari12": {
+     "donem": "2026-10",
+     "deger": -38.4,
+     "onceki": -39.0,
+     "fark": 0.6,
+     "aylik": 1.04,
+     "siklik": "aylik",
+     "kaynak": "TP.ODANA6.Q01, son 12 ay toplamı"
+    },
+    "cekirdek12": {
+     "donem": "2026-10",
+     "deger": 29.1,
+     "onceki": 28.0,
+     "fark": 1.1,
+     "aylik": 8.15,
+     "siklik": "aylik",
+     "altin12": -10.9,
+     "enerji12": -56.6,
+     "kaynak": "TP.HARICCARIACIK.K10 (altın ve enerji hariç cari denge), son 12 ay toplamı"
+    },
+    "kvdb_rezerv": {
+     "donem": "2026-10",
+     "deger": 149.5,
+     "onceki": 144.7,
+     "fark": 4.8,
+     "borc": 236.3,
+     "rezerv": 158.1,
+     "siklik": "aylik",
+     "kaynak": "TP.KALANVADE.K20 / TP.AB.B4 (ay sonu)"
+    },
+    "uyp": {
+     "donem": "2026-Ç3",
+     "deger": -324.8,
+     "onceki": -393.2,
+     "fark": 68.4,
+     "varlik": 428.5,
+     "yukumluluk": 753.3,
+     "siklik": "ceyreklik",
+     "kaynak": "TP.UYPUCAY.K1 (varlıklar K2, yükümlülükler K40)"
+    }
+   },
+   "risk": {
+    "cevirme": {
+     "donem": "2026-10",
+     "onceki_donem": "2026-09",
+     "yil_once_donem": "2025-10",
+     "son": {
+      "K1": 115.1,
+      "K2": 151.2,
+      "K3": 112.4,
+      "K4": 151.6
+     },
+     "onceki": {
+      "K1": 114.3,
+      "K2": 160.6,
+      "K3": 113.2,
+      "K4": 160.2
+     },
+     "yil_once": {
+      "K1": 110.5,
+      "K2": 170.4,
+      "K3": 124.6,
+      "K4": 181.6
+     },
+     "kaynak": "TCMB EVDS Dış Borç Çevirme Oranları (bie_oderoll: TP.ODEROLL.K1-K4)"
+    },
+    "doviz": {
+     "donem": "2026-Ç3",
+     "onceki_donem": "2026-Ç2",
+     "son": {
+      "kisa": {
+       "usd": 58.4,
+       "eur": 47.3,
+       "tl": 44.2,
+       "diger": 23.2,
+       "toplam": 173.1
+      },
+      "uzun": {
+       "usd": 210.2,
+       "eur": 112.7,
+       "tl": 22.6,
+       "diger": 30.7,
+       "toplam": 376.1
+      },
+      "toplam": 549.2
+     },
+     "onceki": {
+      "kisa": {
+       "usd": 57.3,
+       "eur": 45.6,
+       "tl": 44.6,
+       "diger": 23.0,
+       "toplam": 170.5
+      },
+      "uzun": {
+       "usd": 205.4,
+       "eur": 111.8,
+       "tl": 22.5,
+       "diger": 31.2,
+       "toplam": 370.9
+      },
+      "toplam": 541.4
+     },
+     "kaynak": "TCMB EVDS Brüt Dış Borç Döviz Dağılımı (bie_brutdbdovkomp: TP.BRUTDBDOVKOMP.G1-G21; orijinal vade)"
+    }
+   },
+   "meta": {
+    "aylik_son": "2026-10",
+    "ceyreklik_son": "2026-Ç3"
+   }
   }
  },
  "merkez_bankalari": {
