@@ -1085,8 +1085,11 @@ function damgalar() {
   if (gorunur('gap')) { genislik('gap', gorunur('signals') ? 7 : 12); genislik('signals', 5); } else genislik('signals', 12);
   masalariGrupla();
   klasikRozetler();
-  document.querySelectorAll('.desk-tab').forEach(b => { b.hidden = ![...document.querySelectorAll(`#desk-${b.dataset.desk} .panel, #desk-${b.dataset.desk} .klasik.card`)].some(x => !x.hidden); });
-  const aktif = document.querySelector('.desk-tab.active'); if (aktif && aktif.hidden) masaAc('alm');
+  // Kaynak kartları yüklenmeden sekme gizlenmez: bağlantıyla açılan masa (ör. /#corp) yükleme sırasında ilk masaya düşmez
+  if (window.__klasikHazir) {
+    document.querySelectorAll('.desk-tab').forEach(b => { b.hidden = ![...document.querySelectorAll(`#desk-${b.dataset.desk} .panel, #desk-${b.dataset.desk} .klasik.card`)].some(x => !x.hidden); });
+    const aktif = document.querySelector('.desk-tab.active'); if (aktif && aktif.hidden) masaAc('alm');
+  }
 }
 
 /* =========================================================
@@ -1832,6 +1835,7 @@ async function yukle() {
   // Klasik sayfalardaki grafikler (Piyasa Faizleri masası ve diğer masalara eklenenler)
   if (window.klasikYukle) {
     try { await window.klasikYukle(src); } catch (e) { console.warn('[klasik]', e); }
+    window.__klasikHazir = true;
     damgalar();
     const istenen = document.querySelector(`.desk-tab[data-desk="${istenenMasa()}"]`);
     const aktif = (istenen && !istenen.hidden) ? istenen : document.querySelector('.desk-tab.active');
