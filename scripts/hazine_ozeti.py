@@ -409,10 +409,10 @@ def izlenecekler(site, pmi, os_kok, bugun):
 
 
 # Riskometre: bir hafta önceye göre gerçekleşmiş değişim. yon_risk: +1 risk arttı, 0 yatay, -1 risk azaldı.
-# "yatay" bandı: değişim bu eşikten küçükse. Kur, VIX ve Brent sayfada canlı veriyle eklenir (ISTEMCI_RISKOMETRE).
+# 6 gösterge (Baris, 2026-12-20): CDS, 2Y, swap hariç net rezerv, brüt rezerv, VIX, Brent; puan = risk artan gösterge sayısı.
+# "yatay" bandı: değişim bu eşikten küçükse. VIX ve Brent sayfada canlı veriyle eklenir (ISTEMCI_RISKOMETRE).
 RISKOMETRE_BANT = {"cds": 5.0, "tr2y": 25.0, "swap_haric": 0.5, "brut": 0.5}
-ISTEMCI_RISKOMETRE = {"USDTL": {"ad": "USD/TL", "bant": 1.0, "risk_yon": 1},
-                      "VIX": {"ad": "VIX (küresel oynaklık)", "bant": 5.0, "risk_yon": 1},
+ISTEMCI_RISKOMETRE = {"VIX": {"ad": "VIX (küresel oynaklık)", "bant": 5.0, "risk_yon": 1},
                       "BRENT": {"ad": "Brent petrol", "bant": 3.0, "risk_yon": 1}}
 
 

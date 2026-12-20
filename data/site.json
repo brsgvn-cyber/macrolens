@@ -26212,7 +26212,7 @@
   },
   "hazine_ozeti": {
    "tarih": "2026-12-20",
-   "uretim": "2026-12-20T18:38:41+00:00",
+   "uretim": "2026-12-20T18:42:43+00:00",
    "gun_ozeti": "Türkiye piyasa göstergelerinde (CDS ve tahvil) son bir haftada belirgin bir bozulma görülmüyor; buna karşın rezervlerdeki erime, kısa vadeli dış borç yükü, TCMB bilançosundaki dış varlık kaybı, cari açık ve imalat sanayindeki zayıflık dikkat gerektiriyor.",
    "ne_oldu": [
     {
@@ -26313,11 +26313,6 @@
     }
    ],
    "istemci_riskometre": {
-    "USDTL": {
-     "ad": "USD/TL",
-     "bant": 1.0,
-     "risk_yon": 1
-    },
     "VIX": {
      "ad": "VIX (küresel oynaklık)",
      "bant": 5.0,

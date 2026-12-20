@@ -91,6 +91,7 @@
   .hoz-rm-bar span { display: block; height: 100%; }
   .hoz-rm-bar .r1 { background: var(--down); } .hoz-rm-bar .r0 { background: var(--dim); } .hoz-rm-bar .r-1 { background: var(--up); }
   .hoz-rm-ozet { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .hoz-rm-puan { color: var(--navy); font-size: 15px; }
   .hoz-rm-tablo { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   .hoz-rm-tablo td { padding: 5px 4px; border-bottom: 1px solid var(--line); }
   .hoz-rm-tablo td.d { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -508,7 +509,7 @@ function hazineOzeti(tr, it) {
   document.getElementById('hoz-rm-kutu').hidden = !rm.length;
   if (rm.length) {
     document.getElementById('hoz-rm-bar').innerHTML = [1, 0, -1].filter(k => say[k]).map(k => `<span class="r${k}" style="width:${say[k] / rm.length * 100}%"></span>`).join('');
-    document.getElementById('hoz-rm-ozet').textContent = `${rm.length} gösterge: risk arttı ${say[1]}, yatay ${say[0]}, risk azaldı ${say[-1]}.`;
+    document.getElementById('hoz-rm-ozet').innerHTML = `<b class="hoz-rm-puan">Risk puanı ${say[1]}/${rm.length}</b> (risk artan gösterge sayısı) &middot; yatay ${say[0]}, risk azaldı ${say[-1]}`;
     document.getElementById('hoz-rm').innerHTML = rm.map(r => `<tr><td>${esc(r.ad)}</td><td class="d">${esc(r.degisim)}</td><td class="y r${r.yon_risk}">${YON[r.yon_risk]}</td><td class="t">${esc(r.tarih)}</td></tr>`).join('');
   }
 
