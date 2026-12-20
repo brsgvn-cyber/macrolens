@@ -408,6 +408,39 @@ def izlenecekler(site, pmi, os_kok, bugun):
     return sorted(out, key=lambda o: (o["tarih"] is None, o["tarih"] or ""))
 
 
+# Riskometre: bir hafta önceye göre gerçekleşmiş değişim. yon_risk: +1 risk arttı, 0 yatay, -1 risk azaldı.
+# "yatay" bandı: değişim bu eşikten küçükse. Kur, VIX ve Brent sayfada canlı veriyle eklenir (ISTEMCI_RISKOMETRE).
+RISKOMETRE_BANT = {"cds": 5.0, "tr2y": 25.0, "swap_haric": 0.5, "brut": 0.5}
+ISTEMCI_RISKOMETRE = {"USDTL": {"ad": "USD/TL", "bant": 1.0, "risk_yon": 1},
+                      "VIX": {"ad": "VIX (küresel oynaklık)", "bant": 5.0, "risk_yon": 1},
+                      "BRENT": {"ad": "Brent petrol", "bant": 3.0, "risk_yon": 1}}
+
+
+def riskometre(tr):
+    out = []
+    yon = lambda d, bant, risk_yon: 0 if abs(d) < bant else (risk_yon if d > 0 else -risk_yon)
+    cds = tr.get("cds_5y")
+    if cds and cds.get("degisim_1_hafta") is not None:
+        d = cds["degisim_1_hafta"]
+        out.append({"ad": "Türkiye 5 yıllık CDS", "degisim": f"{isaretli(d)} baz puan", "yon_risk": yon(d, RISKOMETRE_BANT["cds"], 1),
+                    "tarih": tarih_tr(cds.get("tarih"), False)})
+    t2 = tr.get("tr_2y")
+    if t2 and t2.get("tarih"):
+        once = deger_tarihte(g(tr, "tr_2y_gecmis", "seri"), (date.fromisoformat(t2["tarih"]) - timedelta(days=7)).isoformat())
+        if once:
+            d = (t2["deger"] - once["v"]) * 100
+            out.append({"ad": "2 yıllık tahvil faizi", "degisim": f"{isaretli(d, 0)} baz puan", "yon_risk": yon(d, RISKOMETRE_BANT["tr2y"], 1),
+                        "tarih": tarih_tr(t2["tarih"], False)})
+    satir = {s["k"]: s for s in (g(tr, "tcmb_bilanco", "akis", "satirlar") or [])}
+    for k, ad in (("swap_haric", "Swap hariç net rezerv"), ("brut", "Brüt rezerv")):
+        s = satir.get(k)
+        if s and s.get("dh1") is not None:
+            d = s["dh1"]
+            out.append({"ad": ad, "degisim": f"{isaretli(d, 1)} milyar dolar", "yon_risk": yon(d, RISKOMETRE_BANT[k], -1),
+                        "tarih": tarih_tr(s.get("t"), False)})
+    return out
+
+
 def hesapla(site, os_kok=None, bugun=None, pmi=None):
     tr = site.get("turkiye") or {}
     if pmi is None:
@@ -432,6 +465,8 @@ def hesapla(site, os_kok=None, bugun=None, pmi=None):
         "ne_oldu": madde,
         "riskler": risk,
         "izlenecekler": izlenecekler(site, pmi, os_kok, bugun),
+        "riskometre": riskometre(tr),
+        "istemci_riskometre": ISTEMCI_RISKOMETRE,
         "veri_tarihleri": tek,
         "esikler": ESIKLER,
         "istemci_esikleri": ISTEMCI_ESIKLERI,

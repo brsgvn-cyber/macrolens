@@ -86,6 +86,17 @@
   .hoz-izle { margin-top: 16px; }
   .hoz-izle ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; }
   .hoz-izle li b { color: var(--navy); }
+  .hoz-rm { margin-top: 18px; }
+  .hoz-rm-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--line); margin: 2px 0 6px; }
+  .hoz-rm-bar span { display: block; height: 100%; }
+  .hoz-rm-bar .r1 { background: var(--down); } .hoz-rm-bar .r0 { background: var(--dim); } .hoz-rm-bar .r-1 { background: var(--up); }
+  .hoz-rm-ozet { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .hoz-rm-tablo { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .hoz-rm-tablo td { padding: 5px 4px; border-bottom: 1px solid var(--line); }
+  .hoz-rm-tablo td.d { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hoz-rm-tablo td.y { text-align: right; white-space: nowrap; font-weight: 700; font-size: 12.5px; }
+  .hoz-rm-tablo td.t { color: var(--muted); font-size: 12px; white-space: nowrap; text-align: right; }
+  .hoz-rm-tablo .r1 { color: var(--down); } .hoz-rm-tablo .r0 { color: var(--muted); } .hoz-rm-tablo .r-1 { color: var(--up); }
   .hoz-not { margin-top: 14px; font-size: 12px; color: var(--muted); line-height: 1.5; }
   @media (max-width: 900px) { .hoz-grid { grid-template-columns: 1fr; } .hoz-izle ul { flex-direction: column; } }
 
@@ -254,7 +265,8 @@
     <div class="card-sub" id="hoz-sub">Sitedeki verilerden her sabah derlenir. Yön veya seviye tahmini içermez; risklere dikkat çeker.</div>
     <p class="hoz-gun" id="hoz-gun">Veriler yükleniyor.</p>
     <div class="hoz-grid">
-      <div class="hoz-kol" id="hoz-ne-kol" hidden><div class="hoz-bas" role="heading" aria-level="3">Bugün ne oldu</div><ul class="hoz-liste" id="hoz-ne"></ul></div>
+      <div class="hoz-kol" id="hoz-ne-kol" hidden><div class="hoz-bas" role="heading" aria-level="3">Bugün ne oldu</div><ul class="hoz-liste" id="hoz-ne"></ul>
+        <div class="hoz-rm" id="hoz-rm-kutu" hidden><div class="hoz-bas" role="heading" aria-level="3">Riskometre <span class="hoz-ipucu">bir hafta önceye göre</span></div><div class="hoz-rm-bar" id="hoz-rm-bar" aria-hidden="true"></div><p class="hoz-rm-ozet" id="hoz-rm-ozet"></p><table class="hoz-rm-tablo" id="hoz-rm"></table></div></div>
       <div class="hoz-kol" id="hoz-risk-kol" hidden><div class="hoz-bas" role="heading" aria-level="3">Dikkat edilecek riskler <span class="hoz-ipucu">yön değil, uyarı</span></div><ul class="hoz-liste hoz-risk" id="hoz-risk"></ul></div>
     </div>
     <div class="hoz-izle" id="hoz-izle-kutu" hidden><div class="hoz-bas" role="heading" aria-level="3">Önümüzdeki günlerde izlenecekler</div><ul id="hoz-izle"></ul></div>
@@ -483,6 +495,22 @@ function hazineOzeti(tr, it) {
   const ne = (H.ne_oldu || []).map(m => `<li><b>${esc(m.baslik)}.</b> ${esc(m.metin)}${m.canli_ek && canliCumle ? ' ' + esc(canliCumle) : ''}</li>`);
   document.getElementById('hoz-ne').innerHTML = ne.join('');
   document.getElementById('hoz-ne-kol').hidden = !ne.length;
+
+  // Riskometre: bir hafta önceye göre gerçekleşmiş değişim (yön değil, risk göstergelerinin son haftadaki hareketi)
+  const rm = [...(H.riskometre || [])];
+  for (const [k, c] of Object.entries(H.istemci_riskometre || {})) {
+    const v = hafta(k); if (v == null) continue;
+    const y = Math.abs(v) < c.bant ? 0 : (v > 0 ? c.risk_yon : -c.risk_yon);
+    rm.push({ ad: c.ad, degisim: sgnPct(v, 1), yon_risk: y, tarih: 'canlı' });
+  }
+  const say = { 1: 0, 0: 0, '-1': 0 }; rm.forEach(r => say[r.yon_risk]++);
+  const YON = { 1: 'Risk arttı', 0: 'Yatay', '-1': 'Risk azaldı' };
+  document.getElementById('hoz-rm-kutu').hidden = !rm.length;
+  if (rm.length) {
+    document.getElementById('hoz-rm-bar').innerHTML = [1, 0, -1].filter(k => say[k]).map(k => `<span class="r${k}" style="width:${say[k] / rm.length * 100}%"></span>`).join('');
+    document.getElementById('hoz-rm-ozet').textContent = `${rm.length} gösterge: risk arttı ${say[1]}, yatay ${say[0]}, risk azaldı ${say[-1]}.`;
+    document.getElementById('hoz-rm').innerHTML = rm.map(r => `<tr><td>${esc(r.ad)}</td><td class="d">${esc(r.degisim)}</td><td class="y r${r.yon_risk}">${YON[r.yon_risk]}</td><td class="t">${esc(r.tarih)}</td></tr>`).join('');
+  }
 
   const riskler = [...(H.riskler || []), ...ekRisk];
   document.getElementById('hoz-risk').innerHTML = riskler.length
