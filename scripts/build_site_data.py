@@ -20,6 +20,7 @@ import argparse
 import csv
 import json
 import re
+import sys
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -545,6 +546,8 @@ def main():
     ap.add_argument("--os", required=True, help="macrolenz-os deposunun yolu")
     ap.add_argument("--cikti", default=str(Path(__file__).resolve().parent.parent / "data" / "site.json"))
     a = ap.parse_args()
+    # Akış betiği `python3 -I` ile çalıştırır; -I betik klasörünü sys.path'e eklemez, yardımcı modüller buradan bulunur.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     os_kok = Path(a.os).resolve()
     klasorler = gunluk_klasorler(os_kok)
 
@@ -729,6 +732,14 @@ def main():
     Path(a.cikti).parent.mkdir(parents=True, exist_ok=True)
     Path(a.cikti).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"yazıldı: {a.cikti}  ({', '.join(tr.keys())})")
+
+    # ZihniSinir rejim sinyali (data/fx_regime_signal.json, 2026-12-21): yeni site.json + sabah CDS çekimi (TR, ABD).
+    # Hata olursa önceki dosya korunur; site.json etkilenmez.
+    try:
+        import fx_rejim_sinyali
+        fx_rejim_sinyali.main(["--site", str(a.cikti), "--os", str(os_kok), "--fred-onbellek-yazma"])
+    except Exception as e:  # noqa: BLE001
+        print(f"fx_rejim_sinyali atlandı: {e}")
 
 
 if __name__ == "__main__":
