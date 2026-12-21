@@ -1,6 +1,6 @@
 {
- "olusturma_zamani": "2026-12-18T05:47:38+00:00",
- "kaynak_donem": "2026-12-18",
+ "olusturma_zamani": "2026-12-21T05:45:04+00:00",
+ "kaynak_donem": "2026-12-21",
  "turkiye": {
   "politika_faizi": {
    "deger": 36.0,
@@ -28,18 +28,18 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "cds_5y": {
-   "deger": 291.49,
-   "tarih": "2026-12-17",
-   "onceki": 291.65,
+   "deger": 293.19,
+   "tarih": "2026-12-18",
+   "onceki": 291.49,
    "kaynak": "worldgovernmentbonds.com",
    "url": "https://www.worldgovernmentbonds.com/cds-historical-data/turkey/5-year/",
-   "degisim_1_hafta": 2.62,
-   "hafta_once_tarih": "2026-12-10",
-   "hafta_once_deger": 288.87
+   "degisim_1_hafta": 10.37,
+   "hafta_once_tarih": "2026-12-11",
+   "hafta_once_deger": 282.82
   },
   "tr_2y": {
-   "deger": 41.82,
-   "tarih": "2026-12-17",
+   "deger": 41.81,
+   "tarih": "2026-12-18",
    "onceki": 41.82,
    "ad": "Türkiye 2 Yıllık Tahvil Faizi",
    "kaynak": "doviz.com",
@@ -962,6 +962,10 @@
     {
      "t": "2026-12-17",
      "v": 41.82
+    },
+    {
+     "t": "2026-12-18",
+     "v": 41.81
     }
    ],
    "kaynak": "doviz.com",
@@ -3509,8 +3513,8 @@
      "v": 41.81
     },
     {
-     "t": "2026-12-17",
-     "v": 41.82
+     "t": "2026-12-18",
+     "v": 41.81
     }
    ],
    "kaynak": "doviz.com",
@@ -4147,8 +4151,8 @@
      "v": 282.82
     },
     {
-     "t": "2026-12-17",
-     "v": 291.49
+     "t": "2026-12-18",
+     "v": 293.19
     }
    ],
    "kaynak": "worldgovernmentbonds.com",
@@ -7731,75 +7735,75 @@
     },
     {
      "t": "2017-11",
-     "v": 6.1,
+     "v": 6.7,
      "rezerv": 118.94,
-     "ithalat_ort": 19.49
+     "ithalat_ort": 17.76
     },
     {
      "t": "2017-12",
-     "v": 5.41,
+     "v": 5.93,
      "rezerv": 107.65,
-     "ithalat_ort": 19.89
+     "ithalat_ort": 18.16
     },
     {
      "t": "2018-01",
-     "v": 5.72,
+     "v": 6.25,
      "rezerv": 116.73,
-     "ithalat_ort": 20.4
+     "ithalat_ort": 18.66
     },
     {
      "t": "2018-02",
-     "v": 5.5,
+     "v": 6.01,
      "rezerv": 113.89,
-     "ithalat_ort": 20.7
+     "ithalat_ort": 18.96
     },
     {
      "t": "2018-03",
-     "v": 5.26,
+     "v": 5.73,
      "rezerv": 110.05,
-     "ithalat_ort": 20.94
+     "ithalat_ort": 19.2
     },
     {
      "t": "2018-04",
-     "v": 5.32,
+     "v": 5.79,
      "rezerv": 112.76,
-     "ithalat_ort": 21.21
+     "ithalat_ort": 19.48
     },
     {
      "t": "2018-05",
-     "v": 5.07,
+     "v": 5.51,
      "rezerv": 108.23,
-     "ithalat_ort": 21.37
+     "ithalat_ort": 19.63
     },
     {
      "t": "2018-06",
-     "v": 4.61,
+     "v": 5.01,
      "rezerv": 98.4,
-     "ithalat_ort": 21.37
+     "ithalat_ort": 19.63
     },
     {
      "t": "2018-07",
-     "v": 4.73,
+     "v": 5.15,
      "rezerv": 100.61,
-     "ithalat_ort": 21.29
+     "ithalat_ort": 19.55
     },
     {
      "t": "2018-08",
-     "v": 4.24,
+     "v": 4.62,
      "rezerv": 88.85,
-     "ithalat_ort": 20.96
+     "ithalat_ort": 19.23
     },
     {
      "t": "2018-09",
-     "v": 4.1,
+     "v": 4.48,
      "rezerv": 84.66,
-     "ithalat_ort": 20.64
+     "ithalat_ort": 18.9
     },
     {
      "t": "2018-10",
-     "v": 4.27,
+     "v": 4.67,
      "rezerv": 86.28,
-     "ithalat_ort": 20.2
+     "ithalat_ort": 18.47
     },
     {
      "t": "2018-11",
@@ -7967,19 +7971,19 @@
      "t": "2021-02",
      "v": 5.19,
      "rezerv": 95.21,
-     "ithalat_ort": 18.33
+     "ithalat_ort": 18.34
     },
     {
      "t": "2021-03",
      "v": 4.84,
      "rezerv": 90.64,
-     "ithalat_ort": 18.73
+     "ithalat_ort": 18.74
     },
     {
      "t": "2021-04",
      "v": 4.52,
      "rezerv": 87.85,
-     "ithalat_ort": 19.42
+     "ithalat_ort": 19.43
     },
     {
      "t": "2021-05",
@@ -8030,196 +8034,178 @@
      "ithalat_ort": 22.62
     },
     {
-     "t": "2022-01",
-     "v": 4.7,
-     "rezerv": 110.21,
-     "ithalat_ort": 23.43
-    },
-    {
      "t": "2022-02",
-     "v": 4.69,
+     "v": 4.83,
      "rezerv": 113.14,
-     "ithalat_ort": 24.15
+     "ithalat_ort": 23.44
     },
     {
      "t": "2022-03",
-     "v": 4.36,
+     "v": 4.43,
      "rezerv": 108.04,
-     "ithalat_ort": 24.75
+     "ithalat_ort": 24.4
     },
     {
      "t": "2022-04",
-     "v": 4.21,
+     "v": 4.29,
      "rezerv": 106.86,
-     "ithalat_ort": 25.39
+     "ithalat_ort": 24.89
     },
     {
      "t": "2022-05",
-     "v": 3.94,
+     "v": 4.03,
      "rezerv": 102.9,
-     "ithalat_ort": 26.14
+     "ithalat_ort": 25.54
     },
     {
      "t": "2022-06",
-     "v": 3.79,
+     "v": 3.85,
      "rezerv": 101.94,
-     "ithalat_ort": 26.89
+     "ithalat_ort": 26.45
     },
     {
      "t": "2022-07",
-     "v": 3.67,
+     "v": 3.75,
      "rezerv": 101.26,
-     "ithalat_ort": 27.6
+     "ithalat_ort": 27.0
     },
     {
      "t": "2022-08",
-     "v": 3.93,
+     "v": 3.99,
      "rezerv": 111.65,
-     "ithalat_ort": 28.38
+     "ithalat_ort": 27.99
     },
     {
      "t": "2022-09",
-     "v": 3.68,
+     "v": 3.72,
      "rezerv": 107.05,
-     "ithalat_ort": 29.12
+     "ithalat_ort": 28.74
     },
     {
      "t": "2022-10",
-     "v": 3.84,
+     "v": 3.91,
      "rezerv": 114.18,
-     "ithalat_ort": 29.7
+     "ithalat_ort": 29.23
     },
     {
      "t": "2022-11",
-     "v": 4.08,
+     "v": 4.1,
      "rezerv": 122.6,
-     "ithalat_ort": 30.01
+     "ithalat_ort": 29.94
     },
     {
      "t": "2022-12",
-     "v": 4.25,
+     "v": 4.23,
      "rezerv": 128.75,
-     "ithalat_ort": 30.31
-    },
-    {
-     "t": "2023-01",
-     "v": 4.13,
-     "rezerv": 127.14,
-     "ithalat_ort": 30.79
+     "ithalat_ort": 30.41
     },
     {
      "t": "2023-02",
-     "v": 3.91,
+     "v": 3.97,
      "rezerv": 121.17,
-     "ithalat_ort": 31.03
+     "ithalat_ort": 30.55
     },
     {
      "t": "2023-03",
-     "v": 3.93,
+     "v": 3.96,
      "rezerv": 122.42,
-     "ithalat_ort": 31.11
+     "ithalat_ort": 30.88
     },
     {
      "t": "2023-04",
-     "v": 3.71,
+     "v": 3.75,
      "rezerv": 114.88,
-     "ithalat_ort": 30.99
+     "ithalat_ort": 30.64
     },
     {
      "t": "2023-05",
-     "v": 3.14,
+     "v": 3.17,
      "rezerv": 98.46,
-     "ithalat_ort": 31.37
+     "ithalat_ort": 31.03
     },
     {
      "t": "2023-06",
-     "v": 3.51,
+     "v": 3.53,
      "rezerv": 108.59,
-     "ithalat_ort": 30.91
+     "ithalat_ort": 30.74
     },
     {
      "t": "2023-07",
-     "v": 3.65,
+     "v": 3.69,
      "rezerv": 113.77,
-     "ithalat_ort": 31.16
+     "ithalat_ort": 30.8
     },
     {
      "t": "2023-08",
-     "v": 3.79,
+     "v": 3.8,
      "rezerv": 117.3,
-     "ithalat_ort": 30.97
-    },
-    {
-     "t": "2023-09",
-     "v": 4.0,
-     "rezerv": 122.2,
-     "ithalat_ort": 30.58
+     "ithalat_ort": 30.88
     },
     {
      "t": "2023-10",
-     "v": 4.14,
+     "v": 4.13,
      "rezerv": 126.56,
-     "ithalat_ort": 30.6
+     "ithalat_ort": 30.62
     },
     {
      "t": "2023-11",
-     "v": 4.48,
+     "v": 4.5,
      "rezerv": 136.49,
-     "ithalat_ort": 30.46
+     "ithalat_ort": 30.35
     },
     {
      "t": "2023-12",
-     "v": 4.68,
+     "v": 4.65,
      "rezerv": 141.06,
-     "ithalat_ort": 30.16
+     "ithalat_ort": 30.34
     },
     {
      "t": "2024-01",
-     "v": 4.64,
+     "v": 4.58,
      "rezerv": 137.16,
-     "ithalat_ort": 29.54
+     "ithalat_ort": 29.97
     },
     {
      "t": "2024-02",
-     "v": 4.5,
+     "v": 4.45,
      "rezerv": 131.75,
-     "ithalat_ort": 29.31
+     "ithalat_ort": 29.57
     },
     {
      "t": "2024-03",
-     "v": 4.23,
+     "v": 4.17,
      "rezerv": 123.13,
-     "ithalat_ort": 29.14
+     "ithalat_ort": 29.51
     },
     {
      "t": "2024-04",
      "v": 4.24,
      "rezerv": 124.08,
-     "ithalat_ort": 29.24
+     "ithalat_ort": 29.28
     },
     {
      "t": "2024-05",
-     "v": 4.96,
+     "v": 4.87,
      "rezerv": 143.65,
-     "ithalat_ort": 28.95
+     "ithalat_ort": 29.5
     },
     {
      "t": "2024-06",
-     "v": 4.95,
+     "v": 4.97,
      "rezerv": 142.91,
-     "ithalat_ort": 28.85
+     "ithalat_ort": 28.74
     },
     {
      "t": "2024-07",
-     "v": 5.17,
+     "v": 5.1,
      "rezerv": 148.01,
-     "ithalat_ort": 28.64
+     "ithalat_ort": 29.04
     },
     {
      "t": "2024-08",
-     "v": 5.26,
+     "v": 5.22,
      "rezerv": 149.37,
-     "ithalat_ort": 28.37
+     "ithalat_ort": 28.6
     },
     {
      "t": "2024-09",
@@ -8382,12 +8368,12 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "net_rezerv": {
-   "deger": 36.72,
-   "swap_haric": 4.45,
-   "tarih": "2026-12-16",
-   "onceki": 37.44,
-   "onceki_swap_haric": 4.83,
-   "onceki_tarih": "2026-12-15",
+   "deger": 34.53,
+   "swap_haric": 3.82,
+   "tarih": "2026-12-17",
+   "onceki": 36.72,
+   "onceki_swap_haric": 4.45,
+   "onceki_tarih": "2026-12-16",
    "kalibrasyon_tarihi": "2026-11-13",
    "kaynak": "TCMB analitik bilanço ve swap verisi (EVDS); MacroLenz hesaplaması",
    "url": "https://evds3.tcmb.gov.tr"
@@ -9981,7 +9967,7 @@
      },
      {
       "t": "2026-12",
-      "v": 50.9587
+      "v": 50.9769
      }
     ]
    },
@@ -19080,6 +19066,10 @@
     {
      "t": "2026-12-17",
      "v": 39.0
+    },
+    {
+     "t": "2026-12-18",
+     "v": 39.0
     }
    ],
    "kaynak": "TCMB EVDS (TP.APIFON4)",
@@ -22147,9 +22137,9 @@
      "t": "2025-12",
      "tl": 46.45,
      "usd_faiz": 7.37,
-     "kur_degisim": 19.66,
-     "doviz_tl": 28.48,
-     "fark": 17.97
+     "kur_degisim": 19.7,
+     "doviz_tl": 28.53,
+     "fark": 17.92
     }
    ],
    "mevduat": [
@@ -22917,15 +22907,15 @@
     },
     {
      "t": "2026-12-04",
-     "tl_mlr_usd": 96.34,
+     "tl_mlr_usd": 96.31,
      "yp_mlr_usd": 90.01,
-     "yp_pay": 48.3
+     "yp_pay": 48.31
     },
     {
      "t": "2026-12-11",
-     "tl_mlr_usd": 98.01,
+     "tl_mlr_usd": 97.98,
      "yp_mlr_usd": 90.37,
-     "yp_pay": 47.97
+     "yp_pay": 47.98
     }
    ],
    "kaynak": "TCMB EVDS (bie_hpbitablo6, bie_fdvy, TP.KTF18, TP.KTF17.USD, bie_hpbitablo3, bie_hpbitablo4)"
@@ -23113,8 +23103,8 @@
     "kaynak": "TCMB EVDS, mevduat faiz oranları (akım, haftalık): TP.TRY.MT01-05, TP.USD.MT01-05"
    },
    "tlref": {
-    "deger": 38.99,
-    "tarih": "2026-12-16",
+    "deger": 38.96,
+    "tarih": "2026-12-17",
     "onceki": 38.99,
     "kaynak": "TCMB EVDS (TP.BISTTLREF.ORAN, Borsa İstanbul)"
    },
@@ -23378,57 +23368,57 @@
     "kaynak": "TÜİK TÜFE (TCMB EVDS TP.FG.J0, TP.TUKFIY2025.GENEL), TCMB Piyasa Katılımcıları Anketi (TP.PKAUO.S01.A.U); MacroLenz hesabı"
    },
    "ppf": {
-    "olusturma_zamani": "2026-12-18T05:48:11+00:00",
-    "son_tarih": "2026-12-18",
-    "baslangic_52h": "2025-12-19",
-    "kur_son": 51.2592,
-    "kur_baslangic": 42.697,
-    "usdtl_52h_degisim": 20.05,
+    "olusturma_zamani": "2026-12-21T05:45:27+00:00",
+    "son_tarih": "2026-12-21",
+    "baslangic_52h": "2025-12-22",
+    "kur_son": 51.278,
+    "kur_baslangic": 42.6916,
+    "usdtl_52h_degisim": 20.11,
     "fonlar": [
      {
       "kod": "TI1",
       "ad": "İş Portföy PPF",
       "banka": "İşbankası",
-      "tl_52h": 44.26,
-      "usd_52h": 20.16,
-      "fiyat": 1868.119685
+      "tl_52h": 44.27,
+      "usd_52h": 20.11,
+      "fiyat": 1873.950959
      },
      {
       "kod": "TZL",
       "ad": "Ziraat Portföy PPF",
       "banka": "Ziraat",
-      "tl_52h": 44.75,
-      "usd_52h": 20.57,
-      "fiyat": 0.154966
+      "tl_52h": 44.76,
+      "usd_52h": 20.52,
+      "fiyat": 0.155443
      },
      {
       "kod": "GTL",
       "ad": "Garanti Portföy PPF",
       "banka": "Garanti",
       "tl_52h": 43.87,
-      "usd_52h": 19.84,
-      "fiyat": 0.150851
+      "usd_52h": 19.78,
+      "fiyat": 0.151308
      },
      {
       "kod": "YLB",
       "ad": "Yapı Kredi Portföy PPF",
       "banka": "Yapı Kredi",
       "tl_52h": 44.26,
-      "usd_52h": 20.16,
-      "fiyat": 2.038835
+      "usd_52h": 20.1,
+      "fiyat": 2.045047
      },
      {
       "kod": "TKM",
       "ad": "TEB Portföy PPF",
       "banka": "TEB",
-      "tl_52h": 44.74,
-      "usd_52h": 20.57,
-      "fiyat": 0.241693
+      "tl_52h": 44.75,
+      "usd_52h": 20.51,
+      "fiyat": 0.24244
      }
     ],
     "sepet": {
      "tl_52h": 44.38,
-     "usd_52h": 20.26,
+     "usd_52h": 20.2,
      "seri": [
       {
        "t": "2022-12-23",
@@ -24474,6 +24464,11 @@
        "t": "2026-12-18",
        "tl": 44.38,
        "usd": 20.26
+      },
+      {
+       "t": "2026-12-21",
+       "tl": 44.38,
+       "usd": 20.21
       }
      ]
     },
@@ -24544,205 +24539,8 @@
     "kaynak": "VİOP USD/TL vadeli kontratları (Borsa İstanbul; borsapy ile), SOFR (FRED); MacroLenz hesabı. Kontrat fiyatı yayımlanmaz."
    }
   },
-  "eurobond": {
-   "tarih": "2026-12-11",
-   "tahviller": [
-    {
-     "isin": "US900123CL22",
-     "vade": "2027-03-25",
-     "kupon": 6.0,
-     "getiri": 5.476
-    },
-    {
-     "isin": "USM88269US88",
-     "vade": "2027-09-24",
-     "kupon": 8.6,
-     "getiri": 5.968
-    },
-    {
-     "isin": "US900123DF45",
-     "vade": "2028-01-15",
-     "kupon": 9.875,
-     "getiri": 6.632
-    },
-    {
-     "isin": "US900123CP36",
-     "vade": "2028-02-17",
-     "kupon": 5.125,
-     "getiri": 6.575
-    },
-    {
-     "isin": "US900123CQ19",
-     "vade": "2028-10-24",
-     "kupon": 6.125,
-     "getiri": 6.895
-    },
-    {
-     "isin": "US900123DH01",
-     "vade": "2029-03-14",
-     "kupon": 9.375,
-     "getiri": 7.186
-    },
-    {
-     "isin": "US900123CT57",
-     "vade": "2029-04-26",
-     "kupon": 7.625,
-     "getiri": 7.216
-    },
-    {
-     "isin": "US900123AL40",
-     "vade": "2030-01-15",
-     "kupon": 11.875,
-     "getiri": 6.825
-    },
-    {
-     "isin": "US900123CY43",
-     "vade": "2030-03-13",
-     "kupon": 5.25,
-     "getiri": 7.499
-    },
-    {
-     "isin": "US900123DJ66",
-     "vade": "2030-07-13",
-     "kupon": 9.125,
-     "getiri": 7.521
-    },
-    {
-     "isin": "US900123DA57",
-     "vade": "2031-01-15",
-     "kupon": 5.95,
-     "getiri": 7.575
-    },
-    {
-     "isin": "US900123DV94",
-     "vade": "2031-05-22",
-     "kupon": 6.375,
-     "getiri": 7.59
-    },
-    {
-     "isin": "US900123DC14",
-     "vade": "2031-06-26",
-     "kupon": 5.875,
-     "getiri": 7.623
-    },
-    {
-     "isin": "US900123DP27",
-     "vade": "2032-02-12",
-     "kupon": 7.125,
-     "getiri": 7.737
-    },
-    {
-     "isin": "US900123DQ00",
-     "vade": "2032-05-29",
-     "kupon": 7.25,
-     "getiri": 7.832
-    },
-    {
-     "isin": "US900123DL13",
-     "vade": "2032-07-17",
-     "kupon": 7.125,
-     "getiri": 7.776
-    },
-    {
-     "isin": "US900123DG28",
-     "vade": "2033-01-19",
-     "kupon": 9.375,
-     "getiri": 7.94
-    },
-    {
-     "isin": "US900123DT49",
-     "vade": "2033-03-14",
-     "kupon": 6.3,
-     "getiri": 7.897
-    },
-    {
-     "isin": "US900123DD96",
-     "vade": "2033-09-20",
-     "kupon": 6.5,
-     "getiri": 7.826
-    },
-    {
-     "isin": "US900123AT75",
-     "vade": "2034-02-14",
-     "kupon": 8.0,
-     "getiri": 7.656
-    },
-    {
-     "isin": "US900123DK30",
-     "vade": "2034-05-15",
-     "kupon": 7.625,
-     "getiri": 7.947
-    },
-    {
-     "isin": "US900123DN78",
-     "vade": "2035-01-03",
-     "kupon": 6.5,
-     "getiri": 7.985
-    },
-    {
-     "isin": "US900123DR82",
-     "vade": "2035-09-16",
-     "kupon": 6.95,
-     "getiri": 8.015
-    },
-    {
-     "isin": "US900123AY60",
-     "vade": "2036-03-17",
-     "kupon": 6.875,
-     "getiri": 7.948
-    },
-    {
-     "isin": "US900123DS65",
-     "vade": "2036-11-04",
-     "kupon": 6.8,
-     "getiri": 8.064
-    },
-    {
-     "isin": "US900123DU12",
-     "vade": "2038-01-14",
-     "kupon": 6.875,
-     "getiri": 8.152
-    },
-    {
-     "isin": "US900123BB58",
-     "vade": "2038-03-05",
-     "kupon": 7.25,
-     "getiri": 7.828
-    },
-    {
-     "isin": "US900123BG46",
-     "vade": "2040-05-30",
-     "kupon": 6.75,
-     "getiri": 8.103
-    },
-    {
-     "isin": "US900123BJ84",
-     "vade": "2041-01-14",
-     "kupon": 6.0,
-     "getiri": 8.403
-    },
-    {
-     "isin": "US900123CB40",
-     "vade": "2043-04-16",
-     "kupon": 4.875,
-     "getiri": 8.438
-    },
-    {
-     "isin": "US900123CG37",
-     "vade": "2045-02-17",
-     "kupon": 6.625,
-     "getiri": 8.503
-    },
-    {
-     "isin": "US900123CM05",
-     "vade": "2047-05-11",
-     "kupon": 5.75,
-     "getiri": 8.506
-    }
-   ]
-  },
   "tcmb_bilanco": {
-   "guncelleme": "2026-12-20T17:53:44+00:00",
+   "guncelleme": "2026-12-21T05:45:34+00:00",
    "birim": "milyar TL",
    "son": {
     "t": "2026-12-17",
@@ -25600,7 +25398,7 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "odemeler_dengesi": {
-   "guncelleme": "2026-12-20T18:00:01+00:00",
+   "guncelleme": "2026-12-21T05:45:35+00:00",
    "birim": "milyar ABD doları",
    "kaynak_url": "https://evds3.tcmb.gov.tr",
    "eksik": [],
@@ -26211,8 +26009,8 @@
    }
   },
   "hazine_ozeti": {
-   "tarih": "2026-12-20",
-   "uretim": "2026-12-20T18:42:43+00:00",
+   "tarih": "2026-12-21",
+   "uretim": "2026-12-21T05:45:37+00:00",
    "gun_ozeti": "Türkiye piyasa göstergelerinde (CDS ve tahvil) son bir haftada belirgin bir bozulma görülmüyor; buna karşın rezervlerdeki erime, kısa vadeli dış borç yükü, TCMB bilançosundaki dış varlık kaybı, cari açık ve imalat sanayindeki zayıflık dikkat gerektiriyor.",
    "ne_oldu": [
     {
@@ -26221,11 +26019,11 @@
     },
     {
      "baslik": "Tahvil faizleri ve getiri eğrisi",
-     "metin": "2 yıllık tahvil faizi %41,82, 10 yıllık %37,58. Getiri eğrisi ters: kısa vade, uzun vadenin 424 baz puan üzerinde; kısa vadeli borçlanma maliyeti uzun vadeye göre yüksek. 2 yıllık faiz bir haftada 21 baz puan geriledi."
+     "metin": "2 yıllık tahvil faizi %41,81, 10 yıllık %37,58. Getiri eğrisi ters: kısa vade, uzun vadenin 423 baz puan üzerinde; kısa vadeli borçlanma maliyeti uzun vadeye göre yüksek. 2 yıllık faiz bir haftada değişmedi."
     },
     {
      "baslik": "Risk primi ve küresel piyasalar",
-     "metin": "Türkiye 5 yıllık CDS primi 291,49 baz puan; bir haftada 2,62 baz puan arttı.",
+     "metin": "Türkiye 5 yıllık CDS primi 293,19 baz puan; bir haftada 10,37 baz puan arttı.",
      "canli_ek": true
     }
    ],
@@ -26289,15 +26087,15 @@
    "riskometre": [
     {
      "ad": "Türkiye 5 yıllık CDS",
-     "degisim": "+2,62 baz puan",
-     "yon_risk": 0,
-     "tarih": "17 Aralık"
+     "degisim": "+10,37 baz puan",
+     "yon_risk": 1,
+     "tarih": "18 Aralık"
     },
     {
      "ad": "2 yıllık tahvil faizi",
-     "degisim": "-21 baz puan",
+     "degisim": "0 baz puan",
      "yon_risk": 0,
-     "tarih": "17 Aralık"
+     "tarih": "18 Aralık"
     },
     {
      "ad": "Swap hariç net rezerv",
@@ -26331,7 +26129,7 @@
     },
     {
      "ad": "AOFM",
-     "tarih": "17 Aralık 2026"
+     "tarih": "18 Aralık 2026"
     },
     {
      "ad": "TÜFE",
@@ -26347,7 +26145,7 @@
     },
     {
      "ad": "CDS",
-     "tarih": "17 Aralık 2026 kapanışı"
+     "tarih": "18 Aralık 2026 kapanışı"
     },
     {
      "ad": "Net rezerv",
@@ -26439,6 +26237,203 @@
     }
    },
    "not": "Bu özet sitedeki verilerden her sabah otomatik derlenir. Yön veya seviye tahmini ve yatırım tavsiyesi içermez."
+  },
+  "eurobond": {
+   "tarih": "2026-12-11",
+   "tahviller": [
+    {
+     "isin": "US900123CL22",
+     "vade": "2027-03-25",
+     "kupon": 6.0,
+     "getiri": 5.476
+    },
+    {
+     "isin": "USM88269US88",
+     "vade": "2027-09-24",
+     "kupon": 8.6,
+     "getiri": 5.968
+    },
+    {
+     "isin": "US900123DF45",
+     "vade": "2028-01-15",
+     "kupon": 9.875,
+     "getiri": 6.632
+    },
+    {
+     "isin": "US900123CP36",
+     "vade": "2028-02-17",
+     "kupon": 5.125,
+     "getiri": 6.575
+    },
+    {
+     "isin": "US900123CQ19",
+     "vade": "2028-10-24",
+     "kupon": 6.125,
+     "getiri": 6.895
+    },
+    {
+     "isin": "US900123DH01",
+     "vade": "2029-03-14",
+     "kupon": 9.375,
+     "getiri": 7.186
+    },
+    {
+     "isin": "US900123CT57",
+     "vade": "2029-04-26",
+     "kupon": 7.625,
+     "getiri": 7.216
+    },
+    {
+     "isin": "US900123AL40",
+     "vade": "2030-01-15",
+     "kupon": 11.875,
+     "getiri": 6.825
+    },
+    {
+     "isin": "US900123CY43",
+     "vade": "2030-03-13",
+     "kupon": 5.25,
+     "getiri": 7.499
+    },
+    {
+     "isin": "US900123DJ66",
+     "vade": "2030-07-13",
+     "kupon": 9.125,
+     "getiri": 7.521
+    },
+    {
+     "isin": "US900123DA57",
+     "vade": "2031-01-15",
+     "kupon": 5.95,
+     "getiri": 7.575
+    },
+    {
+     "isin": "US900123DV94",
+     "vade": "2031-05-22",
+     "kupon": 6.375,
+     "getiri": 7.59
+    },
+    {
+     "isin": "US900123DC14",
+     "vade": "2031-06-26",
+     "kupon": 5.875,
+     "getiri": 7.623
+    },
+    {
+     "isin": "US900123DP27",
+     "vade": "2032-02-12",
+     "kupon": 7.125,
+     "getiri": 7.737
+    },
+    {
+     "isin": "US900123DQ00",
+     "vade": "2032-05-29",
+     "kupon": 7.25,
+     "getiri": 7.832
+    },
+    {
+     "isin": "US900123DL13",
+     "vade": "2032-07-17",
+     "kupon": 7.125,
+     "getiri": 7.776
+    },
+    {
+     "isin": "US900123DG28",
+     "vade": "2033-01-19",
+     "kupon": 9.375,
+     "getiri": 7.94
+    },
+    {
+     "isin": "US900123DT49",
+     "vade": "2033-03-14",
+     "kupon": 6.3,
+     "getiri": 7.897
+    },
+    {
+     "isin": "US900123DD96",
+     "vade": "2033-09-20",
+     "kupon": 6.5,
+     "getiri": 7.826
+    },
+    {
+     "isin": "US900123AT75",
+     "vade": "2034-02-14",
+     "kupon": 8.0,
+     "getiri": 7.656
+    },
+    {
+     "isin": "US900123DK30",
+     "vade": "2034-05-15",
+     "kupon": 7.625,
+     "getiri": 7.947
+    },
+    {
+     "isin": "US900123DN78",
+     "vade": "2035-01-03",
+     "kupon": 6.5,
+     "getiri": 7.985
+    },
+    {
+     "isin": "US900123DR82",
+     "vade": "2035-09-16",
+     "kupon": 6.95,
+     "getiri": 8.015
+    },
+    {
+     "isin": "US900123AY60",
+     "vade": "2036-03-17",
+     "kupon": 6.875,
+     "getiri": 7.948
+    },
+    {
+     "isin": "US900123DS65",
+     "vade": "2036-11-04",
+     "kupon": 6.8,
+     "getiri": 8.064
+    },
+    {
+     "isin": "US900123DU12",
+     "vade": "2038-01-14",
+     "kupon": 6.875,
+     "getiri": 8.152
+    },
+    {
+     "isin": "US900123BB58",
+     "vade": "2038-03-05",
+     "kupon": 7.25,
+     "getiri": 7.828
+    },
+    {
+     "isin": "US900123BG46",
+     "vade": "2040-05-30",
+     "kupon": 6.75,
+     "getiri": 8.103
+    },
+    {
+     "isin": "US900123BJ84",
+     "vade": "2041-01-14",
+     "kupon": 6.0,
+     "getiri": 8.403
+    },
+    {
+     "isin": "US900123CB40",
+     "vade": "2043-04-16",
+     "kupon": 4.875,
+     "getiri": 8.438
+    },
+    {
+     "isin": "US900123CG37",
+     "vade": "2045-02-17",
+     "kupon": 6.625,
+     "getiri": 8.503
+    },
+    {
+     "isin": "US900123CM05",
+     "vade": "2047-05-11",
+     "kupon": 5.75,
+     "getiri": 8.506
+    }
+   ]
   }
  },
  "merkez_bankalari": {
@@ -26532,11 +26527,10 @@
    "karar_tarihi": "2026-10-30",
    "karar": "sabit",
    "aciklama": "Gecelik faiz yönlendirmesi %1,25 civarında sabit tutuldu.",
-   "sonraki_toplanti": "2026-12-18",
+   "sonraki_toplanti": "2027-01-22",
    "kaynak": "Bank of Japan, Statement on Monetary Policy",
    "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf",
    "toplantilar": [
-    "2026-12-18",
     "2027-01-22",
     "2027-03-18",
     "2027-04-28",
