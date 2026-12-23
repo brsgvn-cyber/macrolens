@@ -1430,7 +1430,7 @@ function zimniCiz() {
     options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
       plugins: { tooltip: { callbacks: { title: c => `${c[0].label} vadesi (${n[c[0].dataIndex].gun} gün)`, label: c => `${c.dataset.label}: ${pct(c.parsed.y, 2)}` } } },
       scales: { x: { ticks: { maxRotation: 0 } }, y: yuzdeEksen(1) } } });
-  $('zimniSub').textContent = `Aralık 2026 kontratı vadesinden başlayan ileri dönemler için, piyasa fiyatlamasının ima ettiği basit yıllık TL faizi. USD faizi: SOFR ${pct(Z.sofr, 2)} (${tarihTR(Z.sofr_tarih)}).`;
+  $('zimniSub').textContent = `${Z.baslangic_etiket} kontratı vadesinden başlayan ileri dönemler için, piyasa fiyatlamasının ima ettiği basit yıllık TL faizi. USD faizi: SOFR ${pct(Z.sofr, 2)} (${tarihTR(Z.sofr_tarih)}).`;
   $('zimniNot').textContent = 'Hesaplama: zımni TL faizi = ((F vadeli / F başlangıç) x (1 + SOFR x gün/360) - 1) x 365/gün. F başlangıç en yakın vadeli kontrattır, böylece hesap spot kura bağlı kalmaz. Hacmi 1 milyon TL altındaki kontratlar dışarıda bırakılır. Kontrat ve kur fiyatları yayımlanmaz. Piyasa fiyatlamasıdır, MacroLenz tahmini değildir.';
 }
 
