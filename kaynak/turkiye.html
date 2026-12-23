@@ -357,8 +357,8 @@
     <div class="src" id="reelkur-kaynak"></div>
   </div>
   <div class="card" id="card-navlun">
-    <div class="card-title" id="navlun-baslik">Şanghay Çıkışlı Konteyner Spot Navlunları</div>
-    <div class="card-sub" id="navlun-alt">40 fitlik konteyner başına spot navlun, ABD doları. Çubuk son haftanın fiyatını, sağdaki değer önceki haftaya göre değişimi gösterir; Akdeniz hattı Türkiye limanlarını kapsayan güzergâhtır.</div>
+    <div class="card-title" id="navlun-baslik">Çin Çıkışlı Konteyner Navlun Endeksi (CCFI)</div>
+    <div class="card-sub" id="navlun-alt">Beş ana hatta haftalık navlun endeksi. Çubuk son haftanın endeks puanını, sağdaki değer önceki haftaya göre değişimi gösterir; Akdeniz hattı Türkiye limanlarını kapsayan güzergâhtır.</div>
     <div class="chart-wrap" style="height:300px"><canvas id="ch-navlun"></canvas></div>
     <div class="chart-wrap" id="navlun-gecmis-kap" style="height:300px;margin-top:14px" hidden><canvas id="ch-navlun-gecmis"></canvas></div>
     <div class="yorum" id="navlun-yorum"></div>
@@ -768,25 +768,28 @@ fetch('/data/reelkur_ticaret.json', { cache: 'no-store' }).then(r => r.json()).t
   .catch(() => { document.getElementById('card-reelkur').hidden = true; });
 
 function navlunCiz(d) {
-  const H = d.haftalar, son = H[H.length - 1], R = d.rotalar.filter(x => son.fiyat[x.k] != null).sort((a, b) => son.fiyat[b.k] - son.fiyat[a.k]);
+  const H = d.haftalar, son = H[H.length - 1], onc = H[H.length - 2];
+  const E = son.ccfi, dg = {};
+  d.rotalar.forEach(x => { if (onc?.ccfi?.[x.k]) dg[x.k] = (E[x.k] / onc.ccfi[x.k] - 1) * 100; });
+  const R = d.rotalar.filter(x => E[x.k] != null).sort((a, b) => E[b.k] - E[a.k]);
   const tarih = t => { const [y, m, g] = t.split('-').map(Number); return `${g} ${AY_UZUN[m - 1]} ${y}`; };
-  const yzI = v => v == null ? '' : (v > 0 ? '+' : v < 0 ? '-' : '') + '%' + sayi(Math.abs(v), 2);
+  const yzI = v => { const y = sayi(Math.abs(v), 1); return (y === '0,0' ? '' : v > 0 ? '+' : '-') + '%' + y; };
   const degEtiket = { id: 'degEtiket', afterDatasetsDraw(ch) {
-    const c = ch.ctx, m = ch.getDatasetMeta(0), a = ch.chartArea; c.save(); c.textBaseline = 'middle';
-    m.data.forEach((bar, i) => { const k = R[i].k, v = son.fiyat[k], dg = son.degisim?.[k];
+    const c = ch.ctx, m = ch.getDatasetMeta(0); c.save(); c.textBaseline = 'middle';
+    m.data.forEach((bar, i) => { const k = R[i].k;
       c.font = 'bold 13px ' + Chart.defaults.font.family; c.fillStyle = '#1B2333'; c.textAlign = 'left';
-      c.fillText(sayi(v, 0), bar.x + 8, bar.y);
-      if (dg != null) { c.textAlign = 'right'; c.fillStyle = dg >= 0 ? '#2E7D5B' : '#B3403A'; c.fillText(yzI(dg), ch.width - 6, bar.y); } });
+      c.fillText(sayi(E[k], 0), bar.x + 8, bar.y);
+      if (dg[k] != null) { c.textAlign = 'right'; c.fillStyle = dg[k] >= 0 ? '#2E7D5B' : '#B3403A'; c.fillText(yzI(dg[k]), ch.width - 6, bar.y); } });
     c.restore(); } };
-  const enB = Math.max(...R.map(x => son.fiyat[x.k]));
+  const enB = Math.max(...R.map(x => E[x.k]));
   new Chart(document.getElementById('ch-navlun'), {
     type: 'bar',
-    data: { labels: R.map(x => x.ad), datasets: [{ label: tarih(son.hafta) + ' haftası', data: R.map(x => son.fiyat[x.k]),
+    data: { labels: R.map(x => x.ad), datasets: [{ label: tarih(son.hafta) + ' haftası', data: R.map(x => E[x.k]),
       backgroundColor: R.map(x => x.k === 'akdeniz' ? '#C9A84C' : '#0B1C3F'), borderRadius: 2, barPercentage: 0.7, categoryPercentage: 0.9 }] },
     options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, layout: { padding: { right: window.innerWidth < 700 ? 64 : 80 } },
-      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => { const k = R[c.dataIndex].k, dg = son.degisim?.[k];
-        return `${sayi(c.parsed.x, 0)} $ / 40 fit${dg != null ? `, haftalık ${yzI(dg)}` : ''}`; } } } },
-      scales: { x: { min: 0, max: Math.ceil(enB * 1.12 / 1000) * 1000, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => sayi(v, 0) }, title: { display: true, text: 'ABD doları / 40 fitlik konteyner', color: '#5E6678' } },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => { const k = R[c.dataIndex].k;
+        return `${sayi(E[k], 2)} puan${dg[k] != null ? `, haftalık ${yzI(dg[k])}` : ''}`; } } } },
+      scales: { x: { min: 0, max: Math.ceil(enB * 1.12 / 500) * 500, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => sayi(v, 0) }, title: { display: true, text: 'CCFI endeks puanı (1 Ocak 1998 = 1000)', color: '#5E6678' } },
         y: { grid: { display: false }, ticks: { color: '#1B2333', font: { size: 13, weight: 'bold' } } } } },
     plugins: [degEtiket]
   });
@@ -796,27 +799,26 @@ function navlunCiz(d) {
     const RENKLER = { akdeniz: '#C9A84C', kuzey_avrupa: '#1A2E57', abd_dogu: '#0B1C3F', abd_bati: '#9AA0AE', guney_amerika: '#B3403A' };
     new Chart(document.getElementById('ch-navlun-gecmis'), {
       type: 'line',
-      data: { labels: H.map(h => h.hafta), datasets: d.rotalar.map(x => ({ label: x.ad, data: H.map(h => h.fiyat[x.k] ?? null), borderColor: RENKLER[x.k], backgroundColor: RENKLER[x.k],
+      data: { labels: H.map(h => h.hafta), datasets: d.rotalar.map(x => ({ label: x.ad, data: H.map(h => h.ccfi?.[x.k] ?? null), borderColor: RENKLER[x.k], backgroundColor: RENKLER[x.k],
         borderWidth: x.k === 'akdeniz' ? 3 : 1.8, pointRadius: 2, spanGaps: true })) },
       options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, interaction: { mode: 'index', intersect: false },
-        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, color: '#5E6678' } }, tooltip: { callbacks: { title: c => tarih(H[c[0].dataIndex].hafta) + ' haftası', label: c => `${c.dataset.label}: ${sayi(c.parsed.y, 0)} $` } } },
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, color: '#5E6678' } }, tooltip: { callbacks: { title: c => tarih(H[c[0].dataIndex].hafta) + ' haftası', label: c => `${c.dataset.label}: ${sayi(c.parsed.y, 0)} puan` } } },
         scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: true, maxTicksLimit: 10, callback: function (v, i) { const [y, m, g] = H[i].hafta.split('-'); return `${+g} ${AY_UZUN[+m - 1].slice(0, 3)}`; } } },
-          y: { grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => sayi(v, 0) }, title: { display: true, text: 'ABD doları / 40 fit', color: '#5E6678' } } } }
+          y: { grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => sayi(v, 0) }, title: { display: true, text: 'CCFI endeks puanı', color: '#5E6678' } } } }
     });
   }
-  const f = son.fiyat, dg = son.degisim || {}, ad = k => d.rotalar.find(x => x.k === k).ad;
-  const artan = R.filter(x => dg[x.k] > 0).map(x => x.k), azalan = R.filter(x => dg[x.k] < 0).map(x => x.k);
-  const enCok = artan.length ? artan.reduce((a, b) => dg[b] > dg[a] ? b : a) : null;
-  let metin = `<b>Kısa değerlendirme.</b> ${tarih(son.hafta)} haftasında Şanghay çıkışlı spot navlun `;
-  metin += artan.length ? `${artan.length} hatta arttı${azalan.length ? `, ${azalan.map(ad).join(' ve ')} hattında geriledi` : ''}; en sert artış ${ad(enCok)} hattında (${yzI(dg[enCok])}). ` : `hatların çoğunda geriledi. `;
-  if (f.akdeniz != null && dg.akdeniz != null) metin += `Türkiye limanlarının bulunduğu Akdeniz hattında fiyat ${sayi(f.akdeniz, 0)} dolar, haftalık değişim ${yzI(dg.akdeniz)}${f.abd_bati != null ? `; Akdeniz hattı ABD batı kıyısı hattından ${sayi(Math.abs(f.akdeniz - f.abd_bati), 0)} dolar ${f.akdeniz > f.abd_bati ? 'pahalı' : 'ucuz'}` : ''}. `;
-  metin += dg.akdeniz > 0
-    ? `Akdeniz hattındaki artış sürerse Asya'dan getirilen ara malı ve tüketim mallarında taşıma maliyeti artabilir, bu da ithalat fiyatları üzerinden enflasyona sınırlı bir yukarı yönlü baskı oluşturabilir.`
-    : `Akdeniz hattındaki gerileme sürerse Asya'dan yapılan ithalatta taşıma maliyeti azalabilir.`;
+  const ad = k => d.rotalar.find(x => x.k === k).ad, liste = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' ve ' + a[a.length - 1] : a[0];
+  const yon = f => R.filter(x => f(+(dg[x.k] ?? 0).toFixed(1))).map(x => x.k), artan = yon(v => v > 0), azalan = yon(v => v < 0);
+  const cumle = (a, fiil) => a.length ? `${liste(a.map(k => `${ad(k)} (${yzI(dg[k])})`))} ${a.length > 1 ? 'hatlarında' : 'hattında'} ${fiil}` : '';
+  let metin = `<b>Kısa değerlendirme.</b> ${tarih(son.hafta)} haftasında Çin çıkışlı navlun endeksi ${[cumle(artan, 'arttı'), cumle(azalan, 'geriledi')].filter(Boolean).join('; ') || 'önceki haftaya göre yatay kaldı'}. `;
+  if (son.scfi && onc?.scfi) metin += `Yalnız spot fiyatları izleyen Şanghay bileşik endeksi (SCFI) ${sayi(onc.scfi, 2)} puandan ${sayi(son.scfi, 2)} puana geldi (${yzI((son.scfi / onc.scfi - 1) * 100)}). `;
+  if (artan.includes('akdeniz')) metin += `Türkiye limanlarının bulunduğu Akdeniz hattındaki artış sürerse Asya'dan getirilen ara malı ve tüketim mallarında taşıma maliyeti artabilir, bu da ithalat fiyatları üzerinden enflasyona sınırlı bir yukarı yönlü baskı oluşturabilir.`;
+  else if (azalan.includes('akdeniz')) metin += `Türkiye limanlarının bulunduğu Akdeniz hattındaki gerileme sürerse Asya'dan yapılan ithalatta taşıma maliyeti azalabilir.`;
+  document.getElementById('navlun-baslik').textContent = `Çin Çıkışlı Konteyner Navlun Endeksi (CCFI), ${tarih(son.hafta)} itibarıyla`;
   document.getElementById('navlun-yorum').innerHTML = metin;
   document.getElementById('navlun-kaynak').innerHTML =
-    `Kaynak: ${d.kaynak}; ${tarih(son.hafta)} haftası. Fiyatlar 40 fitlik konteyner (FEU) başına Şanghay çıkışlı spot navlundur ve gerçekleşmiş değerlerdir; MacroLenz navlun için seviye tahmini vermez. ` +
-    `Veri haftalık olarak eklenir; haftalık seyir grafiği en az üç hafta biriktiğinde görünür.`;
+    `Kaynak: <a href="${d.kaynak_url}" target="_blank" rel="noopener">${d.kaynak}</a>; ${tarih(son.hafta)} haftası. CCFI sözleşmeli ve spot navlunu birlikte, SCFI yalnız Şanghay çıkışlı spot navlunu ölçer; bu nedenle ikisi farklı yönde hareket edebilir. ` +
+    `Değerler gerçekleşmiştir; MacroLenz navlun için seviye tahmini vermez. Haftalık seyir grafiği en az üç hafta biriktiğinde görünür.`;
   document.getElementById('dis-ticaret-meta').textContent = `Navlun: ${tarih(son.hafta)} haftası`;
 }
 fetch('/data/navlun.json', { cache: 'no-store' }).then(r => r.json()).then(navlunCiz)

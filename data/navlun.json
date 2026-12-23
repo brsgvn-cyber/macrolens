@@ -1,19 +1,52 @@
 {
- "baslik": "Şanghay çıkışlı konteyner spot navlunları",
- "birim": "ABD doları, 40 fitlik konteyner başına (spot)",
- "kalkis": "Şanghay",
- "kaynak": "The Loadstar ve Money-Link Taiwan (haftalık)",
+ "baslik": "Çin çıkışlı konteyner navlun endeksi (CCFI)",
+ "birim": "endeks puanı, 1 Ocak 1998 = 1000",
+ "kaynak": "Shanghai Shipping Exchange (SCFI/CCFI)",
+ "kaynak_url": "https://en.sse.net.cn/indices/ccfinew.jsp",
  "rotalar": [
-  {"k": "akdeniz", "ad": "Akdeniz"},
-  {"k": "kuzey_avrupa", "ad": "Kuzey Avrupa"},
-  {"k": "abd_dogu", "ad": "ABD doğu kıyısı"},
-  {"k": "abd_bati", "ad": "ABD batı kıyısı"},
-  {"k": "guney_amerika", "ad": "Güney Amerika"}
+  {
+   "k": "akdeniz",
+   "ad": "Akdeniz"
+  },
+  {
+   "k": "kuzey_avrupa",
+   "ad": "Kuzey Avrupa"
+  },
+  {
+   "k": "abd_dogu",
+   "ad": "ABD doğu kıyısı"
+  },
+  {
+   "k": "abd_bati",
+   "ad": "ABD batı kıyısı"
+  },
+  {
+   "k": "guney_amerika",
+   "ad": "Güney Amerika"
+  }
  ],
  "haftalar": [
-  {"hafta": "2026-12-11",
-   "fiyat": {"abd_dogu": 8115, "akdeniz": 6639, "abd_bati": 5899, "guney_amerika": 4925, "kuzey_avrupa": 4707},
-   "degisim": {"abd_dogu": 0.23, "akdeniz": 9.48, "abd_bati": -3.15, "guney_amerika": 16.27, "kuzey_avrupa": 15.85},
-   "not": "İlk kayıt: haftalık değişimler kaynağın yayımladığı değerdir."}
+  {
+   "hafta": "2026-12-11",
+   "ccfi": {
+    "akdeniz": 2778.64,
+    "kuzey_avrupa": 1891.75,
+    "abd_dogu": 1827.51,
+    "abd_bati": 1661.35,
+    "guney_amerika": 1212.37
+   },
+   "scfi": 3715.63
+  },
+  {
+   "hafta": "2026-12-18",
+   "ccfi": {
+    "akdeniz": 2910.61,
+    "kuzey_avrupa": 1981.18,
+    "abd_dogu": 1688.18,
+    "abd_bati": 1517.37,
+    "guney_amerika": 1210.54
+   },
+   "scfi": 3812.91
+  }
  ]
 }
