@@ -2,28 +2,28 @@
 
 Baris kararı: sitede VİOP fiyatı veya kur bilgisi YAYIMLANMAZ; yalnız hesaplanan zımni faiz oranı yayımlanır.
 
-Kaynak: VİOP kontrat son fiyatları borsapy kütüphanesiyle (İş Yatırım VİOP sayfası, yaklaşık 15 dakika gecikmeli);
-USD faizi SOFR (FRED, anahtarsız CSV).
+Kaynak: VİOP kontrat son fiyatları OYAK Yatırım'ın herkese açık VİOP sayfasından (en az 15 dakika gecikmeli;
+Baris'in önerisi, 2026-12-23; robots.txt açık). Sayfa BIST verisinin yeniden yayımlanmasını yasaklar: kontrat fiyatı
+hiçbir dosyaya veya çıktıya yazılmaz. USD faizi SOFR (FRED, anahtarsız CSV).
 
 Yöntem (ileri başlangıçlı, kur gerektirmez): en yakın vadeli USD/TL kontratı (F0, vade T0) başlangıç alınır.
 Her sonraki kontrat (Fi, vade Ti) için, d = Ti - T0 gün:
     zımni TL faizi = ((Fi / F0) x (1 + SOFR x d / 360) - 1) x 365 / d
 Sonuç basit yıllık faizdir. Vade, kontrat ayının son iş günüdür (resmî tatiller dikkate alınmaz).
-Hacmi 1 milyon TL'nin altındaki kontratlar (seyrek işlem) dışarıda bırakılır. Geçmiş ve anlık piyasa
+Hacmi 1 milyon TL'nin altındaki kontratlar (seyrek işlem) dışarıda bırakılır. Seans açılmadan hacimler sıfırsa
+en yakın 13 kontratın son fiyatı kullanılır. Geçmiş ve anlık piyasa
 fiyatlamasıdır; MacroLenz tahmini değildir.
 """
 from __future__ import annotations
 
 import re
-import subprocess
-import sys
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
-AYLAR = {"Ocak": 1, "Subat": 2, "Şubat": 2, "Mart": 3, "Nisan": 4, "Mayis": 5, "Mayıs": 5, "Haziran": 6, "Temmuz": 7,
-         "Agustos": 8, "Ağustos": 8, "Eylul": 9, "Eylül": 9, "Ekim": 10, "Kasim": 11, "Kasım": 11, "Aralik": 12, "Aralık": 12}
 AY_AD = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 EN_AZ_HACIM_TL = 1_000_000
+KONTRAT_USD = 1000
+VIOP_URL = "https://www.oyakyatirim.com.tr/viop"
 SOFR_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd={a}"
 
 
@@ -43,26 +43,38 @@ def sofr() -> tuple[float, str]:
     return v / 100, t
 
 
-def viop_usdtry():
-    try:
-        from borsapy import VIOP
-    except ImportError:
-        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "borsapy"], check=True)
-        from borsapy import VIOP
-    f = VIOP().futures
+def _sayi(x: str) -> float:
+    return float(x.replace(".", "").replace(",", "."))
+
+
+def kontratlari_ayikla(sayfa: str) -> list[dict]:
+    """Standart (ay sonu vadeli) USD/TL kontratları. Sütunlar: kod, açıklama, fiyat, değişim, alış, satış, hacim (bin adet)."""
     out = []
-    for _, s in f[f["category"] == "currency"].iterrows():
-        m = re.match(r"USDTRY (\w+) (\d{4}) Vadeli", str(s["contract"]))
-        if not m or m.group(1) not in AYLAR or not s["price"]:
+    for satir in re.findall(r"<tr[^>]*>(.*?)</tr>", sayfa, re.S):
+        h = [re.sub(r"<[^>]+>", " ", c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", satir, re.S)]
+        m = re.fullmatch(r"F_USDTRY(\d{2})(\d{2})", h[0]) if len(h) == 7 else None
+        if not m or not _sayi(h[2]):
             continue
-        hacim = max(abs(s.get("volume_tl") or 0), abs(s.get("volume_qty") or 0))  # sütun adları kaynakta karışık
-        y, ay = int(m.group(2)), AYLAR[m.group(1)]
-        out.append({"vade": son_is_gunu(y, ay), "etiket": f"{AY_AD[ay - 1]} {y}", "fiyat": float(s["price"]), "hacim": hacim})
+        ay, y, fiyat = int(m.group(1)), 2000 + int(m.group(2)), _sayi(h[2])
+        out.append({"vade": son_is_gunu(y, ay), "etiket": f"{AY_AD[ay - 1]} {y}", "fiyat": fiyat,
+                    "hacim": _sayi(h[6]) * 1000 * KONTRAT_USD * fiyat})
     return sorted(out, key=lambda x: x["vade"])
 
 
+def viop_usdtry() -> list[dict]:
+    with urllib.request.urlopen(VIOP_URL, timeout=30) as r:
+        return kontratlari_ayikla(r.read().decode("utf-8"))
+
+
+def kontrat_sec(kontratlar: list[dict], bugun: date) -> list[dict]:
+    k = [x for x in kontratlar if x["vade"] >= bugun]
+    if not any(x["hacim"] for x in k):  # seans açılmadı
+        return k[:13]
+    return [x for x in k if x["hacim"] >= EN_AZ_HACIM_TL]
+
+
 def zimni_faiz() -> dict | None:
-    k = [x for x in viop_usdtry() if x["hacim"] >= EN_AZ_HACIM_TL and x["vade"] >= date.today()]
+    k = kontrat_sec(viop_usdtry(), date.today())
     if len(k) < 3:
         return None
     r_usd, sofr_tarih = sofr()
@@ -77,7 +89,7 @@ def zimni_faiz() -> dict | None:
         "baslangic_vadesi": baz["vade"].isoformat(), "baslangic_etiket": baz["etiket"],
         "sofr": round(r_usd * 100, 2), "sofr_tarih": sofr_tarih,
         "noktalar": noktalar,
-        "kaynak": "VİOP USD/TL vadeli kontratları (Borsa İstanbul; borsapy ile), SOFR (FRED); MacroLenz hesabı. Kontrat fiyatı yayımlanmaz.",
+        "kaynak": "VİOP USD/TL vadeli kontratları (Borsa İstanbul; OYAK Yatırım, 15 dakika gecikmeli), SOFR (FRED); MacroLenz hesabı. Kontrat fiyatı yayımlanmaz.",
     }
 
 
