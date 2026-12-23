@@ -657,6 +657,10 @@ def main():
             k["takvim_url"] = gelecek[0][1]
         if (not k.get("sonraki_toplanti") or k["sonraki_toplanti"] < bugun) and gelecek:
             k["sonraki_toplanti"] = gelecek[0][0]
+        # Toplantı günü geçtiği halde karar tablosuna satır eklenmediyse sabah akışı uyarılır (2026-12-23)
+        gecen = sorted(t for t, _ in takvim.get(banka, []) if t < bugun)
+        if gecen and gecen[-1] > k["karar_tarihi"]:
+            print(f"KARAR EKSİK: {banka} {gecen[-1]} toplantısı politika_kararlari.csv'de yok (tablodaki son karar {k['karar_tarihi']})")
 
     # Türkiye 10 yıllık tahvil faizi (ay sonu) ve yıllık TÜFE, aylık, 2015'ten
     t10 = aylik_son(csv_noktalar(GECMIS / "tr_10y_aylik.csv") + csv_noktalar(os_kok / "data" / "tahvil" / "tr_10y.csv"))
@@ -720,6 +724,26 @@ def main():
         tuik_veri.guncelle(os_kok)
     except Exception as e:  # noqa: BLE001
         print(f"tuik_veri atlandı: {e}")
+
+    try:  # Barro, ikiz açık, işsizlik-istihdam, sanayi üretimi (data/makro_seriler.json; alınamazsa önceki dosya korunur)
+        import makro_seriler
+        makro_seriler.guncelle()
+    except Exception as e:  # noqa: BLE001
+        print(f"makro_seriler atlandı: {e}")
+    try:  # Carry getirisi ve seçim takvimi (data/carry.json; alınamazsa önceki dosya korunur)
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "carry"))
+        import carry_getirisi
+        carry_getirisi.guncelle(Path(__file__).resolve().parent.parent / "data" / "carry.json",
+                                [(p["t"], p["v"]) for p in tr.get("politika_faizi_gecmis", {}).get("degisimler", [])])
+    except Exception as e:  # noqa: BLE001
+        print(f"carry atlandı: {e}")
+    try:  # Türkiye USD eurobond getirileri (günlük bülten; alınamazsa önceki değer korunur)
+        import eurobond
+        tr["eurobond"] = eurobond.site_verisi(eski_tr.get("eurobond"))
+    except Exception as e:  # noqa: BLE001
+        print(f"eurobond alınamadı, önceki değer korundu: {e}")
+        if eski_tr.get("eurobond"):
+            tr["eurobond"] = eski_tr["eurobond"]
 
     try:  # Günlük Hazine Özeti (ana sayfa): yukarıdaki verilerden şablonla, en sonda üretilir (alınamazsa önceki korunur)
         import hazine_ozeti
