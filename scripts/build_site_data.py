@@ -725,6 +725,11 @@ def main():
     except Exception as e:  # noqa: BLE001
         print(f"tuik_veri atlandı: {e}")
 
+    try:  # Konteyner navlun endeksleri (data/navlun.json; haftalık, alınamazsa önceki dosya korunur)
+        import navlun
+        navlun.guncelle()
+    except Exception as e:  # noqa: BLE001
+        print(f"navlun atlandı: {e}")
     try:  # Barro, ikiz açık, işsizlik-istihdam, sanayi üretimi (data/makro_seriler.json; alınamazsa önceki dosya korunur)
         import makro_seriler
         makro_seriler.guncelle()
