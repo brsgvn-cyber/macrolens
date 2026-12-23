@@ -13,6 +13,10 @@ Sonuç basit yıllık faizdir. Vade, kontrat ayının son iş günüdür (resmî
 Hacmi 1 milyon TL'nin altındaki kontratlar (seyrek işlem) dışarıda bırakılır. Seans açılmadan hacimler sıfırsa
 en yakın 13 kontratın son fiyatı kullanılır. Geçmiş ve anlık piyasa
 fiyatlamasıdır; MacroLenz tahmini değildir.
+
+Önceki eğri (Baris, 2026-12-23): her çalışmada hesaplanan oranlar `gecmis` listesine tarihle eklenir (kontrat fiyatı
+yazılmaz) ve bir ay öncesine en yakın kayıt `onceki` olarak bugünkü başlangıç vadesine çevrilir. Kayıt bir ayı
+doldurana kadar en eski kayıt gösterilir; sitede tarihi açıkça yazılır.
 """
 from __future__ import annotations
 
@@ -71,6 +75,67 @@ def kontrat_sec(kontratlar: list[dict], bugun: date) -> list[dict]:
     if not any(x["hacim"] for x in k):  # seans açılmadı
         return k[:13]
     return [x for x in k if x["hacim"] >= EN_AZ_HACIM_TL]
+
+
+GECMIS_GUN = 60  # saklanan takvim günü
+EN_AZ_FARK_GUN = 5  # daha yeni kayıt "önceki eğri" sayılmaz
+
+
+def bir_ay_once(g: date) -> date:
+    y, m = (g.year, g.month - 1) if g.month > 1 else (g.year - 1, 12)
+    return date(y, m, min(g.day, ((date(y + (m == 12), m % 12 + 1, 1)) - timedelta(days=1)).day))
+
+
+def kayit(z: dict) -> dict:
+    """Eğrinin geçmişe yazılan özeti: yalnız hesaplanan oranlar."""
+    return {"tarih": z["olusturma_zamani"][:10], "baslangic_vadesi": z["baslangic_vadesi"], "sofr": z["sofr"],
+            "oranlar": {n["vade"]: n["zimni_tl"] for n in z["noktalar"]}}
+
+
+def yeniden_bazla(k: dict, baslangic: str) -> dict[str, float]:
+    """Kayıtlı oranları başka bir başlangıç vadesine çevirir (kontrat fiyatı gerekmez).
+
+    Fi/F0 = (1 + i x d/365) / (1 + SOFR x d/360); iki vadenin oranı yeni başlangıçtan itibaren zımni faizi verir.
+    """
+    if baslangic == k["baslangic_vadesi"]:
+        return dict(k["oranlar"])
+    if baslangic not in k["oranlar"]:
+        return {}
+    t0, s = date.fromisoformat(k["baslangic_vadesi"]), k["sofr"] / 100
+
+    def fiyat_orani(vade: str) -> float:
+        d = (date.fromisoformat(vade) - t0).days
+        return (1 + k["oranlar"][vade] / 100 * d / 365) / (1 + s * d / 360)
+
+    out = {}
+    for vade in k["oranlar"]:
+        d = (date.fromisoformat(vade) - date.fromisoformat(baslangic)).days
+        if d > 0:
+            out[vade] = round((fiyat_orani(vade) / fiyat_orani(baslangic) * (1 + s * d / 360) - 1) * 365 / d * 100, 2)
+    return out
+
+
+def gecmis_ekle(z: dict, eski: dict | None) -> dict:
+    """Bugünkü eğriyi geçmişe ekler, bir ay öncesine en yakın kaydı `onceki` alanına koyar."""
+    bugun = date.fromisoformat(z["olusturma_zamani"][:10])
+    kayitlar = {k["tarih"]: k for k in (eski or {}).get("gecmis", [])}
+    if eski and eski.get("noktalar"):
+        kayitlar.setdefault(eski["olusturma_zamani"][:10], kayit(eski))
+    kayitlar[bugun.isoformat()] = kayit(z)
+    sinir = (bugun - timedelta(days=GECMIS_GUN)).isoformat()
+    z["gecmis"] = [kayitlar[t] for t in sorted(kayitlar) if t >= sinir]
+    hedef, vadeler = bir_ay_once(bugun), {n["vade"] for n in z["noktalar"]}
+    adaylar = []
+    for k in z["gecmis"]:
+        t = date.fromisoformat(k["tarih"])
+        oran = {v: o for v, o in yeniden_bazla(k, z["baslangic_vadesi"]).items() if v in vadeler}
+        if (bugun - t).days >= EN_AZ_FARK_GUN and len(oran) >= 3:
+            adaylar.append((abs((t - hedef).days), k["tarih"], oran))
+    z.pop("onceki", None)
+    if adaylar:
+        uzaklik, tarih, oran = min(adaylar, key=lambda a: a[:2])
+        z["onceki"] = {"tarih": tarih, "bir_ay": uzaklik <= 5, "oranlar": oran}
+    return z
 
 
 def zimni_faiz() -> dict | None:
