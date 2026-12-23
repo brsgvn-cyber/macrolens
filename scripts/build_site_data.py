@@ -515,7 +515,8 @@ def terminal_verisi(tr, eski_tr):
     # VİOP vadeli kurlardan zımni TL faizi (yalnız oran yayımlanır, kontrat fiyatı yayımlanmaz)
     try:
         import terminal_zimni as tz
-        t["zimni"] = tz.zimni_faiz() or eski.get("zimni")
+        z = tz.zimni_faiz()
+        t["zimni"] = tz.gecmis_ekle(z, eski.get("zimni")) if z else eski.get("zimni")
     except Exception as e:
         print(f"zimni faiz: alınamadı ({e}); önceki değer korunur")
         t["zimni"] = eski.get("zimni")
