@@ -1,6 +1,6 @@
 {
- "olusturma_zamani": "2026-12-22T05:46:04+00:00",
- "kaynak_donem": "2026-12-22",
+ "olusturma_zamani": "2026-12-23T05:42:52+00:00",
+ "kaynak_donem": "2026-12-23",
  "turkiye": {
   "politika_faizi": {
    "deger": 36.0,
@@ -28,27 +28,27 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "cds_5y": {
-   "deger": 286.72,
-   "tarih": "2026-12-21",
-   "onceki": 293.19,
+   "deger": 283.34,
+   "tarih": "2026-12-22",
+   "onceki": 286.72,
    "kaynak": "worldgovernmentbonds.com",
    "url": "https://www.worldgovernmentbonds.com/cds-historical-data/turkey/5-year/",
-   "degisim_1_hafta": 4.54,
-   "hafta_once_tarih": "2026-12-14",
-   "hafta_once_deger": 282.18
+   "degisim_1_hafta": -9.1,
+   "hafta_once_tarih": "2026-12-15",
+   "hafta_once_deger": 292.44
   },
   "tr_2y": {
-   "deger": 41.88,
-   "tarih": "2026-12-21",
-   "onceki": 41.81,
+   "deger": 41.9,
+   "tarih": "2026-12-22",
+   "onceki": 41.88,
    "ad": "Türkiye 2 Yıllık Tahvil Faizi",
    "kaynak": "doviz.com",
    "url": "https://www.doviz.com/tahvil/tr-2-yillik-tahvil/tarihsel-veri"
   },
   "tr_10y": {
-   "deger": 37.56,
-   "tarih": "2026-12-21",
-   "onceki": 37.58,
+   "deger": 37.53,
+   "tarih": "2026-12-22",
+   "onceki": 37.56,
    "ad": "Türkiye 10 Yıllık Tahvil Faizi",
    "kaynak": "doviz.com",
    "url": "https://www.doviz.com/tahvil/tr-10-yillik-tahvil/tarihsel-veri"
@@ -970,6 +970,10 @@
     {
      "t": "2026-12-21",
      "v": 41.88
+    },
+    {
+     "t": "2026-12-22",
+     "v": 41.9
     }
    ],
    "kaynak": "doviz.com",
@@ -3505,8 +3509,8 @@
      "v": 41.81
     },
     {
-     "t": "2026-12-21",
-     "v": 41.88
+     "t": "2026-12-22",
+     "v": 41.9
     }
    ],
    "kaynak": "doviz.com",
@@ -4143,8 +4147,8 @@
      "v": 293.19
     },
     {
-     "t": "2026-12-21",
-     "v": 286.72
+     "t": "2026-12-22",
+     "v": 283.34
     }
    ],
    "kaynak": "worldgovernmentbonds.com",
@@ -5055,7 +5059,7 @@
     },
     {
      "t": "2026-12",
-     "tahvil": 37.56,
+     "tahvil": 37.53,
      "tufe": null
     }
    ],
@@ -6868,7 +6872,7 @@
      "t": "2015-12",
      "varlik": 5.73,
      "yukumluluk": 10.3,
-     "net": -4.58
+     "net": -4.57
     },
     {
      "t": "2016-01",
@@ -7220,7 +7224,7 @@
     },
     {
      "t": "2020-11",
-     "varlik": 11.04,
+     "varlik": 11.05,
      "yukumluluk": 7.83,
      "net": 3.22
     },
@@ -7238,9 +7242,9 @@
     },
     {
      "t": "2021-02",
-     "varlik": 13.73,
+     "varlik": 13.76,
      "yukumluluk": 7.62,
-     "net": 6.11
+     "net": 6.14
     },
     {
      "t": "2021-03",
@@ -7250,21 +7254,21 @@
     },
     {
      "t": "2021-04",
-     "varlik": 12.58,
+     "varlik": 12.75,
      "yukumluluk": 7.37,
-     "net": 5.21
+     "net": 5.38
     },
     {
      "t": "2021-05",
-     "varlik": 11.93,
+     "varlik": 12.04,
      "yukumluluk": 7.36,
-     "net": 4.57
+     "net": 4.68
     },
     {
      "t": "2021-06",
-     "varlik": 13.03,
+     "varlik": 13.12,
      "yukumluluk": 7.41,
-     "net": 5.62
+     "net": 5.71
     },
     {
      "t": "2021-07",
@@ -7274,45 +7278,45 @@
     },
     {
      "t": "2021-08",
-     "varlik": 14.43,
+     "varlik": 14.61,
      "yukumluluk": 6.88,
-     "net": 7.56
+     "net": 7.73
     },
     {
      "t": "2021-09",
-     "varlik": 13.85,
+     "varlik": 14.28,
      "yukumluluk": 7.37,
-     "net": 6.48
+     "net": 6.92
     },
     {
      "t": "2021-10",
-     "varlik": 14.27,
+     "varlik": 14.47,
      "yukumluluk": 7.94,
-     "net": 6.33
+     "net": 6.53
     },
     {
      "t": "2021-11",
-     "varlik": 13.74,
+     "varlik": 14.05,
      "yukumluluk": 7.5,
-     "net": 6.24
+     "net": 6.55
     },
     {
      "t": "2021-12",
-     "varlik": 13.41,
+     "varlik": 13.58,
      "yukumluluk": 6.32,
-     "net": 7.09
+     "net": 7.26
     },
     {
      "t": "2022-01",
-     "varlik": 13.15,
+     "varlik": 13.19,
      "yukumluluk": 5.94,
-     "net": 7.21
+     "net": 7.25
     },
     {
      "t": "2022-02",
      "varlik": 13.09,
-     "yukumluluk": 5.54,
-     "net": 7.55
+     "yukumluluk": 5.57,
+     "net": 7.52
     },
     {
      "t": "2022-03",
@@ -7448,9 +7452,9 @@
     },
     {
      "t": "2024-01",
-     "varlik": 13.74,
+     "varlik": 13.73,
      "yukumluluk": 1.39,
-     "net": 12.35
+     "net": 12.34
     },
     {
      "t": "2024-02",
@@ -7502,9 +7506,9 @@
     },
     {
      "t": "2024-10",
-     "varlik": 9.23,
+     "varlik": 9.24,
      "yukumluluk": 5.89,
-     "net": 3.34
+     "net": 3.35
     },
     {
      "t": "2024-11",
@@ -7522,7 +7526,7 @@
      "t": "2025-01",
      "varlik": 9.67,
      "yukumluluk": 9.85,
-     "net": -0.18
+     "net": -0.19
     },
     {
      "t": "2025-02",
@@ -7544,9 +7548,9 @@
     },
     {
      "t": "2025-05",
-     "varlik": 9.22,
+     "varlik": 9.27,
      "yukumluluk": 11.28,
-     "net": -2.05
+     "net": -2.0
     },
     {
      "t": "2025-06",
@@ -7564,85 +7568,91 @@
      "t": "2025-08",
      "varlik": 10.24,
      "yukumluluk": 13.46,
-     "net": -3.21
+     "net": -3.22
     },
     {
      "t": "2025-09",
-     "varlik": 10.91,
+     "varlik": 10.64,
      "yukumluluk": 13.82,
-     "net": -2.91
+     "net": -3.18
     },
     {
      "t": "2025-10",
-     "varlik": 10.75,
+     "varlik": 10.48,
      "yukumluluk": 13.68,
-     "net": -2.92
+     "net": -3.2
     },
     {
      "t": "2025-11",
-     "varlik": 11.71,
+     "varlik": 11.43,
      "yukumluluk": 15.0,
-     "net": -3.29
+     "net": -3.57
     },
     {
      "t": "2025-12",
-     "varlik": 12.81,
+     "varlik": 12.54,
      "yukumluluk": 15.76,
-     "net": -2.95
+     "net": -3.23
     },
     {
      "t": "2026-01",
-     "varlik": 14.4,
+     "varlik": 14.12,
      "yukumluluk": 19.2,
-     "net": -4.81
+     "net": -5.08
     },
     {
      "t": "2026-02",
-     "varlik": 15.2,
-     "yukumluluk": 19.78,
-     "net": -4.58
+     "varlik": 14.93,
+     "yukumluluk": 19.92,
+     "net": -5.0
     },
     {
      "t": "2026-03",
-     "varlik": 16.71,
-     "yukumluluk": 16.56,
-     "net": 0.15
+     "varlik": 16.5,
+     "yukumluluk": 16.7,
+     "net": -0.21
     },
     {
      "t": "2026-04",
-     "varlik": 15.24,
-     "yukumluluk": 16.63,
-     "net": -1.39
+     "varlik": 14.97,
+     "yukumluluk": 16.77,
+     "net": -1.81
     },
     {
      "t": "2026-05",
-     "varlik": 16.82,
-     "yukumluluk": 16.77,
-     "net": 0.04
+     "varlik": 16.54,
+     "yukumluluk": 16.92,
+     "net": -0.38
     },
     {
      "t": "2026-06",
-     "varlik": 17.66,
-     "yukumluluk": 20.49,
-     "net": -2.83
+     "varlik": 18.29,
+     "yukumluluk": 22.35,
+     "net": -4.07
     },
     {
      "t": "2026-07",
-     "varlik": 16.11,
+     "varlik": 15.84,
      "yukumluluk": 23.95,
-     "net": -7.84
+     "net": -8.11
     },
     {
      "t": "2026-08",
-     "varlik": 17.93,
-     "yukumluluk": 25.44,
-     "net": -7.51
+     "varlik": 17.66,
+     "yukumluluk": 25.43,
+     "net": -7.78
     },
     {
      "t": "2026-09",
-     "varlik": 15.22,
-     "yukumluluk": 22.34,
+     "varlik": 15.21,
+     "yukumluluk": 22.33,
      "net": -7.12
+    },
+    {
+     "t": "2026-10",
+     "varlik": 13.73,
+     "yukumluluk": 22.58,
+     "net": -8.85
     }
    ],
    "kaynak": "TCMB EVDS (TP.FDVY47 türev varlıklar, TP.FDVY50 türev yükümlülükler)",
@@ -7661,711 +7671,729 @@
    "seri": [
     {
      "t": "2016-12",
-     "v": 6.3,
+     "v": 6.79,
      "rezerv": 106.1,
-     "ithalat_ort": 16.85
+     "ithalat_ort": 15.62
     },
     {
      "t": "2017-01",
-     "v": 6.32,
+     "v": 6.8,
      "rezerv": 107.83,
-     "ithalat_ort": 17.05
+     "ithalat_ort": 15.86
     },
     {
      "t": "2017-02",
-     "v": 6.28,
+     "v": 6.72,
      "rezerv": 107.1,
-     "ithalat_ort": 17.07
+     "ithalat_ort": 15.94
     },
     {
      "t": "2017-03",
-     "v": 6.16,
+     "v": 6.55,
      "rezerv": 105.68,
-     "ithalat_ort": 17.17
+     "ithalat_ort": 16.13
     },
     {
      "t": "2017-04",
-     "v": 5.94,
+     "v": 6.3,
      "rezerv": 102.73,
-     "ithalat_ort": 17.29
+     "ithalat_ort": 16.32
     },
     {
      "t": "2017-05",
-     "v": 5.96,
+     "v": 6.29,
      "rezerv": 104.93,
-     "ithalat_ort": 17.59
+     "ithalat_ort": 16.68
     },
     {
      "t": "2017-06",
-     "v": 6.19,
+     "v": 6.51,
      "rezerv": 108.71,
-     "ithalat_ort": 17.57
+     "ithalat_ort": 16.71
     },
     {
      "t": "2017-07",
-     "v": 5.89,
+     "v": 6.18,
      "rezerv": 106.76,
-     "ithalat_ort": 18.13
+     "ithalat_ort": 17.28
     },
     {
      "t": "2017-08",
-     "v": 6.01,
+     "v": 6.29,
      "rezerv": 110.31,
-     "ithalat_ort": 18.35
+     "ithalat_ort": 17.54
     },
     {
      "t": "2017-09",
-     "v": 5.96,
+     "v": 6.22,
      "rezerv": 111.94,
-     "ithalat_ort": 18.78
+     "ithalat_ort": 18.0
     },
     {
      "t": "2017-10",
-     "v": 6.1,
+     "v": 6.35,
      "rezerv": 116.9,
-     "ithalat_ort": 19.16
+     "ithalat_ort": 18.41
     },
     {
      "t": "2017-11",
-     "v": 6.7,
+     "v": 6.34,
      "rezerv": 118.94,
-     "ithalat_ort": 17.76
+     "ithalat_ort": 18.77
     },
     {
      "t": "2017-12",
-     "v": 5.93,
+     "v": 5.62,
      "rezerv": 107.65,
-     "ithalat_ort": 18.16
+     "ithalat_ort": 19.15
     },
     {
      "t": "2018-01",
-     "v": 6.25,
+     "v": 5.94,
      "rezerv": 116.73,
-     "ithalat_ort": 18.66
+     "ithalat_ort": 19.64
     },
     {
      "t": "2018-02",
-     "v": 6.01,
+     "v": 5.71,
      "rezerv": 113.89,
-     "ithalat_ort": 18.96
+     "ithalat_ort": 19.93
     },
     {
      "t": "2018-03",
-     "v": 5.73,
+     "v": 5.46,
      "rezerv": 110.05,
-     "ithalat_ort": 19.2
+     "ithalat_ort": 20.14
     },
     {
      "t": "2018-04",
-     "v": 5.79,
+     "v": 5.53,
      "rezerv": 112.76,
-     "ithalat_ort": 19.48
+     "ithalat_ort": 20.38
     },
     {
      "t": "2018-05",
-     "v": 5.51,
+     "v": 5.27,
      "rezerv": 108.23,
-     "ithalat_ort": 19.63
+     "ithalat_ort": 20.52
     },
     {
      "t": "2018-06",
-     "v": 5.01,
+     "v": 4.8,
      "rezerv": 98.4,
-     "ithalat_ort": 19.63
+     "ithalat_ort": 20.51
     },
     {
      "t": "2018-07",
-     "v": 5.15,
+     "v": 4.91,
      "rezerv": 100.61,
-     "ithalat_ort": 19.55
+     "ithalat_ort": 20.5
     },
     {
      "t": "2018-08",
-     "v": 4.62,
+     "v": 4.39,
      "rezerv": 88.85,
-     "ithalat_ort": 19.23
+     "ithalat_ort": 20.25
     },
     {
      "t": "2018-09",
-     "v": 4.48,
+     "v": 4.23,
      "rezerv": 84.66,
-     "ithalat_ort": 18.9
-    },
-    {
-     "t": "2018-10",
-     "v": 4.67,
-     "rezerv": 86.28,
-     "ithalat_ort": 18.47
-    },
-    {
-     "t": "2018-11",
-     "v": 4.59,
-     "rezerv": 91.0,
-     "ithalat_ort": 19.81
-    },
-    {
-     "t": "2018-12",
-     "v": 4.77,
-     "rezerv": 91.93,
-     "ithalat_ort": 19.26
-    },
-    {
-     "t": "2019-01",
-     "v": 4.97,
-     "rezerv": 93.33,
-     "ithalat_ort": 18.76
-    },
-    {
-     "t": "2019-02",
-     "v": 5.4,
-     "rezerv": 99.67,
-     "ithalat_ort": 18.44
-    },
-    {
-     "t": "2019-03",
-     "v": 5.31,
-     "rezerv": 96.24,
-     "ithalat_ort": 18.11
-    },
-    {
-     "t": "2019-04",
-     "v": 5.25,
-     "rezerv": 93.72,
-     "ithalat_ort": 17.85
-    },
-    {
-     "t": "2019-05",
-     "v": 5.47,
-     "rezerv": 95.55,
-     "ithalat_ort": 17.46
-    },
-    {
-     "t": "2019-06",
-     "v": 5.64,
-     "rezerv": 96.4,
-     "ithalat_ort": 17.09
-    },
-    {
-     "t": "2019-07",
-     "v": 5.81,
-     "rezerv": 98.39,
-     "ithalat_ort": 16.94
-    },
-    {
-     "t": "2019-08",
-     "v": 5.99,
-     "rezerv": 101.5,
-     "ithalat_ort": 16.94
-    },
-    {
-     "t": "2019-09",
-     "v": 6.0,
-     "rezerv": 101.71,
-     "ithalat_ort": 16.94
-    },
-    {
-     "t": "2019-10",
-     "v": 6.14,
-     "rezerv": 104.98,
-     "ithalat_ort": 17.09
-    },
-    {
-     "t": "2019-11",
-     "v": 6.07,
-     "rezerv": 104.75,
-     "ithalat_ort": 17.25
-    },
-    {
-     "t": "2019-12",
-     "v": 6.07,
-     "rezerv": 106.32,
-     "ithalat_ort": 17.53
-    },
-    {
-     "t": "2020-01",
-     "v": 5.76,
-     "rezerv": 102.38,
-     "ithalat_ort": 17.78
-    },
-    {
-     "t": "2020-02",
-     "v": 6.02,
-     "rezerv": 107.82,
-     "ithalat_ort": 17.92
-    },
-    {
-     "t": "2020-03",
-     "v": 5.31,
-     "rezerv": 95.41,
-     "ithalat_ort": 17.96
-    },
-    {
-     "t": "2020-04",
-     "v": 4.92,
-     "rezerv": 86.45,
-     "ithalat_ort": 17.59
-    },
-    {
-     "t": "2020-05",
-     "v": 5.31,
-     "rezerv": 91.03,
-     "ithalat_ort": 17.16
-    },
-    {
-     "t": "2020-06",
-     "v": 5.23,
-     "rezerv": 90.24,
-     "ithalat_ort": 17.26
-    },
-    {
-     "t": "2020-07",
-     "v": 5.27,
-     "rezerv": 90.24,
-     "ithalat_ort": 17.14
-    },
-    {
-     "t": "2020-08",
-     "v": 4.86,
-     "rezerv": 84.63,
-     "ithalat_ort": 17.4
-    },
-    {
-     "t": "2020-09",
-     "v": 4.71,
-     "rezerv": 83.52,
-     "ithalat_ort": 17.73
-    },
-    {
-     "t": "2020-10",
-     "v": 4.73,
-     "rezerv": 84.41,
-     "ithalat_ort": 17.86
-    },
-    {
-     "t": "2020-11",
-     "v": 4.65,
-     "rezerv": 84.2,
-     "ithalat_ort": 18.1
-    },
-    {
-     "t": "2020-12",
-     "v": 5.17,
-     "rezerv": 94.63,
-     "ithalat_ort": 18.29
-    },
-    {
-     "t": "2021-01",
-     "v": 5.25,
-     "rezerv": 95.53,
-     "ithalat_ort": 18.2
-    },
-    {
-     "t": "2021-02",
-     "v": 5.19,
-     "rezerv": 95.21,
-     "ithalat_ort": 18.34
-    },
-    {
-     "t": "2021-03",
-     "v": 4.84,
-     "rezerv": 90.64,
-     "ithalat_ort": 18.74
-    },
-    {
-     "t": "2021-04",
-     "v": 4.52,
-     "rezerv": 87.85,
-     "ithalat_ort": 19.43
-    },
-    {
-     "t": "2021-05",
-     "v": 4.62,
-     "rezerv": 92.6,
      "ithalat_ort": 20.03
     },
     {
+     "t": "2018-10",
+     "v": 4.38,
+     "rezerv": 86.28,
+     "ithalat_ort": 19.72
+    },
+    {
+     "t": "2018-11",
+     "v": 4.68,
+     "rezerv": 91.0,
+     "ithalat_ort": 19.44
+    },
+    {
+     "t": "2018-12",
+     "v": 4.83,
+     "rezerv": 91.93,
+     "ithalat_ort": 19.04
+    },
+    {
+     "t": "2019-01",
+     "v": 5.01,
+     "rezerv": 93.33,
+     "ithalat_ort": 18.64
+    },
+    {
+     "t": "2019-02",
+     "v": 5.41,
+     "rezerv": 99.67,
+     "ithalat_ort": 18.43
+    },
+    {
+     "t": "2019-03",
+     "v": 5.28,
+     "rezerv": 96.24,
+     "ithalat_ort": 18.23
+    },
+    {
+     "t": "2019-04",
+     "v": 5.18,
+     "rezerv": 93.72,
+     "ithalat_ort": 18.08
+    },
+    {
+     "t": "2019-05",
+     "v": 5.37,
+     "rezerv": 95.55,
+     "ithalat_ort": 17.8
+    },
+    {
+     "t": "2019-06",
+     "v": 5.5,
+     "rezerv": 96.4,
+     "ithalat_ort": 17.53
+    },
+    {
+     "t": "2019-07",
+     "v": 5.65,
+     "rezerv": 98.39,
+     "ithalat_ort": 17.42
+    },
+    {
+     "t": "2019-08",
+     "v": 5.81,
+     "rezerv": 101.5,
+     "ithalat_ort": 17.46
+    },
+    {
+     "t": "2019-09",
+     "v": 5.83,
+     "rezerv": 101.71,
+     "ithalat_ort": 17.45
+    },
+    {
+     "t": "2019-10",
+     "v": 5.97,
+     "rezerv": 104.98,
+     "ithalat_ort": 17.58
+    },
+    {
+     "t": "2019-11",
+     "v": 5.9,
+     "rezerv": 104.75,
+     "ithalat_ort": 17.74
+    },
+    {
+     "t": "2019-12",
+     "v": 5.92,
+     "rezerv": 106.32,
+     "ithalat_ort": 17.96
+    },
+    {
+     "t": "2020-01",
+     "v": 5.63,
+     "rezerv": 102.38,
+     "ithalat_ort": 18.2
+    },
+    {
+     "t": "2020-02",
+     "v": 5.9,
+     "rezerv": 107.82,
+     "ithalat_ort": 18.28
+    },
+    {
+     "t": "2020-03",
+     "v": 5.23,
+     "rezerv": 95.41,
+     "ithalat_ort": 18.26
+    },
+    {
+     "t": "2020-04",
+     "v": 4.86,
+     "rezerv": 86.45,
+     "ithalat_ort": 17.79
+    },
+    {
+     "t": "2020-05",
+     "v": 5.26,
+     "rezerv": 91.03,
+     "ithalat_ort": 17.3
+    },
+    {
+     "t": "2020-06",
+     "v": 5.22,
+     "rezerv": 90.24,
+     "ithalat_ort": 17.3
+    },
+    {
+     "t": "2020-07",
+     "v": 5.28,
+     "rezerv": 90.24,
+     "ithalat_ort": 17.1
+    },
+    {
+     "t": "2020-08",
+     "v": 4.9,
+     "rezerv": 84.63,
+     "ithalat_ort": 17.26
+    },
+    {
+     "t": "2020-09",
+     "v": 4.76,
+     "rezerv": 83.52,
+     "ithalat_ort": 17.53
+    },
+    {
+     "t": "2020-10",
+     "v": 4.81,
+     "rezerv": 84.41,
+     "ithalat_ort": 17.55
+    },
+    {
+     "t": "2020-11",
+     "v": 4.76,
+     "rezerv": 84.2,
+     "ithalat_ort": 17.69
+    },
+    {
+     "t": "2020-12",
+     "v": 5.32,
+     "rezerv": 94.63,
+     "ithalat_ort": 17.78
+    },
+    {
+     "t": "2021-01",
+     "v": 5.42,
+     "rezerv": 95.53,
+     "ithalat_ort": 17.62
+    },
+    {
+     "t": "2021-02",
+     "v": 5.38,
+     "rezerv": 95.21,
+     "ithalat_ort": 17.7
+    },
+    {
+     "t": "2021-03",
+     "v": 5.01,
+     "rezerv": 90.64,
+     "ithalat_ort": 18.11
+    },
+    {
+     "t": "2021-04",
+     "v": 4.67,
+     "rezerv": 87.85,
+     "ithalat_ort": 18.83
+    },
+    {
+     "t": "2021-05",
+     "v": 4.75,
+     "rezerv": 92.6,
+     "ithalat_ort": 19.48
+    },
+    {
      "t": "2021-06",
-     "v": 4.87,
+     "v": 4.98,
      "rezerv": 100.16,
-     "ithalat_ort": 20.55
+     "ithalat_ort": 20.1
     },
     {
      "t": "2021-07",
-     "v": 5.08,
+     "v": 5.16,
      "rezerv": 105.72,
-     "ithalat_ort": 20.8
+     "ithalat_ort": 20.47
     },
     {
      "t": "2021-08",
-     "v": 5.59,
+     "v": 5.65,
      "rezerv": 118.26,
-     "ithalat_ort": 21.17
+     "ithalat_ort": 20.95
     },
     {
      "t": "2021-09",
-     "v": 5.71,
+     "v": 5.75,
      "rezerv": 122.04,
-     "ithalat_ort": 21.37
+     "ithalat_ort": 21.23
     },
     {
      "t": "2021-10",
-     "v": 5.74,
+     "v": 5.71,
      "rezerv": 123.78,
-     "ithalat_ort": 21.58
+     "ithalat_ort": 21.69
     },
     {
      "t": "2021-11",
-     "v": 5.72,
+     "v": 5.62,
      "rezerv": 126.14,
-     "ithalat_ort": 22.06
+     "ithalat_ort": 22.45
     },
     {
      "t": "2021-12",
-     "v": 4.91,
+     "v": 4.76,
      "rezerv": 111.05,
-     "ithalat_ort": 22.62
+     "ithalat_ort": 23.35
+    },
+    {
+     "t": "2022-01",
+     "v": 4.48,
+     "rezerv": 110.21,
+     "ithalat_ort": 24.62
     },
     {
      "t": "2022-02",
-     "v": 4.83,
+     "v": 4.4,
      "rezerv": 113.14,
-     "ithalat_ort": 23.44
+     "ithalat_ort": 25.69
     },
     {
      "t": "2022-03",
-     "v": 4.43,
+     "v": 4.05,
      "rezerv": 108.04,
-     "ithalat_ort": 24.4
+     "ithalat_ort": 26.65
     },
     {
      "t": "2022-04",
-     "v": 4.29,
+     "v": 3.87,
      "rezerv": 106.86,
-     "ithalat_ort": 24.89
+     "ithalat_ort": 27.58
     },
     {
      "t": "2022-05",
-     "v": 4.03,
+     "v": 3.61,
      "rezerv": 102.9,
-     "ithalat_ort": 25.54
+     "ithalat_ort": 28.49
     },
     {
      "t": "2022-06",
-     "v": 3.85,
+     "v": 3.46,
      "rezerv": 101.94,
-     "ithalat_ort": 26.45
+     "ithalat_ort": 29.44
     },
     {
      "t": "2022-07",
-     "v": 3.75,
+     "v": 3.35,
      "rezerv": 101.26,
-     "ithalat_ort": 27.0
+     "ithalat_ort": 30.27
     },
     {
      "t": "2022-08",
-     "v": 3.99,
+     "v": 3.57,
      "rezerv": 111.65,
-     "ithalat_ort": 27.99
+     "ithalat_ort": 31.24
     },
     {
      "t": "2022-09",
-     "v": 3.72,
+     "v": 3.33,
      "rezerv": 107.05,
-     "ithalat_ort": 28.74
+     "ithalat_ort": 32.19
     },
     {
      "t": "2022-10",
-     "v": 3.91,
+     "v": 3.48,
      "rezerv": 114.18,
-     "ithalat_ort": 29.23
+     "ithalat_ort": 32.78
     },
     {
      "t": "2022-11",
-     "v": 4.1,
+     "v": 3.71,
      "rezerv": 122.6,
-     "ithalat_ort": 29.94
+     "ithalat_ort": 33.02
     },
     {
      "t": "2022-12",
-     "v": 4.23,
+     "v": 3.88,
      "rezerv": 128.75,
-     "ithalat_ort": 30.41
+     "ithalat_ort": 33.2
+    },
+    {
+     "t": "2023-01",
+     "v": 3.8,
+     "rezerv": 127.14,
+     "ithalat_ort": 33.5
     },
     {
      "t": "2023-02",
-     "v": 3.97,
+     "v": 3.62,
      "rezerv": 121.17,
-     "ithalat_ort": 30.55
+     "ithalat_ort": 33.5
     },
     {
      "t": "2023-03",
-     "v": 3.96,
+     "v": 3.68,
      "rezerv": 122.42,
-     "ithalat_ort": 30.88
+     "ithalat_ort": 33.22
     },
     {
      "t": "2023-04",
-     "v": 3.75,
+     "v": 3.51,
      "rezerv": 114.88,
-     "ithalat_ort": 30.64
+     "ithalat_ort": 32.72
     },
     {
      "t": "2023-05",
-     "v": 3.17,
+     "v": 3.0,
      "rezerv": 98.46,
-     "ithalat_ort": 31.03
+     "ithalat_ort": 32.81
     },
     {
      "t": "2023-06",
-     "v": 3.53,
+     "v": 3.39,
      "rezerv": 108.59,
-     "ithalat_ort": 30.74
+     "ithalat_ort": 32.03
     },
     {
      "t": "2023-07",
-     "v": 3.69,
+     "v": 3.57,
      "rezerv": 113.77,
-     "ithalat_ort": 30.8
+     "ithalat_ort": 31.9
     },
     {
      "t": "2023-08",
-     "v": 3.8,
+     "v": 3.74,
      "rezerv": 117.3,
-     "ithalat_ort": 30.88
+     "ithalat_ort": 31.34
+    },
+    {
+     "t": "2023-09",
+     "v": 3.99,
+     "rezerv": 122.2,
+     "ithalat_ort": 30.61
     },
     {
      "t": "2023-10",
-     "v": 4.13,
+     "v": 4.17,
      "rezerv": 126.56,
-     "ithalat_ort": 30.62
+     "ithalat_ort": 30.32
     },
     {
      "t": "2023-11",
-     "v": 4.5,
+     "v": 4.56,
      "rezerv": 136.49,
-     "ithalat_ort": 30.35
+     "ithalat_ort": 29.96
     },
     {
      "t": "2023-12",
-     "v": 4.65,
+     "v": 4.78,
      "rezerv": 141.06,
-     "ithalat_ort": 30.34
-    },
-    {
-     "t": "2024-01",
-     "v": 4.58,
-     "rezerv": 137.16,
-     "ithalat_ort": 29.97
-    },
-    {
-     "t": "2024-02",
-     "v": 4.45,
-     "rezerv": 131.75,
-     "ithalat_ort": 29.57
-    },
-    {
-     "t": "2024-03",
-     "v": 4.17,
-     "rezerv": 123.13,
      "ithalat_ort": 29.51
     },
     {
+     "t": "2024-01",
+     "v": 4.79,
+     "rezerv": 137.16,
+     "ithalat_ort": 28.66
+    },
+    {
+     "t": "2024-02",
+     "v": 4.66,
+     "rezerv": 131.75,
+     "ithalat_ort": 28.25
+    },
+    {
+     "t": "2024-03",
+     "v": 4.4,
+     "rezerv": 123.13,
+     "ithalat_ort": 27.99
+    },
+    {
      "t": "2024-04",
-     "v": 4.24,
+     "v": 4.43,
      "rezerv": 124.08,
-     "ithalat_ort": 29.28
+     "ithalat_ort": 27.99
     },
     {
      "t": "2024-05",
-     "v": 4.87,
+     "v": 5.2,
      "rezerv": 143.65,
-     "ithalat_ort": 29.5
+     "ithalat_ort": 27.64
     },
     {
      "t": "2024-06",
-     "v": 4.97,
+     "v": 5.19,
      "rezerv": 142.91,
-     "ithalat_ort": 28.74
+     "ithalat_ort": 27.54
     },
     {
      "t": "2024-07",
-     "v": 5.1,
+     "v": 5.4,
      "rezerv": 148.01,
-     "ithalat_ort": 29.04
+     "ithalat_ort": 27.39
     },
     {
      "t": "2024-08",
-     "v": 5.22,
+     "v": 5.5,
      "rezerv": 149.37,
-     "ithalat_ort": 28.6
+     "ithalat_ort": 27.14
     },
     {
      "t": "2024-09",
-     "v": 5.55,
+     "v": 5.82,
      "rezerv": 157.39,
-     "ithalat_ort": 28.34
+     "ithalat_ort": 27.03
     },
     {
      "t": "2024-10",
-     "v": 5.62,
+     "v": 5.91,
      "rezerv": 159.4,
-     "ithalat_ort": 28.34
+     "ithalat_ort": 26.96
     },
     {
      "t": "2024-11",
-     "v": 5.55,
+     "v": 5.84,
      "rezerv": 157.74,
-     "ithalat_ort": 28.4
+     "ithalat_ort": 26.99
     },
     {
      "t": "2024-12",
-     "v": 5.41,
+     "v": 5.71,
      "rezerv": 155.06,
-     "ithalat_ort": 28.67
+     "ithalat_ort": 27.17
     },
     {
      "t": "2025-01",
-     "v": 5.75,
+     "v": 6.07,
      "rezerv": 165.97,
-     "ithalat_ort": 28.87
+     "ithalat_ort": 27.33
     },
     {
      "t": "2025-02",
-     "v": 5.72,
+     "v": 6.02,
      "rezerv": 165.42,
-     "ithalat_ort": 28.93
+     "ithalat_ort": 27.46
     },
     {
      "t": "2025-03",
-     "v": 5.4,
+     "v": 5.68,
      "rezerv": 156.51,
-     "ithalat_ort": 28.98
+     "ithalat_ort": 27.55
     },
     {
      "t": "2025-04",
-     "v": 4.82,
+     "v": 5.07,
      "rezerv": 141.05,
-     "ithalat_ort": 29.29
+     "ithalat_ort": 27.85
     },
     {
      "t": "2025-05",
-     "v": 5.22,
+     "v": 5.5,
      "rezerv": 153.19,
-     "ithalat_ort": 29.36
+     "ithalat_ort": 27.83
     },
     {
      "t": "2025-06",
-     "v": 5.2,
+     "v": 5.51,
      "rezerv": 154.41,
-     "ithalat_ort": 29.67
+     "ithalat_ort": 28.04
     },
     {
      "t": "2025-07",
-     "v": 5.77,
+     "v": 6.12,
      "rezerv": 171.85,
-     "ithalat_ort": 29.81
+     "ithalat_ort": 28.09
     },
     {
      "t": "2025-08",
-     "v": 6.0,
+     "v": 6.37,
      "rezerv": 178.36,
-     "ithalat_ort": 29.72
+     "ithalat_ort": 27.99
     },
     {
      "t": "2025-09",
-     "v": 6.12,
+     "v": 6.5,
      "rezerv": 182.95,
-     "ithalat_ort": 29.92
+     "ithalat_ort": 28.17
     },
     {
      "t": "2025-10",
-     "v": 6.1,
+     "v": 6.47,
      "rezerv": 183.6,
-     "ithalat_ort": 30.09
+     "ithalat_ort": 28.38
     },
     {
      "t": "2025-11",
-     "v": 6.08,
+     "v": 6.46,
      "rezerv": 183.24,
-     "ithalat_ort": 30.16
+     "ithalat_ort": 28.38
     },
     {
      "t": "2025-12",
-     "v": 6.37,
+     "v": 6.78,
      "rezerv": 193.87,
-     "ithalat_ort": 30.45
+     "ithalat_ort": 28.59
     },
     {
      "t": "2026-01",
-     "v": 7.16,
+     "v": 7.63,
      "rezerv": 218.16,
-     "ithalat_ort": 30.45
+     "ithalat_ort": 28.58
     },
     {
      "t": "2026-02",
-     "v": 6.87,
+     "v": 7.34,
      "rezerv": 210.26,
-     "ithalat_ort": 30.58
+     "ithalat_ort": 28.63
     },
     {
      "t": "2026-03",
-     "v": 5.05,
+     "v": 5.39,
      "rezerv": 155.34,
-     "ithalat_ort": 30.79
+     "ithalat_ort": 28.83
     },
     {
      "t": "2026-04",
-     "v": 5.54,
+     "v": 5.89,
      "rezerv": 171.05,
-     "ithalat_ort": 30.87
+     "ithalat_ort": 29.03
     },
     {
      "t": "2026-05",
-     "v": 5.2,
+     "v": 5.49,
      "rezerv": 159.23,
-     "ithalat_ort": 30.59
+     "ithalat_ort": 29.01
     },
     {
      "t": "2026-06",
-     "v": 4.79,
+     "v": 5.04,
      "rezerv": 149.2,
-     "ithalat_ort": 31.14
+     "ithalat_ort": 29.63
     },
     {
      "t": "2026-07",
-     "v": 5.26,
+     "v": 5.52,
      "rezerv": 164.45,
-     "ithalat_ort": 31.28
+     "ithalat_ort": 29.79
     },
     {
      "t": "2026-08",
-     "v": 5.97,
+     "v": 6.27,
      "rezerv": 188.2,
-     "ithalat_ort": 31.5
+     "ithalat_ort": 30.01
     },
     {
      "t": "2026-09",
-     "v": 5.41,
+     "v": 5.66,
      "rezerv": 171.2,
-     "ithalat_ort": 31.64
+     "ithalat_ort": 30.25
     },
     {
      "t": "2026-10",
-     "v": 4.98,
+     "v": 5.18,
      "rezerv": 158.11,
-     "ithalat_ort": 31.73
+     "ithalat_ort": 30.55
     }
    ],
    "kaynak": "TCMB EVDS (TP.AB.TOPLAM, TP.ITHALATBEC.9999); MacroLenz hesaplaması",
    "url": "https://evds3.tcmb.gov.tr"
   },
   "net_rezerv": {
-   "deger": 35.01,
-   "swap_haric": 4.77,
-   "tarih": "2026-12-18",
-   "onceki": 34.53,
-   "onceki_swap_haric": 3.82,
-   "onceki_tarih": "2026-12-17",
+   "deger": 35.16,
+   "swap_haric": 5.19,
+   "tarih": "2026-12-21",
+   "onceki": 35.01,
+   "onceki_swap_haric": 4.77,
+   "onceki_tarih": "2026-12-18",
    "kalibrasyon_tarihi": "2026-11-13",
    "kaynak": "TCMB analitik bilanço ve swap verisi (EVDS); MacroLenz hesaplaması",
    "url": "https://evds3.tcmb.gov.tr"
@@ -9959,7 +9987,7 @@
      },
      {
       "t": "2026-12",
-      "v": 51.0001
+      "v": 51.0222
      }
     ]
    },
@@ -19066,6 +19094,10 @@
     {
      "t": "2026-12-21",
      "v": 39.0
+    },
+    {
+     "t": "2026-12-22",
+     "v": 39.0
     }
    ],
    "kaynak": "TCMB EVDS (TP.APIFON4)",
@@ -20721,376 +20753,376 @@
    "doviz_poz": [
     {
      "t": "2019-01",
-     "net": -173.33,
-     "kisa": 30.4,
+     "net": -173.15,
+     "kisa": 30.42,
      "varlik": 124.47,
      "yukumluluk": 297.8,
      "turev_net": 3.61
     },
     {
      "t": "2019-02",
-     "net": -174.46,
-     "kisa": 28.3,
+     "net": -174.27,
+     "kisa": 28.33,
      "varlik": 124.39,
      "yukumluluk": 298.85,
      "turev_net": 2.03
     },
     {
      "t": "2019-03",
-     "net": -167.63,
-     "kisa": 33.23,
+     "net": -167.44,
+     "kisa": 33.26,
      "varlik": 131.02,
-     "yukumluluk": 298.64,
+     "yukumluluk": 298.65,
      "turev_net": 1.55
     },
     {
      "t": "2019-04",
-     "net": -164.93,
-     "kisa": 32.72,
+     "net": -164.74,
+     "kisa": 32.74,
      "varlik": 129.97,
-     "yukumluluk": 294.89,
+     "yukumluluk": 294.9,
      "turev_net": 2.26
     },
     {
      "t": "2019-05",
-     "net": -162.07,
-     "kisa": 33.47,
+     "net": -161.89,
+     "kisa": 33.49,
      "varlik": 132.24,
      "yukumluluk": 294.32,
      "turev_net": 2.33
     },
     {
      "t": "2019-06",
-     "net": -165.65,
-     "kisa": 28.52,
+     "net": -165.46,
+     "kisa": 28.54,
      "varlik": 128.25,
      "yukumluluk": 293.9,
      "turev_net": 3.02
     },
     {
      "t": "2019-07",
-     "net": -161.36,
-     "kisa": 30.13,
+     "net": -161.17,
+     "kisa": 30.15,
      "varlik": 129.07,
-     "yukumluluk": 290.43,
+     "yukumluluk": 290.44,
      "turev_net": 3.56
     },
     {
      "t": "2019-08",
-     "net": -163.07,
-     "kisa": 27.15,
+     "net": -162.89,
+     "kisa": 27.17,
      "varlik": 124.26,
      "yukumluluk": 287.34,
      "turev_net": 2.56
     },
     {
      "t": "2019-09",
-     "net": -154.39,
-     "kisa": 31.85,
+     "net": -154.25,
+     "kisa": 31.87,
      "varlik": 128.84,
      "yukumluluk": 283.23,
      "turev_net": 3.07
     },
     {
      "t": "2019-10",
-     "net": -152.17,
-     "kisa": 33.55,
+     "net": -152.03,
+     "kisa": 33.57,
      "varlik": 131.55,
      "yukumluluk": 283.72,
      "turev_net": 1.9
     },
     {
      "t": "2019-11",
-     "net": -149.71,
-     "kisa": 33.34,
+     "net": -149.56,
+     "kisa": 33.36,
      "varlik": 132.48,
      "yukumluluk": 282.19,
      "turev_net": 2.25
     },
     {
      "t": "2019-12",
-     "net": -148.11,
-     "kisa": 33.9,
+     "net": -147.96,
+     "kisa": 33.92,
      "varlik": 131.83,
      "yukumluluk": 279.94,
      "turev_net": 2.58
     },
     {
      "t": "2020-01",
-     "net": -145.46,
-     "kisa": 33.42,
+     "net": -145.32,
+     "kisa": 33.44,
      "varlik": 131.36,
      "yukumluluk": 276.83,
      "turev_net": 2.17
     },
     {
      "t": "2020-02",
-     "net": -142.07,
-     "kisa": 35.07,
+     "net": -141.92,
+     "kisa": 35.09,
      "varlik": 132.67,
      "yukumluluk": 274.74,
      "turev_net": 1.12
     },
     {
      "t": "2020-03",
-     "net": -143.24,
-     "kisa": 33.88,
+     "net": -143.1,
+     "kisa": 33.9,
      "varlik": 131.69,
      "yukumluluk": 274.94,
      "turev_net": 1.87
     },
     {
      "t": "2020-04",
-     "net": -141.19,
-     "kisa": 34.6,
+     "net": -141.06,
+     "kisa": 34.62,
      "varlik": 127.81,
      "yukumluluk": 269.0,
      "turev_net": 1.88
     },
     {
      "t": "2020-05",
-     "net": -139.86,
-     "kisa": 36.96,
+     "net": -139.73,
+     "kisa": 36.98,
      "varlik": 127.01,
      "yukumluluk": 266.87,
      "turev_net": 2.2
     },
     {
      "t": "2020-06",
-     "net": -137.39,
-     "kisa": 39.53,
+     "net": -137.25,
+     "kisa": 39.55,
      "varlik": 128.71,
      "yukumluluk": 266.1,
      "turev_net": 2.19
     },
     {
      "t": "2020-07",
-     "net": -133.95,
-     "kisa": 45.94,
+     "net": -133.81,
+     "kisa": 45.96,
      "varlik": 135.05,
-     "yukumluluk": 269.0,
+     "yukumluluk": 269.01,
      "turev_net": 1.97
     },
     {
      "t": "2020-08",
-     "net": -133.32,
-     "kisa": 46.76,
+     "net": -133.17,
+     "kisa": 46.78,
      "varlik": 136.9,
      "yukumluluk": 270.22,
      "turev_net": 1.54
     },
     {
      "t": "2020-09",
-     "net": -128.07,
-     "kisa": 49.22,
-     "varlik": 138.6,
-     "yukumluluk": 266.67,
+     "net": -127.91,
+     "kisa": 49.24,
+     "varlik": 138.61,
+     "yukumluluk": 266.68,
      "turev_net": 2.46
     },
     {
      "t": "2020-10",
-     "net": -129.46,
-     "kisa": 51.18,
+     "net": -129.36,
+     "kisa": 51.2,
      "varlik": 140.75,
      "yukumluluk": 270.21,
      "turev_net": 1.92
     },
     {
      "t": "2020-11",
-     "net": -125.84,
-     "kisa": 54.46,
-     "varlik": 144.46,
+     "net": -125.73,
+     "kisa": 54.47,
+     "varlik": 144.47,
      "yukumluluk": 270.31,
      "turev_net": 3.22
     },
     {
      "t": "2020-12",
-     "net": -124.38,
-     "kisa": 56.58,
-     "varlik": 148.12,
+     "net": -124.26,
+     "kisa": 56.59,
+     "varlik": 148.13,
      "yukumluluk": 272.51,
      "turev_net": 5.23
     },
     {
      "t": "2021-01",
-     "net": -123.92,
-     "kisa": 55.51,
+     "net": -123.8,
+     "kisa": 55.52,
      "varlik": 146.59,
      "yukumluluk": 270.52,
      "turev_net": 5.26
     },
     {
      "t": "2021-02",
-     "net": -126.68,
-     "kisa": 53.41,
-     "varlik": 145.76,
+     "net": -126.55,
+     "kisa": 53.43,
+     "varlik": 145.78,
      "yukumluluk": 272.44,
-     "turev_net": 6.11
+     "turev_net": 6.14
     },
     {
      "t": "2021-03",
-     "net": -125.8,
-     "kisa": 50.75,
+     "net": -125.67,
+     "kisa": 50.77,
      "varlik": 143.34,
      "yukumluluk": 269.14,
      "turev_net": 6.18
     },
     {
      "t": "2021-04",
-     "net": -129.4,
-     "kisa": 50.72,
-     "varlik": 146.34,
+     "net": -129.27,
+     "kisa": 50.73,
+     "varlik": 146.5,
      "yukumluluk": 275.74,
-     "turev_net": 5.21
+     "turev_net": 5.38
     },
     {
      "t": "2021-05",
-     "net": -132.06,
-     "kisa": 49.54,
-     "varlik": 145.69,
-     "yukumluluk": 277.74,
-     "turev_net": 4.57
+     "net": -131.93,
+     "kisa": 49.55,
+     "varlik": 145.8,
+     "yukumluluk": 277.75,
+     "turev_net": 4.68
     },
     {
      "t": "2021-06",
-     "net": -128.44,
-     "kisa": 51.45,
-     "varlik": 147.87,
+     "net": -128.31,
+     "kisa": 51.47,
+     "varlik": 147.96,
      "yukumluluk": 276.31,
-     "turev_net": 5.62
+     "turev_net": 5.71
     },
     {
      "t": "2021-07",
-     "net": -121.98,
-     "kisa": 56.39,
+     "net": -121.85,
+     "kisa": 56.4,
      "varlik": 154.04,
      "yukumluluk": 276.02,
      "turev_net": 7.19
     },
     {
      "t": "2021-08",
-     "net": -120.51,
-     "kisa": 59.2,
-     "varlik": 157.94,
+     "net": -120.38,
+     "kisa": 59.22,
+     "varlik": 158.11,
      "yukumluluk": 278.45,
-     "turev_net": 7.56
+     "turev_net": 7.73
     },
     {
      "t": "2021-09",
-     "net": -120.68,
-     "kisa": 58.35,
-     "varlik": 157.35,
+     "net": -120.55,
+     "kisa": 58.36,
+     "varlik": 157.78,
      "yukumluluk": 278.03,
-     "turev_net": 6.48
+     "turev_net": 6.92
     },
     {
      "t": "2021-10",
-     "net": -119.47,
-     "kisa": 57.2,
-     "varlik": 158.63,
+     "net": -119.33,
+     "kisa": 57.21,
+     "varlik": 158.83,
      "yukumluluk": 278.1,
-     "turev_net": 6.33
+     "turev_net": 6.53
     },
     {
      "t": "2021-11",
-     "net": -119.34,
-     "kisa": 54.19,
-     "varlik": 154.63,
+     "net": -119.21,
+     "kisa": 54.2,
+     "varlik": 154.94,
      "yukumluluk": 273.97,
-     "turev_net": 6.24
+     "turev_net": 6.55
     },
     {
      "t": "2021-12",
-     "net": -118.17,
-     "kisa": 54.86,
-     "varlik": 154.55,
-     "yukumluluk": 272.71,
-     "turev_net": 7.09
+     "net": -118.04,
+     "kisa": 54.87,
+     "varlik": 154.71,
+     "yukumluluk": 272.72,
+     "turev_net": 7.26
     },
     {
      "t": "2022-01",
-     "net": -117.12,
-     "kisa": 52.98,
-     "varlik": 153.36,
+     "net": -117.0,
+     "kisa": 52.99,
+     "varlik": 153.39,
      "yukumluluk": 270.48,
-     "turev_net": 7.21
+     "turev_net": 7.25
     },
     {
      "t": "2022-02",
-     "net": -116.29,
-     "kisa": 53.46,
+     "net": -116.16,
+     "kisa": 53.47,
      "varlik": 155.69,
-     "yukumluluk": 271.98,
-     "turev_net": 7.55
+     "yukumluluk": 272.02,
+     "turev_net": 7.52
     },
     {
      "t": "2022-03",
-     "net": -108.71,
-     "kisa": 59.16,
+     "net": -108.58,
+     "kisa": 59.18,
      "varlik": 162.62,
-     "yukumluluk": 271.33,
+     "yukumluluk": 271.34,
      "turev_net": 8.19
     },
     {
      "t": "2022-04",
-     "net": -101.92,
-     "kisa": 57.62,
+     "net": -101.81,
+     "kisa": 57.63,
      "varlik": 164.24,
      "yukumluluk": 266.16,
      "turev_net": 8.65
     },
     {
      "t": "2022-05",
-     "net": -100.09,
-     "kisa": 58.8,
+     "net": -99.98,
+     "kisa": 58.82,
      "varlik": 166.94,
      "yukumluluk": 267.04,
      "turev_net": 8.07
     },
     {
      "t": "2022-06",
-     "net": -92.92,
-     "kisa": 60.32,
-     "varlik": 169.49,
+     "net": -92.8,
+     "kisa": 60.34,
+     "varlik": 169.48,
      "yukumluluk": 262.41,
      "turev_net": 9.98
     },
     {
      "t": "2022-07",
-     "net": -86.8,
-     "kisa": 65.89,
-     "varlik": 172.04,
-     "yukumluluk": 258.83,
+     "net": -86.68,
+     "kisa": 65.9,
+     "varlik": 172.03,
+     "yukumluluk": 258.84,
      "turev_net": 9.41
     },
     {
      "t": "2022-08",
-     "net": -85.64,
-     "kisa": 65.36,
+     "net": -85.53,
+     "kisa": 65.37,
      "varlik": 170.03,
      "yukumluluk": 255.68,
      "turev_net": 9.2
     },
     {
      "t": "2022-09",
-     "net": -79.39,
-     "kisa": 68.26,
+     "net": -79.28,
+     "kisa": 68.28,
      "varlik": 170.83,
      "yukumluluk": 250.22,
      "turev_net": 9.8
     },
     {
      "t": "2022-10",
-     "net": -76.61,
-     "kisa": 72.71,
+     "net": -76.49,
+     "kisa": 72.72,
      "varlik": 175.59,
-     "yukumluluk": 252.19,
+     "yukumluluk": 252.2,
      "turev_net": 9.63
     },
     {
      "t": "2022-11",
-     "net": -78.36,
-     "kisa": 71.93,
+     "net": -78.28,
+     "kisa": 71.94,
      "varlik": 174.74,
      "yukumluluk": 253.1,
      "turev_net": 10.45
@@ -21100,368 +21132,376 @@
      "net": -78.4,
      "kisa": 70.18,
      "varlik": 174.69,
-     "yukumluluk": 253.08,
+     "yukumluluk": 253.09,
      "turev_net": 12.89
     },
     {
      "t": "2023-01",
-     "net": -77.63,
-     "kisa": 71.9,
+     "net": -77.46,
+     "kisa": 71.92,
      "varlik": 178.71,
-     "yukumluluk": 256.34,
+     "yukumluluk": 256.35,
      "turev_net": 12.34
     },
     {
      "t": "2023-02",
-     "net": -77.76,
-     "kisa": 67.73,
+     "net": -77.46,
+     "kisa": 67.77,
      "varlik": 173.65,
      "yukumluluk": 251.41,
      "turev_net": 10.43
     },
     {
      "t": "2023-03",
-     "net": -82.58,
-     "kisa": 63.68,
+     "net": -82.23,
+     "kisa": 63.73,
      "varlik": 171.79,
      "yukumluluk": 254.37,
      "turev_net": 9.63
     },
     {
      "t": "2023-04",
-     "net": -77.08,
-     "kisa": 68.82,
+     "net": -76.73,
+     "kisa": 68.86,
      "varlik": 177.85,
      "yukumluluk": 254.93,
      "turev_net": 11.24
     },
     {
      "t": "2023-05",
-     "net": -73.31,
-     "kisa": 68.22,
+     "net": -72.7,
+     "kisa": 68.3,
      "varlik": 178.43,
-     "yukumluluk": 251.73,
+     "yukumluluk": 251.74,
      "turev_net": 13.77
     },
     {
      "t": "2023-06",
-     "net": -75.15,
-     "kisa": 64.5,
+     "net": -74.58,
+     "kisa": 64.57,
      "varlik": 174.1,
      "yukumluluk": 249.25,
      "turev_net": 12.9
     },
     {
      "t": "2023-07",
-     "net": -75.01,
-     "kisa": 65.72,
+     "net": -74.16,
+     "kisa": 65.82,
      "varlik": 176.63,
      "yukumluluk": 251.65,
      "turev_net": 11.73
     },
     {
      "t": "2023-08",
-     "net": -68.48,
-     "kisa": 68.54,
+     "net": -67.39,
+     "kisa": 68.67,
      "varlik": 180.97,
-     "yukumluluk": 249.45,
+     "yukumluluk": 249.46,
      "turev_net": 11.35
     },
     {
      "t": "2023-09",
-     "net": -67.9,
-     "kisa": 66.84,
+     "net": -66.7,
+     "kisa": 66.98,
      "varlik": 180.69,
      "yukumluluk": 248.6,
      "turev_net": 12.5
     },
     {
      "t": "2023-10",
-     "net": -64.59,
-     "kisa": 68.99,
+     "net": -63.6,
+     "kisa": 69.11,
      "varlik": 185.02,
-     "yukumluluk": 249.61,
+     "yukumluluk": 249.62,
      "turev_net": 13.08
     },
     {
      "t": "2023-11",
-     "net": -68.42,
-     "kisa": 68.55,
+     "net": -67.27,
+     "kisa": 68.69,
      "varlik": 185.66,
-     "yukumluluk": 254.08,
+     "yukumluluk": 254.09,
      "turev_net": 13.01
     },
     {
      "t": "2023-12",
-     "net": -71.72,
-     "kisa": 65.83,
+     "net": -70.19,
+     "kisa": 66.01,
      "varlik": 184.5,
-     "yukumluluk": 256.22,
+     "yukumluluk": 256.23,
      "turev_net": 12.65
     },
     {
      "t": "2024-01",
-     "net": -67.24,
-     "kisa": 68.74,
+     "net": -67.97,
+     "kisa": 66.7,
      "varlik": 185.04,
-     "yukumluluk": 252.29,
-     "turev_net": 12.35
+     "yukumluluk": 252.3,
+     "turev_net": 12.34
     },
     {
      "t": "2024-02",
-     "net": -70.35,
-     "kisa": 67.34,
+     "net": -70.9,
+     "kisa": 65.31,
      "varlik": 183.07,
-     "yukumluluk": 253.42,
+     "yukumluluk": 253.43,
      "turev_net": 11.77
     },
     {
      "t": "2024-03",
-     "net": -71.07,
-     "kisa": 68.11,
+     "net": -71.59,
+     "kisa": 66.07,
      "varlik": 185.91,
-     "yukumluluk": 256.99,
+     "yukumluluk": 257.0,
      "turev_net": 14.62
     },
     {
      "t": "2024-04",
-     "net": -84.81,
-     "kisa": 56.12,
+     "net": -84.15,
+     "kisa": 55.38,
      "varlik": 179.69,
-     "yukumluluk": 264.49,
+     "yukumluluk": 264.5,
      "turev_net": 12.89
     },
     {
      "t": "2024-05",
-     "net": -103.32,
-     "kisa": 43.12,
+     "net": -102.39,
+     "kisa": 42.38,
      "varlik": 173.71,
      "yukumluluk": 277.03,
      "turev_net": 8.88
     },
     {
      "t": "2024-06",
-     "net": -109.66,
-     "kisa": 36.12,
+     "net": -108.81,
+     "kisa": 35.38,
      "varlik": 167.84,
      "yukumluluk": 277.5,
      "turev_net": 6.35
     },
     {
      "t": "2024-07",
-     "net": -116.6,
-     "kisa": 32.7,
+     "net": -115.33,
+     "kisa": 32.93,
      "varlik": 169.36,
-     "yukumluluk": 285.96,
+     "yukumluluk": 285.97,
      "turev_net": 5.18
     },
     {
      "t": "2024-08",
-     "net": -124.45,
-     "kisa": 29.17,
+     "net": -122.79,
+     "kisa": 29.45,
      "varlik": 169.11,
-     "yukumluluk": 293.57,
+     "yukumluluk": 293.58,
      "turev_net": 4.91
     },
     {
      "t": "2024-09",
-     "net": -131.0,
-     "kisa": 25.56,
+     "net": -129.13,
+     "kisa": 25.87,
      "varlik": 166.68,
      "yukumluluk": 297.69,
      "turev_net": 4.59
     },
     {
      "t": "2024-10",
-     "net": -135.24,
-     "kisa": 20.0,
-     "varlik": 162.77,
+     "net": -133.74,
+     "kisa": 20.26,
+     "varlik": 162.78,
      "yukumluluk": 298.0,
-     "turev_net": 3.34
+     "turev_net": 3.35
     },
     {
      "t": "2024-11",
-     "net": -141.9,
-     "kisa": 14.3,
-     "varlik": 156.72,
-     "yukumluluk": 298.61,
+     "net": -140.43,
+     "kisa": 14.54,
+     "varlik": 156.71,
+     "yukumluluk": 298.6,
      "turev_net": 3.3
     },
     {
      "t": "2024-12",
-     "net": -147.18,
-     "kisa": 14.41,
+     "net": -147.12,
+     "kisa": 13.59,
      "varlik": 157.83,
      "yukumluluk": 305.02,
      "turev_net": 3.48
     },
     {
      "t": "2025-01",
-     "net": -159.22,
-     "kisa": 5.69,
+     "net": -159.04,
+     "kisa": 5.66,
      "varlik": 153.75,
-     "yukumluluk": 312.96,
-     "turev_net": -0.18
+     "yukumluluk": 313.0,
+     "turev_net": -0.19
     },
     {
      "t": "2025-02",
-     "net": -165.47,
-     "kisa": 2.59,
+     "net": -165.31,
+     "kisa": 2.55,
      "varlik": 152.75,
-     "yukumluluk": 318.22,
+     "yukumluluk": 318.26,
      "turev_net": -1.44
     },
     {
      "t": "2025-03",
-     "net": -164.97,
-     "kisa": 9.66,
+     "net": -164.48,
+     "kisa": 9.64,
      "varlik": 160.62,
-     "yukumluluk": 325.59,
+     "yukumluluk": 325.63,
      "turev_net": -0.01
     },
     {
      "t": "2025-04",
-     "net": -175.74,
-     "kisa": 9.96,
-     "varlik": 162.38,
-     "yukumluluk": 338.12,
+     "net": -175.46,
+     "kisa": 9.94,
+     "varlik": 162.37,
+     "yukumluluk": 338.15,
      "turev_net": -2.48
     },
     {
      "t": "2025-05",
-     "net": -177.88,
-     "kisa": 7.16,
-     "varlik": 164.83,
-     "yukumluluk": 342.71,
-     "turev_net": -2.05
+     "net": -177.42,
+     "kisa": 7.19,
+     "varlik": 164.88,
+     "yukumluluk": 342.75,
+     "turev_net": -2.0
     },
     {
      "t": "2025-06",
-     "net": -185.4,
-     "kisa": 5.29,
-     "varlik": 166.02,
-     "yukumluluk": 351.42,
+     "net": -185.88,
+     "kisa": 5.25,
+     "varlik": 166.03,
+     "yukumluluk": 351.45,
      "turev_net": -2.4
     },
     {
      "t": "2025-07",
-     "net": -178.33,
-     "kisa": 11.1,
-     "varlik": 172.82,
-     "yukumluluk": 351.16,
+     "net": -178.53,
+     "kisa": 11.08,
+     "varlik": 172.83,
+     "yukumluluk": 351.19,
      "turev_net": -2.33
     },
     {
      "t": "2025-08",
-     "net": -181.26,
-     "kisa": 10.01,
+     "net": -181.52,
+     "kisa": 9.99,
      "varlik": 173.4,
-     "yukumluluk": 354.66,
-     "turev_net": -3.21
+     "yukumluluk": 354.7,
+     "turev_net": -3.22
     },
     {
      "t": "2025-09",
-     "net": -181.64,
-     "kisa": 12.21,
-     "varlik": 176.54,
-     "yukumluluk": 358.18,
-     "turev_net": -2.91
+     "net": -181.6,
+     "kisa": 12.23,
+     "varlik": 176.26,
+     "yukumluluk": 358.21,
+     "turev_net": -3.18
     },
     {
      "t": "2025-10",
-     "net": -182.77,
-     "kisa": 12.31,
-     "varlik": 176.64,
-     "yukumluluk": 359.41,
-     "turev_net": -2.92
+     "net": -183.07,
+     "kisa": 12.03,
+     "varlik": 176.37,
+     "yukumluluk": 359.45,
+     "turev_net": -3.2
     },
     {
      "t": "2025-11",
-     "net": -188.04,
-     "kisa": 8.11,
-     "varlik": 174.93,
-     "yukumluluk": 362.96,
-     "turev_net": -3.29
+     "net": -187.14,
+     "kisa": 8.13,
+     "varlik": 174.65,
+     "yukumluluk": 363.0,
+     "turev_net": -3.57
     },
     {
      "t": "2025-12",
-     "net": -190.88,
-     "kisa": 11.16,
-     "varlik": 182.04,
-     "yukumluluk": 372.93,
-     "turev_net": -2.95
+     "net": -190.99,
+     "kisa": 11.04,
+     "varlik": 181.77,
+     "yukumluluk": 372.96,
+     "turev_net": -3.23
     },
     {
      "t": "2026-01",
-     "net": -199.44,
-     "kisa": 6.59,
-     "varlik": 182.04,
-     "yukumluluk": 381.48,
-     "turev_net": -4.81
+     "net": -199.72,
+     "kisa": 6.28,
+     "varlik": 181.77,
+     "yukumluluk": 381.51,
+     "turev_net": -5.08
     },
     {
      "t": "2026-02",
-     "net": -202.18,
-     "kisa": 4.61,
-     "varlik": 183.25,
-     "yukumluluk": 385.44,
-     "turev_net": -4.58
+     "net": -202.58,
+     "kisa": 4.24,
+     "varlik": 182.98,
+     "yukumluluk": 385.62,
+     "turev_net": -5.0
     },
     {
      "t": "2026-03",
-     "net": -195.74,
-     "kisa": 10.94,
-     "varlik": 187.31,
-     "yukumluluk": 383.05,
-     "turev_net": 0.15
+     "net": -196.17,
+     "kisa": 10.46,
+     "varlik": 187.1,
+     "yukumluluk": 383.24,
+     "turev_net": -0.21
     },
     {
      "t": "2026-04",
-     "net": -207.48,
-     "kisa": 5.48,
-     "varlik": 183.49,
-     "yukumluluk": 390.97,
-     "turev_net": -1.39
+     "net": -207.93,
+     "kisa": 7.31,
+     "varlik": 183.22,
+     "yukumluluk": 391.15,
+     "turev_net": -1.81
     },
     {
      "t": "2026-05",
-     "net": -205.21,
-     "kisa": 8.21,
-     "varlik": 186.64,
-     "yukumluluk": 391.86,
-     "turev_net": 0.04
+     "net": -205.67,
+     "kisa": 9.91,
+     "varlik": 186.37,
+     "yukumluluk": 392.04,
+     "turev_net": -0.38
     },
     {
      "t": "2026-06",
-     "net": -207.57,
-     "kisa": 4.9,
-     "varlik": 186.49,
-     "yukumluluk": 394.06,
-     "turev_net": -2.83
+     "net": -208.85,
+     "kisa": 3.66,
+     "varlik": 187.11,
+     "yukumluluk": 395.96,
+     "turev_net": -4.07
     },
     {
      "t": "2026-07",
-     "net": -212.57,
-     "kisa": 2.84,
-     "varlik": 188.89,
-     "yukumluluk": 401.47,
-     "turev_net": -7.84
+     "net": -212.92,
+     "kisa": 2.56,
+     "varlik": 188.61,
+     "yukumluluk": 401.54,
+     "turev_net": -8.11
     },
     {
      "t": "2026-08",
-     "net": -214.46,
-     "kisa": 7.61,
-     "varlik": 192.48,
-     "yukumluluk": 406.94,
-     "turev_net": -7.51
+     "net": -214.8,
+     "kisa": 7.33,
+     "varlik": 192.21,
+     "yukumluluk": 407.0,
+     "turev_net": -7.78
     },
     {
      "t": "2026-09",
-     "net": -210.21,
+     "net": -210.28,
      "kisa": 12.71,
      "varlik": 194.09,
-     "yukumluluk": 404.3,
+     "yukumluluk": 404.37,
      "turev_net": -7.12
+    },
+    {
+     "t": "2026-10",
+     "net": -208.05,
+     "kisa": 13.5,
+     "varlik": 195.53,
+     "yukumluluk": 403.58,
+     "turev_net": -8.85
     }
    ],
    "maliyet": [
@@ -22133,9 +22173,9 @@
      "t": "2025-12",
      "tl": 46.45,
      "usd_faiz": 7.37,
-     "kur_degisim": 19.76,
-     "doviz_tl": 28.59,
-     "fark": 17.86
+     "kur_degisim": 19.81,
+     "doviz_tl": 28.64,
+     "fark": 17.81
     }
    ],
    "mevduat": [
@@ -22903,15 +22943,15 @@
     },
     {
      "t": "2026-12-04",
-     "tl_mlr_usd": 96.26,
+     "tl_mlr_usd": 96.22,
      "yp_mlr_usd": 90.01,
-     "yp_pay": 48.32
+     "yp_pay": 48.33
     },
     {
      "t": "2026-12-11",
-     "tl_mlr_usd": 97.94,
+     "tl_mlr_usd": 97.89,
      "yp_mlr_usd": 90.37,
-     "yp_pay": 47.99
+     "yp_pay": 48.0
     }
    ],
    "kaynak": "TCMB EVDS (bie_hpbitablo6, bie_fdvy, TP.KTF18, TP.KTF17.USD, bie_hpbitablo3, bie_hpbitablo4)"
@@ -23046,14 +23086,14 @@
    },
    "ytd": {
     "yil": 2026,
-    "son_ay": 10,
-    "faiz_vergi": 22.1,
-    "onceki_faiz_vergi": 20.8,
-    "faiz_mlr": 2552.4,
-    "onceki_faiz_mlr": 1819.8,
-    "faiz_artis": 40.3
+    "son_ay": 11,
+    "faiz_vergi": 20.5,
+    "onceki_faiz_vergi": 19.4,
+    "faiz_mlr": 2684.8,
+    "onceki_faiz_mlr": 1937.7,
+    "faiz_artis": 38.6
    },
-   "son_butce_ayi": "2026-10",
+   "son_butce_ayi": "2026-11",
    "son_gsyh_ceyrek": "2026-07",
    "kaynak": "TCMB EVDS: Merkezi Yönetim Bütçe Gerçekleşmeleri (Hazine ve Maliye Bakanlığı; TP.KB.GID001, TP.KB.GID002, TP.KB.GEL003), GSYH cari fiyatlarla (TÜİK; TP.GSYIH20.BY.B1GQ)"
   },
@@ -23100,8 +23140,8 @@
    },
    "tlref": {
     "deger": 38.99,
-    "tarih": "2026-12-18",
-    "onceki": 38.96,
+    "tarih": "2026-12-21",
+    "onceki": 38.99,
     "kaynak": "TCMB EVDS (TP.BISTTLREF.ORAN, Borsa İstanbul)"
    },
    "enf_surpriz": {
@@ -23364,57 +23404,57 @@
     "kaynak": "TÜİK TÜFE (TCMB EVDS TP.FG.J0, TP.TUKFIY2025.GENEL), TCMB Piyasa Katılımcıları Anketi (TP.PKAUO.S01.A.U); MacroLenz hesabı"
    },
    "ppf": {
-    "olusturma_zamani": "2026-12-22T05:46:36+00:00",
-    "son_tarih": "2026-12-22",
-    "baslangic_52h": "2025-12-23",
-    "kur_son": 51.3944,
-    "kur_baslangic": 42.7725,
-    "usdtl_52h_degisim": 20.16,
+    "olusturma_zamani": "2026-12-23T05:43:30+00:00",
+    "son_tarih": "2026-12-23",
+    "baslangic_52h": "2025-12-24",
+    "kur_son": 51.4207,
+    "kur_baslangic": 42.7859,
+    "usdtl_52h_degisim": 20.18,
     "fonlar": [
      {
       "kod": "TI1",
       "ad": "İş Portföy PPF",
       "banka": "İşbankası",
       "tl_52h": 44.26,
-      "usd_52h": 20.06,
-      "fiyat": 1875.818648
+      "usd_52h": 20.04,
+      "fiyat": 1877.665905
      },
      {
       "kod": "TZL",
       "ad": "Ziraat Portföy PPF",
       "banka": "Ziraat",
       "tl_52h": 44.77,
-      "usd_52h": 20.48,
-      "fiyat": 0.155606
+      "usd_52h": 20.46,
+      "fiyat": 0.155764
      },
      {
       "kod": "GTL",
       "ad": "Garanti Portföy PPF",
       "banka": "Garanti",
-      "tl_52h": 43.86,
-      "usd_52h": 19.73,
-      "fiyat": 0.151463
+      "tl_52h": 43.87,
+      "usd_52h": 19.71,
+      "fiyat": 0.151618
      },
      {
       "kod": "YLB",
       "ad": "Yapı Kredi Portföy PPF",
       "banka": "Yapı Kredi",
       "tl_52h": 44.26,
-      "usd_52h": 20.06,
-      "fiyat": 2.047237
+      "usd_52h": 20.04,
+      "fiyat": 2.049245
      },
      {
       "kod": "TKM",
       "ad": "TEB Portföy PPF",
       "banka": "TEB",
-      "tl_52h": 44.76,
-      "usd_52h": 20.47,
-      "fiyat": 0.242688
+      "tl_52h": 44.77,
+      "usd_52h": 20.46,
+      "fiyat": 0.242942
      }
     ],
     "sepet": {
-     "tl_52h": 44.38,
-     "usd_52h": 20.16,
+     "tl_52h": 44.39,
+     "usd_52h": 20.14,
      "seri": [
       {
        "t": "2022-12-23",
@@ -24462,9 +24502,9 @@
        "usd": 20.26
       },
       {
-       "t": "2026-12-22",
-       "tl": 44.38,
-       "usd": 20.16
+       "t": "2026-12-23",
+       "tl": 44.39,
+       "usd": 20.14
       }
      ]
     },
@@ -24536,34 +24576,58 @@
    }
   },
   "tcmb_bilanco": {
-   "guncelleme": "2026-12-22T05:46:42+00:00",
+   "guncelleme": "2026-12-23T05:43:37+00:00",
    "birim": "milyar TL",
    "son": {
-    "t": "2026-12-18",
-    "dis": 7457.1,
-    "yuk": 6006.5,
-    "haz": -48.3,
-    "api": 1050.2,
-    "deg": -728.0,
-    "dig": 3355.8,
-    "ndv": 1450.5,
-    "niv": 3629.7,
-    "rp": 5080.2
+    "t": "2026-12-21",
+    "dis": 7490.7,
+    "yuk": 6069.2,
+    "haz": -53.9,
+    "api": 1056.5,
+    "deg": -723.2,
+    "dig": 3357.2,
+    "ndv": 1421.5,
+    "niv": 3636.5,
+    "rp": 5058.0
    },
    "referans": {
     "h1": {
-     "t": "2026-12-11",
-     "dis": 7487.9,
-     "yuk": 5970.9,
-     "haz": -199.1,
-     "api": 1161.2,
-     "deg": -769.7,
-     "dig": 3357.2,
-     "ndv": 1517.0,
-     "niv": 3549.5,
-     "rp": 5066.5
+     "t": "2026-12-14",
+     "dis": 7372.4,
+     "yuk": 5971.8,
+     "haz": -167.4,
+     "api": 1141.2,
+     "deg": -738.3,
+     "dig": 3358.4,
+     "ndv": 1400.6,
+     "niv": 3594.0,
+     "rp": 4994.5
     },
     "h4": {
+     "t": "2026-11-23",
+     "dis": 7024.6,
+     "yuk": 6295.1,
+     "haz": -45.6,
+     "api": 1686.4,
+     "deg": -683.0,
+     "dig": 3284.1,
+     "ndv": 729.5,
+     "niv": 4242.0,
+     "rp": 4971.4
+    },
+    "y1": {
+     "t": "2025-12-22",
+     "dis": 8340.8,
+     "yuk": 5316.3,
+     "haz": -405.3,
+     "api": 188.8,
+     "deg": -1082.7,
+     "dig": 2507.0,
+     "ndv": 3024.4,
+     "niv": 1207.8,
+     "rp": 4232.2
+    },
+    "a1": {
      "t": "2026-11-20",
      "dis": 7263.2,
      "yuk": 6264.3,
@@ -24574,686 +24638,662 @@
      "ndv": 998.9,
      "niv": 4042.0,
      "rp": 5040.9
-    },
-    "y1": {
-     "t": "2025-12-19",
-     "dis": 8306.5,
-     "yuk": 5275.2,
-     "haz": -429.9,
-     "api": 242.8,
-     "deg": -1023.7,
-     "dig": 2501.6,
-     "ndv": 3031.2,
-     "niv": 1290.9,
-     "rp": 4322.1
-    },
-    "a1": {
-     "t": "2026-11-18",
-     "dis": 7921.0,
-     "yuk": 6276.0,
-     "haz": 347.2,
-     "api": 447.6,
-     "deg": -802.1,
-     "dig": 3281.0,
-     "ndv": 1645.1,
-     "niv": 3273.7,
-     "rp": 4918.7
     }
    },
    "haftalar": [
     {
-     "t": "2025-12-19",
-     "dis": 8306.5,
-     "yuk": 5275.2,
-     "haz": -429.9,
-     "api": 242.8,
-     "deg": -1023.7,
-     "dig": 2501.6,
-     "ndv": 3031.2,
-     "niv": 1290.9,
-     "rp": 4322.1
-    },
-    {
-     "t": "2025-12-26",
-     "dis": 8414.8,
-     "yuk": 5390.3,
-     "haz": -278.6,
-     "api": 193.3,
-     "deg": -1149.6,
-     "dig": 2510.7,
+     "t": "2025-12-22",
+     "dis": 8340.8,
+     "yuk": 5316.3,
+     "haz": -405.3,
+     "api": 188.8,
+     "deg": -1082.7,
+     "dig": 2507.0,
      "ndv": 3024.4,
-     "niv": 1275.9,
-     "rp": 4300.3
+     "niv": 1207.8,
+     "rp": 4232.2
     },
     {
-     "t": "2026-01-02",
-     "dis": 8195.7,
-     "yuk": 5334.2,
-     "haz": -492.4,
-     "api": 473.3,
-     "deg": -1086.0,
-     "dig": 2577.0,
-     "ndv": 2861.5,
-     "niv": 1471.8,
-     "rp": 4333.3
+     "t": "2025-12-29",
+     "dis": 8352.3,
+     "yuk": 5378.3,
+     "haz": -247.5,
+     "api": 133.9,
+     "deg": -1134.1,
+     "dig": 2514.2,
+     "ndv": 2974.0,
+     "niv": 1266.5,
+     "rp": 4240.5
     },
     {
-     "t": "2026-01-09",
-     "dis": 8535.1,
-     "yuk": 5396.3,
-     "haz": -679.7,
-     "api": 323.8,
-     "deg": -1158.5,
-     "dig": 2585.0,
-     "ndv": 3138.8,
-     "niv": 1070.7,
-     "rp": 4209.5
+     "t": "2026-01-05",
+     "dis": 8310.8,
+     "yuk": 5362.3,
+     "haz": -600.8,
+     "api": 417.3,
+     "deg": -1124.0,
+     "dig": 2582.2,
+     "ndv": 2948.5,
+     "niv": 1274.6,
+     "rp": 4223.2
     },
     {
-     "t": "2026-01-16",
-     "dis": 8951.4,
-     "yuk": 5580.0,
-     "haz": -16.4,
-     "api": -461.3,
-     "deg": -1279.6,
-     "dig": 2607.1,
-     "ndv": 3371.5,
-     "niv": 849.9,
-     "rp": 4221.3
+     "t": "2026-01-12",
+     "dis": 8678.4,
+     "yuk": 5416.3,
+     "haz": -663.2,
+     "api": 212.7,
+     "deg": -1249.3,
+     "dig": 2592.9,
+     "ndv": 3262.1,
+     "niv": 893.1,
+     "rp": 4155.1
     },
     {
-     "t": "2026-01-23",
-     "dis": 9422.0,
-     "yuk": 5773.2,
-     "haz": 97.4,
-     "api": -281.3,
-     "deg": -1534.0,
-     "dig": 2621.7,
-     "ndv": 3648.8,
-     "niv": 903.8,
-     "rp": 4552.5
+     "t": "2026-01-19",
+     "dis": 9013.9,
+     "yuk": 5595.0,
+     "haz": 6.8,
+     "api": -649.8,
+     "deg": -1323.7,
+     "dig": 2612.8,
+     "ndv": 3419.0,
+     "niv": 646.1,
+     "rp": 4065.0
     },
     {
-     "t": "2026-01-30",
-     "dis": 9562.6,
-     "yuk": 5952.3,
-     "haz": -314.2,
-     "api": 138.4,
-     "deg": -1660.3,
-     "dig": 2684.8,
-     "ndv": 3610.3,
-     "niv": 848.8,
-     "rp": 4459.1
+     "t": "2026-01-26",
+     "dis": 9391.8,
+     "yuk": 5599.6,
+     "haz": 119.2,
+     "api": -368.2,
+     "deg": -1658.8,
+     "dig": 2626.8,
+     "ndv": 3792.2,
+     "niv": 719.0,
+     "rp": 4511.2
     },
     {
-     "t": "2026-02-06",
-     "dis": 9123.8,
-     "yuk": 5615.0,
-     "haz": -571.9,
-     "api": 204.8,
-     "deg": -1531.5,
-     "dig": 2693.5,
-     "ndv": 3508.8,
-     "niv": 795.0,
-     "rp": 4303.8
+     "t": "2026-02-02",
+     "dis": 8930.7,
+     "yuk": 5715.2,
+     "haz": -347.5,
+     "api": 146.4,
+     "deg": -1386.8,
+     "dig": 2685.1,
+     "ndv": 3215.5,
+     "niv": 1097.1,
+     "rp": 4312.6
     },
     {
-     "t": "2026-02-13",
-     "dis": 9336.1,
-     "yuk": 5722.4,
-     "haz": -229.7,
-     "api": -71.2,
-     "deg": -1612.2,
-     "dig": 2703.2,
-     "ndv": 3613.7,
-     "niv": 790.0,
-     "rp": 4403.7
+     "t": "2026-02-09",
+     "dis": 9227.7,
+     "yuk": 5669.1,
+     "haz": -570.7,
+     "api": 223.1,
+     "deg": -1618.0,
+     "dig": 2699.1,
+     "ndv": 3558.7,
+     "niv": 733.5,
+     "rp": 4292.2
     },
     {
-     "t": "2026-02-20",
-     "dis": 9106.8,
-     "yuk": 5602.9,
-     "haz": -407.1,
-     "api": 97.8,
-     "deg": -1674.9,
-     "dig": 2712.2,
-     "ndv": 3503.9,
-     "niv": 727.9,
-     "rp": 4231.9
+     "t": "2026-02-16",
+     "dis": 9388.0,
+     "yuk": 5727.6,
+     "haz": -181.8,
+     "api": -151.3,
+     "deg": -1639.3,
+     "dig": 2707.1,
+     "ndv": 3660.4,
+     "niv": 734.8,
+     "rp": 4395.2
     },
     {
-     "t": "2026-02-27",
-     "dis": 9324.6,
-     "yuk": 5683.8,
-     "haz": -347.4,
-     "api": 252.2,
-     "deg": -1791.5,
-     "dig": 2777.5,
-     "ndv": 3640.8,
-     "niv": 890.8,
-     "rp": 4531.7
+     "t": "2026-02-23",
+     "dis": 9199.1,
+     "yuk": 5723.4,
+     "haz": -383.6,
+     "api": 184.2,
+     "deg": -1756.4,
+     "dig": 2717.4,
+     "ndv": 3475.7,
+     "niv": 761.6,
+     "rp": 4237.3
     },
     {
-     "t": "2026-03-06",
-     "dis": 8788.9,
-     "yuk": 5744.8,
-     "haz": -583.9,
-     "api": 874.9,
-     "deg": -1747.2,
-     "dig": 2782.2,
-     "ndv": 3044.1,
-     "niv": 1326.0,
-     "rp": 4370.1
+     "t": "2026-03-02",
+     "dis": 9468.6,
+     "yuk": 5817.8,
+     "haz": -361.4,
+     "api": 182.6,
+     "deg": -1959.2,
+     "dig": 2780.1,
+     "ndv": 3650.8,
+     "niv": 642.0,
+     "rp": 4292.9
     },
     {
-     "t": "2026-03-13",
-     "dis": 8457.4,
-     "yuk": 5845.8,
-     "haz": 158.6,
-     "api": 775.1,
-     "deg": -1757.0,
-     "dig": 2785.7,
-     "ndv": 2611.6,
-     "niv": 1962.5,
-     "rp": 4574.1
+     "t": "2026-03-09",
+     "dis": 8534.4,
+     "yuk": 5824.8,
+     "haz": -616.9,
+     "api": 1125.5,
+     "deg": -1753.8,
+     "dig": 2785.2,
+     "ndv": 2709.5,
+     "niv": 1540.0,
+     "rp": 4249.6
     },
     {
-     "t": "2026-03-19",
-     "dis": 7934.3,
-     "yuk": 5780.9,
-     "haz": 73.9,
-     "api": 952.6,
-     "deg": -1474.6,
-     "dig": 2786.4,
-     "ndv": 2153.4,
-     "niv": 2338.2,
-     "rp": 4491.7
+     "t": "2026-03-16",
+     "dis": 8184.1,
+     "yuk": 5888.4,
+     "haz": 225.5,
+     "api": 915.2,
+     "deg": -1692.1,
+     "dig": 2786.9,
+     "ndv": 2295.7,
+     "niv": 2235.5,
+     "rp": 4531.2
     },
     {
-     "t": "2026-03-27",
-     "dis": 6986.9,
-     "yuk": 5783.0,
-     "haz": -7.9,
-     "api": 1890.9,
-     "deg": -1306.8,
-     "dig": 2784.2,
-     "ndv": 1203.8,
-     "niv": 3360.4,
-     "rp": 4564.2
+     "t": "2026-03-23",
+     "dis": 7218.6,
+     "yuk": 5708.0,
+     "haz": 35.4,
+     "api": 1433.9,
+     "deg": -1191.7,
+     "dig": 2785.4,
+     "ndv": 1510.5,
+     "niv": 3063.0,
+     "rp": 4573.5
     },
     {
-     "t": "2026-04-03",
-     "dis": 7307.2,
-     "yuk": 5620.3,
-     "haz": -230.7,
-     "api": 1349.0,
-     "deg": -1091.7,
-     "dig": 2533.9,
-     "ndv": 1687.0,
-     "niv": 2560.4,
-     "rp": 4247.4
+     "t": "2026-03-30",
+     "dis": 6746.1,
+     "yuk": 5674.0,
+     "haz": -99.4,
+     "api": 2071.4,
+     "deg": -1365.5,
+     "dig": 2784.0,
+     "ndv": 1072.1,
+     "niv": 3390.4,
+     "rp": 4462.5
     },
     {
-     "t": "2026-04-10",
-     "dis": 7729.1,
-     "yuk": 5604.9,
-     "haz": -317.1,
-     "api": 1174.6,
-     "deg": -1149.1,
-     "dig": 2526.1,
-     "ndv": 2124.2,
-     "niv": 2234.5,
-     "rp": 4358.7
+     "t": "2026-04-06",
+     "dis": 7237.3,
+     "yuk": 5563.1,
+     "haz": -251.4,
+     "api": 1300.8,
+     "deg": -1092.0,
+     "dig": 2534.9,
+     "ndv": 1674.2,
+     "niv": 2492.3,
+     "rp": 4166.5
     },
     {
-     "t": "2026-04-17",
-     "dis": 7913.4,
-     "yuk": 5568.1,
-     "haz": 256.4,
-     "api": 270.2,
-     "deg": -1163.9,
-     "dig": 2556.2,
-     "ndv": 2345.3,
-     "niv": 1918.9,
-     "rp": 4264.2
+     "t": "2026-04-13",
+     "dis": 7787.8,
+     "yuk": 5585.8,
+     "haz": -31.4,
+     "api": 725.2,
+     "deg": -1123.4,
+     "dig": 2528.4,
+     "ndv": 2202.0,
+     "niv": 2098.8,
+     "rp": 4300.7
     },
     {
-     "t": "2026-04-24",
-     "dis": 7789.9,
-     "yuk": 5694.4,
-     "haz": 201.5,
-     "api": 625.6,
-     "deg": -1099.8,
-     "dig": 2559.5,
-     "ndv": 2095.5,
-     "niv": 2286.7,
-     "rp": 4382.1
+     "t": "2026-04-20",
+     "dis": 7945.5,
+     "yuk": 5617.2,
+     "haz": 73.5,
+     "api": 466.9,
+     "deg": -1157.6,
+     "dig": 2559.1,
+     "ndv": 2328.3,
+     "niv": 1941.9,
+     "rp": 4270.2
     },
     {
-     "t": "2026-04-30",
-     "dis": 7567.8,
-     "yuk": 5485.9,
-     "haz": -17.2,
-     "api": 916.2,
-     "deg": -1074.7,
-     "dig": 2617.2,
-     "ndv": 2081.9,
-     "niv": 2441.4,
-     "rp": 4523.3
+     "t": "2026-04-27",
+     "dis": 7760.1,
+     "yuk": 5718.5,
+     "haz": 202.9,
+     "api": 751.4,
+     "deg": -1120.2,
+     "dig": 2563.0,
+     "ndv": 2041.6,
+     "niv": 2397.2,
+     "rp": 4438.8
     },
     {
-     "t": "2026-05-08",
-     "dis": 7868.6,
-     "yuk": 5748.0,
-     "haz": -229.8,
-     "api": 1270.0,
-     "deg": -1105.6,
-     "dig": 2615.6,
-     "ndv": 2120.6,
-     "niv": 2550.3,
-     "rp": 4670.9
+     "t": "2026-05-04",
+     "dis": 7470.0,
+     "yuk": 5634.8,
+     "haz": -158.2,
+     "api": 929.9,
+     "deg": -1011.3,
+     "dig": 2615.9,
+     "ndv": 1835.2,
+     "niv": 2376.3,
+     "rp": 4211.5
     },
     {
-     "t": "2026-05-15",
-     "dis": 7768.6,
-     "yuk": 5725.1,
-     "haz": 39.5,
-     "api": 1026.1,
-     "deg": -1019.9,
-     "dig": 2618.0,
-     "ndv": 2043.5,
-     "niv": 2663.6,
-     "rp": 4707.2
+     "t": "2026-05-11",
+     "dis": 7799.9,
+     "yuk": 5742.9,
+     "haz": -334.2,
+     "api": 1249.7,
+     "deg": -1070.4,
+     "dig": 2617.1,
+     "ndv": 2057.0,
+     "niv": 2462.3,
+     "rp": 4519.3
     },
     {
-     "t": "2026-05-22",
-     "dis": 7415.4,
-     "yuk": 5553.1,
-     "haz": -86.4,
-     "api": 1562.3,
-     "deg": -1007.8,
-     "dig": 2620.3,
-     "ndv": 1862.3,
-     "niv": 3088.3,
-     "rp": 4950.7
+     "t": "2026-05-18",
+     "dis": 7674.8,
+     "yuk": 5684.3,
+     "haz": 81.5,
+     "api": 844.1,
+     "deg": -1019.1,
+     "dig": 2619.4,
+     "ndv": 1990.5,
+     "niv": 2525.9,
+     "rp": 4516.5
     },
     {
-     "t": "2026-05-26",
-     "dis": 7367.7,
-     "yuk": 5576.9,
-     "haz": -73.2,
-     "api": 1421.0,
-     "deg": -1011.0,
-     "dig": 2661.3,
-     "ndv": 1790.8,
-     "niv": 2998.1,
-     "rp": 4788.9
+     "t": "2026-05-25",
+     "dis": 7433.2,
+     "yuk": 5533.7,
+     "haz": -122.9,
+     "api": 1360.5,
+     "deg": -1009.0,
+     "dig": 2621.2,
+     "ndv": 1899.5,
+     "niv": 2849.8,
+     "rp": 4749.4
     },
     {
-     "t": "2026-06-05",
-     "dis": 7448.4,
-     "yuk": 5558.5,
-     "haz": -96.8,
-     "api": 1405.6,
-     "deg": -984.9,
-     "dig": 2658.7,
-     "ndv": 1889.8,
-     "niv": 2982.5,
-     "rp": 4872.4
+     "t": "2026-06-01",
+     "dis": 7334.0,
+     "yuk": 5718.9,
+     "haz": -107.6,
+     "api": 1630.4,
+     "deg": -993.7,
+     "dig": 2661.8,
+     "ndv": 1615.1,
+     "niv": 3190.9,
+     "rp": 4805.9
     },
     {
-     "t": "2026-06-12",
-     "dis": 7133.3,
-     "yuk": 5355.0,
-     "haz": -338.2,
-     "api": 1490.8,
-     "deg": -796.5,
-     "dig": 2625.2,
-     "ndv": 1778.3,
-     "niv": 2981.3,
-     "rp": 4759.6
+     "t": "2026-06-08",
+     "dis": 7288.5,
+     "yuk": 5515.3,
+     "haz": -412.4,
+     "api": 1621.7,
+     "deg": -861.4,
+     "dig": 2658.0,
+     "ndv": 1773.2,
+     "niv": 3005.9,
+     "rp": 4779.1
     },
     {
-     "t": "2026-06-19",
-     "dis": 7393.5,
-     "yuk": 5164.7,
-     "haz": -13.2,
-     "api": 631.7,
-     "deg": -760.3,
-     "dig": 2626.9,
-     "ndv": 2228.7,
-     "niv": 2485.2,
-     "rp": 4713.9
+     "t": "2026-06-15",
+     "dis": 7333.5,
+     "yuk": 5436.6,
+     "haz": -270.4,
+     "api": 1338.2,
+     "deg": -863.8,
+     "dig": 2628.0,
+     "ndv": 1896.9,
+     "niv": 2832.0,
+     "rp": 4728.9
     },
     {
-     "t": "2026-06-26",
-     "dis": 7041.3,
-     "yuk": 5123.6,
-     "haz": 43.1,
-     "api": 849.7,
-     "deg": -676.8,
-     "dig": 2630.6,
-     "ndv": 1917.7,
-     "niv": 2846.6,
-     "rp": 4764.3
+     "t": "2026-06-22",
+     "dis": 7391.7,
+     "yuk": 5260.4,
+     "haz": 4.5,
+     "api": 789.3,
+     "deg": -793.9,
+     "dig": 2629.3,
+     "ndv": 2131.3,
+     "niv": 2629.1,
+     "rp": 4760.4
     },
     {
-     "t": "2026-07-03",
-     "dis": 7569.0,
-     "yuk": 5300.7,
-     "haz": -401.0,
-     "api": 919.5,
-     "deg": -870.0,
-     "dig": 2825.7,
-     "ndv": 2268.3,
-     "niv": 2474.2,
-     "rp": 4742.4
+     "t": "2026-06-29",
+     "dis": 7163.7,
+     "yuk": 5163.8,
+     "haz": 37.7,
+     "api": 801.9,
+     "deg": -669.9,
+     "dig": 2632.0,
+     "ndv": 2000.0,
+     "niv": 2801.8,
+     "rp": 4801.7
     },
     {
-     "t": "2026-07-10",
-     "dis": 7767.5,
-     "yuk": 5429.0,
-     "haz": -503.3,
-     "api": 780.8,
-     "deg": -833.0,
-     "dig": 2831.3,
-     "ndv": 2338.5,
-     "niv": 2275.8,
-     "rp": 4614.3
+     "t": "2026-07-06",
+     "dis": 7697.2,
+     "yuk": 5397.4,
+     "haz": -404.5,
+     "api": 833.4,
+     "deg": -845.8,
+     "dig": 2827.6,
+     "ndv": 2299.8,
+     "niv": 2410.7,
+     "rp": 4710.5
     },
     {
-     "t": "2026-07-17",
-     "dis": 7663.5,
-     "yuk": 5456.0,
-     "haz": 221.1,
-     "api": 131.0,
-     "deg": -772.8,
-     "dig": 2840.5,
-     "ndv": 2207.5,
-     "niv": 2419.8,
-     "rp": 4627.3
+     "t": "2026-07-13",
+     "dis": 7751.6,
+     "yuk": 5412.5,
+     "haz": -165.6,
+     "api": 467.3,
+     "deg": -814.6,
+     "dig": 2835.3,
+     "ndv": 2339.0,
+     "niv": 2322.4,
+     "rp": 4661.4
     },
     {
-     "t": "2026-07-24",
-     "dis": 7802.1,
-     "yuk": 5572.8,
-     "haz": 261.5,
-     "api": 128.0,
-     "deg": -816.5,
-     "dig": 2850.6,
-     "ndv": 2229.2,
-     "niv": 2423.6,
-     "rp": 4652.8
+     "t": "2026-07-20",
+     "dis": 7797.9,
+     "yuk": 5453.4,
+     "haz": 223.0,
+     "api": -99.5,
+     "deg": -784.1,
+     "dig": 2844.3,
+     "ndv": 2344.5,
+     "niv": 2183.7,
+     "rp": 4528.2
     },
     {
-     "t": "2026-07-31",
-     "dis": 7907.3,
-     "yuk": 5543.6,
-     "haz": -27.4,
-     "api": 446.6,
-     "deg": -824.8,
-     "dig": 2935.0,
-     "ndv": 2363.6,
-     "niv": 2529.3,
-     "rp": 4893.0
+     "t": "2026-07-27",
+     "dis": 7845.8,
+     "yuk": 5622.1,
+     "haz": 264.1,
+     "api": 145.4,
+     "deg": -846.9,
+     "dig": 2854.2,
+     "ndv": 2223.7,
+     "niv": 2416.9,
+     "rp": 4640.5
     },
     {
-     "t": "2026-08-07",
-     "dis": 8589.7,
-     "yuk": 5805.5,
-     "haz": -252.4,
-     "api": 142.5,
-     "deg": -1008.9,
-     "dig": 2940.8,
-     "ndv": 2784.2,
-     "niv": 1822.1,
-     "rp": 4606.3
+     "t": "2026-08-03",
+     "dis": 7885.8,
+     "yuk": 5610.4,
+     "haz": -199.9,
+     "api": 504.1,
+     "deg": -819.4,
+     "dig": 2937.0,
+     "ndv": 2275.4,
+     "niv": 2421.8,
+     "rp": 4697.1
     },
     {
-     "t": "2026-08-14",
-     "dis": 8865.7,
-     "yuk": 5891.0,
-     "haz": 180.3,
-     "api": -226.5,
-     "deg": -1068.0,
-     "dig": 2948.9,
-     "ndv": 2974.7,
-     "niv": 1834.8,
-     "rp": 4809.4
+     "t": "2026-08-10",
+     "dis": 8723.0,
+     "yuk": 5853.9,
+     "haz": -217.3,
+     "api": 140.9,
+     "deg": -1040.7,
+     "dig": 2944.8,
+     "ndv": 2869.1,
+     "niv": 1827.8,
+     "rp": 4696.9
     },
     {
-     "t": "2026-08-21",
-     "dis": 9150.7,
-     "yuk": 6133.8,
-     "haz": -127.7,
-     "api": 172.3,
-     "deg": -1238.7,
-     "dig": 2958.7,
-     "ndv": 3016.9,
-     "niv": 1764.6,
-     "rp": 4781.4
+     "t": "2026-08-17",
+     "dis": 8947.8,
+     "yuk": 5930.8,
+     "haz": 192.4,
+     "api": -271.4,
+     "deg": -1101.7,
+     "dig": 2954.4,
+     "ndv": 3017.0,
+     "niv": 1773.7,
+     "rp": 4790.7
     },
     {
-     "t": "2026-08-28",
-     "dis": 9189.3,
-     "yuk": 6157.8,
-     "haz": -159.2,
-     "api": 454.1,
-     "deg": -1282.6,
-     "dig": 2971.0,
-     "ndv": 3031.5,
-     "niv": 1983.3,
-     "rp": 5014.8
-    },
-    {
-     "t": "2026-09-04",
-     "dis": 9013.2,
-     "yuk": 6031.2,
-     "haz": -496.8,
-     "api": 610.8,
-     "deg": -1192.8,
-     "dig": 3045.6,
+     "t": "2026-08-24",
+     "dis": 9192.1,
+     "yuk": 6210.2,
+     "haz": -98.6,
+     "api": 342.9,
+     "deg": -1280.2,
+     "dig": 2964.6,
      "ndv": 2981.9,
-     "niv": 1966.7,
-     "rp": 4948.7
+     "niv": 1928.6,
+     "rp": 4910.5
     },
     {
-     "t": "2026-09-11",
-     "dis": 8779.5,
-     "yuk": 5949.6,
-     "haz": -49.9,
-     "api": 386.7,
-     "deg": -1108.8,
-     "dig": 3053.2,
-     "ndv": 2829.9,
-     "niv": 2281.1,
-     "rp": 5111.0
+     "t": "2026-08-31",
+     "dis": 9107.0,
+     "yuk": 6120.5,
+     "haz": -256.6,
+     "api": 495.5,
+     "deg": -1286.3,
+     "dig": 3043.7,
+     "ndv": 2986.5,
+     "niv": 1996.3,
+     "rp": 4982.9
     },
     {
-     "t": "2026-09-18",
-     "dis": 8607.1,
-     "yuk": 6052.9,
-     "haz": -55.6,
-     "api": 563.0,
-     "deg": -1158.1,
-     "dig": 3071.5,
-     "ndv": 2554.3,
-     "niv": 2420.9,
-     "rp": 4975.2
+     "t": "2026-09-07",
+     "dis": 8976.6,
+     "yuk": 6009.8,
+     "haz": -520.4,
+     "api": 530.5,
+     "deg": -1144.9,
+     "dig": 3050.2,
+     "ndv": 2966.9,
+     "niv": 1915.4,
+     "rp": 4882.3
     },
     {
-     "t": "2026-09-25",
-     "dis": 8471.8,
-     "yuk": 6027.6,
-     "haz": 121.0,
-     "api": 453.1,
-     "deg": -1102.7,
-     "dig": 3080.8,
-     "ndv": 2444.2,
-     "niv": 2552.2,
-     "rp": 4996.3
+     "t": "2026-09-14",
+     "dis": 8718.5,
+     "yuk": 5920.1,
+     "haz": 15.0,
+     "api": 264.2,
+     "deg": -1069.6,
+     "dig": 3057.6,
+     "ndv": 2798.5,
+     "niv": 2267.3,
+     "rp": 5065.8
     },
     {
-     "t": "2026-10-02",
-     "dis": 8303.1,
-     "yuk": 5909.5,
-     "haz": -410.2,
-     "api": 714.0,
-     "deg": -1079.4,
-     "dig": 3203.2,
-     "ndv": 2393.6,
-     "niv": 2427.7,
-     "rp": 4821.4
+     "t": "2026-09-21",
+     "dis": 8581.6,
+     "yuk": 6062.6,
+     "haz": -45.8,
+     "api": 451.7,
+     "deg": -1125.5,
+     "dig": 3077.0,
+     "ndv": 2518.9,
+     "niv": 2357.4,
+     "rp": 4876.3
     },
     {
-     "t": "2026-10-09",
-     "dis": 8538.9,
-     "yuk": 5969.9,
-     "haz": -351.4,
-     "api": 586.3,
-     "deg": -1094.7,
-     "dig": 3187.7,
-     "ndv": 2569.0,
-     "niv": 2327.9,
-     "rp": 4896.9
+     "t": "2026-09-28",
+     "dis": 8325.6,
+     "yuk": 5967.6,
+     "haz": 124.2,
+     "api": 376.3,
+     "deg": -991.3,
+     "dig": 3084.2,
+     "ndv": 2358.0,
+     "niv": 2593.3,
+     "rp": 4951.3
     },
     {
-     "t": "2026-10-16",
-     "dis": 8449.8,
-     "yuk": 6175.8,
-     "haz": 332.2,
-     "api": 153.3,
-     "deg": -1101.5,
-     "dig": 3198.2,
-     "ndv": 2274.0,
-     "niv": 2582.3,
-     "rp": 4856.3
+     "t": "2026-10-05",
+     "dis": 8308.7,
+     "yuk": 5923.1,
+     "haz": -399.8,
+     "api": 624.2,
+     "deg": -1065.8,
+     "dig": 3208.3,
+     "ndv": 2385.6,
+     "niv": 2367.0,
+     "rp": 4752.5
     },
     {
-     "t": "2026-10-23",
-     "dis": 8146.3,
-     "yuk": 6277.3,
-     "haz": 265.4,
-     "api": 744.7,
-     "deg": -994.8,
-     "dig": 3204.0,
-     "ndv": 1869.0,
-     "niv": 3219.2,
-     "rp": 5088.2
+     "t": "2026-10-12",
+     "dis": 8572.8,
+     "yuk": 5995.6,
+     "haz": -314.9,
+     "api": 513.3,
+     "deg": -1083.1,
+     "dig": 3192.9,
+     "ndv": 2577.2,
+     "niv": 2308.1,
+     "rp": 4885.3
     },
     {
-     "t": "2026-10-30",
-     "dis": 7967.8,
-     "yuk": 6328.6,
-     "haz": 14.8,
-     "api": 980.0,
-     "deg": -968.2,
-     "dig": 3270.5,
-     "ndv": 1639.2,
-     "niv": 3297.1,
-     "rp": 4936.3
+     "t": "2026-10-19",
+     "dis": 8430.5,
+     "yuk": 6228.4,
+     "haz": 366.4,
+     "api": 63.5,
+     "deg": -1090.5,
+     "dig": 3202.1,
+     "ndv": 2202.1,
+     "niv": 2541.5,
+     "rp": 4743.6
     },
     {
-     "t": "2026-11-06",
-     "dis": 8168.2,
-     "yuk": 6348.8,
-     "haz": -204.5,
-     "api": 1204.3,
-     "deg": -999.1,
-     "dig": 3275.0,
-     "ndv": 1819.4,
-     "niv": 3275.7,
-     "rp": 5095.1
+     "t": "2026-10-26",
+     "dis": 8039.6,
+     "yuk": 6324.2,
+     "haz": 291.0,
+     "api": 767.4,
+     "deg": -990.5,
+     "dig": 3207.4,
+     "ndv": 1715.4,
+     "niv": 3275.1,
+     "rp": 4990.5
     },
     {
-     "t": "2026-11-13",
-     "dis": 8088.8,
-     "yuk": 6262.7,
-     "haz": 170.3,
-     "api": 704.4,
-     "deg": -892.7,
-     "dig": 3277.7,
-     "ndv": 1826.1,
-     "niv": 3259.8,
-     "rp": 5085.8
+     "t": "2026-11-02",
+     "dis": 7811.5,
+     "yuk": 6308.5,
+     "haz": -16.9,
+     "api": 934.2,
+     "deg": -863.4,
+     "dig": 3271.2,
+     "ndv": 1502.9,
+     "niv": 3325.1,
+     "rp": 4828.1
     },
     {
-     "t": "2026-11-20",
-     "dis": 7263.2,
-     "yuk": 6264.3,
-     "haz": -65.0,
-     "api": 1483.6,
-     "deg": -657.1,
-     "dig": 3280.5,
-     "ndv": 998.9,
-     "niv": 4042.0,
-     "rp": 5040.9
+     "t": "2026-11-09",
+     "dis": 8214.2,
+     "yuk": 6335.6,
+     "haz": -204.8,
+     "api": 1140.6,
+     "deg": -1028.2,
+     "dig": 3279.4,
+     "ndv": 1878.6,
+     "niv": 3187.1,
+     "rp": 5065.6
     },
     {
-     "t": "2026-11-27",
-     "dis": 7041.3,
-     "yuk": 5945.3,
-     "haz": -65.2,
-     "api": 1443.6,
-     "deg": -711.6,
-     "dig": 3281.4,
-     "ndv": 1096.0,
-     "niv": 3948.2,
-     "rp": 5044.2
+     "t": "2026-11-16",
+     "dis": 7976.4,
+     "yuk": 6270.1,
+     "haz": 248.5,
+     "api": 655.4,
+     "deg": -866.1,
+     "dig": 3280.0,
+     "ndv": 1706.3,
+     "niv": 3317.8,
+     "rp": 5024.1
     },
     {
-     "t": "2026-12-04",
-     "dis": 7245.9,
-     "yuk": 5829.6,
-     "haz": -576.0,
-     "api": 1566.2,
-     "deg": -712.3,
-     "dig": 3358.6,
-     "ndv": 1416.3,
-     "niv": 3636.5,
-     "rp": 5052.8
+     "t": "2026-11-23",
+     "dis": 7024.6,
+     "yuk": 6295.1,
+     "haz": -45.6,
+     "api": 1686.4,
+     "deg": -683.0,
+     "dig": 3284.1,
+     "ndv": 729.5,
+     "niv": 4242.0,
+     "rp": 4971.4
     },
     {
-     "t": "2026-12-11",
-     "dis": 7487.9,
-     "yuk": 5970.9,
-     "haz": -199.1,
-     "api": 1161.2,
-     "deg": -769.7,
+     "t": "2026-11-30",
+     "dis": 7006.1,
+     "yuk": 5894.0,
+     "haz": -198.1,
+     "api": 1634.3,
+     "deg": -701.9,
+     "dig": 3361.2,
+     "ndv": 1112.2,
+     "niv": 4095.4,
+     "rp": 5207.6
+    },
+    {
+     "t": "2026-12-07",
+     "dis": 7425.3,
+     "yuk": 5945.2,
+     "haz": -621.5,
+     "api": 1634.0,
+     "deg": -805.5,
+     "dig": 3361.9,
+     "ndv": 1480.1,
+     "niv": 3568.9,
+     "rp": 5049.0
+    },
+    {
+     "t": "2026-12-14",
+     "dis": 7372.4,
+     "yuk": 5971.8,
+     "haz": -167.4,
+     "api": 1141.2,
+     "deg": -738.3,
+     "dig": 3358.4,
+     "ndv": 1400.6,
+     "niv": 3594.0,
+     "rp": 4994.5
+    },
+    {
+     "t": "2026-12-21",
+     "dis": 7490.7,
+     "yuk": 6069.2,
+     "haz": -53.9,
+     "api": 1056.5,
+     "deg": -723.2,
      "dig": 3357.2,
-     "ndv": 1517.0,
-     "niv": 3549.5,
-     "rp": 5066.5
-    },
-    {
-     "t": "2026-12-18",
-     "dis": 7457.1,
-     "yuk": 6006.5,
-     "haz": -48.3,
-     "api": 1050.2,
-     "deg": -728.0,
-     "dig": 3355.8,
-     "ndv": 1450.5,
-     "niv": 3629.7,
-     "rp": 5080.2
+     "ndv": 1421.5,
+     "niv": 3636.5,
+     "rp": 5058.0
     }
    ],
    "net_rezerv_degisim": {
-    "son_tarih": "2026-12-18",
-    "onceki_tarih": "2026-12-11",
+    "son_tarih": "2026-12-21",
+    "onceki_tarih": "2026-12-14",
     "kalemler": {
-     "dis": -1.2,
-     "dyuk": 0.15,
-     "bmev": 0.33
+     "dis": 1.71,
+     "dyuk": 0.06,
+     "bmev": -0.03
     },
     "kur": {
-     "son": 51.2131,
-     "onceki": 51.0035
+     "son": 51.2318,
+     "onceki": 51.0188
     },
-    "son": 35.01,
-    "onceki": 35.74,
-    "son_swap_haric": 4.77,
-    "onceki_swap_haric": 3.53
+    "son": 35.16,
+    "onceki": 33.41,
+    "son_swap_haric": 5.19,
+    "onceki_swap_haric": 1.61
    },
    "akis": {
     "satirlar": [
@@ -25274,118 +25314,118 @@
       "k": "net",
       "ad": "Net rezerv",
       "birim": "milyar dolar",
-      "t": "2026-12-18",
-      "son": 35.01,
-      "dh1": -0.73,
-      "t_h1": "2026-12-11",
-      "da1": -2.49,
-      "t_a1": "2026-11-18",
-      "dy1": -45.82,
-      "t_y1": "2025-12-19"
+      "t": "2026-12-21",
+      "son": 35.16,
+      "dh1": 1.75,
+      "t_h1": "2026-12-14",
+      "da1": 10.75,
+      "t_a1": "2026-11-20",
+      "dy1": -45.62,
+      "t_y1": "2025-12-22"
      },
      {
       "k": "swap_haric",
       "ad": "Swap hariç net rezerv",
       "birim": "milyar dolar",
-      "t": "2026-12-18",
-      "son": 4.77,
-      "dh1": 1.24,
-      "t_h1": "2026-12-11",
-      "da1": -20.31,
-      "t_a1": "2026-11-18",
-      "dy1": -63.25,
-      "t_y1": "2025-12-19"
+      "t": "2026-12-21",
+      "son": 5.19,
+      "dh1": 3.58,
+      "t_h1": "2026-12-14",
+      "da1": -6.95,
+      "t_a1": "2026-11-20",
+      "dy1": -63.21,
+      "t_y1": "2025-12-22"
      },
      {
       "k": "ndv",
       "ad": "Net dış varlıklar",
       "birim": "milyar TL",
-      "t": "2026-12-18",
-      "son": 1450.5,
-      "dh1": -66.5,
-      "t_h1": "2026-12-11",
-      "da1": -194.5,
-      "t_a1": "2026-11-18",
-      "dy1": -1580.7,
-      "t_y1": "2025-12-19"
+      "t": "2026-12-21",
+      "son": 1421.5,
+      "dh1": 20.9,
+      "t_h1": "2026-12-14",
+      "da1": 422.6,
+      "t_a1": "2026-11-20",
+      "dy1": -1603.0,
+      "t_y1": "2025-12-22"
      },
      {
       "k": "haz",
       "ad": "Kamuya net kredi (Hazine)",
       "birim": "milyar TL",
-      "t": "2026-12-18",
-      "son": -48.3,
-      "dh1": 150.8,
-      "t_h1": "2026-12-11",
-      "da1": -395.5,
-      "t_a1": "2026-11-18",
-      "dy1": 381.6,
-      "t_y1": "2025-12-19"
+      "t": "2026-12-21",
+      "son": -53.9,
+      "dh1": 113.4,
+      "t_h1": "2026-12-14",
+      "da1": 11.0,
+      "t_a1": "2026-11-20",
+      "dy1": 351.4,
+      "t_y1": "2025-12-22"
      },
      {
       "k": "api",
       "ad": "Açık piyasa işlemleri (net fonlama)",
       "birim": "milyar TL",
-      "t": "2026-12-18",
-      "son": 1050.2,
-      "dh1": -111.0,
-      "t_h1": "2026-12-11",
-      "da1": 602.6,
-      "t_a1": "2026-11-18",
-      "dy1": 807.4,
-      "t_y1": "2025-12-19"
+      "t": "2026-12-21",
+      "son": 1056.5,
+      "dh1": -84.7,
+      "t_h1": "2026-12-14",
+      "da1": -427.1,
+      "t_a1": "2026-11-20",
+      "dy1": 867.6,
+      "t_y1": "2025-12-22"
      },
      {
       "k": "deg",
       "ad": "Değerleme hesabı",
       "birim": "milyar TL",
-      "t": "2026-12-18",
-      "son": -728.0,
-      "dh1": 41.7,
-      "t_h1": "2026-12-11",
-      "da1": 74.2,
-      "t_a1": "2026-11-18",
-      "dy1": 295.7,
-      "t_y1": "2025-12-19"
+      "t": "2026-12-21",
+      "son": -723.2,
+      "dh1": 15.1,
+      "t_h1": "2026-12-14",
+      "da1": -66.1,
+      "t_a1": "2026-11-20",
+      "dy1": 359.5,
+      "t_y1": "2025-12-22"
      },
      {
       "k": "dig",
       "ad": "Diğer kalemler (net)",
       "birim": "milyar TL",
-      "t": "2026-12-18",
-      "son": 3355.8,
-      "dh1": -1.4,
-      "t_h1": "2026-12-11",
-      "da1": 74.8,
-      "t_a1": "2026-11-18",
-      "dy1": 854.2,
-      "t_y1": "2025-12-19"
+      "t": "2026-12-21",
+      "son": 3357.2,
+      "dh1": -1.3,
+      "t_h1": "2026-12-14",
+      "da1": 76.7,
+      "t_a1": "2026-11-20",
+      "dy1": 850.2,
+      "t_y1": "2025-12-22"
      },
      {
       "k": "niv",
       "ad": "Net iç varlıklar",
       "birim": "milyar TL",
-      "t": "2026-12-18",
-      "son": 3629.7,
-      "dh1": 80.2,
-      "t_h1": "2026-12-11",
-      "da1": 356.0,
-      "t_a1": "2026-11-18",
-      "dy1": 2338.9,
-      "t_y1": "2025-12-19"
+      "t": "2026-12-21",
+      "son": 3636.5,
+      "dh1": 42.5,
+      "t_h1": "2026-12-14",
+      "da1": -405.4,
+      "t_a1": "2026-11-20",
+      "dy1": 2428.8,
+      "t_y1": "2025-12-22"
      },
      {
       "k": "rp",
       "ad": "Rezerv para",
       "birim": "milyar TL",
-      "t": "2026-12-18",
-      "son": 5080.2,
-      "dh1": 13.7,
-      "t_h1": "2026-12-11",
-      "da1": 161.5,
-      "t_a1": "2026-11-18",
-      "dy1": 758.2,
-      "t_y1": "2025-12-19"
+      "t": "2026-12-21",
+      "son": 5058.0,
+      "dh1": 63.5,
+      "t_h1": "2026-12-14",
+      "da1": 17.1,
+      "t_a1": "2026-11-20",
+      "dy1": 825.8,
+      "t_y1": "2025-12-22"
      }
     ],
     "kaynak": "TCMB EVDS: Analitik Bilanço (bie_abanlbil), brüt rezerv (TP.AB.TOPLAM), swap stoku (TP.SWAPTEKTAR); net ve swap hariç net rezerv MacroLenz hesaplaması"
@@ -25394,7 +25434,7 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "odemeler_dengesi": {
-   "guncelleme": "2026-12-22T05:46:43+00:00",
+   "guncelleme": "2026-12-23T05:43:38+00:00",
    "birim": "milyar ABD doları",
    "kaynak_url": "https://evds3.tcmb.gov.tr",
    "eksik": [],
@@ -26005,9 +26045,9 @@
    }
   },
   "hazine_ozeti": {
-   "tarih": "2026-12-22",
-   "uretim": "2026-12-22T05:46:50+00:00",
-   "gun_ozeti": "Türkiye piyasa göstergelerinde (CDS ve tahvil) son bir haftada belirgin bir bozulma görülmüyor; buna karşın rezervlerdeki erime, kısa vadeli dış borç yükü, TCMB bilançosundaki dış varlık kaybı, cari açık ve imalat sanayindeki zayıflık dikkat gerektiriyor.",
+   "tarih": "2026-12-23",
+   "uretim": "2026-12-23T05:43:44+00:00",
+   "gun_ozeti": "Türkiye piyasa göstergelerinde (CDS ve tahvil) son bir haftada belirgin bir bozulma görülmüyor; buna karşın rezervlerdeki erime, kısa vadeli dış borç yükü, cari açık ve imalat sanayindeki zayıflık dikkat gerektiriyor.",
    "ne_oldu": [
     {
      "baslik": "Politika faizi ve enflasyon",
@@ -26015,18 +26055,18 @@
     },
     {
      "baslik": "Tahvil faizleri ve getiri eğrisi",
-     "metin": "2 yıllık tahvil faizi %41,88, 10 yıllık %37,56. Getiri eğrisi ters: kısa vade, uzun vadenin 432 baz puan üzerinde; kısa vadeli borçlanma maliyeti uzun vadeye göre yüksek. 2 yıllık faiz bir haftada 23 baz puan yükseldi."
+     "metin": "2 yıllık tahvil faizi %41,90, 10 yıllık %37,53. Getiri eğrisi ters: kısa vade, uzun vadenin 437 baz puan üzerinde; kısa vadeli borçlanma maliyeti uzun vadeye göre yüksek. 2 yıllık faiz bir haftada 28 baz puan yükseldi."
     },
     {
      "baslik": "Risk primi ve küresel piyasalar",
-     "metin": "Türkiye 5 yıllık CDS primi 286,72 baz puan; bir haftada 4,54 baz puan arttı.",
+     "metin": "Türkiye 5 yıllık CDS primi 283,34 baz puan; bir haftada 9,10 baz puan azaldı.",
      "canli_ek": true
     }
    ],
    "riskler": [
     {
      "baslik": "TCMB rezervleri",
-     "metin": "Swap hariç net rezerv son bir ayda 20,3 milyar dolar azaldı (18 Aralık itibarıyla 4,8 milyar dolar). Rezervdeki hızlı erime, olası bir dış şokta TCMB'nin kullanabileceği tamponu daraltıyor.",
+     "metin": "Swap hariç net rezerv son bir ayda 7,0 milyar dolar azaldı (21 Aralık itibarıyla 5,2 milyar dolar). Rezervdeki hızlı erime, olası bir dış şokta TCMB'nin kullanabileceği tamponu daraltıyor.",
      "seviye": "yuksek",
      "esikler": [
       "rezerv_swaphar_ay",
@@ -26039,14 +26079,6 @@
      "seviye": "yuksek",
      "esikler": [
       "kvdb_rezerv"
-     ]
-    },
-    {
-     "baslik": "TCMB bilançosu",
-     "metin": "TCMB analitik bilançosunda net dış varlıklar son bir ayda %11,8 azaldı (18 Aralık). Aynı dönemde net iç varlıklar arttı; piyasaya verilen TL likidite giderek daha çok iç kaynaklardan sağlanıyor. Bu yapı, döviz talebinin sürmesi halinde bilançonun dış şoklara duyarlılığını artırabilir.",
-     "seviye": "dikkat",
-     "esikler": [
-      "ndv_ay_yuzde"
      ]
     },
     {
@@ -26083,21 +26115,21 @@
    "riskometre": [
     {
      "ad": "Türkiye 5 yıllık CDS",
-     "degisim": "+4,54 baz puan",
-     "yon_risk": 0,
-     "tarih": "21 Aralık"
+     "degisim": "-9,10 baz puan",
+     "yon_risk": -1,
+     "tarih": "22 Aralık"
     },
     {
      "ad": "2 yıllık tahvil faizi",
-     "degisim": "+23 baz puan",
-     "yon_risk": 0,
-     "tarih": "21 Aralık"
+     "degisim": "+28 baz puan",
+     "yon_risk": 1,
+     "tarih": "22 Aralık"
     },
     {
      "ad": "Swap hariç net rezerv",
-     "degisim": "+1,2 milyar dolar",
+     "degisim": "+3,6 milyar dolar",
      "yon_risk": -1,
-     "tarih": "18 Aralık"
+     "tarih": "21 Aralık"
     },
     {
      "ad": "Brüt rezerv",
@@ -26125,7 +26157,7 @@
     },
     {
      "ad": "AOFM",
-     "tarih": "21 Aralık 2026"
+     "tarih": "22 Aralık 2026"
     },
     {
      "ad": "TÜFE",
@@ -26137,15 +26169,15 @@
     },
     {
      "ad": "Tahvil",
-     "tarih": "21 Aralık 2026 kapanışı"
+     "tarih": "22 Aralık 2026 kapanışı"
     },
     {
      "ad": "CDS",
-     "tarih": "21 Aralık 2026 kapanışı"
+     "tarih": "22 Aralık 2026 kapanışı"
     },
     {
      "ad": "Net rezerv",
-     "tarih": "18 Aralık 2026"
+     "tarih": "21 Aralık 2026"
     },
     {
      "ad": "Brüt rezerv",
