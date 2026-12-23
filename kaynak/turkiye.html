@@ -358,7 +358,7 @@
   </div>
   <div class="card" id="card-navlun">
     <div class="card-title" id="navlun-baslik">Çin Çıkışlı Konteyner Navlun Endeksi (CCFI)</div>
-    <div class="card-sub" id="navlun-alt">Beş ana hatta haftalık navlun endeksi. Çubuk son haftanın endeks puanını, sağdaki değer önceki haftaya göre değişimi gösterir; Akdeniz hattı Türkiye limanlarını kapsayan güzergâhtır.</div>
+    <div class="card-sub" id="navlun-alt">Beş ana hatta haftalık navlun endeksi. Çubuk son haftanın endeks puanını, sağdaki sütunlar önceki haftalara göre değişimi gösterir; Akdeniz hattı Türkiye limanlarını kapsayan güzergâhtır.</div>
     <div class="chart-wrap" style="height:300px"><canvas id="ch-navlun"></canvas></div>
     <div class="chart-wrap" id="navlun-gecmis-kap" style="height:300px;margin-top:14px" hidden><canvas id="ch-navlun-gecmis"></canvas></div>
     <div class="yorum" id="navlun-yorum"></div>
@@ -769,27 +769,38 @@ fetch('/data/reelkur_ticaret.json', { cache: 'no-store' }).then(r => r.json()).t
 
 function navlunCiz(d) {
   const H = d.haftalar, son = H[H.length - 1], onc = H[H.length - 2];
-  const E = son.ccfi, dg = {};
-  d.rotalar.forEach(x => { if (onc?.ccfi?.[x.k]) dg[x.k] = (E[x.k] / onc.ccfi[x.k] - 1) * 100; });
+  // 2 haftalık değişim: tam 14 gün önceki kayıt varsa ikinci sütun olarak görünür (Baris, 2026-12-23)
+  const gun14 = new Date(Date.parse(son.hafta) - 14 * 864e5).toISOString().slice(0, 10), onc2 = H.find(h => h.hafta === gun14);
+  const E = son.ccfi, degisim = o => { const s = {}; d.rotalar.forEach(x => { if (o?.ccfi?.[x.k]) s[x.k] = (E[x.k] / o.ccfi[x.k] - 1) * 100; }); return s; };
+  const dg = degisim(onc), dg2 = degisim(onc2), dar = window.innerWidth < 700;
+  const SUTUN = [{ ad: '1 hafta', v: dg }, ...(onc2 ? [{ ad: '2 hafta', v: dg2 }] : [])], sutunG = dar ? 50 : 76;
   const R = d.rotalar.filter(x => E[x.k] != null).sort((a, b) => E[b.k] - E[a.k]);
   const tarih = t => { const [y, m, g] = t.split('-').map(Number); return `${g} ${AY_UZUN[m - 1]} ${y}`; };
   const yzI = v => { const y = sayi(Math.abs(v), 1); return (y === '0,0' ? '' : v > 0 ? '+' : '-') + '%' + y; };
   const degEtiket = { id: 'degEtiket', afterDatasetsDraw(ch) {
-    const c = ch.ctx, m = ch.getDatasetMeta(0); c.save(); c.textBaseline = 'middle';
+    const c = ch.ctx, m = ch.getDatasetMeta(0), yazi = Chart.defaults.font.family, sag = i => ch.width - 6 - (SUTUN.length - 1 - i) * sutunG;
+    c.save(); c.textBaseline = 'middle';
+    c.font = `${dar ? 11 : 12}px ${yazi}`; c.fillStyle = '#5E6678'; c.textAlign = 'right';
+    SUTUN.forEach((s, i) => c.fillText(s.ad, sag(i), ch.chartArea.top - 12));
+    c.strokeStyle = '#E4E1D8'; c.lineWidth = 1;
+    const cizgi = y => { c.beginPath(); c.moveTo(sag(0) - sutunG + 12, y); c.lineTo(ch.width - 4, y); c.stroke(); };
+    cizgi(ch.chartArea.top);
     m.data.forEach((bar, i) => { const k = R[i].k;
-      c.font = 'bold 13px ' + Chart.defaults.font.family; c.fillStyle = '#1B2333'; c.textAlign = 'left';
-      c.fillText(sayi(E[k], 0), bar.x + 8, bar.y);
-      if (dg[k] != null) { c.textAlign = 'right'; c.fillStyle = dg[k] >= 0 ? '#2E7D5B' : '#B3403A'; c.fillText(yzI(dg[k]), ch.width - 6, bar.y); } });
+      if (i) cizgi((m.data[i - 1].y + bar.y) / 2);
+      c.font = `bold ${dar ? 12 : 13}px ${yazi}`; c.fillStyle = '#1B2333'; c.textAlign = 'left';
+      c.fillText(sayi(E[k], 0), bar.x + (dar ? 5 : 8), bar.y);
+      c.textAlign = 'right';
+      SUTUN.forEach((s, n) => { const v = s.v[k]; if (v == null) return; c.fillStyle = v >= 0 ? '#2E7D5B' : '#B3403A'; c.fillText(yzI(v), sag(n), bar.y); }); });
     c.restore(); } };
   const enB = Math.max(...R.map(x => E[x.k]));
   new Chart(document.getElementById('ch-navlun'), {
     type: 'bar',
     data: { labels: R.map(x => x.ad), datasets: [{ label: tarih(son.hafta) + ' haftası', data: R.map(x => E[x.k]),
       backgroundColor: R.map(x => x.k === 'akdeniz' ? '#C9A84C' : '#0B1C3F'), borderRadius: 2, barPercentage: 0.7, categoryPercentage: 0.9 }] },
-    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, layout: { padding: { right: window.innerWidth < 700 ? 64 : 80 } },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, layout: { padding: { top: 24, right: SUTUN.length * sutunG + (dar ? 4 : 14) } },
       plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => { const k = R[c.dataIndex].k;
-        return `${sayi(E[k], 2)} puan${dg[k] != null ? `, haftalık ${yzI(dg[k])}` : ''}`; } } } },
-      scales: { x: { min: 0, max: Math.ceil(enB * 1.12 / 500) * 500, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => sayi(v, 0) }, title: { display: true, text: 'CCFI endeks puanı (1 Ocak 1998 = 1000)', color: '#5E6678' } },
+        return `${sayi(E[k], 2)} puan${dg[k] != null ? `, haftalık ${yzI(dg[k])}` : ''}${dg2[k] != null ? `, 2 haftalık ${yzI(dg2[k])}` : ''}`; } } } },
+      scales: { x: { min: 0, max: Math.ceil(enB * (dar ? 1.5 : 1.12) / 500) * 500, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => sayi(v, 0) }, title: { display: true, text: dar ? 'CCFI endeks puanı' : 'CCFI endeks puanı (1 Ocak 1998 = 1000)', color: '#5E6678' } },
         y: { grid: { display: false }, ticks: { color: '#1B2333', font: { size: 13, weight: 'bold' } } } } },
     plugins: [degEtiket]
   });
