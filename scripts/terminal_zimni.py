@@ -9,7 +9,9 @@ hiçbir dosyaya veya çıktıya yazılmaz. USD faizi SOFR (FRED, anahtarsız CSV
 Yöntem (ileri başlangıçlı, kur gerektirmez): en yakın vadeli USD/TL kontratı (F0, vade T0) başlangıç alınır.
 Her sonraki kontrat (Fi, vade Ti) için, d = Ti - T0 gün:
     zımni TL faizi = ((Fi / F0) x (1 + SOFR x d / 360) - 1) x 365 / d
-Sonuç basit yıllık faizdir. Vade, kontrat ayının son iş günüdür (resmî tatiller dikkate alınmaz).
+Sonuç basit yıllık faizdir. Vade, kontrat ayının son iş günüdür; yarım gün ve tatil sayılmaz
+(VİOP sözleşme kuralı). Ay sonuna denk gelen sabit tatil 28 Ekim (yarım gün) ve 29 Ekim'dir; dinî bayram ay sonuna
+gelirse listeye eklenmelidir (2027'de yok).
 Hacmi 1 milyon TL'nin altındaki kontratlar (seyrek işlem) dışarıda bırakılır. Seans açılmadan hacimler sıfırsa
 en yakın 13 kontratın son fiyatı kullanılır. Geçmiş ve anlık piyasa
 fiyatlamasıdır; MacroLenz tahmini değildir.
@@ -31,9 +33,12 @@ VIOP_URL = "https://www.oyakyatirim.com.tr/viop"
 SOFR_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd={a}"
 
 
+AY_SONU_TATIL = {(10, 28), (10, 29)}  # (ay, gün); 28 Ekim yarım gün
+
+
 def son_is_gunu(y: int, m: int) -> date:
     d = (date(y + (m == 12), m % 12 + 1, 1)) - timedelta(days=1)
-    while d.weekday() >= 5:
+    while d.weekday() >= 5 or (d.month, d.day) in AY_SONU_TATIL:
         d -= timedelta(days=1)
     return d
 
