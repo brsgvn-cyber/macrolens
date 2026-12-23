@@ -58,8 +58,12 @@ ADIM_AY = {"gunluk": 21, "haftalik": 52 / 12, "aylik": 1}   # 24 ay: 504 iş gü
 CDS_TASIMA_GUN = 7
 
 
+FRED_ONBELLEK_YAZ = True
+
+
 def fred(seri):
-    """FRED serisi; başarılı çekim data/gecmis/fred/<seri>.csv'ye yazılır, çekim başarısızsa o kayıt kullanılır."""
+    """FRED serisi; başarılı çekim data/gecmis/fred/<seri>.csv'ye yazılır (sabah akışında yazılmaz, yalnız okunur),
+    çekim başarısızsa o kayıt kullanılır."""
     yedek = KOK / "data" / "gecmis" / "fred" / f"{seri}.csv"
     try:
         n = _fred_cek(seri)
@@ -68,6 +72,8 @@ def fred(seri):
             raise
         print(f"{e}; kayıtlı kopya kullanılıyor ({yedek.name})")
         return csv_oku(yedek)
+    if not FRED_ONBELLEK_YAZ:
+        return n
     yedek.parent.mkdir(parents=True, exist_ok=True)
     yedek.write_text("tarih;deger\n" + "".join(f"{t.isoformat()};{v}\n" for t, v in n), encoding="utf-8")
     return n
@@ -118,6 +124,27 @@ def csv_oku(yol):
                 except ValueError:
                     continue
     return sorted(out)
+
+
+def wgb_inbox(os_kok, dosya):
+    """macrolenz-os sabah çekimi: inbox/<tarih>/<dosya> (worldgovernmentbonds.com günlük geçmiş, tam seri).
+    En yeni tarihli klasördeki geçerli dosya okunur; yoksa boş liste."""
+    if not os_kok:
+        return [], None
+    for k in sorted((Path(os_kok) / "inbox").glob("20*-*-*"), reverse=True):
+        f = k / dosya
+        if not f.exists():
+            continue
+        try:
+            q = json.loads(f.read_text(encoding="utf-8"))["result"]["quote"]
+            n = sorted((date.fromisoformat(x["DATA_VAL"]), float(x["CLOSE_VAL"])) for x in q.values()
+                       if x.get("DATA_VAL") and x.get("CLOSE_VAL") is not None)
+            n = [(t, v) for t, v in n if t.weekday() < 5]
+            if n:
+                return n, k.name
+        except (ValueError, KeyError, TypeError, OSError):
+            continue
+    return [], None
 
 
 def ay_sonra(y, a, n, gun):
@@ -172,7 +199,8 @@ def yuvarla(x, n):
     return None if x is None or (isinstance(x, float) and math.isnan(x)) else round(x, n)
 
 
-def main():
+def main(argv=None):
+    global FRED_ONBELLEK_YAZ
     ap = argparse.ArgumentParser()
     ap.add_argument("--siklik", choices=["gunluk", "haftalik", "aylik"], default="haftalik")
     ap.add_argument("--site", default=str(KOK / "data" / "site.json"))
@@ -180,7 +208,10 @@ def main():
     ap.add_argument("--tr-cds", help="uzun TR 5Y CDS geçmişi, tarih;deger CSV (baz puan); mevcut seriyle birleşir")
     ap.add_argument("--abd-cds", help="ABD 5Y CDS geçmişi, tarih;deger CSV (baz puan)")
     ap.add_argument("--bas", default="2018-06-01")
-    a = ap.parse_args()
+    ap.add_argument("--os", help="macrolenz-os yolu: inbox/<tarih>/cds_tr5y.json ve cds_us5y.json (sabah çekimi) okunur")
+    ap.add_argument("--fred-onbellek-yazma", action="store_true", help="data/gecmis/fred kopyasını güncelleme (sabah akışı)")
+    a = ap.parse_args(argv)
+    FRED_ONBELLEK_YAZ = not a.fred_onbellek_yazma
 
     site = json.loads(Path(a.site).read_text(encoding="utf-8"))["turkiye"]
     bas = date.fromisoformat(a.bas)
@@ -229,7 +260,8 @@ def main():
     cds_d = {}
     for kaynak in (csv_oku(G / "cds_tr_5y_wgb_haftalik.csv"), csv_oku(G / "cds_5y_haftalik.csv"),
                    [(date.fromisoformat(p["t"]), float(p["v"])) for p in site.get("cds_5y_haftalik", {}).get("seri", [])],
-                   csv_oku(G / "cds_tr_5y_gunluk_baris.csv"), csv_oku(a.tr_cds) if a.tr_cds else []):
+                   csv_oku(G / "cds_tr_5y_gunluk_baris.csv"), csv_oku(a.tr_cds) if a.tr_cds else [],
+                   wgb_inbox(a.os, "cds_tr5y.json")[0]):
         cds_d.update(dict(kaynak))
     cds_n = sorted(cds_d.items())
     tr_cds = Basamak(cds_n, tasima_gun=21)
@@ -239,6 +271,11 @@ def main():
     # 7 günden eski ya da 3+ hafta değişmeyen değer kullanıldığında satır is_cds_proxy: true işaretlenir.
     abd_yol = a.abd_cds or (G / "cds_abd_5y_wgb_haftalik.csv")
     abd_n = csv_oku(abd_yol) if Path(abd_yol).exists() else []
+    abd_gunluk, abd_inbox = wgb_inbox(a.os, "cds_us5y.json")   # sabah çekimi (günlük, tam geçmiş) varsa geçerli
+    if abd_gunluk:
+        abd_d = dict(abd_n)
+        abd_d.update(dict(abd_gunluk))
+        abd_n = sorted(abd_d.items())
     abd_cds = Basamak(abd_n, tasima_gun=45) if abd_n else None
     donuk = set()
     for i in range(2, len(abd_n)):
@@ -327,6 +364,7 @@ def main():
             "esik_sigma": 1.5,
             "cds_tr_baslangic": cds_ilk.isoformat() if cds_ilk else None,
             "cds_abd_baslangic": abd_n[0][0].isoformat() if abd_n else None,
+            "cds_abd_sabah_cekimi": abd_inbox,
             "is_cds_proxy": proxy_hepsi,
             "proxy_satir": proxy_sayisi,
             "son_gozlem": yaz[-1]["date"] if yaz else None,

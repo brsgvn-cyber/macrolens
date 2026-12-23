@@ -144,7 +144,7 @@ def kur_tradingview_oku(yol: Path) -> dict[date, float]:
     return out
 
 
-def evds_tazele() -> None:
+def evds_tazele(klasor: Path = VERI) -> None:
     """EVDS'den kur ve AOFM'yi yıllık parçalarla çeker (tek istekte ~1000 gözlem sınırı)."""
     def cek(seri, a, b):
         with urllib.request.urlopen(EVDS_URL.format(s=seri, a=a.strftime("%d-%m-%Y"), b=b.strftime("%d-%m-%Y")), timeout=60) as r:
@@ -162,10 +162,10 @@ def evds_tazele() -> None:
             if i["TP_APIFON4"]:
                 aofm[datetime.strptime(i["Tarih"], "%d-%m-%Y").date()] = (i["TP_APIFON4"], i["TP_APIFON1_IHA"], i["TP_APIFON1_TOP"])
         y = date(y.year + 1, 1, 1)
-    with open(VERI / "evds_usdtl_gunluk.csv", "w", newline="", encoding="utf-8") as f:
+    with open(klasor / "evds_usdtl_gunluk.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(["tarih", "alis", "satis"])
         for d in sorted(kur): w.writerow([d, *kur[d]])
-    with open(VERI / "evds_aofm_gunluk.csv", "w", newline="", encoding="utf-8") as f:
+    with open(klasor / "evds_aofm_gunluk.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(["tarih", "aofm_yuzde", "ihale_fonlama", "toplam_fonlama"])
         for d in sorted(aofm): w.writerow([d, *aofm[d]])
 
@@ -400,15 +400,7 @@ def main():
         print(f"  {d or 'kesit'}: {yuzde(r)}  {et}")
     print("  Not: %39 görselden gelir; güncel kesitte de AOFM %39 (EVDS), ama ileriye taşınması varsayımdır.")
 
-    g52, g52_bas, g52_son = gecmis_52_hafta_tempo(tarihsel)
-    senaryolar = [
-        senaryo_calistir(f"A: görsel kesiti {gorsel_kesit}, %19,5 kur temposu", t_gorsel, SECIMLER,
-                         GORSEL_KUR_TEMPOSU, PROJEKSIYON_FAIZ, a.stopaj, a.carry),
-        senaryo_calistir(f"B: güncel kesit {tarihsel[-1][0]}, %19,5 kur temposu", tarihsel, SECIMLER,
-                         GORSEL_KUR_TEMPOSU, PROJEKSIYON_FAIZ, a.stopaj, a.carry),
-        senaryo_calistir(f"C: güncel kesit {tarihsel[-1][0]}, son 52 hafta temposu {yuzde(g52)} ({g52_bas} - {g52_son})",
-                         tarihsel, SECIMLER, g52, PROJEKSIYON_FAIZ, a.stopaj, a.carry),
-    ]
+    senaryolar = senaryolari_hesapla(t_gorsel, tarihsel, gorsel_kesit, a)
 
     dogrulama = {"Kasım 2027 (erken seçim)": (1.08, 0.13), "Nisan 2028 (normal takvim)": (1.14, 0.16)}
     for s, t in zip(senaryolar, (t_gorsel, tarihsel, tarihsel)):
@@ -457,6 +449,47 @@ def main():
         }
         Path(a.json).write_text(json.dumps(cikti, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"\nJSON yazıldı: {a.json}")
+
+
+def guncelle(cikti: Path, politika_ek=()) -> str:
+    """build_site_data.py'den çağrılır (2026-12-23): EVDS'den geçici klasöre tazeler, son tam haftayı güncel kesit alır.
+    politika_ek: [(yürürlük tarihi, yüzde)] siteden gelen kararlar; CSV'deki son karardan yeniler eklenir.
+    Hata olursa dosya yazılmaz, önceki korunur."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        evds_tazele(Path(d))
+        aofm = aofm_oku(Path(d) / "evds_aofm_gunluk.csv")
+        kur = kur_evds_oku(Path(d) / "evds_usdtl_gunluk.csv")
+    if not kur or not aofm:
+        raise RuntimeError("EVDS kur veya AOFM boş")
+    politika = politika_faizi_oku(VERI / "tcmb_politika_faizi.csv")
+    son = politika[-1][0]
+    politika += sorted((date.fromisoformat(t), v / 100) for t, v in politika_ek if date.fromisoformat(t) > son)
+    # Son tam hafta: verisi gelmiş son cuma (EVDS kuru bir gün önceden yayımlar, bugünden sonrası alınmaz)
+    son_veri = min(max(kur), max(aofm), date.today())
+    bugun = son_veri - timedelta(days=(son_veri.weekday() - 4) % 7)
+    eski = json.loads(cikti.read_text(encoding="utf-8")) if cikti.exists() else None
+    if eski and bugun.isoformat() < eski["senaryolar"][1]["kesit"]:
+        raise RuntimeError("yeni kesit öncekinden eski")
+    fk = FaizKaynagi(politika, aofm, DURAKLAMALAR)
+    t_gorsel = tarihsel_seri(fk, kur, GORSEL_KESIT, STOPAJ)
+    tarihsel = tarihsel_seri(fk, kur, bugun, STOPAJ)
+    a = argparse.Namespace(stopaj=STOPAJ, carry=CARRY_CUZDANI_MLR_USD)
+    site_json_yaz(cikti, senaryolari_hesapla(t_gorsel, tarihsel, GORSEL_KESIT, a),
+                  [t_gorsel[-1][0], tarihsel[-1][0], tarihsel[-1][0]], a)
+    return tarihsel[-1][0].isoformat()
+
+
+def senaryolari_hesapla(t_gorsel, tarihsel, gorsel_kesit, a):
+    g52, g52_bas, g52_son = gecmis_52_hafta_tempo(tarihsel)
+    return [
+        senaryo_calistir(f"A: görsel kesiti {gorsel_kesit}, %19,5 kur temposu", t_gorsel, SECIMLER,
+                         GORSEL_KUR_TEMPOSU, PROJEKSIYON_FAIZ, a.stopaj, a.carry),
+        senaryo_calistir(f"B: güncel kesit {tarihsel[-1][0]}, %19,5 kur temposu", tarihsel, SECIMLER,
+                         GORSEL_KUR_TEMPOSU, PROJEKSIYON_FAIZ, a.stopaj, a.carry),
+        senaryo_calistir(f"C: güncel kesit {tarihsel[-1][0]}, son 52 hafta temposu {yuzde(g52)} ({g52_bas} - {g52_son})",
+                         tarihsel, SECIMLER, g52, PROJEKSIYON_FAIZ, a.stopaj, a.carry),
+    ]
 
 
 def site_json_yaz(yol, senaryolar, kesitler, a):
