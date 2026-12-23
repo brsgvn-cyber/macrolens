@@ -1,5 +1,5 @@
 {
- "olusturma_zamani": "2026-12-23T18:54:09+00:00",
+ "olusturma_zamani": "2026-12-23T19:21:25+00:00",
  "kaynak_donem": "2026-12-23",
  "turkiye": {
   "politika_faizi": {
@@ -8397,10 +8397,10 @@
   },
   "net_rezerv": {
    "deger": 36.96,
-   "swap_haric": 6.93,
+   "swap_haric": 6.62,
    "tarih": "2026-12-22",
    "onceki": 35.16,
-   "onceki_swap_haric": 5.19,
+   "onceki_swap_haric": 4.88,
    "onceki_tarih": "2026-12-21",
    "kalibrasyon_tarihi": "2026-11-13",
    "kaynak": "TCMB analitik bilanço ve swap verisi (EVDS); MacroLenz hesaplaması",
@@ -23416,7 +23416,7 @@
     "kaynak": "TÜİK TÜFE (TCMB EVDS TP.FG.J0, TP.TUKFIY2025.GENEL), TCMB Piyasa Katılımcıları Anketi (TP.PKAUO.S01.A.U); MacroLenz hesabı"
    },
    "ppf": {
-    "olusturma_zamani": "2026-12-23T18:54:44+00:00",
+    "olusturma_zamani": "2026-12-23T19:22:02+00:00",
     "son_tarih": "2026-12-23",
     "baslangic_52h": "2025-12-24",
     "kur_son": 51.4207,
@@ -24523,7 +24523,7 @@
     "kaynak": "TEFAS fon fiyatları; TCMB EVDS gösterge USD/TL (TP.DK.USD.A.YTL/S.YTL ortalaması); MacroLenz hesabı. Stopaj ve kur makası hariç; geçmiş getiridir, tahmin değildir."
    },
    "zimni": {
-    "olusturma_zamani": "2026-12-23T18:54:54+00:00",
+    "olusturma_zamani": "2026-12-23T19:22:07+00:00",
     "baslangic_vadesi": "2026-12-31",
     "baslangic_etiket": "Aralık 2026",
     "sofr": 4.17,
@@ -24602,11 +24602,11 @@
       "zimni_tl": 38.48
      }
     ],
-    "kaynak": "VİOP USD/TL vadeli kontratları (Borsa İstanbul; borsapy ile), SOFR (FRED); MacroLenz hesabı. Kontrat fiyatı yayımlanmaz."
+    "kaynak": "VİOP USD/TL vadeli kontratları (Borsa İstanbul; OYAK Yatırım, 15 dakika gecikmeli), SOFR (FRED); MacroLenz hesabı. Kontrat fiyatı yayımlanmaz."
    }
   },
   "tcmb_bilanco": {
-   "guncelleme": "2026-12-23T18:54:58+00:00",
+   "guncelleme": "2026-12-23T19:22:10+00:00",
    "birim": "milyar TL",
    "son": {
     "t": "2026-12-22",
@@ -25322,8 +25322,8 @@
     },
     "son": 36.96,
     "onceki": 37.44,
-    "son_swap_haric": 6.93,
-    "onceki_swap_haric": 4.83
+    "son_swap_haric": 6.62,
+    "onceki_swap_haric": 4.52
    },
    "akis": {
     "satirlar": [
@@ -25358,7 +25358,7 @@
       "ad": "Swap hariç net rezerv",
       "birim": "milyar dolar",
       "t": "2026-12-22",
-      "son": 6.93,
+      "son": 6.62,
       "dh1": 2.1,
       "t_h1": "2026-12-15",
       "da1": -5.21,
@@ -25464,7 +25464,7 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "odemeler_dengesi": {
-   "guncelleme": "2026-12-23T18:54:59+00:00",
+   "guncelleme": "2026-12-23T19:22:11+00:00",
    "birim": "milyar ABD doları",
    "kaynak_url": "https://evds3.tcmb.gov.tr",
    "eksik": [],
@@ -26273,7 +26273,7 @@
   },
   "hazine_ozeti": {
    "tarih": "2026-12-23",
-   "uretim": "2026-12-23T18:55:13+00:00",
+   "uretim": "2026-12-23T19:22:39+00:00",
    "gun_ozeti": "Türkiye piyasa göstergelerinde (CDS ve tahvil) son bir haftada belirgin bir bozulma görülmüyor; buna karşın rezervlerdeki erime, kısa vadeli dış borç yükü, cari açık ve imalat sanayindeki zayıflık dikkat gerektiriyor.",
    "ne_oldu": [
     {
@@ -26293,7 +26293,7 @@
    "riskler": [
     {
      "baslik": "TCMB rezervleri",
-     "metin": "Swap hariç net rezerv son bir ayda 5,2 milyar dolar azaldı (22 Aralık itibarıyla 6,9 milyar dolar). Rezervdeki hızlı erime, olası bir dış şokta TCMB'nin kullanabileceği tamponu daraltıyor.",
+     "metin": "Swap hariç net rezerv son bir ayda 5,2 milyar dolar azaldı (22 Aralık itibarıyla 6,6 milyar dolar). Rezervdeki hızlı erime, olası bir dış şokta TCMB'nin kullanabileceği tamponu daraltıyor.",
      "seviye": "yuksek",
      "esikler": [
       "rezerv_swaphar_ay",
@@ -26509,9 +26509,17 @@
     "2027-01-21",
     "2027-03-18",
     "2027-04-22",
-    "2027-06-10"
+    "2027-06-10",
+    "2027-07-22",
+    "2027-09-16",
+    "2027-10-21",
+    "2027-12-16",
+    "2028-01-20",
+    "2028-03-16",
+    "2028-04-27",
+    "2028-06-15"
    ],
-   "takvim_url": "https://www.qnbinvest.com.tr/investodak/qnbarastirma/tcmb-2026-2027-faiz-karari-takvimi-aciklandi-yatirimcilar-icin-kritik-tarihler"
+   "takvim_url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Duyurular/Takvim"
   },
   "Fed": {
    "ulke": "ABD",

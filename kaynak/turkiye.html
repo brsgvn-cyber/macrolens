@@ -814,6 +814,7 @@ function navlunCiz(d) {
   if (son.scfi && onc?.scfi) metin += `Yalnız spot fiyatları izleyen Şanghay bileşik endeksi (SCFI) ${sayi(onc.scfi, 2)} puandan ${sayi(son.scfi, 2)} puana geldi (${yzI((son.scfi / onc.scfi - 1) * 100)}). `;
   if (artan.includes('akdeniz')) metin += `Türkiye limanlarının bulunduğu Akdeniz hattındaki artış sürerse Asya'dan getirilen ara malı ve tüketim mallarında taşıma maliyeti artabilir, bu da ithalat fiyatları üzerinden enflasyona sınırlı bir yukarı yönlü baskı oluşturabilir.`;
   else if (azalan.includes('akdeniz')) metin += `Türkiye limanlarının bulunduğu Akdeniz hattındaki gerileme sürerse Asya'dan yapılan ithalatta taşıma maliyeti azalabilir.`;
+  document.getElementById('navlun-baslik').textContent = `Çin Çıkışlı Konteyner Navlun Endeksi (CCFI), ${tarih(son.hafta)} itibarıyla`;
   document.getElementById('navlun-yorum').innerHTML = metin;
   document.getElementById('navlun-kaynak').innerHTML =
     `Kaynak: <a href="${d.kaynak_url}" target="_blank" rel="noopener">${d.kaynak}</a>; ${tarih(son.hafta)} haftası. CCFI sözleşmeli ve spot navlunu birlikte, SCFI yalnız Şanghay çıkışlı spot navlunu ölçer; bu nedenle ikisi farklı yönde hareket edebilir. ` +

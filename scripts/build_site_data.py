@@ -141,7 +141,7 @@ EUR_KREDI = {
 }
 EVDS_SAYFA = "https://evds3.tcmb.gov.tr"
 # Net rezerv kalibrasyonu: macrolenz-tcmb-rezerv/ayarlar.json ile aynı tutulur (e-posta raporuyla aynı seviye).
-KALIBRASYON = {"tarih": date(2026, 11, 13), "net_rezerv": 41.29, "swap_haric_net_rezerv": 28.82}
+KALIBRASYON = {"tarih": date(2026, 11, 13), "net_rezerv": 41.29, "swap_haric_net_rezerv": 28.51}
 
 
 def evds_seri(kod, gun):
