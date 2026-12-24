@@ -2,17 +2,28 @@
 
 Çıktı: data/fx_regime_signal.json
 
-Formül (Barış'ın tanımı):
+Formül (Barış'ın tanımı; 2026-12-24'te fark yerine BÖLÜM oldu):
   TR_Real   = TCMB politika faizi (1 hafta repo) - TÜFE yıllık
   US_Real   = Fed politika faizi (hedef aralığın orta noktası) - ABD TÜFE (CPI-U) yıllık
   Real_Diff = TR_Real - US_Real
   CDS_Ratio = TR 5Y CDS / ABD 5Y CDS
   z_X_N     = (X - kayan_ortalama_N(X)) / kayan_std_N(X)        N = 24 veya 36 ay
-  Signal_N  = z_Real_N - z_CDS_N   (yukarı: TL carry lehine rejim, aşağı: kur baskısı / stres rejimi)
+  Signal_N  = z_Real_N / z_CDS_N   (birimsiz oran, σ değildir)
 
-İlk N ay ısınma penceresidir: pencere tam dolmadan sinyal üretilmez (NaN yerine null).
-Çarpım/bölme biçimindeki eski formül (TR Net Reel x TR CDS / ...) reel faiz sıfırı geçtiğinde işaret
-bozduğu için kullanılmaz.
+Payda kuralı: |z_CDS_N| < PAYDA_ESIK (0,25) ise oran tanımsızdır; signal_N null yazılır, neden_N = "payda" olur ve
+grafikte çizgi kesilir (sonsuz veya şişmiş değer çizilmez, değer kırpılmaz). 0,25 seçimi: 2020-2026 serisinde eşik
+0,20 iken en büyük mutlak oran 24A'da 16,6 ve 36A'da 13,5; 0,25'te ikisi de 8,1'e iner ve 0,30'da değişmez.
+
+Rejim okuması orandan TEK BAŞINA çıkmaz: bölmede (+)/(-) ile (-)/(+) aynı eksi işareti, (+)/(+) ile (-)/(-) aynı artı
+işareti verir. Bu yüzden çıkarma formülünün ±1,5σ eşikleri kaldırıldı; rejim iki bileşenin işaretinden okunur (rejim()):
+  carry_lehine  z_Real > 0, z_CDS < 0  (sinyal eksi)   reel faiz farkı güçlü, risk primi düşük
+  kur_baskisi   z_Real < 0, z_CDS > 0  (sinyal eksi)   reel faiz farkı zayıf, risk primi yüksek
+  ikisi_yuksek  z_Real > 0, z_CDS > 0  (sinyal artı)   1'in üstünde reel fark, altında risk primi daha belirgin
+  ikisi_dusuk   z_Real < 0, z_CDS < 0  (sinyal artı)   1'in üstünde reel farktaki zayıflık daha belirgin
+  notr          |z_Real| < 0,25        (sinyal sıfıra yakın) reel faiz farkı ortalamasında, işaret anlam taşımaz
+  tanimsiz      |z_CDS| < 0,25         sinyal yok
+
+İlk N ay ısınma penceresidir: pencere tam dolmadan sinyal üretilmez (NaN yerine null, neden_N = "veri").
 
 Veri ve yayım gecikmesi (geleceği görme hatası olmasın diye her gözlem yalnız yayımlandığı günden itibaren kullanılır):
   - Politika faizi: data/gecmis/tcmb_politika_faizi.csv + site.json politika_faizi_gecmis (yürürlük tarihi).
@@ -56,6 +67,8 @@ FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}"
 PENCERE_AY = (24, 36)
 ADIM_AY = {"gunluk": 21, "haftalik": 52 / 12, "aylik": 1}   # 24 ay: 504 iş günü, 104 hafta, 24 ay
 CDS_TASIMA_GUN = 7
+PAYDA_ESIK = 0.25   # |z_CDS| bunun altındaysa oran tanımsız sayılır
+PAY_ESIK = 0.25     # |z_Real| bunun altındaysa rejim "nötr" okunur
 
 
 FRED_ONBELLEK_YAZ = True
@@ -189,10 +202,26 @@ def kayan_z(degerler, n):
     return out
 
 
-def rejim(s):
-    if s is None:
+def sinyal(z_real, z_cds):
+    """Sinyal = z_Real / z_CDS -> (değer, neden). Eksik girdide (None, "veri"), payda sıfıra yakınsa (None, "payda")."""
+    if z_real is None or z_cds is None or not (math.isfinite(z_real) and math.isfinite(z_cds)):
+        return None, "veri"
+    if abs(z_cds) < PAYDA_ESIK:
+        return None, "payda"
+    return z_real / z_cds, None
+
+
+def rejim(z_real, z_cds):
+    """Rejim, oranın değerinden değil iki bileşenin işaretinden okunur (bkz. dosya başı)."""
+    if z_real is None or z_cds is None:
         return None
-    return "carry_lehine" if s > 1.5 else "kur_baskisi" if s < -1.5 else "notr"
+    if abs(z_cds) < PAYDA_ESIK:
+        return "tanimsiz"
+    if abs(z_real) < PAY_ESIK:
+        return "notr"
+    if z_real > 0:
+        return "carry_lehine" if z_cds < 0 else "ikisi_yuksek"
+    return "kur_baskisi" if z_cds > 0 else "ikisi_dusuk"
 
 
 def yuvarla(x, n):
@@ -331,16 +360,17 @@ def main(argv=None):
     for ay in PENCERE_AY:
         n = round(ay * ADIM_AY[a.siklik])
         zr, zc = kayan_z(rd, n), kayan_z(cds_girdi, n)
-        ilk = None
         for i, s in enumerate(satirlar):
-            sig = (zr[i] - zc[i]) if (zr[i] is not None and zc[i] is not None) else None
+            sig, neden = sinyal(zr[i], zc[i])
             s[f"z_real_{ay}"], s[f"z_cds_{ay}"], s[f"signal_{ay}"] = yuvarla(zr[i], 3), yuvarla(zc[i], 3), yuvarla(sig, 3)
-            if sig is not None and ilk is None:
-                ilk = s["date"]
-        sonlar = [s for s in satirlar if s[f"signal_{ay}"] is not None]
+            s[f"neden_{ay}"], s[f"rejim_{ay}"] = neden, rejim(zr[i], zc[i])
+        hesap = [s for s in satirlar if s[f"neden_{ay}"] != "veri"]     # iki z-skoru da var (payda tanımsız olabilir)
+        gecerli = [s for s in hesap if s[f"signal_{ay}"] is not None]
+        ozet = lambda s: {"date": s["date"], "signal": s[f"signal_{ay}"], "z_real": s[f"z_real_{ay}"], "z_cds": s[f"z_cds_{ay}"],
+                          "neden": s[f"neden_{ay}"], "rejim": s[f"rejim_{ay}"]}
         pencereler[f"{ay}A"] = {
-            "ay": ay, "gozlem": n, "ilk_sinyal": ilk, "sinyal_sayisi": len(sonlar),
-            "son": ({"date": sonlar[-1]["date"], "signal": sonlar[-1][f"signal_{ay}"], "rejim": rejim(sonlar[-1][f"signal_{ay}"])} if sonlar else None),
+            "ay": ay, "gozlem": n, "ilk_sinyal": hesap[0]["date"] if hesap else None, "sinyal_sayisi": len(gecerli),
+            "payda_tanimsiz": len(hesap) - len(gecerli), "son": ozet(satirlar[-1]) if hesap else None,
         }
 
     # Isınma öncesi satırlar grafikte kullanılmaz; dosyayı küçük tutmak için en kısa pencerenin ilk sinyalinden itibaren yazılır
@@ -361,7 +391,9 @@ def main(argv=None):
             "siklik": a.siklik,
             "pencereler": pencereler,
             "varsayilan_pencere": "24A",
-            "esik_sigma": 1.5,
+            "formul": "z(reel faiz farkı) / z(CDS oranı)",
+            "payda_esik": PAYDA_ESIK,
+            "pay_esik": PAY_ESIK,
             "cds_tr_baslangic": cds_ilk.isoformat() if cds_ilk else None,
             "cds_abd_baslangic": abd_n[0][0].isoformat() if abd_n else None,
             "cds_abd_sabah_cekimi": abd_inbox,
@@ -383,6 +415,8 @@ def main(argv=None):
                 "TÜFE verisi yayım gününden (ayın 3'ü), ABD TÜFE ayın 15'inden itibaren kullanılır; arada son yayımlanan değer ileri taşınır.",
                 "ABD 5Y CDS kaynağı yok: CDS bileşeni yalnız Türkiye 5Y CDS'nin z-skorudur (is_cds_proxy)." if not abd_cds else
                 "ABD 5Y CDS seyrek ve zaman zaman donuk bir seridir: 7 günden eski ya da 3 haftadır değişmeyen ABD değeriyle hesaplanan noktalar 'proxy' işaretlidir.",
+                f"Sinyal iki z-skorunun bölümüdür. Payda (CDS oranının z-skoru) -{PAYDA_ESIK} ile +{PAYDA_ESIK} arasındayken oran tanımsızdır, değer yazılmaz.".replace("0.25", "0,25"),
+                "Eksi sinyal iki zıt durumda oluşur (güçlü reel fark ve düşük risk, ya da zayıf reel fark ve yüksek risk); rejim bileşenlerin işaretinden okunur.",
                 "Rejim okumasıdır; kur veya faiz için tahmin, hedef ya da seviye değildir.",
             ],
         },
