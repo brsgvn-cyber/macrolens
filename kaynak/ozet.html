@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<!-- KAYNAK MODÜL: ilk masanın Günlük Hazine Özeti ile Piyasa ve Makro Nabız kartları. İlk açılışta yalnız bu dosya okunur; diğer kartlar kaynak/ana.html içindedir ve masası açılınca yüklenir. -->
+<meta name="robots" content="noindex, nofollow">
+<title>MacroLenz Research | Günlük Hazine Özeti</title>
+<link rel="stylesheet" href="/kaynak/ana.css">
+</head>
+<body>
+<main>
+  <section class="bolum" id="ozet" aria-labelledby="h-ozet">
+    <div class="sec-head"><div class="sec-titles"><h2 class="sec-title" id="h-ozet">Günlük Hazine Özeti</h2><p class="sec-subtitle">Gün özeti ve dikkat edilecek riskler</p></div><span class="sec-line"></span></div>
+    <div class="card kart-ozet" id="card-ozet"><div class="card-title">Günlük Hazine Özeti</div>
+    <div class="card-sub" id="hoz-sub">Sitedeki verilerden her sabah derlenir. Yön veya seviye tahmini içermez; risklere dikkat çeker.</div>
+    <p class="hoz-gun" id="hoz-gun">Veriler yükleniyor.</p>
+    <div class="hoz-grid">
+      <div class="hoz-kol" id="hoz-ne-kol" hidden><div class="hoz-bas" role="heading" aria-level="3">Bugün ne oldu</div><ul class="hoz-liste" id="hoz-ne"></ul>
+        <div class="hoz-rm" id="hoz-rm-kutu" hidden><div class="hoz-bas" role="heading" aria-level="3">Riskometre <span class="hoz-ipucu">bir hafta önceye göre</span></div><div class="hoz-rm-bar" id="hoz-rm-bar" aria-hidden="true"></div><p class="hoz-rm-ozet" id="hoz-rm-ozet"></p><table class="hoz-rm-tablo" id="hoz-rm"></table></div></div>
+      <div class="hoz-kol" id="hoz-risk-kol" hidden><div class="hoz-bas" role="heading" aria-level="3">Dikkat edilecek riskler <span class="hoz-ipucu">yön değil, uyarı</span></div><ul class="hoz-liste hoz-risk" id="hoz-risk"></ul></div>
+    </div>
+    <div class="hoz-izle" id="hoz-izle-kutu" hidden><div class="hoz-bas" role="heading" aria-level="3">Önümüzdeki günlerde izlenecekler</div><ul id="hoz-izle"></ul></div>
+    <p class="hoz-not" id="hoz-not"></p>
+    </div>
+  </section>
+
+  <section class="bolum" id="nabiz" aria-labelledby="h-nabiz">
+    <div class="sec-head"><div class="sec-titles"><h2 class="sec-title" id="h-nabiz">Piyasa ve Makro Nabız</h2><p class="sec-subtitle">Temel yurt içi ve küresel göstergeler (her kartta son gözlem tarihi ve kaynak yer alır)</p></div><span class="sec-line"></span><span class="sec-meta">Kur ve emtia 5 dakikada bir yenilenir</span></div>
+    <div class="card kart-nabiz" id="card-nabiz"><div class="card-title">Piyasa ve Makro Nabız</div><div class="card-sub">Temel yurt içi ve küresel göstergeler ile türetilmiş reel faiz göstergeleri; her kutuda son gözlem tarihi ve kaynak yer alır. Kur ve emtia 5 dakikada bir yenilenir.</div>
+    <div class="grp" data-grp><h3 class="grp-title">Kurlar</h3>
+    <div class="kpi-grid">
+      <div class="kpi" id="kpi-USDTL" hidden><div class="kpi-lbl">USD/TL</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+      <div class="kpi" id="kpi-EURTL" hidden><div class="kpi-lbl">EUR/TL</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+      <div class="kpi" id="kpi-EURUSD" hidden><div class="kpi-lbl">EUR/USD</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+      <div class="kpi" id="kpi-DXY" hidden><div class="kpi-lbl">Dolar endeksi (DXY)</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+    </div></div>
+    <div class="grp" data-grp><h3 class="grp-title">Faiz ve Enflasyon</h3>
+    <div class="kpi-grid">
+      <div class="kpi" id="kpi-policy" hidden><div class="kpi-lbl">TCMB politika faizi</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+      <div class="kpi" id="kpi-tufe" hidden><div class="kpi-lbl">Yıllık TÜFE</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+      <div class="kpi" id="kpi-tr2y" hidden><div class="kpi-lbl">TR 2 yıllık tahvil</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+      <div class="kpi" id="kpi-tr10y" hidden><div class="kpi-lbl">TR 10 yıllık tahvil</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+    </div></div>
+    <div class="grp" data-grp><h3 class="grp-title">Risk ve Küresel Göstergeler</h3>
+    <div class="kpi-grid">
+      <div class="kpi" id="kpi-cds" hidden><div class="kpi-lbl">Türkiye 5 yıllık CDS</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+      <div class="kpi" id="kpi-VIX" hidden><div class="kpi-lbl">VIX oynaklık endeksi</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+      <div class="kpi" id="kpi-BRENT" hidden><div class="kpi-lbl">Brent petrol</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+      <div class="kpi" id="kpi-GOLD" hidden><div class="kpi-lbl">Ons altın</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+    </div></div>
+    <div class="grp" data-grp><h3 class="grp-title">Türkiye Reel Faiz ve Getiri Eğrisi</h3>
+    <div class="kpi-grid">
+      <div class="kpi" id="kpi-reel" hidden><div class="kpi-lbl">Reel politika faizi (gerçekleşen)</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+      <div class="kpi" id="kpi-reel-bkl" hidden><div class="kpi-lbl">Reel politika faizi (beklenti)</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+      <div class="kpi" id="kpi-reel10" hidden><div class="kpi-lbl">Reel 10 yıllık tahvil getirisi</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+      <div class="kpi" id="kpi-egim" hidden><div class="kpi-lbl">Getiri eğrisi eğimi (10Y-2Y)</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
+    </div></div>
+    </div>
+  </section>
+</main>
+<script src="/kaynak/ana-ortak.js"></script>
+<script>
+// Günlük Hazine Özeti (2026-12-20). Kural: her cümle bir veri alanına bağlı; alan yoksa satır görünmez; yön veya seviye tahmini yok.
+const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const gunAy = t => { const p = t.slice(0, 10).split('-').map(Number); return `${p[2]} ${AYLAR[p[1] - 1]}`; };
+function hazineOzeti(tr, it) {
+  const kart = document.getElementById('card-ozet'), H = tr.hazine_ozeti;
+  if (!kart) return;
+  if (!H || !H.gun_ozeti) { kart.hidden = true; return; }
+  kart.hidden = false;
+  const E = H.istemci_esikleri || {}, esik = k => E[k]?.deger;
+  // Canlı veriler: haftalık değişim (api/market week alanı; VIX için vix_history yedek)
+  const hafta = k => {
+    const q = it[k]; if (!q || q.price == null) return null;
+    if (q.week?.changePct != null) return q.week.changePct;
+    if (k === 'VIX') { const vs = market?.vix_history?.seri || []; if (vs.length > 6) { const son = vs[vs.length - 1], h0 = gunEkle(son.t, -7); let b = null; for (const p of vs) if (p.t <= h0) b = p; if (b) return (son.v - b.v) / b.v * 100; } }
+    return null;
+  };
+  const AD = { VIX: 'VIX', BRENT: 'Brent petrol', GOLD: 'ons altın' };
+  const canli = ['VIX', 'BRENT', 'GOLD'].map(k => [k, hafta(k)]).filter(([, v]) => v != null);
+  const canliCumle = canli.length ? 'Bir haftada ' + canli.map(([k, v]) => `${AD[k]} ${yuv(v, 1) === 0 ? 'yatay' : `%${num(Math.abs(v), 1)} ${v > 0 ? 'yükseldi' : 'geriledi'}`}`).join(', ').replace(/, ([^,]+)$/, ' ve $1') + '.' : '';
+  // Canlı eşikler
+  const ekRisk = [];
+  const vix = it.VIX?.price, vixH = hafta('VIX'), brH = hafta('BRENT');
+  if (vix != null && ((esik('vix_seviye') != null && vix >= esik('vix_seviye')) || (vixH != null && esik('vix_hafta_yuzde') != null && vixH >= esik('vix_hafta_yuzde'))))
+    ekRisk.push({ baslik: 'Küresel risk iştahı', kisa: 'küresel oynaklıktaki artış', seviye: 'dikkat',
+      metin: `VIX ${num(vix, 1)}${vixH != null ? `, bir haftada %${num(Math.abs(vixH), 1)} ${vixH > 0 ? 'yükseldi' : 'geriledi'}` : ''}. Küresel oynaklıktaki artış gelişmekte olan ülke varlıklarından çıkış riskini artırabilir.` });
+  if (brH != null && esik('brent_hafta_yuzde') != null && brH >= esik('brent_hafta_yuzde'))
+    ekRisk.push({ baslik: 'Petrol fiyatları', kisa: 'petrol fiyatlarındaki sert artış', seviye: 'dikkat',
+      metin: `Brent petrol bir haftada %${num(brH, 1)} yükseldi. Enerji ithalatçısı olan Türkiye için bu artış cari denge ve enflasyon üzerinde baskı oluşturabilir.` });
+
+  let gun = H.gun_ozeti;
+  if (ekRisk.length) gun += ` Küresel tarafta ${ekRisk.map(r => r.kisa).join(' ve ')} de izlenmeli.`;
+  document.getElementById('hoz-gun').textContent = gun;
+  const bugun = bugunTR();
+  document.getElementById('hoz-sub').textContent = `Sitedeki verilerden her sabah derlenir${H.tarih ? ` (${trDate(H.tarih)})` : ''}. Yön veya seviye tahmini içermez; risklere dikkat çeker.`;
+
+  const ne = (H.ne_oldu || []).map(m => `<li><b>${esc(m.baslik)}.</b> ${esc(m.metin)}${m.canli_ek && canliCumle ? ' ' + esc(canliCumle) : ''}</li>`);
+  document.getElementById('hoz-ne').innerHTML = ne.join('');
+  document.getElementById('hoz-ne-kol').hidden = !ne.length;
+
+  // Riskometre: bir hafta önceye göre gerçekleşmiş değişim (yön değil, risk göstergelerinin son haftadaki hareketi)
+  const rm = [...(H.riskometre || [])];
+  for (const [k, c] of Object.entries(H.istemci_riskometre || {})) {
+    const v = hafta(k); if (v == null) continue;
+    const y = Math.abs(v) < c.bant ? 0 : (v > 0 ? c.risk_yon : -c.risk_yon);
+    rm.push({ ad: c.ad, degisim: sgnPct(v, 1), yon_risk: y, tarih: 'canlı' });
+  }
+  const say = { 1: 0, 0: 0, '-1': 0 }; rm.forEach(r => say[r.yon_risk]++);
+  const YON = { 1: 'Risk arttı', 0: 'Yatay', '-1': 'Risk azaldı' };
+  document.getElementById('hoz-rm-kutu').hidden = !rm.length;
+  if (rm.length) {
+    document.getElementById('hoz-rm-bar').innerHTML = [1, 0, -1].filter(k => say[k]).map(k => `<span class="r${k}" style="width:${say[k] / rm.length * 100}%"></span>`).join('');
+    document.getElementById('hoz-rm-ozet').innerHTML = `<b class="hoz-rm-puan">Risk puanı ${say[1]}/${rm.length}</b> (risk artan gösterge sayısı) &middot; yatay ${say[0]}, risk azaldı ${say[-1]}`;
+    document.getElementById('hoz-rm').innerHTML = rm.map(r => `<tr><td>${esc(r.ad)}</td><td class="d">${esc(r.degisim)}</td><td class="y r${r.yon_risk}">${YON[r.yon_risk]}</td><td class="t">${esc(r.tarih)}</td></tr>`).join('');
+  }
+
+  const riskler = [...(H.riskler || []), ...ekRisk];
+  document.getElementById('hoz-risk').innerHTML = riskler.length
+    ? riskler.map(r => `<li class="${r.seviye === 'yuksek' ? 'yuksek' : ''}"><span class="hoz-etiket">${r.seviye === 'yuksek' ? 'Yüksek' : 'Dikkat'}</span><b>${esc(r.baslik)}.</b> ${esc(r.metin)}</li>`).join('')
+    : '<li class="hoz-bos">Bugün eşiği aşan bir risk başlığı yok.</li>';
+  document.getElementById('hoz-risk-kol').hidden = false;
+
+  const izle = (H.izlenecekler || []).filter(o => !o.tarih || o.tarih >= bugun);
+  document.getElementById('hoz-izle').innerHTML = izle.map(o => `<li>${o.tarih ? `<b>${o.tarih === bugun ? 'Bugün' : gunAy(o.tarih)}</b> ` : ''}${esc(o.metin)}</li>`).join('');
+  document.getElementById('hoz-izle-kutu').hidden = !izle.length;
+
+  // Veri tarihleri: farklı tarihli veriler otomatik dipnot olarak yazılır
+  const notlar = (H.veri_tarihleri || []).map(v => `${v.ad}: ${v.tarih}`);
+  const zam = canli.map(([k]) => it[k].time).filter(Boolean).sort().pop();
+  if (canli.length) notlar.push(`Kur, VIX ve emtia canlı (Yahoo Finance${zam ? ', ' + saatTR(zam) : ''})`);
+  let not = notlar.length ? 'Veri tarihleri: ' + notlar.join('; ') + '. ' : '';
+  if (H.tarih && H.tarih < bugun) not += `Özet ${trDate(H.tarih)} tarihli verilerle derlendi. `;
+  document.getElementById('hoz-not').textContent = not + (H.not || '');
+}
+
+function setKpi(id, val, chgHtml, src, dir) {
+  const el = document.getElementById('kpi-' + id);
+  if (!el || val == null || !el.querySelector('.kpi-val')) return;
+  el.querySelector('.kpi-val').innerHTML = val;
+  el.querySelector('.kpi-chg').innerHTML = chgHtml || '';
+  el.querySelector('.kpi-src').innerHTML = src || '';
+  el.className = 'kpi' + (dir > 0 ? ' up' : dir < 0 ? ' down' : '');
+  el.hidden = false;
+}
+function render() {
+  const tr = site?.turkiye || {};
+  const it = market?.items || {};
+  const bugun = bugunTR();
+
+  // Sonraki toplantı: karar sonrası ilk gelecek tarih (geçmişte kalan tarih gösterilmez)
+  const sonrakiToplanti = k => [k?.sonraki_toplanti, ...(k?.toplantilar || [])].filter(t => t && t >= bugun && (!k.karar_tarihi || t > k.karar_tarihi)).sort()[0] || null;
+  const kararAd = k => k === 'indirim' ? 'İndirim' : k === 'artırım' ? 'Artırım' : 'Sabit';
+
+  // Faiz ve enflasyon
+  if (tr.politika_faizi) {
+    const p = tr.politika_faizi, sn = sonrakiToplanti({ ...p, toplantilar: site?.merkez_bankalari?.TCMB?.toplantilar });
+    setKpi('policy', pct(p.deger), `${kararAd(p.karar)}, ${trDate(p.karar_tarihi)} PPK` + (sn ? `<br>Sonraki toplantı: ${sn === bugun ? 'bugün' : trDate(sn)}` : ''),
+      kaynakEtiket(p.kaynak || 'TCMB PPK', p.url, trDate(p.karar_tarihi)), 0);
+  }
+  if (tr.tufe_yillik) {
+    const t = tr.tufe_yillik;
+    setKpi('tufe', pct(t.deger), t.donem ? `${t.donem} ayı verisi` : trDate(t.tarih), kaynakEtiket(t.kaynak, t.url, trDate(t.tarih)), 0);
+  }
+  for (const [id, k] of [['tr2y', 'tr_2y'], ['tr10y', 'tr_10y']]) {
+    const t = tr[k];
+    if (!t) continue;
+    const ch = t.onceki != null ? (t.deger - t.onceki) * 100 : null;
+    setKpi(id, pct(t.deger), ch != null ? `Önceki güne göre <span class="${cls(yuv(ch, 0))}">${sgnNum(ch, 0)} baz puan</span>` : '', kaynakEtiket(t.kaynak, t.url, trDate(t.tarih)), 0);
+  }
+
+  // Kurlar, emtia, VIX ve dolar endeksi (Yahoo Finance, canlı)
+  const BICIM = { USDTL: [4], EURTL: [4], EURUSD: [4], DXY: [2], VIX: [2], BRENT: [2, 'dolar/varil'], GOLD: [2, 'dolar/ons'] };
+  for (const [k, [d, birim]] of Object.entries(BICIM)) {
+    const q = it[k];
+    if (!q || q.price == null) continue;
+    setKpi(k, num(q.price, d) + (birim ? `<small> ${birim}</small>` : ''),
+      q.changePct != null ? `<span class="${cls(yuv(q.changePct, 2))}">${sgnPct(q.changePct)}</span> önceki kapanışa göre` : BEKLE,
+      `${q.source === 'Yahoo Finance' ? link('Yahoo Finance', yahooUrl(q.symbol || YAHOO[k])) : (q.source || '')}${q.time ? ' &middot; ' + saatMetni(q.time) : ''}`, 0);
+  }
+
+  // Türkiye 5 yıllık CDS
+  const c = tr.cds_5y;
+  if (c) {
+    const d = c.onceki != null ? c.deger - c.onceki : null;
+    setKpi('cds', `${num(c.deger)}<small> baz puan</small>`, d != null ? `Önceki güne göre <span class="${cls(-yuv(d, 2))}">${sgnNum(d)} baz puan</span>` : '',
+      kaynakEtiket(c.kaynak, c.url, trDate(c.tarih)), 0);
+  }
+
+  // Rezervler
+  if (tr.brut_rezerv) {
+    const b = tr.brut_rezerv, d = b.onceki != null ? b.deger - b.onceki : null;
+    setKpi('brut', `${num(b.deger, 1)}<small> milyar $</small>`, d != null ? `<span class="${cls(yuv(d, 1))}">${sgnNum(d, 1)} milyar $</span> önceki haftaya göre` : 'Resmi brüt rezervler',
+      `${link('TCMB EVDS', b.url)} &middot; ${trDate(b.tarih)}`, 0);
+  }
+  if (tr.net_rezerv) {
+    const n = tr.net_rezerv, d = n.onceki != null ? n.deger - n.onceki : null;
+    setKpi('net', `${num(n.deger, 1)}<small> milyar $</small>`, `Swap hariç ${num(n.swap_haric, 1)} milyar $` + (d != null ? `, <span class="${cls(yuv(d, 1))}">${sgnNum(d, 1)} milyar $</span> önceki güne göre` : ''),
+      `MacroLenz hesaplaması (${link('TCMB EVDS', n.url)}) &middot; ${trDate(n.tarih)}`, 0);
+    if (document.getElementById('kpi-net')) document.getElementById('kpi-net').title = `TCMB analitik bilançosundaki dış varlıklardan dış yükümlülükler ve bankaların döviz ve altın mevduatı düşülür; seviye ${trDate(n.kalibrasyon_tarihi)} referans noktasına göre ölçeklenir.`;
+  }
+
+  // Türkiye reel faiz ve getiri eğrisi (türetilmiş göstergeler)
+  let reelG = null, reelB = null, egim = null;
+  if (tr.politika_faizi && tr.tufe_yillik) {
+    reelG = tr.politika_faizi.deger - tr.tufe_yillik.deger;
+    setKpi('reel', `${sgnNum(reelG)}<small> puan</small>`, `Politika faizi (${pct(tr.politika_faizi.deger)}) eksi yıllık TÜFE (${pct(tr.tufe_yillik.deger)})`,
+      `MacroLenz hesaplaması &middot; TÜFE ${tr.tufe_yillik.donem ? tr.tufe_yillik.donem + ' ayı' : trDate(tr.tufe_yillik.tarih)}`, 0);
+  }
+  if (tr.politika_faizi && tr.tufe_beklenti_12ay) {
+    const b = tr.tufe_beklenti_12ay;
+    reelB = tr.politika_faizi.deger - b.deger;
+    setKpi('reel-bkl', `${sgnNum(reelB)}<small> puan</small>`, `Politika faizi eksi 12 ay sonrası TÜFE beklentisi (${pct(b.deger)})`,
+      `Kaynak: ${link('TCMB Piyasa Katılımcıları Anketi', b.url)} &middot; ${trDate(b.tarih.slice(0, 7))}`, 0);
+  }
+  const ttS = (tr.tahvil10_tufe?.seri || []).filter(p => p.tahvil != null && p.tufe != null);
+  if (ttS.length) {
+    const s = ttS[ttS.length - 1], r = s.tahvil - s.tufe;
+    setKpi('reel10', `${sgnNum(r)}<small> puan</small>`, `10 yıllık tahvil (${pct(s.tahvil)}) eksi yıllık TÜFE (${pct(s.tufe)})`,
+      `MacroLenz hesaplaması &middot; ${trDate(s.t.slice(0, 7))}, aylık`, 0);
+  }
+  if (tr.tr_2y && tr.tr_10y) {
+    egim = (tr.tr_10y.deger - tr.tr_2y.deger) * 100;
+    setKpi('egim', `${sgnNum(egim, 0)}<small> baz puan</small>`, egim < 0 ? 'Ters eğri: 2 yıllık faiz 10 yıllığın üzerinde' : 'Pozitif eğim: 10 yıllık faiz 2 yıllığın üzerinde',
+      `MacroLenz hesaplaması &middot; ${trDate(tr.tr_10y.tarih)}`, 0);
+  }
+
+  // Günlük Hazine Özeti: metin sabah build_site_data (scripts/hazine_ozeti.py) ile üretilir; kur, VIX ve emtia haftalık değişimi canlı veriyle eklenir
+  hazineOzeti(tr, it);
+  // Tüm kartları gizli kalan grup başlığı da gizlenir
+  document.querySelectorAll('[data-grp]').forEach(g => { g.hidden = !g.querySelector('.kpi:not([hidden])'); });
+}
+</script>
+</body>
+</html>

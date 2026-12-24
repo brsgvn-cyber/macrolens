@@ -13,218 +13,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap&subset=latin-ext" rel="stylesheet">
-<style>
-  :root {
-    --navy: #0B1C3F;
-    --navy2: #1A2E57;
-    --gold: #C9A84C;
-    --gold2: #E3CB82;
-    --cream: #FAFAF7;
-    --card: #FFFFFF;
-    --line: #E4E1D8;
-    --text: #1B2333;
-    --muted: #5E6678;
-    --dim: #9AA0AE;
-    --up: #2E7D5B;
-    --down: #B3403A;
-    --font-h: Arial, 'Helvetica Neue', Helvetica, sans-serif;
-    --font-b: Arial, 'Helvetica Neue', Helvetica, sans-serif;
-    --font-m: Arial, 'Helvetica Neue', Helvetica, sans-serif;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--cream); color: var(--text); font-variant-numeric: tabular-nums; font-family: var(--font-b); font-size: 15px; line-height: 1.5; }
-  a { color: var(--navy2); }
-
-  header { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
-  .head-in { max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .logo { display: flex; flex-direction: column; }
-  .logo-mark { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 700; letter-spacing: 0.3px; }
-  .logo-mark span { color: var(--gold); }
-  .logo-sub { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold2); }
-  .head-right { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #D5DAE5; }
-  .refresh-btn { background: transparent; border: 1px solid var(--gold); color: var(--gold2); padding: 6px 12px; border-radius: 4px; cursor: pointer; font-family: var(--font-b); font-size: 13px; }
-  .refresh-btn:hover { background: var(--gold); color: var(--navy); }
-
-  main { max-width: 1240px; margin: 0 auto; padding: 24px; }
-  .sec-head { display: flex; align-items: flex-end; gap: 12px; margin: 0 0 14px; }
-  .bolum { padding-top: 34px; scroll-margin-top: 52px; }
-  .bolum:first-child { padding-top: 6px; }
-  .sec-title { font-family: var(--font-h); font-size: 23px; color: var(--navy); line-height: 1.2; }
-  .sec-line { flex: 1; height: 1px; background: var(--line); }
-  .sec-meta { font-size: 12px; color: var(--muted); }
-  .sec-titles { display: flex; flex-direction: column; }
-  .sec-subtitle { font-family: var(--font-b); font-size: 13.5px; color: var(--muted); margin-top: 3px; }
-  .sec-line { margin-bottom: 7px; }
-  .sec-meta { margin-bottom: 1px; white-space: nowrap; }
-  .grp-title { font-family: var(--font-b); font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--navy2); margin: 22px 0 8px; display: flex; align-items: center; gap: 10px; }
-  .grp-title::after { content: ''; flex: 1; height: 1px; background: var(--line); }
-  .grp:first-child .grp-title, .sec-head + .grp-title { margin-top: 4px; }
-  .grp[hidden] { display: none; }
-  .redk-esd { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; }
-  .redk-esd:empty { display: none; }
-  .esd-title { font-weight: 700; color: var(--navy); margin-bottom: 6px; }
-  .esd-tablo { overflow-x: auto; }
-  .esd-not { font-size: 12px; color: var(--muted); margin-top: 8px; }
-  @media (max-width: 520px) { .redk-esd .donem { display: none; } .redk-esd td, .redk-esd th { padding: 6px 4px; } }
-
-  /* Günlük Hazine Özeti (2026-12-20): tek kart, sade düzen */
-  .hoz-gun { font-size: 16px; line-height: 1.5; color: var(--navy); font-weight: 700; border-left: 4px solid var(--gold); padding: 4px 0 4px 12px; margin: 4px 0 14px; }
-  .hoz-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
-  .hoz-kol[hidden], .hoz-izle[hidden] { display: none; }
-  .hoz-grid .hoz-kol:only-of-type { grid-column: 1 / -1; }
-  .hoz-bas { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--navy2); margin: 0 0 8px; padding-bottom: 5px; border-bottom: 1px solid var(--line); }
-  .hoz-ipucu { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--muted); font-size: 12px; }
-  .hoz-liste { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-  .hoz-liste li { font-size: 14px; line-height: 1.55; color: var(--text); }
-  .hoz-liste b { color: var(--navy); }
-  .hoz-risk li { border-left: 3px solid var(--gold); padding-left: 10px; }
-  .hoz-risk li.yuksek { border-left-color: var(--down); }
-  .hoz-etiket { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; margin-right: 6px; vertical-align: 1px; color: var(--gold); border: 1px solid var(--gold); }
-  .hoz-risk li.yuksek .hoz-etiket { color: var(--down); border-color: var(--down); }
-  .hoz-bos { color: var(--muted); font-size: 14px; }
-  .hoz-izle { margin-top: 16px; }
-  .hoz-izle ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; }
-  .hoz-izle li b { color: var(--navy); }
-  .hoz-rm { margin-top: 18px; }
-  .hoz-rm-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--line); margin: 2px 0 6px; }
-  .hoz-rm-bar span { display: block; height: 100%; }
-  .hoz-rm-bar .r1 { background: var(--down); } .hoz-rm-bar .r0 { background: var(--dim); } .hoz-rm-bar .r-1 { background: var(--up); }
-  .hoz-rm-ozet { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-  .hoz-rm-puan { color: var(--navy); font-size: 15px; }
-  .hoz-rm-tablo { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  .hoz-rm-tablo td { padding: 5px 4px; border-bottom: 1px solid var(--line); }
-  .hoz-rm-tablo td.d { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .hoz-rm-tablo td.y { text-align: right; white-space: nowrap; font-weight: 700; font-size: 12.5px; }
-  .hoz-rm-tablo td.t { color: var(--muted); font-size: 12px; white-space: nowrap; text-align: right; }
-  .hoz-rm-tablo .r1 { color: var(--down); } .hoz-rm-tablo .r0 { color: var(--muted); } .hoz-rm-tablo .r-1 { color: var(--up); }
-  .hoz-not { margin-top: 14px; font-size: 12px; color: var(--muted); line-height: 1.5; }
-  @media (max-width: 900px) { .hoz-grid { grid-template-columns: 1fr; } .hoz-izle ul { flex-direction: column; } }
-
-  .hero { background: var(--cream); border-bottom: 1px solid var(--line); }
-  .hero-in { max-width: 1240px; margin: 0 auto; padding: 20px 24px 14px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
-  .hero h1 { font-family: var(--font-b); font-size: 24px; font-weight: 700; line-height: 1.25; color: var(--navy); }
-  .hero-sub { flex-basis: 100%; order: 3; font-size: 14px; color: var(--muted); margin-top: 2px; }
-  .guncel { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
-  .guncel span.ayr { color: var(--dim); margin: 0 6px; }
-  .bolum-menu { position: sticky; top: 0; z-index: 50; background: rgba(250,250,247,0.97); border-bottom: 1px solid var(--line); box-shadow: 0 1px 3px rgba(11,28,63,0.06); backdrop-filter: blur(4px); }
-  .bolum-menu-in { max-width: 1240px; margin: 0 auto; padding: 0 16px; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
-  .bolum-menu-in::-webkit-scrollbar { display: none; }
-  .bolum-menu a { flex-shrink: 0; padding: 11px 10px 9px; font-size: 13.5px; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
-  .bolum-menu a:hover { color: var(--navy); }
-  .bolum-menu a.aktif { color: var(--navy); border-bottom-color: var(--gold); }
-  @media (max-width: 700px) { .guncel { white-space: normal; } .hero h1 { font-size: 21px; } .hero-sub { font-size: 14px; } .bolum-menu a { font-size: 13px; padding: 10px 8px 8px; } .sec-title { font-size: 20px; } .sec-head { flex-wrap: wrap; } .sec-line, .sec-meta { display: none; } }
-  .tablo-kap { overflow-x: auto; }
-  .bekleniyor { color: var(--dim); font-style: italic; font-size: 13px; font-family: var(--font-b); }
-  .metod-p { font-size: 14px; margin-top: 8px; color: var(--text); }
-  .tanim { margin-top: 8px; font-size: 14px; }
-  .tanim dt { font-weight: 700; color: var(--navy); margin-top: 8px; }
-  .tanim dd { color: var(--text); }
-  details.yasal { border: 1px solid rgba(201,168,76,0.4); border-radius: 6px; padding: 10px 14px; background: rgba(255,255,255,0.03); }
-  details.yasal summary { cursor: pointer; list-style: none; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
-  details.yasal summary::-webkit-details-marker { display: none; }
-  details.yasal summary::before { content: '+'; color: var(--gold2); font-family: var(--font-m); width: 12px; }
-  details.yasal[open] summary::before { content: '\2212'; }
-  .yasal-bas { font-family: var(--font-h); color: var(--gold2); font-size: 15px; }
-  .yasal-kisa { font-size: 12.5px; color: #AEB6C7; }
-  details.yasal p { font-size: 12.5px; margin-top: 8px; color: #C9CFDC; }
-
-  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-  .bolum > .kpi-grid + .card { margin-top: 12px; }
-  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-  .card-son { text-align: right; white-space: nowrap; }
-  .card-son-val { font-family: var(--font-m); font-size: 26px; color: var(--navy); line-height: 1.1; }
-  .card-son-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); }
-  .card-son-dt { font-size: 11px; color: var(--dim); margin-top: 2px; }
-  @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
-  @media (max-width: 520px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; position: relative; min-width: 0; }
-  .kpi::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 6px 0 0 6px; background: var(--gold); }
-  .kpi.up::before { background: var(--up); }
-  .kpi.down::before { background: var(--down); }
-  .kpi[hidden] { display: none; }
-  .kpi-lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .kpi-val { font-family: var(--font-m); font-size: 24px; color: var(--navy); margin: 6px 0 2px; white-space: nowrap; }
-  .kpi-chg { font-size: 13px; }
-  .kpi-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); }
-  .kpi-src { font-size: 11px; color: var(--dim); margin-top: 6px; }
-  .pos { color: var(--up); }
-  .neg { color: var(--down); }
-
-  .card + .card { margin-top: 12px; }
-  .grid2 + .card, .card + .grid2 { margin-top: 12px; }
-  .grp-title + .card, .grp-title + .grid2 { margin-top: 0; }
-  .grid2 > .card { margin-top: 0; }
-
-  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
-  .card[hidden] { display: none; }
-  .card-title { font-weight: 700; color: var(--navy); }
-  .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-  .chart-wrap { position: relative; height: 210px; }
-
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); border-bottom: 2px solid var(--gold); padding: 6px 8px; }
-  td { padding: 8px; border-bottom: 1px solid var(--line); }
-  td.num, th.num { text-align: right; font-family: var(--font-m); }
-  .td-alt { font-family: var(--font-b); font-size: 11px; color: var(--dim); }
-  tr.satir-vurgu td { border-top: 1px solid var(--gold); font-weight: 600; }
-  tr:last-child td { border-bottom: none; }
-
-  .src { font-size: 11px; color: var(--dim); margin-top: 10px; }
-
-  footer { background: var(--navy); color: #C9CFDC; margin-top: 40px; border-top: 3px solid var(--gold); }
-  .foot-in { max-width: 1240px; margin: 0 auto; padding: 26px 24px; font-size: 13px; }
-  .foot-in h3 { font-family: var(--font-h); color: var(--gold2); font-size: 16px; margin-bottom: 8px; }
-  .foot-in p { margin-bottom: 8px; }
-  .foot-in a { color: var(--gold2); }
-  .foot-brand { margin-top: 14px; color: var(--gold2); }
-  .nav { display: flex; gap: 18px; font-size: 14px; }
-  .nav a { color: #D5DAE5; text-decoration: none; padding-bottom: 3px; border-bottom: 2px solid transparent; }
-  .nav a:hover, .nav a.aktif { color: var(--gold2); border-bottom-color: var(--gold); }
-  .secici { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; flex-shrink: 0; }
-  .secici button { background: #fff; border: none; padding: 6px 12px; font-family: var(--font-b); font-size: 13px; color: var(--muted); cursor: pointer; }
-  .secici button + button { border-left: 1px solid var(--line); }
-  .secici button.on { background: var(--navy); color: #fff; }
-  .toplamlar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
-  .top-kutu { border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 4px; padding: 10px 12px; background: var(--cream); }
-  .top-ad { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; }
-  .top-val { font-family: var(--font-m); font-size: 22px; margin-top: 2px; }
-  .top-val small { font-family: var(--font-b); font-size: 13px; color: var(--muted); }
-  .top-alt { font-size: 12px; color: var(--muted); }
-  .yorum { margin-top: 14px; background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 12px 14px; font-size: 14px; }
-  @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head { flex-direction: column; } #tbl-pka .eski { display: none; } }
-  @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head.sarmal { flex-direction: column; } }
-  .egri-tablo th, .egri-tablo td { padding: 6px 6px; font-size: 13px; white-space: nowrap; }
-  .egri-isaret { display: inline-block; width: 20px; height: 0; vertical-align: middle; margin-right: 7px; }
-  .egri-tablo tr.golge td { color: var(--dim); }
-  .fy-kutular { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 6px 0 16px; }
-  .fy-kutu { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 2px; }
-  .fy-deger { font-size: 28px; font-weight: 700; color: var(--navy); line-height: 1.1; }
-  .fy-deger small { font-size: 15px; font-weight: 600; color: var(--navy); }
-  .fy-kutu.vurgu .fy-deger { color: #A8862F; }
-  .fy-alt { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
-  .fy-baslik { font-weight: 700; color: var(--navy); font-size: 14px; margin-bottom: 4px; }
-  .fy-cubuk { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
-  .fy-cubuk-ic { color: #fff; font-size: 12px; font-weight: 700; padding: 5px 8px; border-radius: 2px; white-space: nowrap; }
-  .fy-cubuk-deger { font-weight: 700; color: var(--navy); font-size: 15px; }
-  .fy-okuma { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
-  .fy-okuma-bas { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #A8862F; }
-  .fy-okuma-baslik { font-weight: 700; color: var(--navy); font-size: 15.5px; margin: 6px 0 4px; }
-  .fy-okuma p { font-size: 14px; }
-  .eb-duzen { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 16px; align-items: center; }
-  .eb-kutular { display: flex; flex-direction: column; gap: 8px; }
-  .eb-kutu { background: var(--navy); color: #fff; border-radius: 6px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; }
-  .eb-kutu.cds { background: #B3403A; }
-  .eb-ad { font-weight: 700; font-size: 13.5px; }
-  .eb-tarih { font-size: 11.5px; color: #C9CFDC; }
-  .eb-deger { font-size: 22px; font-weight: 700; color: var(--gold2); }
-  .eb-kutu.cds .eb-deger { color: #fff; }
-  .eb-deger small { font-size: 12px; }
-  @media (max-width: 900px) { .eb-duzen { grid-template-columns: 1fr; } .fy-kutular { grid-template-columns: 1fr; } }
-</style>
+<link rel="stylesheet" href="/kaynak/ana.css">
 </head>
 <body>
 
@@ -250,9 +39,7 @@
 
 <nav class="bolum-menu" id="bolum-menu" aria-label="Bölümler">
   <div class="bolum-menu-in">
-    <a href="#ozet" class="aktif">Günlük Hazine Özeti</a>
-    <a href="#nabiz">Piyasa ve Makro Nabız</a>
-    <a href="#reel">Türkiye Reel Faiz ve Getiri Eğrisi</a>
+    <a href="#reel" class="aktif">Türkiye Reel Faiz ve Getiri Eğrisi</a>
     <a href="#trend">Tarihsel Trend Grafikleri</a>
     <a href="#kuresel">Küresel Görünüm</a>
     <a href="#metodoloji">Veri Kaynakları ve Metodoloji</a>
@@ -260,55 +47,6 @@
 </nav>
 
 <main>
-  <section class="bolum" id="ozet" aria-labelledby="h-ozet">
-    <div class="sec-head"><div class="sec-titles"><h2 class="sec-title" id="h-ozet">Günlük Hazine Özeti</h2><p class="sec-subtitle">Gün özeti ve dikkat edilecek riskler</p></div><span class="sec-line"></span></div>
-    <div class="card kart-ozet" id="card-ozet"><div class="card-title">Günlük Hazine Özeti</div>
-    <div class="card-sub" id="hoz-sub">Sitedeki verilerden her sabah derlenir. Yön veya seviye tahmini içermez; risklere dikkat çeker.</div>
-    <p class="hoz-gun" id="hoz-gun">Veriler yükleniyor.</p>
-    <div class="hoz-grid">
-      <div class="hoz-kol" id="hoz-ne-kol" hidden><div class="hoz-bas" role="heading" aria-level="3">Bugün ne oldu</div><ul class="hoz-liste" id="hoz-ne"></ul>
-        <div class="hoz-rm" id="hoz-rm-kutu" hidden><div class="hoz-bas" role="heading" aria-level="3">Riskometre <span class="hoz-ipucu">bir hafta önceye göre</span></div><div class="hoz-rm-bar" id="hoz-rm-bar" aria-hidden="true"></div><p class="hoz-rm-ozet" id="hoz-rm-ozet"></p><table class="hoz-rm-tablo" id="hoz-rm"></table></div></div>
-      <div class="hoz-kol" id="hoz-risk-kol" hidden><div class="hoz-bas" role="heading" aria-level="3">Dikkat edilecek riskler <span class="hoz-ipucu">yön değil, uyarı</span></div><ul class="hoz-liste hoz-risk" id="hoz-risk"></ul></div>
-    </div>
-    <div class="hoz-izle" id="hoz-izle-kutu" hidden><div class="hoz-bas" role="heading" aria-level="3">Önümüzdeki günlerde izlenecekler</div><ul id="hoz-izle"></ul></div>
-    <p class="hoz-not" id="hoz-not"></p>
-    </div>
-  </section>
-
-  <section class="bolum" id="nabiz" aria-labelledby="h-nabiz">
-    <div class="sec-head"><div class="sec-titles"><h2 class="sec-title" id="h-nabiz">Piyasa ve Makro Nabız</h2><p class="sec-subtitle">Temel yurt içi ve küresel göstergeler (her kartta son gözlem tarihi ve kaynak yer alır)</p></div><span class="sec-line"></span><span class="sec-meta">Kur ve emtia 5 dakikada bir yenilenir</span></div>
-    <div class="card kart-nabiz" id="card-nabiz"><div class="card-title">Piyasa ve Makro Nabız</div><div class="card-sub">Temel yurt içi ve küresel göstergeler ile türetilmiş reel faiz göstergeleri; her kutuda son gözlem tarihi ve kaynak yer alır. Kur ve emtia 5 dakikada bir yenilenir.</div>
-    <div class="grp" data-grp><h3 class="grp-title">Kurlar</h3>
-    <div class="kpi-grid">
-      <div class="kpi" id="kpi-USDTL" hidden><div class="kpi-lbl">USD/TL</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-      <div class="kpi" id="kpi-EURTL" hidden><div class="kpi-lbl">EUR/TL</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-      <div class="kpi" id="kpi-EURUSD" hidden><div class="kpi-lbl">EUR/USD</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-      <div class="kpi" id="kpi-DXY" hidden><div class="kpi-lbl">Dolar endeksi (DXY)</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-    </div></div>
-    <div class="grp" data-grp><h3 class="grp-title">Faiz ve Enflasyon</h3>
-    <div class="kpi-grid">
-      <div class="kpi" id="kpi-policy" hidden><div class="kpi-lbl">TCMB politika faizi</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-      <div class="kpi" id="kpi-tufe" hidden><div class="kpi-lbl">Yıllık TÜFE</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-      <div class="kpi" id="kpi-tr2y" hidden><div class="kpi-lbl">TR 2 yıllık tahvil</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-      <div class="kpi" id="kpi-tr10y" hidden><div class="kpi-lbl">TR 10 yıllık tahvil</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-    </div></div>
-    <div class="grp" data-grp><h3 class="grp-title">Risk ve Küresel Göstergeler</h3>
-    <div class="kpi-grid">
-      <div class="kpi" id="kpi-cds" hidden><div class="kpi-lbl">Türkiye 5 yıllık CDS</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-      <div class="kpi" id="kpi-VIX" hidden><div class="kpi-lbl">VIX oynaklık endeksi</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-      <div class="kpi" id="kpi-BRENT" hidden><div class="kpi-lbl">Brent petrol</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-      <div class="kpi" id="kpi-GOLD" hidden><div class="kpi-lbl">Ons altın</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-    </div></div>
-    <div class="grp" data-grp><h3 class="grp-title">Türkiye Reel Faiz ve Getiri Eğrisi</h3>
-    <div class="kpi-grid">
-      <div class="kpi" id="kpi-reel" hidden><div class="kpi-lbl">Reel politika faizi (gerçekleşen)</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-      <div class="kpi" id="kpi-reel-bkl" hidden><div class="kpi-lbl">Reel politika faizi (beklenti)</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-      <div class="kpi" id="kpi-reel10" hidden><div class="kpi-lbl">Reel 10 yıllık tahvil getirisi</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-      <div class="kpi" id="kpi-egim" hidden><div class="kpi-lbl">Getiri eğrisi eğimi (10Y-2Y)</div><div class="kpi-val"></div><div class="kpi-chg"></div><div class="kpi-src"></div></div>
-    </div></div>
-    </div>
-  </section>
-
   <section class="bolum" id="reel" aria-labelledby="h-reel">
     <div class="sec-head"><div class="sec-titles"><h2 class="sec-title" id="h-reel">Türkiye Reel Faiz ve Getiri Eğrisi</h2><p class="sec-subtitle">Gerçekleşen ve beklenen enflasyona göre reel getiri ile tahvil vade yapısı</p></div><span class="sec-line"></span></div>
 <div class="card" id="card-eb" hidden>
@@ -415,136 +153,8 @@
   </div>
 </footer>
 
+<script src="/kaynak/ana-ortak.js"></script>
 <script>
-// MacroLenz Research veri katmanı.
-// Kurallar: yalnız gerçekleşmiş, kaynaklı ve tarihli değerler gösterilir; ileriye dönük seviye yazılmaz.
-// Verisi gelmeyen kutu gizli kalır; yerine tahmin veya sabit değer konmaz.
-
-const AYLAR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-const AY_KISA = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
-let site = null, market = null, fred = null, enfl = null, abdEgri = null;
-const charts = {};
-
-// Biçimlendirme: Türkçe ondalık virgül, yüzde işareti rakamın solunda (%3,2)
-const num = (v, d = 2) => (v == null || isNaN(v)) ? null : Number(v).toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
-const pct = (v, d = 2) => num(v, d) == null ? null : '%' + num(v, d);
-// Yuvarlanınca sıfır olan değişimde işaret yazılmaz (%0,00); diğerlerinde + veya - rakamın solundadır
-const yuv = (v, d) => Math.round(Number(v) * 10 ** d) / 10 ** d;
-const sgnPct = (v, d = 2) => v == null || isNaN(v) ? null : (yuv(v, d) > 0 ? '+' : yuv(v, d) < 0 ? '-' : '') + '%' + num(Math.abs(yuv(v, d)), d);
-const sgnNum = (v, d = 2) => v == null || isNaN(v) ? null : (yuv(v, d) > 0 ? '+' : yuv(v, d) < 0 ? '-' : '') + num(Math.abs(yuv(v, d)), d);
-const BEKLE = '<span class="bekleniyor">Veri bekleniyor</span>';
-// Kaynak etiketi: birincil kaynak öne, aracı haber kanalı yalnız bağlantının ipucunda (TÜİK · 3 Aralık 2026)
-function kaynakEtiket(kaynak, url, tarih) {
-  const ham = String(kaynak || '').trim();
-  const m = ham.match(/^([^()]+?)\s*\((.+)\)\s*$/);
-  let ad = m ? m[1].trim() : ham;
-  const arac = m ? m[2].trim() : '';
-  ad = ad.replace(/\s+kararı$/, '');
-  const ipucu = arac ? ` title="Aktarım: ${arac.replace(/"/g, '')}"` : '';
-  const metin = url ? `<a href="${url}" target="_blank" rel="noopener"${ipucu}>${ad}</a>` : ad;
-  return metin + (tarih ? ` &middot; ${tarih}` : '');
-}
-const saatTR = t => { const d = new Date(t); const g = d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' });
-  const h = d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false }).replace(':', '.'); return `${g}, ${h}`; };
-function trDate(s) {
-  if (!s) return '';
-  const p = s.slice(0, 10).split('-').map(Number);
-  if (p.length === 2 || isNaN(p[2])) return `${AYLAR[p[1] - 1]} ${p[0]}`;
-  return `${p[2]} ${AYLAR[p[1] - 1]} ${p[0]}`;
-}
-const cls = v => v > 0 ? 'pos' : v < 0 ? 'neg' : '';
-
-// Günlük Hazine Özeti (2026-12-20). Kural: her cümle bir veri alanına bağlı; alan yoksa satır görünmez; yön veya seviye tahmini yok.
-const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const gunAy = t => { const p = t.slice(0, 10).split('-').map(Number); return `${p[2]} ${AYLAR[p[1] - 1]}`; };
-function hazineOzeti(tr, it) {
-  const kart = document.getElementById('card-ozet'), H = tr.hazine_ozeti;
-  if (!kart) return;
-  if (!H || !H.gun_ozeti) { kart.hidden = true; return; }
-  kart.hidden = false;
-  const E = H.istemci_esikleri || {}, esik = k => E[k]?.deger;
-  // Canlı veriler: haftalık değişim (api/market week alanı; VIX için vix_history yedek)
-  const hafta = k => {
-    const q = it[k]; if (!q || q.price == null) return null;
-    if (q.week?.changePct != null) return q.week.changePct;
-    if (k === 'VIX') { const vs = market?.vix_history?.seri || []; if (vs.length > 6) { const son = vs[vs.length - 1], h0 = gunEkle(son.t, -7); let b = null; for (const p of vs) if (p.t <= h0) b = p; if (b) return (son.v - b.v) / b.v * 100; } }
-    return null;
-  };
-  const AD = { VIX: 'VIX', BRENT: 'Brent petrol', GOLD: 'ons altın' };
-  const canli = ['VIX', 'BRENT', 'GOLD'].map(k => [k, hafta(k)]).filter(([, v]) => v != null);
-  const canliCumle = canli.length ? 'Bir haftada ' + canli.map(([k, v]) => `${AD[k]} ${yuv(v, 1) === 0 ? 'yatay' : `%${num(Math.abs(v), 1)} ${v > 0 ? 'yükseldi' : 'geriledi'}`}`).join(', ').replace(/, ([^,]+)$/, ' ve $1') + '.' : '';
-  // Canlı eşikler
-  const ekRisk = [];
-  const vix = it.VIX?.price, vixH = hafta('VIX'), brH = hafta('BRENT');
-  if (vix != null && ((esik('vix_seviye') != null && vix >= esik('vix_seviye')) || (vixH != null && esik('vix_hafta_yuzde') != null && vixH >= esik('vix_hafta_yuzde'))))
-    ekRisk.push({ baslik: 'Küresel risk iştahı', kisa: 'küresel oynaklıktaki artış', seviye: 'dikkat',
-      metin: `VIX ${num(vix, 1)}${vixH != null ? `, bir haftada %${num(Math.abs(vixH), 1)} ${vixH > 0 ? 'yükseldi' : 'geriledi'}` : ''}. Küresel oynaklıktaki artış gelişmekte olan ülke varlıklarından çıkış riskini artırabilir.` });
-  if (brH != null && esik('brent_hafta_yuzde') != null && brH >= esik('brent_hafta_yuzde'))
-    ekRisk.push({ baslik: 'Petrol fiyatları', kisa: 'petrol fiyatlarındaki sert artış', seviye: 'dikkat',
-      metin: `Brent petrol bir haftada %${num(brH, 1)} yükseldi. Enerji ithalatçısı olan Türkiye için bu artış cari denge ve enflasyon üzerinde baskı oluşturabilir.` });
-
-  let gun = H.gun_ozeti;
-  if (ekRisk.length) gun += ` Küresel tarafta ${ekRisk.map(r => r.kisa).join(' ve ')} de izlenmeli.`;
-  document.getElementById('hoz-gun').textContent = gun;
-  const bugun = bugunTR();
-  document.getElementById('hoz-sub').textContent = `Sitedeki verilerden her sabah derlenir${H.tarih ? ` (${trDate(H.tarih)})` : ''}. Yön veya seviye tahmini içermez; risklere dikkat çeker.`;
-
-  const ne = (H.ne_oldu || []).map(m => `<li><b>${esc(m.baslik)}.</b> ${esc(m.metin)}${m.canli_ek && canliCumle ? ' ' + esc(canliCumle) : ''}</li>`);
-  document.getElementById('hoz-ne').innerHTML = ne.join('');
-  document.getElementById('hoz-ne-kol').hidden = !ne.length;
-
-  // Riskometre: bir hafta önceye göre gerçekleşmiş değişim (yön değil, risk göstergelerinin son haftadaki hareketi)
-  const rm = [...(H.riskometre || [])];
-  for (const [k, c] of Object.entries(H.istemci_riskometre || {})) {
-    const v = hafta(k); if (v == null) continue;
-    const y = Math.abs(v) < c.bant ? 0 : (v > 0 ? c.risk_yon : -c.risk_yon);
-    rm.push({ ad: c.ad, degisim: sgnPct(v, 1), yon_risk: y, tarih: 'canlı' });
-  }
-  const say = { 1: 0, 0: 0, '-1': 0 }; rm.forEach(r => say[r.yon_risk]++);
-  const YON = { 1: 'Risk arttı', 0: 'Yatay', '-1': 'Risk azaldı' };
-  document.getElementById('hoz-rm-kutu').hidden = !rm.length;
-  if (rm.length) {
-    document.getElementById('hoz-rm-bar').innerHTML = [1, 0, -1].filter(k => say[k]).map(k => `<span class="r${k}" style="width:${say[k] / rm.length * 100}%"></span>`).join('');
-    document.getElementById('hoz-rm-ozet').innerHTML = `<b class="hoz-rm-puan">Risk puanı ${say[1]}/${rm.length}</b> (risk artan gösterge sayısı) &middot; yatay ${say[0]}, risk azaldı ${say[-1]}`;
-    document.getElementById('hoz-rm').innerHTML = rm.map(r => `<tr><td>${esc(r.ad)}</td><td class="d">${esc(r.degisim)}</td><td class="y r${r.yon_risk}">${YON[r.yon_risk]}</td><td class="t">${esc(r.tarih)}</td></tr>`).join('');
-  }
-
-  const riskler = [...(H.riskler || []), ...ekRisk];
-  document.getElementById('hoz-risk').innerHTML = riskler.length
-    ? riskler.map(r => `<li class="${r.seviye === 'yuksek' ? 'yuksek' : ''}"><span class="hoz-etiket">${r.seviye === 'yuksek' ? 'Yüksek' : 'Dikkat'}</span><b>${esc(r.baslik)}.</b> ${esc(r.metin)}</li>`).join('')
-    : '<li class="hoz-bos">Bugün eşiği aşan bir risk başlığı yok.</li>';
-  document.getElementById('hoz-risk-kol').hidden = false;
-
-  const izle = (H.izlenecekler || []).filter(o => !o.tarih || o.tarih >= bugun);
-  document.getElementById('hoz-izle').innerHTML = izle.map(o => `<li>${o.tarih ? `<b>${o.tarih === bugun ? 'Bugün' : gunAy(o.tarih)}</b> ` : ''}${esc(o.metin)}</li>`).join('');
-  document.getElementById('hoz-izle-kutu').hidden = !izle.length;
-
-  // Veri tarihleri: farklı tarihli veriler otomatik dipnot olarak yazılır
-  const notlar = (H.veri_tarihleri || []).map(v => `${v.ad}: ${v.tarih}`);
-  const zam = canli.map(([k]) => it[k].time).filter(Boolean).sort().pop();
-  if (canli.length) notlar.push(`Kur, VIX ve emtia canlı (Yahoo Finance${zam ? ', ' + saatTR(zam) : ''})`);
-  let not = notlar.length ? 'Veri tarihleri: ' + notlar.join('; ') + '. ' : '';
-  if (H.tarih && H.tarih < bugun) not += `Özet ${trDate(H.tarih)} tarihli verilerle derlendi. `;
-  document.getElementById('hoz-not').textContent = not + (H.not || '');
-}
-
-function setKpi(id, val, chgHtml, src, dir) {
-  const el = document.getElementById('kpi-' + id);
-  if (!el || val == null || !el.querySelector('.kpi-val')) return;
-  el.querySelector('.kpi-val').innerHTML = val;
-  el.querySelector('.kpi-chg').innerHTML = chgHtml || '';
-  el.querySelector('.kpi-src').innerHTML = src || '';
-  el.className = 'kpi' + (dir > 0 ? ' up' : dir < 0 ? ' down' : '');
-  el.hidden = false;
-}
-const link = (txt, url) => url ? `<a href="${url}" target="_blank" rel="noopener">${txt}</a>` : txt;
-
-async function getJson(url) {
-  const r = await fetch(url, { cache: 'no-store' });
-  if (!r.ok) throw new Error(url + ' HTTP ' + r.status);
-  return r.json();
-}
-
 async function fetchAll() {
   const [s, m, f, e, u] = await Promise.allSettled([getJson('/data/site.json'), getJson('/api/market'), getJson('/api/fred'), getJson('/api/enflasyon'), getJson('/api/abd_egri')]);
   if (u.status === 'fulfilled' && u.value?.egriler?.length) abdEgri = u.value;
@@ -570,110 +180,22 @@ function guncellik() {
   el.title = kay.map(([ad, t]) => `${ad}: ${saatTR(t)}`).join('\n') + '\nHer kartta ayrıca son gözlem tarihi yer alır.';
 }
 
-// Bugünün tarihi İstanbul saatine göre (YYYY-MM-DD)
-const bugunTR = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' });
-const gunEkle = (t, g) => new Date(Date.parse(t + 'T00:00:00Z') + g * 86400000).toISOString().slice(0, 10);
-const yon = (a, b) => b > a ? 'yükseldi' : b < a ? 'düştü' : 'değişmedi';
-const saatMetni = t => new Date(t).toLocaleString('tr-TR', { day: '2-digit', month: 'long', hour: '2-digit', minute: '2-digit' });
-const yahooUrl = sym => sym ? `https://finance.yahoo.com/quote/${encodeURIComponent(sym)}` : null;
-const YAHOO = { USDTL: 'USDTRY=X', EURTL: 'EURTRY=X', EURUSD: 'EURUSD=X', GOLD: 'GC=F', SILVER: 'SI=F', BRENT: 'BZ=F', WTI: 'CL=F', NATGAS: 'NG=F', VIX: '^VIX', DXY: 'DX-Y.NYB' };
-
-function render() {
+// k: yeni gelen kaynak ('site', 'market', 'fred', 'abd', 'enfl'); verilirse yalnız ona bağlı grafikler çizilir, verilmezse tümü
+let abdBekliyor = false;   // ABD eğrisi henüz gelmediyse yedek tablo yazılmaz
+function render(k) {
   const tr = site?.turkiye || {};
   const it = market?.items || {};
   const fd = fred?.data || {};
-  const bugun = bugunTR();
 
-  // Sonraki toplantı: karar sonrası ilk gelecek tarih (geçmişte kalan tarih gösterilmez)
-  const sonrakiToplanti = k => [k?.sonraki_toplanti, ...(k?.toplantilar || [])].filter(t => t && t >= bugun && (!k.karar_tarihi || t > k.karar_tarihi)).sort()[0] || null;
-  const kararAd = k => k === 'indirim' ? 'İndirim' : k === 'artırım' ? 'Artırım' : 'Sabit';
-
-  // Faiz ve enflasyon
-  if (tr.politika_faizi) {
-    const p = tr.politika_faizi, sn = sonrakiToplanti({ ...p, toplantilar: site?.merkez_bankalari?.TCMB?.toplantilar });
-    setKpi('policy', pct(p.deger), `${kararAd(p.karar)}, ${trDate(p.karar_tarihi)} PPK` + (sn ? `<br>Sonraki toplantı: ${sn === bugun ? 'bugün' : trDate(sn)}` : ''),
-      kaynakEtiket(p.kaynak || 'TCMB PPK', p.url, trDate(p.karar_tarihi)), 0);
-  }
-  if (tr.tufe_yillik) {
-    const t = tr.tufe_yillik;
-    setKpi('tufe', pct(t.deger), t.donem ? `${t.donem} ayı verisi` : trDate(t.tarih), kaynakEtiket(t.kaynak, t.url, trDate(t.tarih)), 0);
-  }
-  for (const [id, k] of [['tr2y', 'tr_2y'], ['tr10y', 'tr_10y']]) {
-    const t = tr[k];
-    if (!t) continue;
-    const ch = t.onceki != null ? (t.deger - t.onceki) * 100 : null;
-    setKpi(id, pct(t.deger), ch != null ? `Önceki güne göre <span class="${cls(yuv(ch, 0))}">${sgnNum(ch, 0)} baz puan</span>` : '', kaynakEtiket(t.kaynak, t.url, trDate(t.tarih)), 0);
-  }
-
-  // Kurlar, emtia, VIX ve dolar endeksi (Yahoo Finance, canlı)
-  const BICIM = { USDTL: [4], EURTL: [4], EURUSD: [4], DXY: [2], VIX: [2], BRENT: [2, 'dolar/varil'], GOLD: [2, 'dolar/ons'] };
-  for (const [k, [d, birim]] of Object.entries(BICIM)) {
-    const q = it[k];
-    if (!q || q.price == null) continue;
-    setKpi(k, num(q.price, d) + (birim ? `<small> ${birim}</small>` : ''),
-      q.changePct != null ? `<span class="${cls(yuv(q.changePct, 2))}">${sgnPct(q.changePct)}</span> önceki kapanışa göre` : BEKLE,
-      `${q.source === 'Yahoo Finance' ? link('Yahoo Finance', yahooUrl(q.symbol || YAHOO[k])) : (q.source || '')}${q.time ? ' &middot; ' + saatMetni(q.time) : ''}`, 0);
-  }
-
-  // Türkiye 5 yıllık CDS
-  const c = tr.cds_5y;
-  if (c) {
-    const d = c.onceki != null ? c.deger - c.onceki : null;
-    setKpi('cds', `${num(c.deger)}<small> baz puan</small>`, d != null ? `Önceki güne göre <span class="${cls(-yuv(d, 2))}">${sgnNum(d)} baz puan</span>` : '',
-      kaynakEtiket(c.kaynak, c.url, trDate(c.tarih)), 0);
-  }
-
-  // Rezervler
-  if (tr.brut_rezerv) {
-    const b = tr.brut_rezerv, d = b.onceki != null ? b.deger - b.onceki : null;
-    setKpi('brut', `${num(b.deger, 1)}<small> milyar $</small>`, d != null ? `<span class="${cls(yuv(d, 1))}">${sgnNum(d, 1)} milyar $</span> önceki haftaya göre` : 'Resmi brüt rezervler',
-      `${link('TCMB EVDS', b.url)} &middot; ${trDate(b.tarih)}`, 0);
-  }
-  if (tr.net_rezerv) {
-    const n = tr.net_rezerv, d = n.onceki != null ? n.deger - n.onceki : null;
-    setKpi('net', `${num(n.deger, 1)}<small> milyar $</small>`, `Swap hariç ${num(n.swap_haric, 1)} milyar $` + (d != null ? `, <span class="${cls(yuv(d, 1))}">${sgnNum(d, 1)} milyar $</span> önceki güne göre` : ''),
-      `MacroLenz hesaplaması (${link('TCMB EVDS', n.url)}) &middot; ${trDate(n.tarih)}`, 0);
-    if (document.getElementById('kpi-net')) document.getElementById('kpi-net').title = `TCMB analitik bilançosundaki dış varlıklardan dış yükümlülükler ve bankaların döviz ve altın mevduatı düşülür; seviye ${trDate(n.kalibrasyon_tarihi)} referans noktasına göre ölçeklenir.`;
-  }
-
-  // Türkiye reel faiz ve getiri eğrisi (türetilmiş göstergeler)
-  let reelG = null, reelB = null, egim = null;
-  if (tr.politika_faizi && tr.tufe_yillik) {
-    reelG = tr.politika_faizi.deger - tr.tufe_yillik.deger;
-    setKpi('reel', `${sgnNum(reelG)}<small> puan</small>`, `Politika faizi (${pct(tr.politika_faizi.deger)}) eksi yıllık TÜFE (${pct(tr.tufe_yillik.deger)})`,
-      `MacroLenz hesaplaması &middot; TÜFE ${tr.tufe_yillik.donem ? tr.tufe_yillik.donem + ' ayı' : trDate(tr.tufe_yillik.tarih)}`, 0);
-  }
-  if (tr.politika_faizi && tr.tufe_beklenti_12ay) {
-    const b = tr.tufe_beklenti_12ay;
-    reelB = tr.politika_faizi.deger - b.deger;
-    setKpi('reel-bkl', `${sgnNum(reelB)}<small> puan</small>`, `Politika faizi eksi 12 ay sonrası TÜFE beklentisi (${pct(b.deger)})`,
-      `Kaynak: ${link('TCMB Piyasa Katılımcıları Anketi', b.url)} &middot; ${trDate(b.tarih.slice(0, 7))}`, 0);
-  }
-  const ttS = (tr.tahvil10_tufe?.seri || []).filter(p => p.tahvil != null && p.tufe != null);
-  if (ttS.length) {
-    const s = ttS[ttS.length - 1], r = s.tahvil - s.tufe;
-    setKpi('reel10', `${sgnNum(r)}<small> puan</small>`, `10 yıllık tahvil (${pct(s.tahvil)}) eksi yıllık TÜFE (${pct(s.tufe)})`,
-      `MacroLenz hesaplaması &middot; ${trDate(s.t.slice(0, 7))}, aylık`, 0);
-  }
-  if (tr.tr_2y && tr.tr_10y) {
-    egim = (tr.tr_10y.deger - tr.tr_2y.deger) * 100;
-    setKpi('egim', `${sgnNum(egim, 0)}<small> baz puan</small>`, egim < 0 ? 'Ters eğri: 2 yıllık faiz 10 yıllığın üzerinde' : 'Pozitif eğim: 10 yıllık faiz 2 yıllığın üzerinde',
-      `MacroLenz hesaplaması &middot; ${trDate(tr.tr_10y.tarih)}`, 0);
-  }
-
-  // Günlük Hazine Özeti: metin sabah build_site_data (scripts/hazine_ozeti.py) ile üretilir; kur, VIX ve emtia haftalık değişimi canlı veriyle eklenir
-  hazineOzeti(tr, it);
-
-  renderTables(tr, it, fd);
-  renderCharts(tr, fd);
+  renderTables(tr, it, fd, k);
+  renderCharts(tr, fd, k);
+  if (k && k !== 'site') return;
   EK(tr);
   try { faizYuku(tr); } catch (e) { console.warn(e); }
   try { eurobond(tr); } catch (e) { console.warn(e); }
-  // Tüm kartları gizli kalan grup başlığı da gizlenir
-  document.querySelectorAll('[data-grp]').forEach(g => { g.hidden = !g.querySelector('.kpi:not([hidden])'); });
 }
 
-function renderTables(tr, it, fd) {
+function renderTables(tr, it, fd, k) {
   const mb = site?.merkez_bankalari || {};
   const enf = {
     'TCMB': tr.tufe_yillik ? { v: tr.tufe_yillik.deger, t: tr.tufe_yillik.tarih, et: tr.tufe_yillik.donem ? `${tr.tufe_yillik.donem} verisi` : null } : null,
@@ -700,8 +222,8 @@ function renderTables(tr, it, fd) {
   document.getElementById('src-mb').textContent = 'Kaynak: merkez bankalarının karar metinleri ve resmi toplantı takvimleri; enflasyon TÜİK, FRED (ABD TÜFE CPIAUCSL, Euro Bölgesi HICP), ONS (İngiltere TÜFE), Japonya İstatistik Bürosu (ulusal TÜFE). Reel faiz, politika faizi (aralıkta üst sınır) eksi yıllık enflasyondur.';
 
   // ABD Hazine getiri eğrisi: son gözlem, 1 hafta, 1 ay (gölge) ve 1 yıl önce (api/abd_egri). Alınamazsa FRED tek gün tablosu.
-  if (abdEgri) ustEgri(abdEgri);
-  else {
+  if (abdEgri) { if (!k || k === 'abd') ustEgri(abdEgri); }
+  else if (!abdBekliyor) {
   document.querySelector('#tbl-ust thead').innerHTML = '<tr><th>Vade</th><th class="num">Getiri</th><th class="num">Önceki gözleme göre</th><th>Gözlem tarihi</th></tr>';
   const VADE = [['ust_3m', '3 ay', 'DGS3MO'], ['ust_2y', '2 yıl', 'DGS2'], ['ust_10y', '10 yıl', 'DGS10'], ['ust_30y', '30 yıl', 'DGS30']];
   const ust = VADE.map(([k, ad, id]) => {
@@ -850,7 +372,8 @@ function patika(tr, a) {
 }
 
 
-function renderCharts(tr, fd) {
+function renderCharts(tr, fd, k) {
+  const icin = (...kaynak) => !k || kaynak.includes(k);
   const hafta = t => { const d = new Date(t + 'T00:00:00Z'); return new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * 86400000).toISOString().slice(0, 10); };
   const haftaHarita = seri => { const h = {}; for (const p of seri || []) h[hafta(p.t)] = p.v; return h; };
   const haftalikSon = seri => Object.values(seri.reduce((h, p) => (h[hafta(p.t)] = p, h), {}));
@@ -858,7 +381,7 @@ function renderCharts(tr, fd) {
   const BASLANGIC = '2023-12-01';
 
   const cd = tr.cds_5y_haftalik;
-  if (cd?.seri?.length) {
+  if (icin('site') && cd?.seri?.length) {
     const s = cd.seri.filter(p => p.t >= BASLANGIC);
     cizim('chartCds', s.map(p => etiket(p.t)), [{ label: '5 yıllık CDS', data: s.map(p => p.v), borderColor: '#B0413E', backgroundColor: 'rgba(176,65,62,0.08)', fill: true, borderWidth: 2, pointRadius: 0, tension: 0.2 }], v => num(v, 0) + ' bp');
     const son = s[s.length - 1];
@@ -872,7 +395,7 @@ function renderCharts(tr, fd) {
   }
 
   const vx = market?.vix_history;
-  if (vx?.seri?.length) {
+  if (icin('market') && vx?.seri?.length) {
     const sv = haftalikSon(vx.seri.filter(p => p.t >= BASLANGIC)), q = market?.items?.VIX;
     cizim('chartVix', sv.map(p => etiket(p.t)), [{ label: 'VIX', data: sv.map(p => p.v), borderColor: '#5E6678', backgroundColor: 'rgba(94,102,120,0.10)', fill: true, borderWidth: 2, pointRadius: 0, tension: 0.2 }], v => num(v, 1));
     const deger = q?.price ?? sv[sv.length - 1].v;
@@ -885,7 +408,7 @@ function renderCharts(tr, fd) {
   }
 
   const t2 = tr.tr_2y_haftalik;
-  if (t2?.seri?.length) {
+  if (icin('site') && t2?.seri?.length) {
     const s = t2.seri;
     const pg = tr.politika_faizi_gecmis?.degisimler || [];
     const polVal = t => { let v = null; for (const d of pg) if (d.t <= t) v = d.v; return v; };
@@ -914,7 +437,7 @@ function renderCharts(tr, fd) {
   }
 
   const fp = fd.fed_prime;
-  if (fp?.seri?.length) {
+  if (icin('site', 'fred') && fp?.seri?.length) {
     const s = [...fp.seri];
     // FRED, Fed kararını yürürlük gününden sonra yayımlar. Daha yeni bir FOMC kararı varsa (karar metninden) eklenir.
     const fk = site?.merkez_bankalari?.Fed;
@@ -958,7 +481,7 @@ function renderCharts(tr, fd) {
   }
 
   const ef = fd.euro_faiz;
-  if (ef?.seri?.length) {
+  if (icin('site', 'fred') && ef?.seri?.length) {
     const s = ef.seri;
     const mir = {}; for (const p of ef.mir || []) mir[p.t] = p.v;
     const ek = tr.eur_kredi;
@@ -987,6 +510,7 @@ function renderCharts(tr, fd) {
     document.getElementById('card-euro').hidden = false;
   }
 
+  if (!icin('site')) return;   // bundan sonrası yalnız site.json verisidir
   // 10 yıllık tahvil ve yıllık TÜFE: reel getiri patikası (2022'den)
   patika(tr, a);
 
@@ -1277,7 +801,8 @@ function bolumMenu() {
   }, { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('section.bolum').forEach(b => gozcu.observe(b));
 }
-document.addEventListener('DOMContentLoaded', () => {
+// Yalnız sayfa tek başına açıldığında; ana sayfa bu kodu assets/klasik.js ile çalıştırır ve veriyi kendisi verir
+if (!window.klasikSayfa) document.addEventListener('DOMContentLoaded', () => {
   bolumMenu();
   fetchAll();
   setInterval(fetchAll, 5 * 60 * 1000);

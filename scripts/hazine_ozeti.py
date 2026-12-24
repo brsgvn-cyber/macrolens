@@ -12,7 +12,7 @@ risklere dikkat çekmektir. Kurallar:
 Girdi: build_site_data.py'nin ürettiği site.json sözlüğü, data/pmi.json ve macrolenz-os haftalık takvim CSV'si
 (data/takvim/<YYYY-Www>.csv; varsa "Önümüzdeki günlerde izlenecekler" için).
 Çıktı: site.json turkiye.hazine_ozeti. Kur, VIX ve emtia canlı olduğu için onların haftalık değişimini ve eşiklerini
-sayfa (kaynak/ana.html) /api/market verisiyle ekler; eşik değerleri buradan (istemci_esikleri) okunur.
+sayfa (kaynak/ozet.html) /api/market verisiyle ekler; eşik değerleri buradan (istemci_esikleri) okunur.
 Deneme: python3 scripts/hazine_ozeti.py [--os ../macrolenz-os] [--bugun YYYY-AA-GG] (sonucu ekrana yazar, dosyaya yazmaz).
 """
 import argparse
@@ -44,7 +44,7 @@ ESIKLER = {
     "beklenti_artis": {"deger": 0.25, "aciklama": "12 ay sonrası TÜFE beklentisi bir önceki ankete göre en az 0,25 puan artarsa"},
     "reel_faiz": {"deger": 0.0, "aciklama": "Politika faizi 12 ay sonrası TÜFE beklentisinin altına inerse (ex ante reel faiz negatif)"},
 }
-# Canlı veriyle sayfada denetlenen eşikler (kaynak/ana.html)
+# Canlı veriyle sayfada denetlenen eşikler (kaynak/ozet.html)
 ISTEMCI_ESIKLERI = {
     "vix_seviye": {"deger": 25.0, "aciklama": "VIX 25'in üzerindeyse"},
     "vix_hafta_yuzde": {"deger": 20.0, "aciklama": "VIX bir haftada en az %20 artarsa"},

@@ -2,8 +2,9 @@
    KAYNAK KART KÖPRÜSÜ (Normal ve Terminal görünümü, 2026-12-17)
    Sitenin tek içerik sayfası kökteki index.html'dir; Normal görünüm (/) ve Terminal
    görünümü (/terminal) aynı sayfayı açar, yalnız tema (renk, yazı tipi, düzen) değişir.
-   kaynak/ klasöründeki sayfalar (ana, turkiye, kurumsal) grafik kaynak modülleridir:
-   kartların HTML'i, stilleri ve grafik kodu her açılışta oradan okunur, kod kopyalanmaz.
+   kaynak/ klasöründeki sayfalar (ozet, ana, turkiye, kurumsal) grafik kaynak modülleridir:
+   kartların HTML'i, stilleri ve grafik kodu oradan okunur, kod kopyalanmaz. Sayfa, kartının bulunduğu masa ilk
+   açıldığında bir kez okunur (assets/cekirdek.js MASA); ilk açılışta yalnız ozet.html gelir (2026-12-25).
    YENİ GRAFİK: kaynak sayfaya kart olarak eklenir ve aşağıdaki YERLESIM'e bir satır yazılır
    (kart kimliği, masa, sütun genişliği). Satırı olmayan kart görünmez alanda kalır.
    Terminal temasında açık renkli kaynak grafik renkleri tuval düzeyinde koyu temaya,
@@ -13,8 +14,8 @@
   // Kart yerleşimi: kartı bulmak için kart içindeki bir eleman kimliği, hedef masa ve sütun genişliği.
   // Aynı sırayla eklenir. Masada olmayan kartlar görünmez bir alana konur (sayfa betiklerinin çalışması için).
   const YERLESIM = {
+    'ozet.html': [['card-ozet', 'alm', 12, 'bas'], ['card-nabiz', 'alm', 12]],
     'ana.html': [
-      ['card-ozet', 'alm', 12, 'bas'], ['card-nabiz', 'alm', 12],
       ['tbl-mb', 'faiz', 12, 'bas'],
       ['card-metod-kaynak', 'metod', 6], ['card-metod-tanim', 'metod', 6],
       ['chartTrfaiz', 'faiz', 12], ['chartPrime', 'faiz', 6], ['chartEuro', 'faiz', 6],
@@ -121,11 +122,31 @@
     for (const id of ids) if (!document.getElementById(id)) { const d = document.createElement('div'); d.id = id; kok.appendChild(d); }
   }
 
-  async function sayfaYukle(sayfa) {
-    const html = await (await fetch('/kaynak/' + sayfa, { cache: 'no-store' })).text();
-    const doc = new DOMParser().parseFromString(html, 'text/html');
-    const kapsam = 'kl-' + (sayfa === 'ana.html' ? 'index' : sayfa.replace('.html', ''));
-    stilEkle([...doc.querySelectorAll('style')].map(s => s.textContent).join('\n'), kapsam);
+  /* ---------- Kaynak sayfaların okunması: her dosya bir kez, hata olursa yeniden denenir ---------- */
+  const metinler = new Map(), erken = window.ERKEN || {};
+  function metin(url) {
+    if (!metinler.has(url)) metinler.set(url, (async () => {
+      for (let n = 0; ; n++) {
+        try {
+          const istek = erken[url] || fetch(url, { cache: 'no-cache' }); delete erken[url];
+          const r = await istek; if (!r.ok) throw new Error(url + ' HTTP ' + r.status); return await r.text();
+        } catch (e) { if (n >= 2) { metinler.delete(url); throw e; } await new Promise(z => setTimeout(z, 1000 * (n + 1))); }
+      }
+    })());
+    return metinler.get(url);
+  }
+  const stilli = new Set();
+  const kapsamAdi = sayfa => 'kl-' + (sayfa === 'ana.html' || sayfa === 'ozet.html' ? 'index' : sayfa.replace('.html', ''));
+
+  // Sayfayı okur, stilini ekler, kartlarını masalara koyar ve betiğini metin olarak döndürür. Kart zaten yerindeyse yenisiyle değiştirilir.
+  async function sayfaKur(sayfa) {
+    const doc = new DOMParser().parseFromString(await metin('/kaynak/' + sayfa), 'text/html');
+    const yerel = (sec, oz) => [...doc.querySelectorAll(sec)].map(x => x.getAttribute(oz));
+    const [stiller, betikler] = await Promise.all([Promise.all(yerel('link[rel="stylesheet"][href^="/kaynak/"]', 'href').map(metin)), Promise.all(yerel('script[src^="/kaynak/"]', 'src').map(metin))]);
+    const kapsam = kapsamAdi(sayfa);
+    if (!stilli.has(kapsam)) { stilli.add(kapsam); stilEkle([...stiller, ...[...doc.querySelectorAll('style')].map(s => s.textContent)].join('\n'), kapsam); }
+    // Bu sayfanın kartları ana.html kartlarına göre sıralanır; önce onların yerleşmesi beklenir
+    for (const o of ONCE[sayfa] || []) await window.klasikSayfa(o);
     const kartlar = [...doc.querySelectorAll('main .card')];
     const yerlesen = new Set();
     for (const [anahtar, masa, col, konum] of YERLESIM[sayfa]) {
@@ -136,48 +157,69 @@
       const k = document.importNode(kart, true);
       k.classList.add('klasik', kapsam, 'col-' + col);
       k.dataset.klasik = anahtar;
+      if (konum === 'bas') k.classList.add('kl-bas');
+      const eski = hedef.querySelector(`:scope > [data-klasik="${anahtar}"]`);
       // 'bas': masanın başına (önceki 'bas' kartlarından sonra), diğerleri sona
-      if (konum === 'bas') { k.classList.add('kl-bas'); hedef.insertBefore(k, hedef.querySelector(':scope > :not(.kl-bas)')); }
+      if (eski) eski.replaceWith(k);
+      else if (konum === 'bas') hedef.insertBefore(k, hedef.querySelector(':scope > :not(.kl-bas)'));
       else if (konum && konum.startsWith('once:')) { const ref = hedef.querySelector(`[data-klasik="${konum.slice(5)}"]`); hedef.insertBefore(k, ref || null); }
       else hedef.appendChild(k);
     }
     // Masada olmayan kartlar görünmez alana (betik bu elemanlara yazar)
     const s = sink();
-    for (const kart of kartlar) if (!yerlesen.has(kart)) { const k = document.importNode(kart, true); k.classList.add(kapsam); s.appendChild(k); }
-    const kod = [...doc.querySelectorAll('script:not([src])')].map(x => x.textContent).join('\n;\n');
+    s.querySelectorAll(`[data-sayfa="${sayfa}"]`).forEach(x => x.remove());
+    for (const kart of kartlar) if (!yerlesen.has(kart)) { const k = document.importNode(kart, true); k.classList.add(kapsam); k.dataset.sayfa = sayfa; s.appendChild(k); }
+    const kod = [...betikler, ...[...doc.querySelectorAll('script:not([src])')].map(x => x.textContent)].join('\n;\n');
     kimlikleriTamamla(kod, s);
     return kod;
   }
 
-  window.klasikYukle = async function (src) {
-    const sonuc = {};
-    // Ana sayfa: grafik fonksiyonları sayfa verisiyle çağrılır (sayfanın kendi KPI ve tablo kısmı çalıştırılmaz)
-    try {
-      const kod = await sayfaYukle('ana.html');
-      const f = new Function(kod + '\n;return { veri: (s, m, f, u, e) => { site = s; market = m; fred = f; abdEgri = u; enfl = e; }, render, renderCharts, EK, faizYuku, ustEgri, charts };');
-      const A = f();
-      if (src.enfl === undefined) { try { const r = await fetch('/api/enflasyon', { cache: 'no-store' }); src.enfl = r.ok ? await r.json() : null; } catch (e) { src.enfl = null; } }
-      A.veri(src.site || null, src.market || null, src.fred || null, src.abd?.egriler?.length ? src.abd : null, src.enfl || null);
-      const tr = src.site?.turkiye || {}, fd = src.fred?.data || {};
-      // Tam çizim: özet, nabız göstergeleri, merkez bankası tablosu, grafikler. Hata olursa grafikler tek tek çizilir.
-      try { A.render(); } catch (e) {
-        console.warn('[kaynak ana] render', e);
-        for (const [ad, fn] of [['renderCharts', () => A.renderCharts(tr, fd)], ['EK', () => A.EK(tr)], ['faizYuku', () => A.faizYuku(tr)], ['ustEgri', () => src.abd?.egriler?.length && A.ustEgri(src.abd)]]) {
-          try { fn(); } catch (e2) { console.warn('[kaynak ana]', ad, e2); }
-        }
-      }
-      sonuc.index = A;
-      // Geç gelen FRED verisi: kartlar (Fed/Prime/USD kredi, ECB/EUR kredi vb.) sayfa yenilenmeden çizilir
-      sonuc.fredGeldi = fred => {
-        A.veri(src.site || null, src.market || null, fred, src.abd?.egriler?.length ? src.abd : null, src.enfl || null);
-        A.render();
-      };
-    } catch (e) { console.warn('[klasik index]', e); }
-    // Türkiye Detay ve Kurumsal Radar: sayfa betikleri kendi verisini kendisi çeker ve çizer
-    for (const sayfa of ['turkiye.html', 'kurumsal.html']) {
-      try { const kod = await sayfaYukle(sayfa); new Function(kod)(); } catch (e) { console.warn('[klasik ' + sayfa + ']', e); }
+  /* ---------- Kaynak sayfaların verisi: ortak veri katmanından (assets/yukleme.js) ---------- */
+  const ONCE = { 'turkiye.html': ['ana.html'], 'kurumsal.html': ['ana.html'] };
+  // Yalnız belirli bir masada kullanılan veriler o masa açılana kadar istenmez; null: kartı masalarda yok, hiç istenmez
+  const MASA_VERISI = { '/api/fed10y': 'faiz', '/data/makro_seriler.json': 'macro', '/data/reelkur_ticaret.json': 'macro', '/data/navlun.json': 'macro', '/data/tuik.json': 'macro', '/data/carry.json': null };
+  const acik = new Set(), bekleyen = [];
+  const masaAcilinca = m => acik.has(m) ? Promise.resolve() : new Promise(z => bekleyen.push([m, z]));
+  window.klasikMasa = m => { acik.add(m); bekleyen.filter(x => x[0] === m).forEach(x => x[1]()); };
+  const verilen = {};   // sayfa -> { adres: betiğe verilen veri }; aynı kaynağın yenisi gelirse sayfa yeniden kurulur
+  const sayfaFetch = sayfa => async url => {
+    const m = MASA_VERISI[url];
+    if (m === null) throw new Error(url + ': kartı masalarda yok');
+    if (m) await masaAcilinca(m);
+    const kayit = verilen[sayfa] = verilen[sayfa] || {}; kayit[url] = undefined;
+    let v; try { v = kayit[url] = await VERI.json(url); } finally { kayit['bitti:' + url] = true; }
+    return { ok: true, json: async () => v };
+  };
+
+  const A = {};   // veriyi cekirdek.js'ten alan sayfalar: ozet.html, ana.html
+  const sayfalar = new Map();
+  const veriVer = (a, src) => a.veri(src.site || null, src.market || null, src.fred || null, src.abd?.egriler?.length ? src.abd : null, src.enfl || null, bekliyor('abd'));
+  const ciz = (sayfa, src, k) => { const a = A[sayfa]; veriVer(a, src); try { a.render(a.cizildi ? k : undefined); a.cizildi = true; } catch (e) { console.warn('[kaynak ' + sayfa + ']', e); } };
+
+  // Sayfayı bir kez yükler. Türkiye verisi (site.json) henüz gelmediyse kartlar yerleşir, çizim veri gelince yapılır.
+  window.klasikSayfa = function (sayfa) {
+    if (!sayfalar.has(sayfa)) {
+      const p = (async () => {
+        const kod = await sayfaKur(sayfa), f = sayfaFetch(sayfa);
+        if (sayfa === 'ozet.html' || sayfa === 'ana.html') {
+          const bek = sayfa === 'ana.html' ? 'abdBekliyor = b;' : '';
+          A[sayfa] = new Function('fetch', kod + `\n;return { veri: (s, m, f, u, e, b) => { site = s; market = m; fred = f; abdEgri = u; enfl = e; ${bek} }, render };`)(f);
+          if (!bekliyor('site')) ciz(sayfa, SRC);
+        } else new Function('fetch', kod)(f);
+        damgalarSonra();
+      })();
+      sayfalar.set(sayfa, p); p.catch(() => sayfalar.delete(sayfa));
     }
-    document.querySelectorAll('.klasik.card').forEach(k => { if (k.hidden && !k.querySelector('canvas, table')) k.hidden = true; });
-    return sonuc;
+    return sayfalar.get(sayfa);
+  };
+  // Yeni veri geldiğinde (cekirdek.js): yalnız o kaynağa bağlı kartlar yenilenir
+  window.klasikVeri = function (ad, src) {
+    if (A['ozet.html'] && !bekliyor('site') && (ad === 'site' || ad === 'market')) ciz('ozet.html', src, ad);
+    if (A['ana.html'] && !bekliyor('site') && ['site', 'market', 'fred', 'abd', 'enfl'].includes(ad)) ciz('ana.html', src, ad);
+    for (const [sayfa, v] of Object.entries(verilen)) {
+      const url = KAYNAK[ad];
+      // Kayıtlı veriyle çizilmişken güncel veri gelirse (veya alınamayan kaynak sonradan gelirse) sayfanın kartları yeniden kurulur
+      if (url in v && src[ad] !== undefined && v[url] !== src[ad] && v['bitti:' + url]) { delete verilen[sayfa]; sayfalar.delete(sayfa); window.klasikSayfa(sayfa).catch(e => console.warn('[kaynak ' + sayfa + ']', e)); }
+    }
   };
 })();

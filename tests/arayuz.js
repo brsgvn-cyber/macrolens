@@ -1,8 +1,7 @@
 // Arayüz denetimi: masa gezinmesi, üst kutular, PMI tablosu, grafik sırası, kaldırılan paneller (2026-12-24).
 // Çalıştırma: depo kökünü ve /api uçlarını sunan bir adresle  node tests/arayuz.js http://localhost:8102
-// Gerekli: playwright. Chart.js CDN'i kapalıysa CHARTJS=/yol/chart.umd.js verilir.
+// Gerekli: playwright. Geç ve bozuk kaynak denetimi: tests/yukleme.js
 const { chromium } = require('playwright');
-const fs = require('fs');
 const kok = (process.argv[2] || 'http://localhost:8102').replace(/\/$/, '');
 const MASALAR = ['alm', 'faiz', 'fx', 'macro', 'tcmb', 'odemeler', 'corp', 'zihnisinir', 'news', 'metod'];
 let hata = 0;
@@ -13,11 +12,10 @@ async function sayfa(b, yol, w) {
   p.kayit = [];
   p.on('pageerror', e => p.kayit.push(e.message));
   p.on('console', m => { if (['error', 'warning'].includes(m.type())) p.kayit.push(m.text()); });
-  await p.route(u => !u.href.startsWith(kok), r => r.request().url().includes('Chart.js') && process.env.CHARTJS
-    ? r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(process.env.CHARTJS) }) : r.fulfill({ status: 200, body: '' }));
+  await p.route(u => !u.href.startsWith(kok), r => r.fulfill({ status: 200, body: '' }));
   await p.goto(kok + yol);
-  await p.waitForFunction(() => !document.body.classList.contains('yukleniyor') && document.querySelector('#desk-corp [data-klasik="ch-mv"]'));
-  await p.waitForTimeout(800);
+  await p.waitForFunction(() => !document.body.classList.contains('yukleniyor') && typeof MASA_DURUM !== 'undefined' && MASA_DURUM[istenenMasa()]?.bitti);
+  await p.waitForTimeout(500);
   return p;
 }
 const durum = p => p.evaluate(() => ({
@@ -41,7 +39,10 @@ const durum = p => p.evaluate(() => ({
     denet(`${et}: geri ve ileri`, g.masa === 'news' && i.masa === 'metod');
     denet(`${et}: görünüm bağlantısı sekmeyi korur`, (await p.getAttribute('#viewSwitch', 'href')).endsWith('#metod'));
 
-    await p.click('.desk-tab[data-desk="macro"]'); await p.waitForTimeout(300);
+    await p.click('.desk-tab[data-desk="macro"]'); await p.waitForFunction(() => MASA_DURUM.macro?.bitti && !bekliyor('pmi'));
+    // Grafikler ekrana yaklaşınca çizilir
+    await p.evaluate(() => document.getElementById('pmiSektorChart').scrollIntoView({ block: 'center' }));
+    await p.waitForFunction(() => Chart.getChart('pmiSektorChart')); await p.waitForTimeout(200);
     const t = await p.evaluate(async () => {
       const P = await (await fetch('/data/pmi.json')).json(), tb = document.getElementById('pmiIsiTablo');
       const olcu = [...tb.querySelectorAll('td.h')].map(x => { const r = x.getBoundingClientRect(); return [r.width, r.height]; });
@@ -62,12 +63,14 @@ const durum = p => p.evaluate(() => ({
     const s = await p.evaluate(() => {
       const L = m => [...document.querySelectorAll(`#desk-${m} .grid-12 > *`)].filter(x => !x.hidden).map(x => x.dataset.klasik || x.dataset.panel);
       return { fx: L('fx'), corp: L('corp'), metin: document.body.textContent,
-        reel: !!Chart.getChart('realYieldPathChart')?.data.datasets[0].data.length };
+        cizilmeyen: GRAFIKLER().filter(t => t.canvas.closest('.workspace') && !t.data.datasets.some(x => x.data.length)).map(t => t.canvas.id) };
     });
     denet(`${et}: yabancı hisse/DİBS 3. masanın sonunda`, s.fx.at(-1) === 'chartYab');
     denet(`${et}: net türev, ardından firma mevduatı en altta`, s.corp.slice(-2).join() === 'chartTurev,ch-mv');
     denet(`${et}: kaldırılanlar yok`, !['Kişi Başı Gayrisafi Yurt İçi Hasıla', 'Emtia ve Sanayi Girdi Maliyeti', 'ALM Fonlama', 'Önceki kapanışa göre'].some(x => s.metin.includes(x)));
-    denet(`${et}: 10Y reel patika çiziliyor`, s.reel);
+    denet(`${et}: verisi boş grafik yok`, !s.cizilmeyen.length, s.cizilmeyen.join());
+    await p.click('.desk-tab[data-desk="alm"]'); await p.evaluate(() => document.getElementById('realYieldPathChart').scrollIntoView({ block: 'center' })); await p.waitForTimeout(300);
+    denet(`${et}: 10Y reel patika çiziliyor`, await p.evaluate(() => !!Chart.getChart('realYieldPathChart')?.data.datasets[0].data.length));
     const tas = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     denet(`${et}: yatay taşma yok`, tas <= 0, `${tas}px`);
     denet(`${et}: konsol temiz`, !p.kayit.length, p.kayit.slice(0, 3).join(' | '));
