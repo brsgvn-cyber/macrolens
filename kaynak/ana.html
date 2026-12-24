@@ -1323,7 +1323,7 @@ const EK = (() => {
         scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: true, maxTicksLimit: 10, callback: function (v) { return aE(this.getLabelForValue(v)); } } },
           y: { ...eks, ticks: { color: '#5E6678', callback: v => sy(v, 1) } } } }) });
     const kutu = (ad, v, r) => `<div class="top-kutu" style="border-left-color:${r}"><div class="top-ad">${ad}</div><div class="top-val ${v >= 0 ? 'pos' : 'neg'}">${isr(v / 1000)}<small> milyar $</small></div><div class="top-alt">${v >= 0 ? 'net alım' : 'net satım'}</div></div>`;
-    document.getElementById('top-yab').innerHTML = kutu('Hisse senedi', son.hisse, '#0B1C3F') + kutu('DİBS', son.dibs, '#C9A84C') + kutu('Toplam', son.hisse + son.dibs, '#5E6678');
+    document.getElementById('top-yab').innerHTML = kutu('Hisse senedi', son.hisse, '#0B1C3F') + kutu('DİBS', son.dibs, '#5E6678') + kutu('Toplam', son.hisse + son.dibs, '#9AA0AE');
     document.getElementById('card-yab').hidden = false;
     secici('sec-yab', 'yab', () => yabanci(tr));
   }
