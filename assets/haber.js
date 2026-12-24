@@ -27,8 +27,9 @@
     const dolu = () => d.childElementCount > 0 || d.shadowRoot || kutu.querySelector('iframe');
     const izle = new MutationObserver(() => { if (dolu()) { durum.hidden = true; izle.disconnect(); } });
     izle.observe(kutu, { childList: true, subtree: true });
+    // TE'nin verdiği kodda adres widget.… (açılmıyor); aynı dosyayı widgets.… sunuyor (2026-12-24 kontrol edildi).
     const s = document.createElement('script');
-    s.src = 'https://widget.tradingeconomics.com/widget.js'; s.async = true; s.onerror = hata;
+    s.src = 'https://widgets.tradingeconomics.com/widget.js'; s.async = true; s.onerror = hata;
     document.body.appendChild(s);
     setTimeout(() => { if (!dolu()) hata(); }, 15000);
   };
