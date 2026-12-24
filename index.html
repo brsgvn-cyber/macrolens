@@ -357,7 +357,8 @@
     <button class="desk-tab" data-desk="corp">7. KURUMSAL RADAR ve EMTİA</button>
     <button class="desk-tab" data-desk="zihnisinir">8. ZİHNİSİNİR</button>
     <button class="desk-tab" data-desk="panel">9. PANEL</button>
-    <button class="desk-tab" data-desk="metod">10. KAYNAKLAR ve METODOLOJİ</button>
+    <button class="desk-tab" data-desk="news">10. NEWS</button>
+    <button class="desk-tab" data-desk="metod">11. KAYNAKLAR ve METODOLOJİ</button>
   </nav>
   <div class="topbar-right mono">
     <a class="view-switch" id="viewSwitch" href="/terminal">Terminal Görünümü</a>
@@ -798,6 +799,16 @@
   <div class="kp-izgara" id="panelKartlar"></div>
 </main>
 
+<!-- MASA: NEWS (2026-12-24). Trading Economics'in kendi gömme aracı (ns-pro). Betiği yalnız bu sekme ilk açıldığında yüklenir (assets/haber.js).
+     Renkler aracın kendi ayarlarıyla site paletine çekilir; yazı tipi ayarı olmadığı için araçta kalır. Adres: /#news (Terminal: /terminal#news). -->
+<main class="workspace" id="desk-news">
+  <div class="panel haber">
+    <div class="panel-header"><div><h2 class="panel-title">Küresel Ekonomi Haberleri</h2><div class="panel-subtitle">Seçili ülke ve kurumlardan ekonomi haber akışı, İngilizce</div></div></div>
+    <div class="haber-kutu" id="haberKutu"><p class="kp-bos" id="haberDurum" role="status">Haber akışı yükleniyor</p></div>
+    <div class="panel-note">Kaynak: <a href="https://tradingeconomics.com/stream" target="_blank" rel="noopener">Trading Economics</a>. Haberler ve varsa içindeki tahminler Trading Economics'e aittir, MacroLenz görüşü değildir. Yatırım tavsiyesi değildir.</div>
+  </div>
+</main>
+
 <!-- MASA: KAYNAKLAR ve METODOLOJİ -->
 <main class="workspace" id="desk-metod">
   <div class="grid-12"></div>
@@ -819,6 +830,7 @@
 
 <script src="/assets/klasik.js"></script>
 <script src="/assets/kartlar.js"></script>
+<script src="/assets/haber.js"></script>
 <script>
 /* =========================================================
    MERKEZİ VERİ ŞEMASI (YEDEK DEĞERLER)
@@ -972,7 +984,8 @@ function masaAc(desk) {
   if (!$('desk-' + desk)) desk = 'alm';
   document.querySelectorAll('.desk-tab').forEach(b => { b.classList.toggle('active', b.dataset.desk === desk); b.setAttribute('aria-pressed', b.dataset.desk === desk ? 'true' : 'false'); });
   document.querySelectorAll('.workspace').forEach(w => w.classList.toggle('active', w.id === 'desk-' + desk));
-  $('kpiStrip').hidden = desk === 'panel';   // Panel kartları aynı göstergeleri kullanıcının seçimiyle gösterir
+  if (desk === 'news') window.haberAc?.();
+  $('kpiStrip').hidden = desk === 'panel' || desk === 'news';   // Panel kendi kartlarını, NEWS yalnız haber akışını gösterir
   // Gizli masada çizilen grafikler masa açılınca boyutlanır (klasik kartlar dahil)
   Object.values(Chart.instances || {}).forEach(c => { try { c.resize(); } catch (e) {} });
 }
