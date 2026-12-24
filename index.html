@@ -1893,13 +1893,32 @@ async function yukle() {
   try { zsYukle(src.rejim); } catch (e) { console.warn('[zihnisinir]', e); }
   // Klasik sayfalardaki grafikler (Piyasa Faizleri masası ve diğer masalara eklenenler)
   if (window.klasikYukle) {
-    try { await window.klasikYukle(src); } catch (e) { console.warn('[klasik]', e); }
+    let klasik = null;
+    try { klasik = await window.klasikYukle(src); } catch (e) { console.warn('[klasik]', e); }
     damgalar();
     const istenen = document.querySelector(`.desk-tab[data-desk="${istenenMasa()}"]`);
     const aktif = (istenen && !istenen.hidden) ? istenen : document.querySelector('.desk-tab.active');
     if (aktif) masaAc(aktif.dataset.desk);
     try { grafikEtiketleri(); } catch (e) {}
     ariaBasiliHepsi();
+    if (!fredTam(src.fred)) fredYenidenDene(klasik);
+  }
+}
+
+// FRED yanıtı 9 saniyede gelmezse veya eksikse kartlar gizli kalır; arka planda yeniden istenir, gelince çizilir (2026-12-24)
+const fredTam = f => !!(f?.data?.fed_prime?.seri?.length && f.data.euro_faiz?.seri?.length);
+async function fredYenidenDene(klasik) {
+  if (!klasik?.fredGeldi) return;
+  for (const bekle of [1000, 5000, 65000]) {
+    await new Promise(z => setTimeout(z, bekle));
+    try {
+      const f = await getJson('/api/fred', 45000);
+      if (!fredTam(f)) continue;
+      klasik.fredGeldi(f);
+      damgalar();
+      try { grafikEtiketleri(); } catch (e) {}
+      return;
+    } catch (e) { console.warn('[fred]', e); }
   }
 }
 
