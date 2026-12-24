@@ -61,12 +61,6 @@ function quoteFromChart(res) {
   };
 }
 
-// Son bir ayın günlük kapanışları (Panel sekmesindeki Brent kartının seyir çizgisi)
-function gunlukSeri(res) {
-  const ts = res.timestamp || [], cl = res.indicators?.quote?.[0]?.close || [];
-  return ts.map((t, i) => ({ t: new Date(t * 1000).toISOString().slice(0, 10), v: cl[i] })).filter(p => p.v != null);
-}
-
 async function frankfurter() {
   // ECB referans kurları: USD/TL, EUR/TL, EUR/USD son iki iş günü
   const end = new Date();
@@ -108,7 +102,6 @@ export default async function handler(req, res) {
   SYMBOLS.forEach((s, i) => {
     const q = results[i].status === 'fulfilled' ? quoteFromChart(results[i].value) : null;
     items[s.key] = { key: s.key, symbol: s.symbol, label: s.label, group: s.group, unit: s.unit || null,
-      ...(s.key === 'BRENT' && q ? { seri: gunlukSeri(results[i].value) } : {}),
       ...(q || { price: null, prevClose: null, changePct: null, week: null, time: null, source: null }) };
   });
 
