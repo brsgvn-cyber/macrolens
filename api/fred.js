@@ -23,21 +23,46 @@ function startDate(days) {
   return new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
 }
 
+// FRED zaman zaman yanıtı uzun süre bekletiyor veya 403/429 dönüyor (2026-12-24: 40 saniyeyi aşan yanıt görüldü).
+// Her istek kısa sürede kesilir ve yeniden denenir; aynı anda en fazla 5 istek gönderilir.
+const ISTEK_SURESI = 2500, DENEME = 3, ESZAMANLI = 5;
+let acik = 0;
+const sira = [];
+async function siraliCalistir(fn) {
+  if (acik >= ESZAMANLI) await new Promise(z => sira.push(z)); else acik++;
+  try { return await fn(); }
+  finally { const s = sira.shift(); if (s) s(); else acik--; }
+}
+
+async function metinAl(url, ek) {
+  let hata;
+  for (let d = 0; d < DENEME; d++) {
+    if (d) await new Promise(z => setTimeout(z, 300 * d + Math.random() * 200));
+    try {
+      const r = await fetch(url, { ...ek, signal: AbortSignal.timeout(ISTEK_SURESI) });
+      if (r.ok) return await r.text();
+      hata = new Error(`HTTP ${r.status}`);
+      if (![403, 408, 429, 500, 502, 503, 504].includes(r.status)) break;
+    } catch (e) { hata = e; }
+  }
+  throw hata;
+}
+
 async function fetchObs(id, days) {
   const start = startDate(days);
-  if (KEY) {
-    const r = await fetch(`https://api.stlouisfed.org/fred/series/observations?series_id=${id}&api_key=${KEY}&file_type=json&observation_start=${start}`);
-    if (!r.ok) throw new Error(`FRED HTTP ${r.status}`);
-    const j = await r.json();
-    return (j.observations || []).filter(o => o.value !== '.').map(o => ({ t: o.date, v: parseFloat(o.value) }));
-  }
-  const r = await fetch(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=${start}`, { headers: { 'User-Agent': UA } });
-  if (!r.ok) throw new Error(`FRED HTTP ${r.status}`);
-  const txt = await r.text();
-  return txt.trim().split('\n').slice(1).map(l => l.split(','))
-    .filter(p => p.length >= 2 && p[1] !== '.' && p[1] !== '')
-    .map(p => ({ t: p[0], v: parseFloat(p[1]) }))
-    .filter(o => !isNaN(o.v));
+  return siraliCalistir(async () => {
+    if (KEY) {
+      try {
+        const j = JSON.parse(await metinAl(`https://api.stlouisfed.org/fred/series/observations?series_id=${id}&api_key=${KEY}&file_type=json&observation_start=${start}`));
+        return (j.observations || []).filter(o => o.value !== '.' && o.value !== '').map(o => ({ t: o.date, v: parseFloat(o.value) })).filter(o => !isNaN(o.v));
+      } catch (e) { /* resmi API yanıt vermezse anahtarsız CSV denenir */ }
+    }
+    const txt = await metinAl(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=${start}`, { headers: { 'User-Agent': UA } });
+    return txt.trim().split('\n').slice(1).map(l => l.split(','))
+      .filter(p => p.length >= 2 && p[1] !== '.' && p[1] !== '')
+      .map(p => ({ t: p[0], v: parseFloat(p[1]) }))
+      .filter(o => !isNaN(o.v));
+  });
 }
 
 function sonra(obs, t) {
@@ -103,10 +128,9 @@ async function fedPrime() {
 // (ECB Data Portal, MIR.M.U2.B.A2I.AM.R.A.2240.EUR.N, aylık), son 3 yıl
 const MIR_SERI = 'MIR.M.U2.B.A2I.AM.R.A.2240.EUR.N';
 async function ecbMir(baslangicAy) {
-  const r = await fetch(`https://data-api.ecb.europa.eu/service/data/MIR/${MIR_SERI.slice(4)}?format=csvdata&detail=dataonly&startPeriod=${baslangicAy}`,
+  const txt = await metinAl(`https://data-api.ecb.europa.eu/service/data/MIR/${MIR_SERI.slice(4)}?format=csvdata&detail=dataonly&startPeriod=${baslangicAy}`,
     { headers: { 'User-Agent': UA, 'Accept': 'text/csv' } });
-  if (!r.ok) throw new Error(`ECB HTTP ${r.status}`);
-  const satirlar = (await r.text()).trim().split(/\r?\n/);
+  const satirlar = txt.trim().split(/\r?\n/);
   const bas = satirlar[0].split(',');
   const it = bas.indexOf('TIME_PERIOD'), iv = bas.indexOf('OBS_VALUE');
   if (it < 0 || iv < 0) throw new Error('ECB CSV biçimi tanınmadı');
@@ -147,6 +171,13 @@ export default async function handler(req, res) {
   });
   if (fp[0].status === 'fulfilled') data.fed_prime = fp[0].value;
   if (fp[1].status === 'fulfilled') data.euro_faiz = fp[1].value;
-  res.setHeader('Cache-Control', 's-maxage=21600, stale-while-revalidate=3600');
+  if (!Object.keys(data).length) {
+    // Hiç veri yoksa hata döner: önbellekteki son iyi yanıt boş yanıtla değişmez (stale-if-error)
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(502).json({ hata: 'FRED yanıt vermedi' });
+  }
+  // Eksik yanıt 6 saat saklanmaz, kısa sürede yeniden denenir
+  const tam = SERIES.every(s => data[s.key]) && data.fed_prime && data.euro_faiz?.seri.length && data.euro_faiz.mir.length;
+  res.setHeader('Cache-Control', tam ? 's-maxage=21600, stale-while-revalidate=86400, stale-if-error=86400' : 's-maxage=60');
   return res.status(200).json({ timestamp: new Date().toISOString(), source: 'FRED, St. Louis Fed', data });
 }

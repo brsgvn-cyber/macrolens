@@ -168,6 +168,11 @@
         }
       }
       sonuc.index = A;
+      // Geç gelen FRED verisi: kartlar (Fed/Prime/USD kredi, ECB/EUR kredi vb.) sayfa yenilenmeden çizilir
+      sonuc.fredGeldi = fred => {
+        A.veri(src.site || null, src.market || null, fred, src.abd?.egriler?.length ? src.abd : null, src.enfl || null);
+        A.render();
+      };
     } catch (e) { console.warn('[klasik index]', e); }
     // Türkiye Detay ve Kurumsal Radar: sayfa betikleri kendi verisini kendisi çeker ve çizer
     for (const sayfa of ['turkiye.html', 'kurumsal.html']) {
