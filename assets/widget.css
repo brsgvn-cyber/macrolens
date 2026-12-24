@@ -1,0 +1,11 @@
+/* Gömülen kartın sayfa zemini ve iki teması (değişken değerleri index.html ile aynıdır) */
+:root { --bg-panel: #FFFFFF; --bg-panel-alt: #F4F2EC; --border-subtle: #E4E1D8; --border-accent: #CFC9B8; --text-primary: #0B1C3F; --text-secondary: #3F4859; --text-muted: #5E6678;
+  --accent-gold: #A8892F; --accent-gold2: #8C7330; --accent-green: #2E7D5B; --accent-red: #B0413E; --wg-font: 'Times New Roman', Times, serif; --wg-boy: 14.5px; }
+:root.koyu { --bg-panel: #0B1C3F; --bg-panel-alt: #12264D; --border-subtle: #1C3160; --border-accent: #2C4478; --text-primary: #F1F3F8; --text-secondary: #A9B3C7; --text-muted: #8A96B0;
+  --accent-gold: #C9A84C; --accent-gold2: #E3CB82; --accent-green: #4CAF82; --accent-red: #D9605A; --wg-font: Arial, 'Helvetica Neue', Helvetica, sans-serif; --wg-boy: 13px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { font: var(--wg-boy)/1.4 var(--wg-font); color: var(--text-primary); background: transparent; }
+.wg { min-height: 100%; display: flex; flex-direction: column; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-top: 3px solid #C9A84C; border-radius: 6px; padding: 12px 14px; }
+.wg h1 { font-size: 1.15em; }
+.wg a { color: var(--accent-gold2); font-weight: 700; white-space: nowrap; }

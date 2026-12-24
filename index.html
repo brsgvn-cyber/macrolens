@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap&subset=latin-ext" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<link rel="stylesheet" href="/assets/kartlar.css">
 <style>
   /* Terminal teması (varsayılan değişkenler): sitenin paletinden (lacivert #0B1C3F, altın #C9A84C) koyu düzen, Arial.
      Normal tema (html.tema-normal) bu dosyanın sonundaki blokta: açık zemin, Times New Roman, geniş düzen. İçerik ortaktır. */
@@ -92,6 +93,7 @@
 
   .kpi-strip { display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); gap: 6px; padding: 8px 12px 4px; overflow-x: auto; }
   @media (max-width: 640px) { .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow-x: visible; } .kpi-value { font-size: 15px; } }
+  .kpi-strip[hidden] { display: none; }
   .kpi-card { background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 5px; padding: 7px 9px; display: flex; flex-direction: column; justify-content: space-between; }
   .kpi-card.alert-red { border-left: 3px solid var(--accent-red); }
   .kpi-card.alert-green { border-left: 3px solid var(--accent-green); }
@@ -354,7 +356,8 @@
     <button class="desk-tab" data-desk="odemeler">6. ÖDEMELER DENGESİ ve ÜLKE BİLANÇOSU</button>
     <button class="desk-tab" data-desk="corp">7. KURUMSAL RADAR ve EMTİA</button>
     <button class="desk-tab" data-desk="zihnisinir">8. ZİHNİSİNİR</button>
-    <button class="desk-tab" data-desk="metod">9. KAYNAKLAR ve METODOLOJİ</button>
+    <button class="desk-tab" data-desk="panel">9. PANEL</button>
+    <button class="desk-tab" data-desk="metod">10. KAYNAKLAR ve METODOLOJİ</button>
   </nav>
   <div class="topbar-right mono">
     <a class="view-switch" id="viewSwitch" href="/terminal">Terminal Görünümü</a>
@@ -787,7 +790,15 @@
   </div>
 </main>
 
-<!-- MASA 6: KAYNAKLAR ve METODOLOJİ -->
+<!-- MASA: PANEL (2026-12-24). Mevcut verilerden küçük kartlar; seçim ve sıra tarayıcıda saklanır. Kart tanımları: assets/kartlar.js.
+     Adres: /#panel (Terminal: /terminal#panel). Gömülen kart: /widget?kart=net-rezerv -->
+<main class="workspace" id="desk-panel">
+  <div class="kp-baslik"><span>Seçtiğiniz göstergeler tek ekranda. Seçiminiz bu tarayıcıda saklanır.</span><button type="button" class="mini-btn" id="panelDuzenle" aria-expanded="false" aria-controls="panelSecim">Kartları düzenle</button></div>
+  <div class="panel kp-secim" id="panelSecim" style="flex-direction:row" hidden></div>
+  <div class="kp-izgara" id="panelKartlar"></div>
+</main>
+
+<!-- MASA: KAYNAKLAR ve METODOLOJİ -->
 <main class="workspace" id="desk-metod">
   <div class="grid-12"></div>
 </main>
@@ -807,6 +818,7 @@
 </footer>
 
 <script src="/assets/klasik.js"></script>
+<script src="/assets/kartlar.js"></script>
 <script>
 /* =========================================================
    MERKEZİ VERİ ŞEMASI (YEDEK DEĞERLER)
@@ -960,6 +972,7 @@ function masaAc(desk) {
   if (!$('desk-' + desk)) desk = 'alm';
   document.querySelectorAll('.desk-tab').forEach(b => { b.classList.toggle('active', b.dataset.desk === desk); b.setAttribute('aria-pressed', b.dataset.desk === desk ? 'true' : 'false'); });
   document.querySelectorAll('.workspace').forEach(w => w.classList.toggle('active', w.id === 'desk-' + desk));
+  $('kpiStrip').hidden = desk === 'panel';   // Panel kartları aynı göstergeleri kullanıcının seçimiyle gösterir
   // Gizli masada çizilen grafikler masa açılınca boyutlanır (klasik kartlar dahil)
   Object.values(Chart.instances || {}).forEach(c => { try { c.resize(); } catch (e) {} });
 }
@@ -994,7 +1007,7 @@ function istenenMasa() {
   const h = decodeURIComponent((location.hash || '').slice(1)) || new URLSearchParams(location.search).get('masa') || 'alm';
   return MASA_ES[h] || h;
 }
-window.addEventListener('hashchange', () => masaAc(istenenMasa()));
+window.addEventListener('hashchange', () => { masaAc(istenenMasa()); masaBasinaKaydir(istenenMasa()); });
 window.addEventListener('pageshow', e => { if (e.persisted) masaAc(istenenMasa()); });
 
 /* ---------- ALM sağ panel alt sekmeleri ---------- */
@@ -1883,13 +1896,14 @@ async function getJson(url, ms = 9000) {
 }
 
 async function yukle() {
-  const adlar = ['site', 'makro', 'carry', 'market', 'abd', 'emtia', 'fred', 'ppf', 'pmi', 'tuik', 'rejim'];
-  const r = await Promise.allSettled(['/data/site.json', '/data/makro_seriler.json', '/data/carry.json', '/api/market', '/api/abd_egri', '/api/emtia_gecmis', '/api/fred', '/data/ppf.json', '/data/pmi.json', '/data/tuik.json', '/data/fx_regime_signal.json'].map(u => getJson(u)));
+  const adlar = ['site', 'makro', 'carry', 'market', 'abd', 'emtia', 'fred', 'ppf', 'pmi', 'tuik', 'rejim', 'navlun'];
+  const r = await Promise.allSettled(['/data/site.json', '/data/makro_seriler.json', '/data/carry.json', '/api/market', '/api/abd_egri', '/api/emtia_gecmis', '/api/fred', '/data/ppf.json', '/data/pmi.json', '/data/tuik.json', '/data/fx_regime_signal.json', '/data/navlun.json'].map(u => getJson(u)));
   const src = {}; adlar.forEach((a, i) => { if (r[i].status === 'fulfilled') src[a] = r[i].value; });
   try { besle(src); } catch (e) { console.warn('[terminal besleme]', e); }
   document.body.classList.remove('yukleniyor');
   hepsiniCiz();
   try { bopYukle(src); } catch (e) { console.warn('[odemeler]', e); }
+  try { window.MLKartlar.veriGeldi(src); } catch (e) { console.warn('[panel]', e); }
   try { zsYukle(src.rejim); } catch (e) { console.warn('[zihnisinir]', e); }
   // Klasik sayfalardaki grafikler (Piyasa Faizleri masası ve diğer masalara eklenenler)
   if (window.klasikYukle) {

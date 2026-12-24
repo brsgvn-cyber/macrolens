@@ -1,0 +1,37 @@
+/* Panel kartları (2026-12-24): Panel sekmesi ve gömülen kart (/widget) ortak stili. Yalnız sitenin değişkenleri; yeni renk yoktur. */
+.kp-izgara { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.kp-baslik { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; color: var(--text-secondary); }
+.kp-secim { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-bottom: 8px; }
+.kp-secim[hidden] { display: none; }
+.kp-secim label { cursor: pointer; }
+.kp-secim input { accent-color: var(--accent-gold); }
+.kp-ust { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 6px; margin-bottom: 8px; }
+.kp-ust a { font-size: 0.85em; white-space: nowrap; }
+.kp-govde { flex: 1; }
+.kp-deger { color: var(--text-secondary); }
+.kp-deger b { font-size: 2em; line-height: 1.15; color: var(--text-primary); }
+.kp-tarih, .kp-cizgi-alt, .kp-alt, .kp-gomme p { color: var(--text-muted); font-size: 0.85em; }
+.kp-tablo { width: 100%; border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.kp-tablo td, .kp-tablo th { padding: 4px 0 4px 10px; border-bottom: 1px solid var(--border-subtle); text-align: right; white-space: nowrap; }
+.kp-tablo th { color: var(--text-muted); font-weight: 400; font-size: 0.85em; }
+.kp-tablo td:first-child, .kp-tablo th:first-child { text-align: left; white-space: normal; padding-left: 0; color: var(--text-secondary); }
+.kp-takvim { margin-top: 0; }
+.kp-takvim td:first-child { white-space: nowrap; width: 1%; font-weight: 700; color: var(--text-primary); }
+.kp-takvim td:last-child { text-align: left; white-space: normal; padding-left: 14px; }
+.kp-iyi { color: var(--accent-green); font-weight: 700; }
+.kp-kotu { color: var(--accent-red); font-weight: 700; }
+.kp-cizgi { display: block; width: 100%; height: 46px; margin-top: 10px; }
+.kp-cizgi polyline { fill: none; stroke: var(--accent-gold); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.kp-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 8px; background: var(--border-subtle); }
+.kp-bar .r1 { background: var(--accent-red); } .kp-bar .r0 { background: var(--text-muted); } .kp-bar .r-1 { background: var(--accent-green); }
+.kp-alt { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: 10px; }
+.kp-link { background: none; border: 0; padding: 0; font: inherit; color: var(--accent-gold2); text-decoration: underline; cursor: pointer; white-space: nowrap; }
+.kp-sira { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.kp .mini-btn:disabled { opacity: 0.4; cursor: default; }
+.kp-gomme { margin-top: 10px; border-top: 1px solid var(--border-subtle); padding-top: 10px; }
+.kp-gomme textarea { width: 100%; resize: vertical; font: 11px/1.4 Consolas, Menlo, monospace; padding: 8px; background: var(--bg-panel-alt); color: var(--text-primary); border: 1px solid var(--border-accent); border-radius: 4px; }
+.kp-bos { color: var(--text-muted); padding: 12px 0; }
+.tema-normal .kp-izgara { gap: 18px; }
+.tema-normal .kp-baslik, .tema-normal .kp-secim { margin-bottom: 14px; }
+@media (max-width: 1150px) { .kp-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .kp-izgara { grid-template-columns: minmax(0, 1fr); } }
