@@ -1420,13 +1420,13 @@ function zimniCiz() {
     + (O ? ` Kesik çizgi ${tarihTR(O.tarih)} tarihli eğridir${O.bir_ay ? '' : '; günlük kayıt bir ayı doldurduğunda bir ay önceki eğri gösterilir'}.` : '');
 }
 
-// Son ayın çubuğunun ucunda değer ve ay (2026-12-24): "48,5 (Kas 26)". Ay, verideki son dönemden gelir.
+// Son ayın çubuğunun ucunda yalnız değer yazar (2026-12-24): "48,5". Ay adı göstergede ve alt başlıkta durur.
 const pmiSonDeger = { id: 'pmiSonDeger', afterDatasetsDraw(ch) {
   const d = ch.data.datasets[0], c = ch.ctx; if (!d || !ch.isDatasetVisible(0)) return;
   c.save(); c.font = 'bold 10px Arial'; c.textAlign = 'left'; c.textBaseline = 'middle';
   ch.getDatasetMeta(0).data.forEach((b, k) => { 
     if (d.data[k] == null) return;
-    const t = `${num(d.data[k], 1)} (${d.label})`;
+    const t = num(d.data[k], 1);
     // 50 eşiği çizgisi yazının içinden geçmesin diye arkası panel rengiyle kapatılır
     c.fillStyle = '#0B1C3F'; c.fillRect(b.x + 3, b.y - 6, c.measureText(t).width + 4, 12);
     c.fillStyle = '#F1F3F8'; c.fillText(t, b.x + 5, b.y);
@@ -1447,7 +1447,7 @@ function pmiSektorCiz() {
       { label: ay(P.donemler[i - 1]), data: sirali.map(s => s.seri[i - 1]), backgroundColor: 'rgba(127,167,217,0.55)', borderRadius: 2, barPercentage: 0.75 } ] },
     options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
       plugins: { tooltip: { callbacks: { label: c => `${c.dataset.label}: ${num(c.parsed.x, 1)}` } } },
-      layout: { padding: { right: 46 } },
+      layout: { padding: { right: 28 } },
       scales: { x: { min: Math.min(35, Math.floor(enDusuk) - 1), max: 60, ticks: { callback: v => num(v, 0) } }, y: { ticks: { autoSkip: false, font: { size: 10 } } } } },
     plugins: [{ id: 'esik50', afterDatasetsDraw(ch) { const x = ch.scales.x.getPixelForValue(50), a = ch.chartArea, c = ch.ctx;
       c.save(); c.strokeStyle = '#F1F3F8'; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(x, a.top); c.lineTo(x, a.bottom); c.stroke();

@@ -198,7 +198,7 @@
   @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head { flex-direction: column; } #tbl-pka .eski { display: none; } }
   @media (max-width: 700px) { .toplamlar { grid-template-columns: 1fr; } .card-head.sarmal { flex-direction: column; } }
   .egri-tablo th, .egri-tablo td { padding: 6px 6px; font-size: 13px; white-space: nowrap; }
-  .egri-isaret { display: inline-block; width: 14px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 7px; }
+  .egri-isaret { display: inline-block; width: 20px; height: 0; vertical-align: middle; margin-right: 7px; }
   .egri-tablo tr.golge td { color: var(--dim); }
   .fy-kutular { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 6px 0 16px; }
   .fy-kutu { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 2px; }
@@ -717,7 +717,7 @@ function renderTables(tr, it, fd) {
   }
   document.querySelector('#tbl-ust tbody').innerHTML = ust.join('');
   }
-  document.getElementById('src-ust').innerHTML = `Kaynak: ${link('FRED, St. Louis Fed', 'https://fred.stlouisfed.org/categories/115')} (ABD Hazinesi sabit vadeli getirileri: DGS3MO, DGS6MO, DGS1, DGS2, DGS3, DGS5, DGS7, DGS10, DGS20, DGS30; günlük, piyasa kapanışı). Her eğri, belirtilen güne eşit veya ondan önceki son işlem gününün gözlemidir; 1 ay önceki eğri gölge çizgiyle gösterilir. Eğim, 10 yıllık getiri eksi 2 yıllık getiridir; negatif değer ters eğriyi gösterir.` +
+  document.getElementById('src-ust').innerHTML = `Kaynak: ${link('FRED, St. Louis Fed', 'https://fred.stlouisfed.org/categories/115')} (ABD Hazinesi sabit vadeli getirileri: DGS3MO, DGS6MO, DGS1, DGS2, DGS3, DGS5, DGS7, DGS10, DGS20, DGS30; günlük, piyasa kapanışı). Her eğri, belirtilen güne eşit veya ondan önceki son işlem gününün gözlemidir; 1 ay önceki eğri noktalı çizgiyle gösterilir. Eğim, 10 yıllık getiri eksi 2 yıllık getiridir; negatif değer ters eğriyi gösterir.` +
     (fd.abd_issizlik ? ` ABD işsizlik oranı ${pct(fd.abd_issizlik.value, 1)} (${trDate(fd.abd_issizlik.date.slice(0, 7))}, ${link('FRED UNRATE', fd.abd_issizlik.url)}).` : '');
 }
 
@@ -1151,7 +1151,9 @@ function ustEgri(d) {
       pointRadius: st.nokta, pointStyle: st.sekil, borderDash: st.kesik || [], tension: 0.25, spanGaps: true, fill: false, order: ust[k] }; });
   document.getElementById('wrap-ust').hidden = false;
   cizim('chartUst', d.vadeler, ds, v => '%' + num(v, 2), 'line', { xTick: 12 });
-  const isaret = k => { const st = EGRI_STIL[k]; return `<span class="egri-isaret" style="background:${st.renk}${st.kesik ? ';height:2px' : ''}"></span>`; };
+  // Tablo işareti, grafikteki çizgi türüyle aynıdır (assets/yalin.js chartUst: düz, kesikli, noktalı, açık düz)
+  const CIZGI = { son: 'solid', hafta: 'dashed', ay: 'dotted', yil: 'solid;opacity:.5' };
+  const isaret = k => `<span class="egri-isaret" style="border-top:2px ${CIZGI[k]}"></span>`;
   document.querySelector('#tbl-ust thead').innerHTML = `<tr><th>Eğri</th>${d.vadeler.map(v => `<th class="num">${v}</th>`).join('')}</tr>`;
   document.querySelector('#tbl-ust tbody').innerHTML = ['son', 'hafta', 'ay', 'yil'].filter(k => e[k]).map(k =>
     `<tr class="${k === 'ay' ? 'golge' : ''}"><td>${isaret(k)}${trDate(e[k].tarih)}</td>${e[k].degerler.map(v => `<td class="num">${v == null ? '<span class="bekleniyor">-</span>' : num(v, 2)}</td>`).join('')}</tr>`).join('');

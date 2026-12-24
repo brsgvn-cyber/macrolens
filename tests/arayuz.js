@@ -49,12 +49,15 @@ const durum = p => p.evaluate(() => ({
       const ch = Chart.getChart('pmiSektorChart'), AY = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
       const s = P.donemler.at(-1).split('-');
       const c = ch.ctx; c.save(); c.font = 'bold 10px Arial';
-      const tasan = ch.getDatasetMeta(0).data.filter((x, k) => x.x + 5 + c.measureText(`48,5 (${ch.data.datasets[0].label})`).width > ch.width).length; c.restore();
+      const tasan = ch.getDatasetMeta(0).data.filter((x, k) => x.x + 5 + c.measureText('48,5').width > ch.width).length; c.restore();
+      const yazilan = [], asil = c.fillText; c.fillText = function (m, ...k) { yazilan.push(String(m)); return asil.call(this, m, ...k); }; ch.draw(); delete c.fillText;
+      const degerler = ch.data.datasets[0].data.map(v => v.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
       return { n: olcu.length, beklenen: P.sektorler.length * Math.min(12, P.donemler.length), en: Math.min(...olcu.flat()), enb: Math.max(...olcu.flat()),
-        hiza: h.every((r, k) => Math.abs(r.left - th[k].left) < 0.6), ay: ch.data.datasets[0].label, beklenenAy: `${AY[s[1] - 1]} ${s[0].slice(2)}`, tasan };
+        hiza: h.every((r, k) => Math.abs(r.left - th[k].left) < 0.6), ay: ch.data.datasets[0].label, beklenenAy: `${AY[s[1] - 1]} ${s[0].slice(2)}`, tasan,
+        yalnizDeger: degerler.every(v => yazilan.includes(v)) && !yazilan.some(m => /^\d+,\d \(/.test(m)) };
     });
     denet(`${et}: PMI hücreleri eşit kare`, t.n === t.beklenen && t.enb - t.en < 0.1 && t.hiza, `${t.n} hücre, ${t.en}-${t.enb} px`);
-    denet(`${et}: PMI etiket ayı veriden, kesilme yok`, t.ay === t.beklenenAy && !t.tasan, t.ay);
+    denet(`${et}: PMI çubuğunda yalnız son değer, ay göstergede veriden, kesilme yok`, t.yalnizDeger && t.ay === t.beklenenAy && !t.tasan, t.ay);
 
     const s = await p.evaluate(() => {
       const L = m => [...document.querySelectorAll(`#desk-${m} .grid-12 > *`)].filter(x => !x.hidden).map(x => x.dataset.klasik || x.dataset.panel);
