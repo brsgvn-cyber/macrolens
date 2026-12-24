@@ -799,13 +799,18 @@
   <div class="kp-izgara" id="panelKartlar"></div>
 </main>
 
-<!-- MASA: NEWS (2026-12-24). Trading Economics'in kendi gömme aracı (ns-pro). Betiği yalnız bu sekme ilk açıldığında yüklenir (assets/haber.js).
+<!-- MASA: NEWS (2026-12-24). Trading Economics haber aracı (ns-pro) ve Finlogix ekonomik takvimi. Betikleri yalnız bu sekme ilk açıldığında yüklenir (assets/haber.js).
      Renkler aracın kendi ayarlarıyla site paletine çekilir; yazı tipi ayarı olmadığı için araçta kalır. Adres: /#news (Terminal: /terminal#news). -->
 <main class="workspace" id="desk-news">
   <div class="panel haber">
     <div class="panel-header"><div><h2 class="panel-title">Küresel Ekonomi Haberleri</h2><div class="panel-subtitle">Seçili ülke ve kurumlardan ekonomi haber akışı, İngilizce</div></div></div>
     <div class="haber-kutu" id="haberKutu"><p class="kp-bos" id="haberDurum" role="status">Haber akışı yükleniyor</p></div>
     <div class="panel-note">Kaynak: <a href="https://tradingeconomics.com/stream" target="_blank" rel="noopener">Trading Economics</a>. Haberler ve varsa içindeki tahminler Trading Economics'e aittir, MacroLenz görüşü değildir. Yatırım tavsiyesi değildir.</div>
+  </div>
+  <div class="panel haber">
+    <div class="panel-header"><div><h2 class="panel-title">Ekonomik Takvim</h2><div class="panel-subtitle">Ülkelere göre açıklanan ve beklenen veriler, Türkiye saatiyle, İngilizce</div></div></div>
+    <div class="haber-kutu" id="ekoTakvimKutu"><div id="ekoTakvim"></div><p class="kp-bos" id="ekoTakvimDurum" role="status">Ekonomik takvim yükleniyor</p></div>
+    <div class="panel-note">Kaynak: <a href="https://www.finlogix.com/calendar" target="_blank" rel="noopener">Finlogix</a>. Takvimdeki beklentiler (Forecast) Finlogix'e aittir, MacroLenz görüşü değildir. Yatırım tavsiyesi değildir.</div>
   </div>
 </main>
 

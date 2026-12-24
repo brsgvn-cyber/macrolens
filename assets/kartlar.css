@@ -42,6 +42,7 @@
 .kp-ek-ust b { font-size: 1.3em; color: var(--text-primary); }
 /* NEWS sekmesi: Trading Economics aracının çerçevesi */
 .haber-kutu { position: relative; width: 100%; height: 640px; overflow: hidden; border: 1px solid var(--border-subtle); border-radius: 4px; }
+.panel.haber + .panel.haber { margin-top: 18px; }
 .haber-kutu .te-embed, .haber-kutu iframe { width: 100% !important; height: 100% !important; border: 0; }
 .haber-kutu .kp-bos { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; }
 .haber-kutu .kp-bos[hidden] { display: none; }
