@@ -113,7 +113,7 @@
     for (const [ad, e] of Object.entries(o.scales || {})) {
       e.grid = { ...e.grid, color: IZGARA, drawTicks: false, ...(ad === 'x' ? { display: false } : {}) };
       e.border = { ...e.border, display: ad === 'x', color: NORMAL ? '#B8B8B8' : '#3A4A6E' };
-      e.ticks = { ...e.ticks, padding: 6, ...(ad === 'x' && ch.width < DAR ? { autoSkipPadding: 10 } : {}) };
+      e.ticks = { ...e.ticks, padding: 6, ...(ad === 'x' && ch.width < DAR && (ch.data.labels || []).length > 12 ? { autoSkipPadding: 18 } : {}) };
     }
   }
   Chart.register({
