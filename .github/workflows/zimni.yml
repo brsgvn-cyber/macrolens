@@ -1,0 +1,42 @@
+name: VİOP zımni faiz (akşam)
+
+# OYAK sayfası sabah fiyatları sıfırladığı için eğri seans kapandıktan sonra alınır.
+# İkinci saat yedektir: günün eğrisi kayıtlıysa hiçbir şey yazmaz.
+on:
+  schedule:
+    - cron: "37 15 * * 1-5"
+    - cron: "7 19 * * 1-5"
+  workflow_dispatch:
+  pull_request:
+    paths: ["scripts/terminal_zimni.py", ".github/workflows/zimni.yml"]
+
+concurrency:
+  group: zimni-${{ github.event_name }}
+
+jobs:
+  dene:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/terminal_zimni.py --dene
+
+  guncelle:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 scripts/terminal_zimni.py --site data/site.json
+      - name: Değiştiyse gönder
+        run: |
+          git diff --quiet -- data/site.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "VİOP zımni faiz $(date -u +%F)" -- data/site.json
+          git push origin main
