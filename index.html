@@ -15,6 +15,8 @@
     var terminal = q ? q === 'terminal' : p === '/terminal';
     document.documentElement.classList.add(terminal ? 'tema-terminal' : 'tema-normal');
     if (terminal) document.title = 'MacroLenz Research | Terminal Görünümü';
+    // Üst gösterge kutuları yalnız 1. masada görünür (Baris, 2026-12-24); ilk çizimde yanıp sönmesin diye masa burada da okunur
+    document.documentElement.dataset.masa = decodeURIComponent(location.hash.slice(1)) || new URLSearchParams(location.search).get('masa') || 'alm';
   })();
 </script>
 <link rel="icon" href="data:,">
@@ -82,9 +84,16 @@
   .klasik .secici button + button { border-left-color: var(--border-accent) !important; }
   .klasik .secici button.on { background: var(--accent-gold-dim) !important; color: var(--accent-gold2) !important; font-weight: 700; }
   .panel-note { font-size: 10.5px; color: var(--text-muted); margin-top: 6px; line-height: 1.45; }
-  table.pmi-isi th, table.pmi-isi td { text-align: center; padding: 5px 4px; white-space: nowrap; }
-  table.pmi-isi td:first-child, table.pmi-isi th:first-child { text-align: left; white-space: normal; min-width: 150px; }
-  table.pmi-isi td.h { color: #fff; font-weight: 700; }
+  /* PMI ısı tablosu (2026-12-24): sayısal hücreler tam kare; kenar --k panel genişliğine göre 34-52 px, dar ekranda tablo yatay kayar */
+  .pmi-kap { container-type: inline-size; }
+  .pmi-kap table.desk-table.pmi-isi { --ad: 170px; --k: 40px; --k: round(down, clamp(34px, (100cqw - var(--ad) - 28px) / 12, 52px), 1px); width: auto; table-layout: fixed; border-collapse: separate; border-spacing: 2px; }
+  .pmi-kap table.desk-table.pmi-isi th, .pmi-kap table.desk-table.pmi-isi td { width: var(--k); min-width: var(--k); max-width: var(--k); padding: 0; border: 0; text-align: center; vertical-align: middle; white-space: nowrap; line-height: 1.15; }
+  .pmi-kap table.desk-table.pmi-isi th { padding: 4px 0; }
+  .pmi-kap table.desk-table.pmi-isi td { height: var(--k); }
+  .pmi-kap table.desk-table.pmi-isi td:first-child, .pmi-kap table.desk-table.pmi-isi th:first-child { width: var(--ad); min-width: var(--ad); max-width: var(--ad); text-align: left; white-space: normal; padding-right: 6px; position: sticky; left: 0; background: var(--bg-panel); }
+  .pmi-kap table.desk-table.pmi-isi td.h { color: #fff; font-weight: 700; }
+  @container (max-width: 700px) { .pmi-kap table.desk-table.pmi-isi th:not(:first-child) { white-space: normal; word-spacing: 100vw; } }
+  @media (max-width: 640px) { .pmi-kap table.desk-table.pmi-isi { --ad: 136px; } }
   .klasik-damga { font-size: 10px; color: var(--text-muted); margin-top: 6px; }
   .klasik-damga .tag { margin-right: 6px; }
   /* Kart altı veri notu: son gözlem, sonraki güncelleme, kaynak (assets/tazelik.js) */
@@ -101,7 +110,7 @@
 
   .kpi-strip { display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); gap: 6px; padding: 8px 12px 4px; overflow-x: auto; }
   @media (max-width: 640px) { .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow-x: visible; } .kpi-value { font-size: 15px; } }
-  .kpi-strip[hidden] { display: none; }
+  html:not([data-masa="alm"]) .kpi-strip, html:not([data-masa="alm"]) .sayfa-baslik.sayfa-baslik { display: none !important; }
   .kpi-card { background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 5px; padding: 7px 9px; display: flex; flex-direction: column; justify-content: space-between; }
   .kpi-card.alert-red { border-left: 3px solid var(--accent-red); }
   .kpi-card.alert-green { border-left: 3px solid var(--accent-green); }
@@ -139,6 +148,8 @@
   .chart-wrap { position: relative; height: 230px; width: 100%; }
   .chart-wrap.tall { height: 265px; }
   .chart-wrap.short { height: 190px; }
+  .chart-wrap.pmi-cubuk { height: 400px; }
+  @media (min-width: 1151px) { .tema-terminal .chart-wrap.pmi-cubuk { height: 520px; } }
 
   .tenor-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
   @media (max-width: 640px) { .tenor-strip { grid-template-columns: repeat(2, 1fr); } }
@@ -248,6 +259,7 @@
   .tema-normal .chart-wrap { height: 290px; }
   .tema-normal .chart-wrap.tall { height: 330px; }
   .tema-normal .chart-wrap.short { height: 240px; }
+  .tema-normal .chart-wrap.pmi-cubuk { height: 440px; }
   .tema-normal .mini-btn { background: #FFFFFF; border-color: #CFC9B8; color: #1A2E57; font-size: 13px; padding: 4px 10px; }
   .tema-normal .mini-btn:hover { color: #0B1C3F; background: #F4F2EC; }
   .tema-normal .mini-btn.active { background: #0B1C3F; color: #FFFFFF; border-color: #0B1C3F; }
@@ -259,7 +271,7 @@
   .tema-normal table.desk-table { font-size: 14px; }
   .tema-normal table.desk-table th { font-size: 12.5px; text-transform: none; color: #3F4859; }
   .tema-normal table.desk-table td { padding: 7px 8px; border-bottom-color: #EEEBE3; }
-  .tema-normal table.pmi-isi td.h { color: #0B1C3F; }
+  .tema-normal table.desk-table.pmi-isi td.h { color: #0B1C3F; }
   .tema-normal .signal-item { font-size: 14px; padding: 8px 10px; }
   .tema-normal .signal-meta { font-size: 11.5px; }
   .tema-normal .stress-note { font-size: 12px; }
@@ -366,7 +378,7 @@
     <button class="desk-tab" data-desk="macro">4. TÜRKİYE DETAY ve MAKRO</button>
     <button class="desk-tab" data-desk="tcmb">5. TCMB BİLANÇO</button>
     <button class="desk-tab" data-desk="odemeler">6. ÖDEMELER DENGESİ ve ÜLKE BİLANÇOSU</button>
-    <button class="desk-tab" data-desk="corp">7. KURUMSAL RADAR ve EMTİA</button>
+    <button class="desk-tab" data-desk="corp">7. KURUMSAL RADAR</button>
     <button class="desk-tab" data-desk="zihnisinir">8. ZİHNİSİNİR</button>
     <button class="desk-tab" data-desk="news">9. NEWS</button>
     <button class="desk-tab" data-desk="metod">10. KAYNAKLAR ve METODOLOJİ</button>
@@ -452,21 +464,10 @@
         <div>
           <div class="panel-title" id="almRightTitle">10Y Tahvil Faizi ve Yıllık TÜFE: Reel Getiri Patikası</div>
           <div class="panel-subtitle" id="almRightSub">2022'den bugüne aylık gözlem</div>
-          <div class="stamp" data-stamp="realPath" id="stampRealPath"></div>
-          <div class="stamp" data-stamp="nim" id="stampNim" style="display:none"></div>
-        </div>
-        <div class="panel-controls">
-          <button class="mini-btn active" data-alm-tab="realPath">10Y Reel Patika</button>
-          <button class="mini-btn" data-alm-tab="nimSpread">ALM Fonlama ve NIM</button>
+          <div class="stamp" data-stamp="realPath"></div>
         </div>
       </div>
-      <div id="almViewRealPath" class="chart-wrap tall"><canvas id="realYieldPathChart"></canvas></div>
-      <div id="almViewNimSpread" class="table-wrap" style="display:none;">
-        <table class="desk-table">
-          <thead><tr><th>Fonlama / Aktif Kalemi</th><th class="num">Oran</th><th class="num">Politika Farkı</th><th class="num">Durasyon (varsayım)</th></tr></thead>
-          <tbody id="nimBody"></tbody>
-        </table>
-      </div>
+      <div class="chart-wrap tall"><canvas id="realYieldPathChart"></canvas></div>
     </div>
 
     <div class="panel col-4" data-panel="surprise">
@@ -630,7 +631,7 @@
           <div class="stamp" data-stamp="pmiSektor"></div>
         </div>
       </div>
-      <div class="chart-wrap tall"><canvas id="pmiSektorChart"></canvas></div>
+      <div class="chart-wrap pmi-cubuk"><canvas id="pmiSektorChart"></canvas></div>
     </div>
 
     <div class="panel col-7" data-panel="pmiIsi">
@@ -641,12 +642,11 @@
           <div class="stamp" data-stamp="pmiSektor"></div>
         </div>
       </div>
-      <div class="table-wrap"><table class="desk-table pmi-isi" id="pmiIsiTablo"></table></div>
+      <div class="table-wrap pmi-kap"><table class="desk-table pmi-isi" id="pmiIsiTablo"></table></div>
     </div>
   </div>
 </main>
 
-<!-- MASA 4: KURUMSAL RADAR ve EMTİA -->
 <!-- MASA: TCMB BİLANÇO (2026-12-19). Kartlar kaynak/ sayfalarından assets/klasik.js YERLESIM ile gelir (analitik bilanço, rezerv para ve net rezerv değişimi, brüt rezerv). -->
 <main class="workspace" id="desk-tcmb">
   <div class="grid-12"></div>
@@ -763,19 +763,9 @@
   </div>
 </main>
 
+<!-- MASA: KURUMSAL RADAR. Kartlar kaynak/ sayfalarından assets/klasik.js YERLESIM ile gelir. -->
 <main class="workspace" id="desk-corp">
   <div class="grid-12">
-    <div class="panel col-12" data-panel="commodity">
-      <div class="panel-header">
-        <div>
-          <div class="panel-title">Emtia ve Sanayi Girdi Maliyeti Takibi (Brent, Ons Altın)</div>
-          <div class="panel-subtitle">Aylık kapanış; altın sağ eksende</div>
-          <div class="stamp" data-stamp="commodity"></div>
-        </div>
-      </div>
-      <div class="chart-wrap tall"><canvas id="commodityChart"></canvas></div>
-    </div>
-
   </div>
 </main>
 
@@ -838,6 +828,7 @@
 
 <script src="/assets/tazelik.js"></script>
 <script src="/assets/klasik.js"></script>
+<script src="/assets/yalin.js"></script>
 <script src="/assets/haber.js"></script>
 <script>
 /* =========================================================
@@ -888,12 +879,6 @@ window.TERMINAL_DATA = {
     bond10y: [24.5, 13.8, 10.6, 26.2, 27.4, 29.1, 31.8, 33.4, 35.9, 38.2, 37.87],
     cpi: [61.1, 83.5, 50.5, 61.5, 68.5, 49.4, 39.1, 33.2, 31.5, 30.8, 30.08]
   },
-  nim: {
-    // Mevduat maliyeti ve durasyonlar temsili değerdir (sitede kaynaklı seri yok).
-    mevduat13Ay: 39.40, ticariKredi: 45.80, ticariKrediDate: null, ticariKrediOnceki4H: null,
-    durasyon: { politika: 0.02, aofm: 0.01, mevduat: 0.18, kredi: 0.85, tr2y: 1.52, tr10y: 4.45 }
-  },
-
   inflationSurprise: {
     labels: ['Oca 25','Mar 25','May 25','Tem 25','Eyl 25','Kas 25','Oca 26','Mar 26','May 26','Tem 26','Eyl 26','Kas 26'],
     zScore: [1.45, 0.92, 0.40, -0.25, -0.60, -0.35, 0.55, 0.18, -0.42, -0.78, -0.50, -0.64]
@@ -936,11 +921,6 @@ window.TERMINAL_DATA = {
     labels: ['Oca 22','Tem 22','Oca 23','Tem 23','Oca 24','Tem 24','Oca 25','Tem 25','Oca 26','Kas 26'],
     turkeyPmi: [50.5, 46.9, 50.1, 49.9, 49.2, 47.2, 48.0, 48.6, 49.1, 48.8],
     euroPmi: [58.7, 49.8, 48.8, 42.7, 46.6, 45.8, 46.6, 47.9, 48.4, 47.6]
-  },
-  commoditySeries: {
-    labels: ['Oca 26','Şub 26','Mar 26','Nis 26','May 26','Haz 26','Tem 26','Ağu 26','Eyl 26','Eki 26','Kas 26','Ara 26'],
-    brent: [76.2, 78.4, 80.1, 82.5, 79.8, 77.4, 81.2, 84.0, 83.1, 85.4, 84.8, 81.49],
-    gold: [2889, 3006, 3128, 3204, 3285, 3366, 3443, 3551, 3605, 3663, 3690, 3740.6]
   }
 };
 
@@ -948,7 +928,7 @@ window.TERMINAL_DATA = {
    tip: 'kaynak' (gerçek veri) | 'temsili' (yedek değer). Besleme başarılı olursa üzerine yazılır. */
 const VT = window.TERMINAL_DATA.ayarlar.varsayilanTarih;
 const DURUM = {};
-['eurobond','realPath','nim','surprise','carry','ppf','implied','fxTable','hunger','misery','twin','ipgdp','pmi','commodity','zimni','pmiSektor']
+['eurobond','realPath','surprise','carry','ppf','implied','fxTable','hunger','misery','twin','ipgdp','pmi','zimni','pmiSektor']
   .forEach(p => DURUM[p] = { tip: 'temsili', tarih: VT, kaynak: 'TERMINAL_DATA varsayılan değeri' });
 DURUM.signals = { tip: 'temsili', tarih: VT, kaynak: 'Panellerdeki veriden üretilir' };
 const KPI = {};   // kpi tarih satırları
@@ -993,11 +973,11 @@ function masaAc(desk) {
   document.querySelectorAll('.desk-tab').forEach(b => { b.classList.toggle('active', b.dataset.desk === desk); b.setAttribute('aria-pressed', b.dataset.desk === desk ? 'true' : 'false'); });
   document.querySelectorAll('.workspace').forEach(w => w.classList.toggle('active', w.id === 'desk-' + desk));
   if (desk === 'news') window.haberAc?.();
-  $('kpiStrip').hidden = desk === 'news';   // NEWS yalnız haber akışını ve takvimi gösterir
+  document.documentElement.dataset.masa = desk;   // üst gösterge kutuları ve sayfa başlığı yalnız 1. masada (alm)
   // Gizli masada çizilen grafikler masa açılınca boyutlanır (klasik kartlar dahil)
   Object.values(Chart.instances || {}).forEach(c => { try { c.resize(); } catch (e) {} });
 }
-document.querySelectorAll('.desk-tab').forEach(btn => btn.addEventListener('click', () => { masaAc(btn.dataset.desk); history.replaceState(null, '', '#' + btn.dataset.desk); gorunumBaglantisi(); masaBasinaKaydir(btn.dataset.desk); }));
+document.querySelectorAll('.desk-tab').forEach(btn => btn.addEventListener('click', () => { masaAc(btn.dataset.desk); if (istenenMasa() !== btn.dataset.desk) history.pushState(null, '', '#' + btn.dataset.desk); gorunumBaglantisi(); masaBasinaKaydir(btn.dataset.desk); }));
 // Masa değişince sayfa yeni masanın ilk paneline kayar (2026-12-20). Sayfanın üstündeyken (ilk panel zaten görünürken) kaydırılmaz.
 function masaBasinaKaydir(desk) {
   const ws = $('desk-' + desk); if (!ws) return;
@@ -1017,7 +997,7 @@ document.addEventListener('click', e => {
   }));
 }, true);
 // Seçili düğme: aria-pressed (seçici düğmeler 'active', 'on' veya 'aktif' sınıfıyla işaretlenir)
-const SECICI_DUGME = '.workspace .secici button, .workspace .mini-btn, .workspace [data-alm-tab]';
+const SECICI_DUGME = '.workspace .secici button, .workspace .mini-btn';
 function ariaBasili(b) { b.setAttribute('aria-pressed', /\b(active|on|aktif)\b/.test(b.className) ? 'true' : 'false'); }
 function ariaBasiliHepsi() { document.querySelectorAll(SECICI_DUGME).forEach(ariaBasili); }
 new MutationObserver(ms => ms.forEach(m => { if (m.target.matches && m.target.matches(SECICI_DUGME)) ariaBasili(m.target); }))
@@ -1029,31 +1009,16 @@ function istenenMasa() {
   return MASA_ES[h] || h;
 }
 window.addEventListener('hashchange', () => masaAc(istenenMasa()));
+window.addEventListener('popstate', () => { masaAc(istenenMasa()); gorunumBaglantisi(); });
 window.addEventListener('pageshow', e => { if (e.persisted) masaAc(istenenMasa()); });
 
-/* ---------- ALM sağ panel alt sekmeleri ---------- */
-let almMod = 'realPath';
-function almBasliklar() {
-  if (almMod === 'nimSpread') {
-    $('almRightTitle').textContent = 'ALM Fonlama Maliyeti ve Net Faiz Marjı (NIM) Matrisi';
-    $('almRightSub').textContent = 'TCMB politika faizi ve AOFM bazlı banka bilançosu getiri ve maliyet farkı';
-  } else {
-    $('almRightTitle').textContent = '10Y Tahvil Faizi ve Yıllık TÜFE: Reel Getiri Patikası';
-    const D = window.TERMINAL_DATA.realYieldPath;
-    let i = D.cpi.length - 1; while (i >= 0 && D.cpi[i] == null) i--;
-    const r = i >= 0 ? D.bond10y[i] - D.cpi[i] : null;
-    $('almRightSub').textContent = `2022'den bugüne aylık gözlem · Son reel 10Y getiri: ${sNum(r, 2)} puan (${D.labels[i] || '-'})`;
-  }
+/* ---------- 10Y reel patika başlığı ---------- */
+function reelPatikaAltBaslik() {
+  const D = window.TERMINAL_DATA.realYieldPath;
+  let i = D.cpi.length - 1; while (i >= 0 && D.cpi[i] == null) i--;
+  const r = i >= 0 ? D.bond10y[i] - D.cpi[i] : null;
+  $('almRightSub').textContent = `2022'den bugüne aylık gözlem · Son reel 10Y getiri: ${sNum(r, 2)} puan (${D.labels[i] || '-'})`;
 }
-document.querySelectorAll('[data-alm-tab]').forEach(btn => btn.addEventListener('click', () => {
-  document.querySelectorAll('[data-alm-tab]').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active'); almMod = btn.dataset.almTab;
-  $('almViewRealPath').style.display = almMod === 'realPath' ? 'block' : 'none';
-  $('almViewNimSpread').style.display = almMod === 'nimSpread' ? 'block' : 'none';
-  $('stampRealPath').style.display = almMod === 'realPath' ? '' : 'none';
-  $('stampNim').style.display = almMod === 'nimSpread' ? '' : 'none';
-  almBasliklar();
-}));
 
 /* ---------- Grafik varsayılanları ---------- */
 Chart.defaults.color = '#A9B3C7';
@@ -1105,7 +1070,7 @@ function damgalar() {
     el.innerHTML = `${tag}${etiket}: <b>${tarihTR(d.tarih)}</b> · ${d.kaynak}`;
   });
   // Kaynaklı verisi olmayan paneller ayara göre gizlenir
-  ['surprise', 'ppf', 'implied', 'pmi', 'commodity', 'eurobond', 'carry', 'hunger', 'misery', 'twin', 'ipgdp', 'zimni', 'pmiSektor', 'pmiIsi'].forEach(p => {
+  ['surprise', 'ppf', 'implied', 'pmi', 'eurobond', 'carry', 'hunger', 'misery', 'twin', 'ipgdp', 'zimni', 'pmiSektor', 'pmiIsi'].forEach(p => {
     const el = document.querySelector(`[data-panel="${p}"]`);
     if (el) el.hidden = (!goster || p === 'zimni' || p === 'pmiSektor' || p === 'pmiIsi') && (DURUM[p === 'pmiIsi' ? 'pmiSektor' : p] || {}).tip === 'temsili';
   });
@@ -1249,28 +1214,7 @@ function realPathCiz() {
     options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
       plugins: { tooltip: { callbacks: { label: c => `${c.dataset.label}: ${pct(c.parsed.y)}` } } },
       scales: { x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8 } }, y: yuzdeEksen(0) } } });
-  almBasliklar();
-}
-
-function nimCiz() {
-  const D = window.TERMINAL_DATA, M = D.meta, N = D.nim, du = N.durasyon;
-  const vt = ' <span class="vt">(varsayılan)</span>';
-  const satir = (ad, oran, dur, not = '') => {
-    const f = Math.round((oran - M.policyRate) * 100);
-    return `<tr><td>${ad}${not}</td><td class="num">${pct(oran)}</td><td class="num ${f > 0 ? 'pos' : f < 0 ? 'neg' : ''}">${sNum(f)} bps</td><td class="num">${num(dur, 2)} Yıl</td></tr>`;
-  };
-  const makas = Math.round((N.ticariKredi - N.mevduat13Ay) * 100);
-  const kd = N.ticariKrediOnceki4H != null ? Math.round((N.ticariKredi - N.ticariKrediOnceki4H) * 100) : null;
-  $('nimBody').innerHTML =
-    satir('TCMB Politika Faizi (1H Repo)', M.policyRate, du.politika) +
-    satir('AOFM (TCMB ağırlıklı ort. fonlama)', M.aofm, du.aofm) +
-    (M.tlref != null ? satir('TLREF (BIST gecelik referans)', M.tlref, du.aofm) : '') +
-    satir('3 Aya Kadar Vadeli TL Mevduat (akım)', N.mevduat13Ay, du.mevduat, N.mevduatKaynakli ? '' : vt) +
-    satir('Ticari Kredi Faizi (TL, akım)', N.ticariKredi, du.kredi, N.ticariKrediDate ? '' : vt) +
-    satir('2Y Gösterge DİBS', M.tr2y, du.tr2y) +
-    satir('10Y Sabit Kuponlu DİBS', M.tr10y, du.tr10y) +
-    `<tr class="sum"><td><strong>Kredi - Mevduat Makası</strong></td><td class="num ${cls(makas)}"><strong>${sNum(makas)} bps</strong></td>` +
-    `<td class="num ${cls(kd)}">${kd != null ? `Kredi ${sNum(kd)} bps (4H)` : '-'}</td><td class="num warn">Durasyon farkı: ${sNum(du.kredi - du.mevduat, 2)}Y</td></tr>`;
+  reelPatikaAltBaslik();
 }
 
 function surpriseCiz() {
@@ -1476,42 +1420,48 @@ function zimniCiz() {
     + (O ? ` Kesik çizgi ${tarihTR(O.tarih)} tarihli eğridir${O.bir_ay ? '' : '; günlük kayıt bir ayı doldurduğunda bir ay önceki eğri gösterilir'}.` : '');
 }
 
+// Son ayın çubuğunun ucunda yalnız değer yazar (2026-12-24): "48,5". Ay adı göstergede ve alt başlıkta durur.
+const pmiSonDeger = { id: 'pmiSonDeger', afterDatasetsDraw(ch) {
+  const d = ch.data.datasets[0], c = ch.ctx; if (!d || !ch.isDatasetVisible(0)) return;
+  c.save(); c.font = 'bold 10px Arial'; c.textAlign = 'left'; c.textBaseline = 'middle';
+  ch.getDatasetMeta(0).data.forEach((b, k) => { 
+    if (d.data[k] == null) return;
+    const t = num(d.data[k], 1);
+    // 50 eşiği çizgisi yazının içinden geçmesin diye arkası panel rengiyle kapatılır
+    c.fillStyle = '#0B1C3F'; c.fillRect(b.x + 3, b.y - 6, c.measureText(t).width + 4, 12);
+    c.fillStyle = '#F1F3F8'; c.fillText(t, b.x + 5, b.y);
+  });
+  c.restore();
+} };
+
 function pmiSektorCiz() {
   const P = window.TERMINAL_DATA.pmiSektor; if (!P) return;
   const i = P.donemler.length - 1, sirali = [...P.sektorler].sort((a, b) => b.seri[i] - a.seri[i]);
   const ay = t => ayEt(t);
+  const enDusuk = Math.min(...sirali.flatMap(s => [s.seri[i], s.seri[i - 1]]).filter(v => v != null));
+  // Dar ekranda uzun sektör adları iki satıra bölünür
+  const adSatir = ad => { if (window.innerWidth >= 700 || ad.length < 18) return ad; const k = ad.split(' '), n = Math.ceil(k.length / 2); return [k.slice(0, n).join(' '), k.slice(n).join(' ')]; };
   ciz('pmiSektorChart', { type: 'bar',
-    data: { labels: sirali.map(s => s.ad), datasets: [
+    data: { labels: sirali.map(s => adSatir(s.ad)), datasets: [
       { label: ay(P.donemler[i]), data: sirali.map(s => s.seri[i]), backgroundColor: sirali.map(s => s.seri[i] >= 50 ? C.green : C.red), borderRadius: 2, barPercentage: 0.75 },
       { label: ay(P.donemler[i - 1]), data: sirali.map(s => s.seri[i - 1]), backgroundColor: 'rgba(127,167,217,0.55)', borderRadius: 2, barPercentage: 0.75 } ] },
     options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
       plugins: { tooltip: { callbacks: { label: c => `${c.dataset.label}: ${num(c.parsed.x, 1)}` } } },
-      scales: { x: { min: 35, max: 60, ticks: { callback: v => num(v, 0) } }, y: { ticks: { autoSkip: false, font: { size: 10 } } } } },
+      layout: { padding: { right: 28 } },
+      scales: { x: { min: Math.min(35, Math.floor(enDusuk) - 1), max: 60, ticks: { callback: v => num(v, 0) } }, y: { ticks: { autoSkip: false, font: { size: 10 } } } } },
     plugins: [{ id: 'esik50', afterDatasetsDraw(ch) { const x = ch.scales.x.getPixelForValue(50), a = ch.chartArea, c = ch.ctx;
       c.save(); c.strokeStyle = '#F1F3F8'; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(x, a.top); c.lineTo(x, a.bottom); c.stroke();
-      c.fillStyle = '#F1F3F8'; c.font = '10px Arial'; c.fillText('50 eşiği', x + 4, a.bottom - 4); c.restore(); } }] });
+      c.fillStyle = '#F1F3F8'; c.font = '10px Arial'; c.fillText('50 eşiği', x + 4, a.top - 5); c.restore(); } }, pmiSonDeger] });
   const renk = v => { const d = Math.max(-1, Math.min(1, (v - 50) / 7)); return d >= 0 ? `rgba(76,175,130,${0.18 + 0.7 * d})` : `rgba(217,96,90,${0.18 + 0.7 * -d})`; };
-  $('pmiIsiTablo').innerHTML = `<thead><tr><th>Sektör</th>${P.donemler.map(t => `<th>${ay(t)}</th>`).join('')}</tr></thead><tbody>` +
-    P.sektorler.map(s => `<tr><td>${s.ad}</td>${s.seri.map(v => `<td class="h" style="background:${(window.temaRenk || (x => x))(renk(v))}">${num(v, 1)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  const son12 = a => a.slice(-12);   // yeni ay eklendiğinde pencere kendiliğinden kayar
+  $('pmiIsiTablo').innerHTML = `<thead><tr><th>Sektör</th>${son12(P.donemler).map(t => `<th>${ay(t)}</th>`).join('')}</tr></thead><tbody>` +
+    P.sektorler.map(s => `<tr><td>${s.ad}</td>${son12(s.seri).map(v => `<td class="h" style="background:${(window.temaRenk || (x => x))(renk(v))}">${num(v, 1)}</td>`).join('')}</tr>`).join('') + '</tbody>';
   const ust = P.sektorler.filter(s => s.seri[i] >= 50).length;
   $('pmiSektorSub').textContent = `${tarihTR(P.donemler[i])}: ${ust ? `${P.sektorler.length} sektörün ${ust} tanesi 50 eşiğinin üzerinde.` : `${P.sektorler.length} sektörün hiçbiri 50 eşiğinin üzerinde değil.`} Mevsimsellikten arındırılmış; 50 üzeri bir önceki aya göre iyileşme.`;
 }
 
-function emtiaCiz() {
-  const D = window.TERMINAL_DATA.commoditySeries;
-  ciz('commodityChart', { type: 'line',
-    data: { labels: D.labels, datasets: [
-      { label: 'Brent Petrol ($/varil)', data: D.brent, borderColor: C.cyan, tension: 0.2, yAxisID: 'y', pointRadius: 2 },
-      { label: 'Ons Altın ($, sağ eksen)', data: D.gold, borderColor: C.gold, tension: 0.2, yAxisID: 'y1', pointRadius: 2 } ] },
-    options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
-      plugins: { tooltip: { callbacks: { label: c => `${c.dataset.label}: $${num(c.parsed.y, c.datasetIndex ? 1 : 2)}` } } },
-      scales: { x: { ticks: { maxRotation: 0, autoSkip: true } },
-        y: { position: 'left', ticks: { callback: v => '$' + num(v, 0) } },
-        y1: { position: 'right', grid: { drawOnChartArea: false }, ticks: { callback: v => '$' + num(v, 0) } } } } });
-}
-
 function hepsiniCiz() {
-  const adimlar = [kpiCiz, eurobondCiz, realPathCiz, nimCiz, surpriseCiz, sinyalCiz, carryCiz, ppfCiz, impliedCiz, fxTabloCiz, zimniCiz, hungerCiz, miseryCiz, twinCiz, ipCiz, pmiCiz, pmiSektorCiz, emtiaCiz];
+  const adimlar = [kpiCiz, eurobondCiz, realPathCiz, surpriseCiz, sinyalCiz, carryCiz, ppfCiz, impliedCiz, fxTabloCiz, zimniCiz, hungerCiz, miseryCiz, twinCiz, ipCiz, pmiCiz, pmiSektorCiz];
   for (const f of adimlar) { try { f(); } catch (e) { console.warn('[terminal]', f.name, e); } }
   damgalar();
 }
@@ -1567,9 +1517,6 @@ function besle(src) {
       // Damga, alt başlıktaki reel getiriyle aynı ayı gösterir (iki serinin de bulunduğu son ay); tahvilin daha yeni ayı ayrıca yazılır
       const st = s[s.length - 1].t, ek = st !== s[i].t ? ` (tahvilde ${tarihTR(st)} son değeri de çizildi)` : '';
       kay('realPath', s[i].t, 'Tahvil: doviz.com (ay sonu) · TÜFE: TÜİK (TCMB EVDS)' + ek); } });
-    ok('kredi', () => { const k = S.tl_kredi; if (k?.deger != null) { D.nim.ticariKredi = k.deger; D.nim.ticariKrediDate = k.tarih;
-      const sr = k.seri || []; D.nim.ticariKrediOnceki4H = sr.length > 4 ? sr[sr.length - 5].v : null;
-      kay('nim', k.tarih, 'Politika faizi, AOFM, TLREF, mevduat (TP.TRY.MT02), ticari kredi (TP.KTF18), DİBS: TCMB EVDS ve site verisi · Durasyonlar: varsayım'); } });
   }
 
   ok('ppf', () => { const P = src.site?.turkiye?.terminal?.ppf?.fonlar?.length ? src.site.turkiye.terminal.ppf : src.ppf; if (!P?.fonlar?.length) return;
@@ -1632,7 +1579,6 @@ function besle(src) {
     const m = T.mevduat_egrisi;
     if (m?.tl?.some(v => v != null)) {
       D.impliedYield = { tenors: m.vadeler, depositPct: m.tl, depositPrevPct: m.tl_once, usdPct: m.usd, farkPct: m.fark, tarih: m.tarih, tarihOnce: m.tarih_once };
-      if (m.tl[1] != null) { D.nim.mevduat13Ay = m.tl[1]; D.nim.mevduatKaynakli = true; D.nim.mevduatDate = m.tarih; }
       kay('implied', m.tarih, 'TCMB EVDS mevduat faizleri (TP.TRY.MT01-05, TP.USD.MT01-05), TLREF (TP.BISTTLREF.ORAN)');
     }
     if (T.tlref?.deger != null) { M.tlref = T.tlref.deger; M.tlrefDate = T.tlref.tarih; KPI.tlref = `Borsa İstanbul (TCMB EVDS), ${tarihTR(T.tlref.tarih)}`; }
@@ -1650,11 +1596,6 @@ function besle(src) {
     D.ustCurve = u.vadeler.map((v, i) => ({ x: yil[v], y: e.degerler[i] })).filter(p => p.x != null && p.y != null && p.x <= 22);
     const i2 = u.vadeler.indexOf('2 yıl'), i10 = u.vadeler.indexOf('10 yıl');
     if (e.degerler[i2] != null && e.degerler[i10] != null) { M.usSlope = Math.round((e.degerler[i10] - e.degerler[i2]) * 100); M.usSlopeDate = e.tarih; } });
-
-  ok('emtia', () => { const e = src.emtia; if (!e?.brent?.seri?.length) return;
-    const ay = e.brent.seri.map(o => o.t), alt = new Map((e.altin?.seri || []).map(o => [o.t, o.v]));
-    D.commoditySeries = { labels: ay.map(ayEt), brent: e.brent.seri.map(o => o.v), gold: ay.map(t => alt.get(t) ?? null) };
-    kay('commodity', e.timestamp?.slice(0, 10) || son(ay), 'Yahoo Finance (BZ=F, GC=F), aylık kapanış; içinde bulunulan ay son fiyat'); });
 
   // Üst satır ve rozet
   // Son başarılı güncelleme = Türkiye verisinin (site.json) derlendiği an; her panelin gözlem tarihi panelde "Son gözlem" olarak ayrıca yazar.
@@ -1936,8 +1877,8 @@ async function getJson(url, ms = 9000) {
 }
 
 async function yukle() {
-  const adlar = ['site', 'makro', 'carry', 'market', 'abd', 'emtia', 'fred', 'ppf', 'pmi', 'tuik', 'rejim'];
-  const r = await Promise.allSettled(['/data/site.json', '/data/makro_seriler.json', '/data/carry.json', '/api/market', '/api/abd_egri', '/api/emtia_gecmis', '/api/fred', '/data/ppf.json', '/data/pmi.json', '/data/tuik.json', '/data/fx_regime_signal.json'].map(u => getJson(u)));
+  const adlar = ['site', 'makro', 'carry', 'market', 'abd', 'fred', 'ppf', 'pmi', 'tuik', 'rejim'];
+  const r = await Promise.allSettled(['/data/site.json', '/data/makro_seriler.json', '/data/carry.json', '/api/market', '/api/abd_egri', '/api/fred', '/data/ppf.json', '/data/pmi.json', '/data/tuik.json', '/data/fx_regime_signal.json'].map(u => getJson(u)));
   const src = {}; adlar.forEach((a, i) => { if (r[i].status === 'fulfilled') src[a] = r[i].value; });
   try { besle(src); } catch (e) { console.warn('[terminal besleme]', e); }
   window.TAZELIK = src.site?.tazelik;   // kart altı son gözlem / sonraki güncelleme notları
