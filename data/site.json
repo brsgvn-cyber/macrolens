@@ -1,6 +1,6 @@
 {
- "olusturma_zamani": "2026-12-23T19:21:25+00:00",
- "kaynak_donem": "2026-12-23",
+ "olusturma_zamani": "2026-12-24T05:43:35+00:00",
+ "kaynak_donem": "2026-12-24",
  "turkiye": {
   "politika_faizi": {
    "deger": 36.0,
@@ -28,27 +28,27 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "cds_5y": {
-   "deger": 283.34,
-   "tarih": "2026-12-22",
-   "onceki": 286.72,
+   "deger": 278.52,
+   "tarih": "2026-12-23",
+   "onceki": 283.34,
    "kaynak": "worldgovernmentbonds.com",
    "url": "https://www.worldgovernmentbonds.com/cds-historical-data/turkey/5-year/",
-   "degisim_1_hafta": -9.1,
-   "hafta_once_tarih": "2026-12-15",
-   "hafta_once_deger": 292.44
+   "degisim_1_hafta": -13.13,
+   "hafta_once_tarih": "2026-12-16",
+   "hafta_once_deger": 291.65
   },
   "tr_2y": {
-   "deger": 41.9,
-   "tarih": "2026-12-22",
-   "onceki": 41.88,
+   "deger": 41.94,
+   "tarih": "2026-12-23",
+   "onceki": 41.9,
    "ad": "Türkiye 2 Yıllık Tahvil Faizi",
    "kaynak": "doviz.com",
    "url": "https://www.doviz.com/tahvil/tr-2-yillik-tahvil/tarihsel-veri"
   },
   "tr_10y": {
-   "deger": 37.53,
-   "tarih": "2026-12-22",
-   "onceki": 37.56,
+   "deger": 37.78,
+   "tarih": "2026-12-23",
+   "onceki": 37.53,
    "ad": "Türkiye 10 Yıllık Tahvil Faizi",
    "kaynak": "doviz.com",
    "url": "https://www.doviz.com/tahvil/tr-10-yillik-tahvil/tarihsel-veri"
@@ -974,6 +974,10 @@
     {
      "t": "2026-12-22",
      "v": 41.9
+    },
+    {
+     "t": "2026-12-23",
+     "v": 41.94
     }
    ],
    "kaynak": "doviz.com",
@@ -3509,8 +3513,8 @@
      "v": 41.81
     },
     {
-     "t": "2026-12-22",
-     "v": 41.9
+     "t": "2026-12-23",
+     "v": 41.94
     }
    ],
    "kaynak": "doviz.com",
@@ -4147,8 +4151,8 @@
      "v": 293.19
     },
     {
-     "t": "2026-12-22",
-     "v": 283.34
+     "t": "2026-12-23",
+     "v": 278.52
     }
    ],
    "kaynak": "worldgovernmentbonds.com",
@@ -5059,7 +5063,7 @@
     },
     {
      "t": "2026-12",
-     "tahvil": 37.53,
+     "tahvil": 37.78,
      "tufe": null
     }
    ],
@@ -23416,57 +23420,57 @@
     "kaynak": "TÜİK TÜFE (TCMB EVDS TP.FG.J0, TP.TUKFIY2025.GENEL), TCMB Piyasa Katılımcıları Anketi (TP.PKAUO.S01.A.U); MacroLenz hesabı"
    },
    "ppf": {
-    "olusturma_zamani": "2026-12-23T19:22:02+00:00",
-    "son_tarih": "2026-12-23",
-    "baslangic_52h": "2025-12-24",
-    "kur_son": 51.4207,
-    "kur_baslangic": 42.7859,
-    "usdtl_52h_degisim": 20.18,
+    "olusturma_zamani": "2026-12-24T05:43:55+00:00",
+    "son_tarih": "2026-12-24",
+    "baslangic_52h": "2025-12-25",
+    "kur_son": 51.4455,
+    "kur_baslangic": 42.7819,
+    "usdtl_52h_degisim": 20.25,
     "fonlar": [
      {
       "kod": "TI1",
       "ad": "İş Portföy PPF",
       "banka": "İşbankası",
-      "tl_52h": 44.26,
-      "usd_52h": 20.04,
-      "fiyat": 1877.665905
+      "tl_52h": 44.25,
+      "usd_52h": 19.96,
+      "fiyat": 1879.48383
      },
      {
       "kod": "TZL",
       "ad": "Ziraat Portföy PPF",
       "banka": "Ziraat",
-      "tl_52h": 44.77,
-      "usd_52h": 20.46,
-      "fiyat": 0.155764
+      "tl_52h": 44.76,
+      "usd_52h": 20.38,
+      "fiyat": 0.155914
      },
      {
       "kod": "GTL",
       "ad": "Garanti Portföy PPF",
       "banka": "Garanti",
       "tl_52h": 43.87,
-      "usd_52h": 19.71,
-      "fiyat": 0.151618
+      "usd_52h": 19.64,
+      "fiyat": 0.151775
      },
      {
       "kod": "YLB",
       "ad": "Yapı Kredi Portföy PPF",
       "banka": "Yapı Kredi",
-      "tl_52h": 44.26,
-      "usd_52h": 20.04,
-      "fiyat": 2.049245
+      "tl_52h": 44.25,
+      "usd_52h": 19.96,
+      "fiyat": 2.051166
      },
      {
       "kod": "TKM",
       "ad": "TEB Portföy PPF",
       "banka": "TEB",
       "tl_52h": 44.77,
-      "usd_52h": 20.46,
-      "fiyat": 0.242942
+      "usd_52h": 20.39,
+      "fiyat": 0.24319
      }
     ],
     "sepet": {
-     "tl_52h": 44.39,
-     "usd_52h": 20.14,
+     "tl_52h": 44.38,
+     "usd_52h": 20.07,
      "seri": [
       {
        "t": "2022-12-23",
@@ -24514,9 +24518,9 @@
        "usd": 20.26
       },
       {
-       "t": "2026-12-23",
-       "tl": 44.39,
-       "usd": 20.14
+       "t": "2026-12-24",
+       "tl": 44.38,
+       "usd": 20.07
       }
      ]
     },
@@ -24658,7 +24662,7 @@
    }
   },
   "tcmb_bilanco": {
-   "guncelleme": "2026-12-23T19:22:10+00:00",
+   "guncelleme": "2026-12-24T05:43:58+00:00",
    "birim": "milyar TL",
    "son": {
     "t": "2026-12-22",
@@ -25516,7 +25520,7 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "odemeler_dengesi": {
-   "guncelleme": "2026-12-23T19:22:11+00:00",
+   "guncelleme": "2026-12-24T05:43:58+00:00",
    "birim": "milyar ABD doları",
    "kaynak_url": "https://evds3.tcmb.gov.tr",
    "eksik": [],
@@ -26324,8 +26328,8 @@
    ]
   },
   "hazine_ozeti": {
-   "tarih": "2026-12-23",
-   "uretim": "2026-12-23T19:22:39+00:00",
+   "tarih": "2026-12-24",
+   "uretim": "2026-12-24T05:44:12+00:00",
    "gun_ozeti": "Türkiye piyasa göstergelerinde (CDS ve tahvil) son bir haftada belirgin bir bozulma görülmüyor; buna karşın rezervlerdeki erime, kısa vadeli dış borç yükü, cari açık ve imalat sanayindeki zayıflık dikkat gerektiriyor.",
    "ne_oldu": [
     {
@@ -26334,11 +26338,11 @@
     },
     {
      "baslik": "Tahvil faizleri ve getiri eğrisi",
-     "metin": "2 yıllık tahvil faizi %41,90, 10 yıllık %37,53. Getiri eğrisi ters: kısa vade, uzun vadenin 437 baz puan üzerinde; kısa vadeli borçlanma maliyeti uzun vadeye göre yüksek. 2 yıllık faiz bir haftada 28 baz puan yükseldi."
+     "metin": "2 yıllık tahvil faizi %41,94, 10 yıllık %37,78. Getiri eğrisi ters: kısa vade, uzun vadenin 416 baz puan üzerinde; kısa vadeli borçlanma maliyeti uzun vadeye göre yüksek. 2 yıllık faiz bir haftada 12 baz puan yükseldi."
     },
     {
      "baslik": "Risk primi ve küresel piyasalar",
-     "metin": "Türkiye 5 yıllık CDS primi 283,34 baz puan; bir haftada 9,10 baz puan azaldı.",
+     "metin": "Türkiye 5 yıllık CDS primi 278,52 baz puan; bir haftada 13,13 baz puan azaldı.",
      "canli_ek": true
     }
    ],
@@ -26394,15 +26398,15 @@
    "riskometre": [
     {
      "ad": "Türkiye 5 yıllık CDS",
-     "degisim": "-9,10 baz puan",
+     "degisim": "-13,13 baz puan",
      "yon_risk": -1,
-     "tarih": "22 Aralık"
+     "tarih": "23 Aralık"
     },
     {
      "ad": "2 yıllık tahvil faizi",
-     "degisim": "+28 baz puan",
-     "yon_risk": 1,
-     "tarih": "22 Aralık"
+     "degisim": "+12 baz puan",
+     "yon_risk": 0,
+     "tarih": "23 Aralık"
     },
     {
      "ad": "Swap hariç net rezerv",
@@ -26448,11 +26452,11 @@
     },
     {
      "ad": "Tahvil",
-     "tarih": "22 Aralık 2026 kapanışı"
+     "tarih": "23 Aralık 2026 kapanışı"
     },
     {
      "ad": "CDS",
-     "tarih": "22 Aralık 2026 kapanışı"
+     "tarih": "23 Aralık 2026 kapanışı"
     },
     {
      "ad": "Net rezerv",
