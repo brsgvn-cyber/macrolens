@@ -11,6 +11,14 @@ data/site.json'daki son değer korunur.
 Kullanım:
     python3 scripts/build_site_data.py --os ../macrolenz-os [--cikti data/site.json]
 
+    python3 scripts/build_site_data.py --yalniz-evds
+        Gün içi güncelleme (2026-12-24, .github/workflows/evds.yml): macrolenz-os olmadan yalnız EVDS kaynaklı bölümleri
+        yeniler; macrolenz-os'tan gelen değerler (CDS, tahvil, karar tablosu) site.json'daki haliyle kalır.
+        Yeni gözlem yoksa site.json değiştirilmez. ZihniSinir sinyali, carry ve eurobond bu kipte üretilmez.
+
+EVDS erişimi: bulut ortamında anahtarı network secret ekler; GitHub Actions'ta EVDS_API_KEY ortam değişkeni istek
+başlığında (key) gönderilir, adrese veya günlüğe yazılmaz.
+
 Kurallar (macrolenz-os CLAUDE.md Bölüm 2):
   - Yalnız gerçekleşmiş, kaynaklı ve tarihli değerler yazılır. İleriye dönük seviye yazılmaz.
   - Bulunamayan veri dosyaya hiç yazılmaz (sitede o kutu gizlenir); tahminle doldurulmaz.
@@ -19,8 +27,10 @@ Kurallar (macrolenz-os CLAUDE.md Bölüm 2):
 import argparse
 import csv
 import json
+import os
 import re
 import sys
+import time
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -144,16 +154,39 @@ EVDS_SAYFA = "https://evds3.tcmb.gov.tr"
 KALIBRASYON = {"tarih": date(2026, 11, 13), "net_rezerv": 41.29, "swap_haric_net_rezerv": 28.51}
 
 
+def tazelik_modulu():
+    """tazelik.py (çekim kaydı). Akış betiği `python3 -I` ile çalıştırdığı için klasör burada eklenir."""
+    k = str(Path(__file__).resolve().parent)
+    if k not in sys.path:
+        sys.path.insert(0, k)
+    import tazelik
+    return tazelik
+
+
+def evds_json(url, zaman=90):
+    """EVDS isteği; geçici hatada iki kez daha dener. Anahtar yalnız başlıkta gider."""
+    basliklar = {"User-Agent": "Mozilla/5.0 MacroLenzFetcher/1.0"}
+    if os.environ.get("EVDS_API_KEY"):
+        basliklar["key"] = os.environ["EVDS_API_KEY"]
+    for deneme in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=basliklar), timeout=zaman) as r:
+                return json.loads(r.read().decode("utf-8-sig"))
+        except Exception as e:  # noqa: BLE001
+            if deneme == 2 or getattr(e, "code", None) in (400, 401, 403, 404):
+                raise
+            time.sleep(3 * (deneme + 1))
+
+
 def evds_seri(kod, gun):
     """EVDS'den seri çeker; [{t: YYYY-MM-DD, v}] döndürür. Hata olursa None."""
     a = (date.today() - timedelta(days=gun)).strftime("%d-%m-%Y")
     b = date.today().strftime("%d-%m-%Y")
     try:
-        req = urllib.request.Request(EVDS.format(s=kod, a=a, b=b), headers={"User-Agent": "Mozilla/5.0 MacroLenzFetcher/1.0"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            d = json.loads(r.read().decode("utf-8-sig"))
+        d = evds_json(EVDS.format(s=kod, a=a, b=b), 60)
     except Exception as e:
         print(f"EVDS {kod} alınamadı: {e}")
+        tazelik_modulu().hata([kod])
         return None
     alan = kod.replace(".", "_")
     seri = []
@@ -166,6 +199,8 @@ def evds_seri(kod, gun):
         except (KeyError, ValueError):
             continue
     seri.sort(key=lambda p: p["t"])
+    if seri:
+        tazelik_modulu().kaydet(kod, seri[-1]["t"])
     return seri or None
 
 
@@ -248,16 +283,18 @@ def evds_cek(kodlar, bas, frekans=None, formul=None, toplama=None, bit=None):
     if toplama:
         url += "&aggregationTypes=" + "-".join([toplama] * len(kodlar))
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 MacroLenzFetcher/1.0"})
-        with urllib.request.urlopen(req, timeout=90) as r:
-            d = json.loads(r.read().decode("utf-8-sig"))
+        d = evds_json(url)
     except Exception as e:
         print(f"EVDS {'-'.join(kodlar)} alınamadı: {e}")
+        tazelik_modulu().hata(kodlar)
         return None
     sonuc = evds_ayikla(d, kodlar)
     if not any(sonuc.values()):
         print(f"EVDS {'-'.join(kodlar)}: boş yanıt")
         return None
+    for k, v in sonuc.items():
+        if v:
+            tazelik_modulu().kaydet(k, v[-1][0], donusmus=bool(frekans))
     return sonuc
 
 
@@ -492,7 +529,7 @@ def beklenti_esitle(tr):
                 seri.append({"t": m, "v": v})
 
 
-def terminal_verisi(tr, eski_tr):
+def terminal_verisi(tr, eski_tr, gun_ici=False):
     """Terminal Görünümü ek verileri (2026-12-15): mevduat faiz eğrisi, TLREF, enflasyon sürpriz z-skoru.
     Her parça EVDS'den alınamazsa önceki site.json değeri korunur."""
     import sayfa_verileri as sv
@@ -510,6 +547,11 @@ def terminal_verisi(tr, eski_tr):
     b = evds_cek([tv.BEKLENTI_KOD], date(2013, 1, 1))
     zin = sv.tufe_zincir(iso(te).get(sv.TUFE_ESKI, []), iso(ty).get(sv.TUFE_YENI, [])) if te and ty else None
     t["enf_surpriz"] = (tv.enf_surpriz(zin, iso(b).get(tv.BEKLENTI_KOD, [])) if zin and b else None) or eski.get("enf_surpriz")
+    if gun_ici:   # PPF sepeti sabah, VİOP zımni faiz akşam (zimni.yml) güncellenir
+        t.update({k: eski[k] for k in ("ppf", "zimni") if eski.get(k)})
+        for k in [k for k, v in t.items() if not v]:
+            del t[k]
+        return
     # PPF fon sepeti (2026-12-15, Baris kararı: her sabah TEFAS'tan). Alınamazsa önceki değer korunur.
     t["ppf"] = ppf_verisi() or eski.get("ppf")
     # VİOP vadeli kurlardan zımni TL faizi (yalnız oran yayımlanır, kontrat fiyatı yayımlanmaz)
@@ -542,13 +584,172 @@ def ppf_verisi():
         return None
 
 
+def kredi_serileri(tr, eski_tr):
+    """TL, USD ve EUR ticari kredi faizleri (haftalık, son 3 yıl)."""
+    for anahtar, tanim in (("usd_kredi", USD_KREDI), ("tl_kredi", KTF18), ("eur_kredi", EUR_KREDI)):
+        v = evds_veya_eski(tanim, 3 * 365 + 7, eski_tr, anahtar)
+        if v:
+            tr[anahtar] = v
+
+
+def tahvil_tufe(tr, eski_tr, t10):
+    """10 yıllık tahvil faizi (ay sonu; t10: {ay: değer}) ve yıllık TÜFE, aylık, 2015'ten."""
+    tufe_ay = tufe_yillik_aylik(date(2014, 1, 1))
+    # İki seriden biri alınamazsa eksik aylar önceki dosyadan tamamlanır (yalnız arşiv serisi gelirse grafik geriye gitmesin)
+    tufe_ay = {**{p["t"]: p["tufe"] for p in (eski_tr.get("tahvil10_tufe") or {}).get("seri", []) if p.get("tufe") is not None}, **tufe_ay}
+    aylar = sorted(m for m in set(t10) | set(tufe_ay) if m >= "2015-01")
+    if aylar:
+        tr["tahvil10_tufe"] = {
+            "seri": [{"t": m, "tahvil": t10.get(m), "tufe": tufe_ay.get(m)} for m in aylar],
+            "kaynak_tahvil": "doviz.com (ay sonu)", "url_tahvil": "https://www.doviz.com/tahvil/tr-10-yillik-tahvil/tarihsel-veri",
+            "kaynak_tufe": "TÜİK (TCMB EVDS, TP.FG.J0 ve TP.TUKFIY2025.GENEL)", "url_tufe": EVDS_SAYFA}
+
+
+def beklenti_ve_turev(tr, eski_tr):
+    # 12 ay sonrası TÜFE beklentileri: piyasa katılımcıları, reel sektör, hanehalkı (aylık, 2015'ten)
+    BKL = {"TP.ENFBEK.PKA12ENF": "piyasa", "TP.ENFBEK.IYA12ENF": "reel", "TP.ENFBEK.HBA12ENF": "hanehalki"}
+    bk = evds_cek(list(BKL), date(2015, 1, 1))
+    if bk and any(bk.values()):
+        tr["beklenti_12ay"] = {"seri": {BKL[k]: [{"t": ay(t), "v": v} for t, v in s] for k, s in bk.items()},
+                               "kaynak": "TCMB EVDS (TP.ENFBEK.PKA12ENF, IYA12ENF, HBA12ENF)", "url": EVDS_SAYFA}
+    elif eski_tr.get("beklenti_12ay"):
+        tr["beklenti_12ay"] = eski_tr["beklenti_12ay"]
+
+    # Finansal kesim dışındaki firmalar: türev varlıklar ve yükümlülükler (milyon ABD doları -> milyar)
+    tv = evds_cek(["TP.FDVY47", "TP.FDVY50"], date(2015, 1, 1))
+    if tv and tv["TP.FDVY47"] and tv["TP.FDVY50"]:
+        v47, v50 = aylik_son(tv["TP.FDVY47"]), aylik_son(tv["TP.FDVY50"])
+        tr["turev_pozisyon"] = {"seri": [{"t": m, "varlik": round(v47[m] / 1000, 2), "yukumluluk": round(v50[m] / 1000, 2),
+                                          "net": round((v47[m] - v50[m]) / 1000, 2)} for m in sorted(set(v47) & set(v50))],
+                                "kaynak": "TCMB EVDS (TP.FDVY47 türev varlıklar, TP.FDVY50 türev yükümlülükler)", "url": EVDS_SAYFA}
+    elif eski_tr.get("turev_pozisyon"):
+        tr["turev_pozisyon"] = eski_tr["turev_pozisyon"]
+
+
+AY_AD = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+
+
+def tufe_esitle(tr):
+    """Yıllık TÜFE kartı: EVDS serisinde karttakinden yeni bir ay varsa kart o aya taşınır (2026-12-24).
+    Kart tarihi açıklama günüdür (dönem ayını izleyen ay); günlük rapor haberi yazmadıysa kart eski ayda kalıyordu."""
+    seri = [p for p in (tr.get("tahvil10_tufe") or {}).get("seri", []) if p.get("tufe") is not None]
+    if not seri:
+        return
+    son = seri[-1]
+    y, m = map(int, son["t"].split("-"))
+    izleyen = f"{y + (m == 12)}-{m % 12 + 1:02d}"
+    kart = tr.get("tufe_yillik") or {}
+    kart_ay = str(kart.get("tarih") or "")[:7]
+    if kart.get("donem") and kart_ay >= izleyen or kart.get("tarih") == son["t"] + "-01":
+        return
+    if kart_ay and kart_ay > izleyen:
+        return
+    tr["tufe_yillik"] = {"deger": son["tufe"], "tarih": son["t"] + "-01", "donem": None, "kaynak": "TÜİK (TCMB EVDS)", "url": EVDS_SAYFA}
+
+
+def evds_bolumleri(tr, eski_tr, t10, gun_ici=False):
+    """Yalnız EVDS'ye bağlı bölümler; sabah akışı ve gün içi güncelleme aynı kodu kullanır.
+    Alınamayan her parça önceki site.json değerini korur."""
+    tahvil_tufe(tr, eski_tr, t10)
+    tufe_esitle(tr)
+    beklenti_ve_turev(tr, eski_tr)
+    tr.update(rezerv_hesaplari(eski_tr))
+    tr.update(ek_grafikler(eski_tr))
+    sayfa_verileri(tr, eski_tr)
+    beklenti_esitle(tr)
+    terminal_verisi(tr, eski_tr, gun_ici)
+    try:  # TCMB Bilanço sekmesi: analitik bilanço ve net rezerv değişimi (alınamazsa önceki değer korunur)
+        import tcmb_bilanco
+        tb = tcmb_bilanco.hesapla()
+    except Exception as e:  # noqa: BLE001
+        tb = None
+        print(f"tcmb_bilanco atlandı: {e}")
+    if tb or eski_tr.get("tcmb_bilanco"):
+        tr["tcmb_bilanco"] = tb or eski_tr["tcmb_bilanco"]
+    try:  # Ödemeler Dengesi ve Ülke Bilançosu sekmesi (alınamazsa önceki değer korunur)
+        import odemeler_dengesi
+        od = odemeler_dengesi.hesapla()
+    except Exception as e:  # noqa: BLE001
+        od = None
+        print(f"odemeler_dengesi atlandı: {e}")
+    if od or eski_tr.get("odemeler_dengesi"):
+        tr["odemeler_dengesi"] = od or eski_tr["odemeler_dengesi"]
+
+
+# Karşılaştırmada yok sayılan zaman damgaları: yalnız bunlar değiştiyse yeni veri yoktur
+DAMGA = {"olusturma_zamani", "guncelleme", "uretim", "cekildi", "takvim_cekildi"}
+
+
+def damgasiz(x):
+    if isinstance(x, dict):
+        return {k: (bool(v) if k == "hata" else damgasiz(v)) for k, v in x.items() if k not in DAMGA}
+    return [damgasiz(v) for v in x] if isinstance(x, list) else x
+
+
+def site_yaz(yol, out):
+    Path(yol).parent.mkdir(parents=True, exist_ok=True)
+    Path(yol).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def gun_ici_guncelle(cikti):
+    """--yalniz-evds: 0 yazıldı veya yeni veri yok, 2 EVDS'ye hiç erişilemedi (dosyaya dokunulmaz)."""
+    tz = tazelik_modulu()
+    eski = oku_json(cikti)
+    if not eski:
+        print("site.json okunamadı")
+        return 2
+    out = json.loads(json.dumps(eski))
+    tr, eski_tr = out["turkiye"], eski["turkiye"]
+    out["olusturma_zamani"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    # Erişim yoklaması: anahtar veya ağ sorunu varsa yüzlerce istek denenmez
+    if not evds_cek(["TP.AB.TOPLAM"], date.today() - timedelta(days=60)):
+        print("EVDS'ye erişilemedi; site.json değiştirilmedi")
+        return 2
+    kredi_serileri(tr, eski_tr)
+    evds_bolumleri(tr, eski_tr, {p["t"]: p["tahvil"] for p in (eski_tr.get("tahvil10_tufe") or {}).get("seri", []) if p.get("tahvil") is not None}, gun_ici=True)
+    try:
+        import makro_seriler
+        yol = Path(makro_seriler.CIKTI)
+        once = yol.read_text(encoding="utf-8") if yol.exists() else None
+        makro_seriler.guncelle()
+        if once and damgasiz(json.loads(once)) == damgasiz(oku_json(yol)):
+            yol.write_text(once, encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        print(f"makro_seriler atlandı: {e}")
+    try:   # özet yeni değerlerle yeniden derlenir; takvim macrolenz-os'tan geldiği için sabahki liste korunur
+        import hazine_ozeti
+        oz = hazine_ozeti.hesapla(out)
+        bugun = datetime.now(tz.TR_SAAT).date().isoformat()
+        izle = [o for o in (eski_tr.get("hazine_ozeti") or {}).get("izlenecekler", []) if not o.get("tarih") or o["tarih"] >= bugun]
+        # Tarihi geçen kalemin yerine genel satır (ör. "her perşembe") gelir
+        adlar = {re.split(r"[,(]", o["metin"])[0].strip() for o in izle}
+        izle += [o for o in oz["izlenecekler"] if re.split(r"[,(]", o["metin"])[0].strip() not in adlar]
+        tr["hazine_ozeti"] = {**oz, "izlenecekler": sorted(izle, key=lambda o: (o["tarih"] is None, o["tarih"] or ""))}
+    except Exception as e:  # noqa: BLE001
+        print(f"hazine_ozeti atlandı: {e}")
+    out["tazelik"] = tz.derle(out, eski, os.environ.get("EVDS_API_KEY"))
+    if damgasiz(out) == damgasiz(eski):
+        print("yeni EVDS gözlemi yok; site.json değiştirilmedi")
+        return 0
+    es = (eski.get("tazelik") or {}).get("seriler", {})
+    yeni = [f"{k} {v['son']}" for k, v in out["tazelik"]["seriler"].items() if v["son"] != es.get(k, {}).get("son")]
+    print(f"yeni gözlem ({len(yeni)} seri):", ", ".join(yeni[:20]) or "yok (yayın takvimi veya durum değişti)")
+    site_yaz(cikti, out)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--os", required=True, help="macrolenz-os deposunun yolu")
+    ap.add_argument("--os", help="macrolenz-os deposunun yolu")
+    ap.add_argument("--yalniz-evds", action="store_true", help="gün içi: yalnız EVDS bölümlerini yenile (macrolenz-os gerekmez)")
     ap.add_argument("--cikti", default=str(Path(__file__).resolve().parent.parent / "data" / "site.json"))
     a = ap.parse_args()
     # Akış betiği `python3 -I` ile çalıştırır; -I betik klasörünü sys.path'e eklemez, yardımcı modüller buradan bulunur.
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    if a.yalniz_evds:
+        sys.exit(gun_ici_guncelle(a.cikti))
+    if not a.os:
+        ap.error("--os gerekli (veya --yalniz-evds)")
     os_kok = Path(a.os).resolve()
     klasorler = gunluk_klasorler(os_kok)
 
@@ -604,11 +805,9 @@ def main():
         tr["tr_2y_gecmis"] = {"seri": gecmis, "kaynak": "doviz.com",
                               "url": "https://www.doviz.com/tahvil/tr-2-yillik-tahvil/tarihsel-veri"}
 
-    eski_tr = (oku_json(a.cikti) or {}).get("turkiye", {})
-    for anahtar, tanim in (("usd_kredi", USD_KREDI), ("tl_kredi", KTF18), ("eur_kredi", EUR_KREDI)):
-        v = evds_veya_eski(tanim, 3 * 365 + 7, eski_tr, anahtar)
-        if v:
-            tr[anahtar] = v
+    eski = oku_json(a.cikti) or {}
+    eski_tr = eski.get("turkiye", {})
+    kredi_serileri(tr, eski_tr)
 
     # Türkiye 2 yıllık tahvil, haftalık 3 yıl: doviz.com başlangıç verisi + macrolenz-os günlük kaydı
     t2 = haftalik(csv_noktalar(GECMIS / "tr_2y_haftalik.csv") + csv_noktalar(os_kok / "data" / "tahvil" / "tr_2y.csv"))
@@ -663,58 +862,9 @@ def main():
         if gecen and gecen[-1] > k["karar_tarihi"]:
             print(f"KARAR EKSİK: {banka} {gecen[-1]} toplantısı politika_kararlari.csv'de yok (tablodaki son karar {k['karar_tarihi']})")
 
-    # Türkiye 10 yıllık tahvil faizi (ay sonu) ve yıllık TÜFE, aylık, 2015'ten
+    # Türkiye 10 yıllık tahvil faizi (ay sonu): başlangıç verisi + macrolenz-os günlük kaydı
     t10 = aylik_son(csv_noktalar(GECMIS / "tr_10y_aylik.csv") + csv_noktalar(os_kok / "data" / "tahvil" / "tr_10y.csv"))
-    tufe_ay = tufe_yillik_aylik(date(2014, 1, 1))
-    if not tufe_ay and eski_tr.get("tahvil10_tufe"):
-        tufe_ay = {p["t"]: p["tufe"] for p in eski_tr["tahvil10_tufe"]["seri"] if p.get("tufe") is not None}
-    aylar = sorted(m for m in set(t10) | set(tufe_ay) if m >= "2015-01")
-    if aylar:
-        tr["tahvil10_tufe"] = {
-            "seri": [{"t": m, "tahvil": t10.get(m), "tufe": tufe_ay.get(m)} for m in aylar],
-            "kaynak_tahvil": "doviz.com (ay sonu)", "url_tahvil": "https://www.doviz.com/tahvil/tr-10-yillik-tahvil/tarihsel-veri",
-            "kaynak_tufe": "TÜİK (TCMB EVDS, TP.FG.J0 ve TP.TUKFIY2025.GENEL)", "url_tufe": EVDS_SAYFA}
-
-    # 12 ay sonrası TÜFE beklentileri: piyasa katılımcıları, reel sektör, hanehalkı (aylık, 2015'ten)
-    BKL = {"TP.ENFBEK.PKA12ENF": "piyasa", "TP.ENFBEK.IYA12ENF": "reel", "TP.ENFBEK.HBA12ENF": "hanehalki"}
-    bk = evds_cek(list(BKL), date(2015, 1, 1))
-    if bk and any(bk.values()):
-        tr["beklenti_12ay"] = {"seri": {BKL[k]: [{"t": ay(t), "v": v} for t, v in s] for k, s in bk.items()},
-                               "kaynak": "TCMB EVDS (TP.ENFBEK.PKA12ENF, IYA12ENF, HBA12ENF)", "url": EVDS_SAYFA}
-    elif eski_tr.get("beklenti_12ay"):
-        tr["beklenti_12ay"] = eski_tr["beklenti_12ay"]
-
-    # Finansal kesim dışındaki firmalar: türev varlıklar ve yükümlülükler (milyon ABD doları -> milyar)
-    tv = evds_cek(["TP.FDVY47", "TP.FDVY50"], date(2015, 1, 1))
-    if tv and tv["TP.FDVY47"] and tv["TP.FDVY50"]:
-        v47, v50 = aylik_son(tv["TP.FDVY47"]), aylik_son(tv["TP.FDVY50"])
-        tr["turev_pozisyon"] = {"seri": [{"t": m, "varlik": round(v47[m] / 1000, 2), "yukumluluk": round(v50[m] / 1000, 2),
-                                          "net": round((v47[m] - v50[m]) / 1000, 2)} for m in sorted(set(v47) & set(v50))],
-                                "kaynak": "TCMB EVDS (TP.FDVY47 türev varlıklar, TP.FDVY50 türev yükümlülükler)", "url": EVDS_SAYFA}
-    elif eski_tr.get("turev_pozisyon"):
-        tr["turev_pozisyon"] = eski_tr["turev_pozisyon"]
-
-    tr.update(rezerv_hesaplari(eski_tr))
-    tr.update(ek_grafikler(eski_tr))
-    sayfa_verileri(tr, eski_tr)
-    beklenti_esitle(tr)
-    terminal_verisi(tr, eski_tr)
-    try:  # TCMB Bilanço sekmesi: analitik bilanço ve net rezerv değişimi (alınamazsa önceki değer korunur)
-        import tcmb_bilanco
-        tb = tcmb_bilanco.hesapla()
-    except Exception as e:  # noqa: BLE001
-        tb = None
-        print(f"tcmb_bilanco atlandı: {e}")
-    if tb or eski_tr.get("tcmb_bilanco"):
-        tr["tcmb_bilanco"] = tb or eski_tr["tcmb_bilanco"]
-    try:  # Ödemeler Dengesi ve Ülke Bilançosu sekmesi (alınamazsa önceki değer korunur)
-        import odemeler_dengesi
-        od = odemeler_dengesi.hesapla()
-    except Exception as e:  # noqa: BLE001
-        od = None
-        print(f"odemeler_dengesi atlandı: {e}")
-    if od or eski_tr.get("odemeler_dengesi"):
-        tr["odemeler_dengesi"] = od or eski_tr["odemeler_dengesi"]
+    evds_bolumleri(tr, eski_tr, t10)
     try:  # Reel kur ve dış ticaret karşılama oranı (data/reelkur_ticaret.json; alınamazsa önceki dosya korunur)
         import reelkur_ticaret
         reelkur_ticaret.guncelle()
@@ -759,8 +909,14 @@ def main():
         if eski_tr.get("hazine_ozeti"):
             tr["hazine_ozeti"] = eski_tr["hazine_ozeti"]
 
-    Path(a.cikti).parent.mkdir(parents=True, exist_ok=True)
-    Path(a.cikti).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    try:  # Grafik notları: son gözlem, son çekim ve sıradaki yayın tarihi (alınamazsa önceki korunur)
+        out["tazelik"] = tazelik_modulu().derle(out, eski, os.environ.get("EVDS_API_KEY"))
+    except Exception as e:  # noqa: BLE001
+        print(f"tazelik atlandı: {e}")
+        if eski.get("tazelik"):
+            out["tazelik"] = eski["tazelik"]
+
+    site_yaz(a.cikti, out)
     print(f"yazıldı: {a.cikti}  ({', '.join(tr.keys())})")
 
     # ZihniSinir rejim sinyali (data/fx_regime_signal.json, 2026-12-21): yeni site.json + sabah CDS çekimi (TR, ABD).

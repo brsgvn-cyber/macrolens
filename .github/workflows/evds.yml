@@ -1,0 +1,62 @@
+name: EVDS verisi (gün içi)
+
+# Sabah raporu site.json'u günde bir kez üretir; EVDS yayınları ise gün içinde gelir (10.00, 13.30, 14.30, 17.00 TSİ).
+# Bu iş yalnız EVDS bölümlerini yeniler; rapor, tahvil, CDS, PPF ve VİOP bölümlerine dokunmaz.
+# GitHub zamanlanmış işleri geç başlatabildiği için deneme sayısı fazladır; yeni gözlem yoksa hiçbir şey yazılmaz.
+# Gerekli depo sırrı: EVDS_API_KEY (Settings > Secrets and variables > Actions). Yoksa iş uyarı verip çıkar.
+on:
+  schedule:
+    - cron: "17 7 * * 1-5"    # 10.17 TSİ
+    - cron: "47 10 * * 1-5"   # 13.47 TSİ
+    - cron: "42 11 * * 1-5"   # 14.42 TSİ
+    - cron: "27 12 * * 1-5"   # 15.27 TSİ
+    - cron: "17 14 * * 1-5"   # 17.17 TSİ
+    - cron: "12 16 * * 1-5"   # 19.12 TSİ
+  workflow_dispatch:
+  pull_request:
+    paths: ["scripts/**", "assets/tazelik.js", "data/fx_regime_signal.json", "tests/**", ".github/workflows/evds.yml"]
+
+concurrency:
+  group: evds-${{ github.event_name }}
+
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -v
+      - run: node --test tests/tazelik.test.js
+
+  guncelle:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Yeni gözlem varsa yaz ve gönder
+        run: |
+          if [ -z "$EVDS_API_KEY" ]; then
+            echo "::warning::EVDS_API_KEY sırrı tanımlı değil; gün içi güncelleme yapılmadı"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Aynı anda sabah raporu veya VİOP işi gönderirse güncel main üzerinde yeniden hesaplanır (dosya birleştirilmez)
+          for deneme in 1 2 3; do
+            python3 scripts/build_site_data.py --yalniz-evds
+            git diff --quiet -- data/site.json data/makro_seriler.json && exit 0
+            git commit -m "EVDS gün içi güncelleme $(date -u +%FT%H:%MZ)" -- data/site.json data/makro_seriler.json
+            git push origin HEAD:main && exit 0
+            git fetch origin main && git reset --hard origin/main
+          done
+          echo "::error::Üç denemede de gönderilemedi"; exit 1
