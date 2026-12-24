@@ -12,11 +12,18 @@ Her sonraki kontrat (Fi, vade Ti) için, d = Ti - T0 gün:
 Sonuç basit yıllık faizdir. Vade, kontrat ayının son iş günüdür; yarım gün ve tatil sayılmaz
 (VİOP sözleşme kuralı). Ay sonuna denk gelen sabit tatil 28 Ekim (yarım gün) ve 29 Ekim'dir; dinî bayram ay sonuna
 gelirse listeye eklenmelidir (2027'de yok).
-Hacmi 1 milyon TL'nin altındaki kontratlar (seyrek işlem) dışarıda bırakılır. Seans açılmadan hacimler sıfırsa
-en yakın 13 kontratın son fiyatı kullanılır. Geçmiş ve anlık piyasa
+Hacmi 1 milyon TL'nin altındaki kontratlar (seyrek işlem) dışarıda bırakılır.
+
+Zaman (2026-12-24): sayfa sabah fiyatları sıfırlar, vadeler gün içinde işlem gördükçe dolar. Bu yüzden eğri yalnız
+seans kapandıktan sonra (15.15-24.00 UTC, 18.15-03.00 TSİ) alınır; .github/workflows/zimni.yml her iş günü akşamı
+çalıştırır. Sabah akışı (build_site_data.py) akşamki değeri korur.
+    python3 scripts/terminal_zimni.py --site data/site.json   dosyayı günceller
+    python3 scripts/terminal_zimni.py --dene                  yalnız kaynak erişimini sınar, yazmaz
+
+Geçmiş ve anlık piyasa
 fiyatlamasıdır; MacroLenz tahmini değildir.
 
-Önceki eğri (Baris, 2026-12-23): her çalışmada hesaplanan oranlar `gecmis` listesine tarihle eklenir (kontrat fiyatı
+Önceki eğri (Baris, 2026-12-23): her akşam hesaplanan oranlar `gecmis` listesine tarihle eklenir (kontrat fiyatı
 yazılmaz) ve bir ay öncesine en yakın kayıt `onceki` olarak bugünkü başlangıç vadesine çevrilir. Kayıt bir ayı
 doldurana kadar en eski kayıt gösterilir; sitede tarihi açıkça yazılır.
 """
@@ -77,12 +84,11 @@ def viop_usdtry() -> list[dict]:
 
 def kontrat_sec(kontratlar: list[dict], bugun: date) -> list[dict]:
     k = [x for x in kontratlar if x["vade"] >= bugun]
-    if not any(x["hacim"] for x in k):  # seans açılmadı
-        return k[:13]
     return [x for x in k if x["hacim"] >= EN_AZ_HACIM_TL]
 
 
 GECMIS_GUN = 60  # saklanan takvim günü
+EN_AZ_NOKTA = 8  # daha az vade varsa sayfa eksiktir, önceki eğri korunur
 EN_AZ_FARK_GUN = 5  # daha yeni kayıt "önceki eğri" sayılmaz
 
 
@@ -143,9 +149,18 @@ def gecmis_ekle(z: dict, eski: dict | None) -> dict:
     return z
 
 
+def seans_kapandi(simdi: datetime) -> bool:
+    u = simdi.astimezone(timezone.utc)
+    return (u.hour, u.minute) >= (15, 15)
+
+
 def zimni_faiz() -> dict | None:
+    if not seans_kapandi(datetime.now(timezone.utc)):
+        print("zimni faiz: seans kapanmadan alınmaz; önceki değer korunur")
+        return None
     k = kontrat_sec(viop_usdtry(), date.today())
-    if len(k) < 3:
+    if len(k) < EN_AZ_NOKTA + 1:
+        print(f"zimni faiz: yalnız {len(k)} kontrat var, eğri eksik; önceki değer korunur")
         return None
     r_usd, sofr_tarih = sofr()
     baz = k[0]
@@ -163,6 +178,40 @@ def zimni_faiz() -> dict | None:
     }
 
 
-if __name__ == "__main__":
+def main() -> int:
+    import argparse
     import json
-    print(json.dumps(zimni_faiz(), ensure_ascii=False, indent=1))
+    from pathlib import Path
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--site", help="güncellenecek site.json")
+    ap.add_argument("--dene", action="store_true", help="yalnız kaynak erişimini sınar")
+    a = ap.parse_args()
+    if a.dene:
+        k = viop_usdtry()
+        print(f"OYAK sayfası: fiyatı olan {len(k)} kontrat; SOFR tarihi {sofr()[1]}")
+        return 0
+    if not a.site:
+        ap.error("--site veya --dene gerekli")
+    simdi = datetime.now(timezone.utc)
+    if not seans_kapandi(simdi):
+        print("::warning::Çalışma seans kapanış aralığının dışında başladı; eğri alınmadı")
+        return 0
+    yol = Path(a.site)
+    ham = yol.read_text(encoding="utf-8")
+    site = json.loads(ham)
+    t = site["turkiye"].setdefault("terminal", {})
+    eski = t.get("zimni")
+    if any(k["tarih"] == simdi.date().isoformat() for k in (eski or {}).get("gecmis", [])):
+        print("Bugünün eğrisi zaten kayıtlı")
+        return 0
+    z = zimni_faiz()
+    if not z:
+        return 1
+    t["zimni"] = gecmis_ekle(z, eski)
+    yol.write_text(json.dumps(site, ensure_ascii=False, indent=1) + ("\n" if ham.endswith("\n") else ""), encoding="utf-8")
+    print(f"Yazıldı: {len(z['noktalar'])} vade, geçmişte {len(z['gecmis'])} gün")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
