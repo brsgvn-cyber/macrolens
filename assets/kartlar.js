@@ -37,6 +37,16 @@
       `<div class="kp-cizgi-alt"><span>${esc(aciklama)}</span></div>`;
   }
 
+  const anTarih = t => { if (!t) return ''; const z = new Date(t).toLocaleString('sv-SE', { timeZone: 'Europe/Istanbul' }); return `${tamTarih(z.slice(0, 10))}, ${z.slice(11, 16).replace(':', '.')}`; };
+
+  // CDS kartının alt bölümü: VIX (Baris, 2026-12-24)
+  function vix(v) {
+    const X = v.market?.items?.VIX; if (X?.price == null) return '';
+    const S = (v.market.vix_history?.seri || []), b = S.length ? gunOnce(S[S.length - 1].t, 365) : '';
+    return `<div class="kp-ek"><div class="kp-ek-ust"><span><b>VIX ${sayi(X.price, 2)}</b> puan</span><span class="kp-tarih">${anTarih(X.time)}</span></div>` +
+      (X.week ? satirlar([['Bir hafta önceye göre', yuzdeFark(X.week.changePct), renk(X.week.changePct, -1)]]) : '') + cizgi(S.filter(p => p.t >= b), 'Son 1 yıl, günlük') + '</div>';
+  }
+
   function riskometre(v) {
     const H = v.site?.turkiye?.hazine_ozeti; if (!H) return null;
     // Günlük Hazine Özeti'ndeki riskometre ile aynı hesap (kaynak/ana.html)
@@ -60,13 +70,13 @@
         return buyuk(sayi(N.deger), 'milyar dolar', tamTarih(N.tarih)) + satirlar(L) +
           (s ? cizgi(B, `Brüt rezerv, son 1 yıl (${gunAy(s.t)}: ${sayi(s.v / 1000)} milyar $)`) : '');
       } },
-    { id: 'cds', ad: 'Türkiye 5 Yıllık CDS', masa: 'fx', kaynak: 'worldgovernmentbonds.com',
+    { id: 'cds', ad: 'Türkiye 5 Yıllık CDS ve VIX', masa: 'fx', kaynak: 'worldgovernmentbonds.com (CDS), Yahoo Finance (VIX)',
       ciz(v) {
         const T = v.site?.turkiye, C = T?.cds_5y; if (C?.deger == null) return null;
         const L = [];
         if (C.onceki != null) L.push(['Önceki güne göre', `${fark(C.deger - C.onceki)} baz puan`, renk(C.deger - C.onceki, -1)]);
         if (C.degisim_1_hafta != null) L.push(['Bir hafta önceye göre', `${fark(C.degisim_1_hafta)} baz puan`, renk(C.degisim_1_hafta, -1)]);
-        return buyuk(sayi(C.deger), 'baz puan', tamTarih(C.tarih)) + satirlar(L) + cizgi((T.cds_5y_haftalik?.seri || []).slice(-53), 'Son 1 yıl, haftalık');
+        return buyuk(sayi(C.deger), 'baz puan', tamTarih(C.tarih)) + satirlar(L) + cizgi((T.cds_5y_haftalik?.seri || []).slice(-53), 'Son 1 yıl, haftalık') + vix(v);
       } },
     { id: 'brent', ad: 'Brent Petrol', masa: 'corp', kaynak: 'Yahoo Finance',
       ciz(v) {
@@ -74,8 +84,7 @@
         const L = [];
         if (B.changePct != null) L.push(['Önceki kapanışa göre', yuzdeFark(B.changePct)]);
         if (B.week) L.push(['Bir hafta önceye göre', yuzdeFark(B.week.changePct)]);
-        const z = B.time ? new Date(B.time).toLocaleString('sv-SE', { timeZone: 'Europe/Istanbul' }) : null;
-        return buyuk(sayi(B.price, 2), 'dolar/varil', z ? `${tamTarih(z.slice(0, 10))}, ${z.slice(11, 16).replace(':', '.')}` : '') + satirlar(L) + cizgi(B.seri, 'Son 1 ay, günlük kapanış');
+        return buyuk(sayi(B.price, 2), 'dolar/varil', anTarih(B.time)) + satirlar(L) + cizgi(B.seri, 'Son 1 ay, günlük kapanış');
       } },
     { id: 'riskometre', ad: 'Riskometre', masa: 'alm', kaynak: 'Günlük Hazine Özeti; TCMB, worldgovernmentbonds.com, doviz.com, Yahoo Finance',
       ciz(v) {
