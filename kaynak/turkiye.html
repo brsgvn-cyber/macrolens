@@ -372,13 +372,6 @@
     <div class="yorum" id="birimdeger-yorum"></div>
     <div class="src" id="birimdeger-kaynak"></div>
   </div>
-  <div class="card" id="card-kbgsyh">
-    <div class="card-title">Kişi Başı Gayrisafi Yurt İçi Hasıla</div>
-    <div class="card-sub">Türkiye, yıllık, cari fiyatlarla, ABD doları. Çubuğun üzerine gelindiğinde TL karşılığı ve yıllık değişim görünür.</div>
-    <div class="chart-wrap" style="height:380px"><canvas id="ch-kbgsyh"></canvas></div>
-    <div class="yorum" id="kbgsyh-yorum"></div>
-    <div class="src" id="kbgsyh-kaynak"></div>
-  </div>
   <!-- TCMB BİLANÇO (2026-12-19): veri data/site.json turkiye.tcmb_bilanco (scripts/tcmb_bilanco.py, her sabah EVDS analitik bilançodan). Kartlar kökteki index.html'de "TCMB Bilanço" sekmesinde görünür. -->
   <div class="sec-head" id="tcmb-bilanco"><div class="sec-titles"><h2 class="sec-title">TCMB Bilanço</h2><p class="sec-subtitle">Analitik bilanço: net dış varlıklar, net iç varlıklar ve rezerv paradaki değişimin kaynakları</p></div><span class="sec-line"></span><span class="sec-meta" id="tcmb-bilanco-meta"></span></div>
   <div class="card" id="card-tcmb-akis">
@@ -880,28 +873,6 @@ function tkCiz(d) {
   document.getElementById('birimdeger-yorum').innerHTML = m;
   document.getElementById('birimdeger-kaynak').innerHTML = `Kaynak: TÜİK, Dış Ticaret Endeksleri (resmî SDMX API, veriportali.tuik.gov.tr). Dış ticaret hadleri MacroLenz hesabıdır: ihracat birim değer endeksi / ithalat birim değer endeksi x 100; grafikte 12 aylık hareketli ortalama gösterilir, kesikli çizgi 100 düzeyidir. Son veri: ${tkAyEt(son.d)}.`;
 
-  const k = d.kisi_basi.yillik, ks = k[k.length - 1], mobil = window.innerWidth < 700;
-  const zirve = k.slice(0, -1).reduce((p, q) => q.usd > p.usd ? q : p);
-  new Chart(document.getElementById('ch-kbgsyh'), {
-    type: 'bar',
-    data: { labels: k.map(x => String(x.y)), datasets: [{ label: 'Kişi başı GSYH, ABD doları', data: k.map(x => x.usd),
-      backgroundColor: k.map(x => x === ks ? '#C9A84C' : '#0B1C3F'), borderRadius: 2, barPercentage: 0.8, categoryPercentage: 0.9 }] },
-    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK,
-      plugins: { legend: { display: false }, tooltip: { callbacks: {
-        label: c => `${sayi(c.parsed.y, 0)} $`,
-        afterLabel: c => { const i = c.dataIndex, x = k[i], o = k[i - 1]; const s = [];
-          if (x.tl != null) s.push(`${sayi(x.tl, 0)} TL`);
-          if (o) s.push(`Dolar bazında yıllık değişim: %${sayi((x.usd / o.usd - 1) * 100, 1)}`);
-          return s; } } } },
-      scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: true, maxTicksLimit: mobil ? 6 : 22 } },
-        y: { beginAtZero: true, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => sayi(v, 0) }, title: { display: true, text: 'ABD doları', color: '#5E6678' } } } }
-  });
-  const ko = k[k.length - 2];
-  let km = `<b>Kısa değerlendirme.</b> Kişi başı GSYH ${ks.y}'te ${sayi(ks.usd, 0)} dolar oldu; bir önceki yıla göre dolar bazında %${sayi((ks.usd / ko.usd - 1) * 100, 1)} ${ks.usd >= ko.usd ? 'arttı' : 'azaldı'}. `;
-  km += ks.usd > zirve.usd ? `Bu, serinin en yüksek değeri; önceki zirve ${zirve.y}'teki ${sayi(zirve.usd, 0)} dolardı. ` : `Serinin zirvesi ${zirve.y}'teki ${sayi(zirve.usd, 0)} dolar. `;
-  km += `Dolar bazlı kişi başı gelir reel büyümenin yanında TL'nin reel değerinden de etkilenir: TL'nin reel olarak değer kazandığı dönemlerde dolar bazlı gelir hızlı artabilir, reel değer kaybı dönemlerinde ise gerileyebilir.`;
-  document.getElementById('kbgsyh-yorum').innerHTML = km;
-  document.getElementById('kbgsyh-kaynak').innerHTML = `Kaynak: TÜİK, Bölgesel Gayrisafi Yurt İçi Hasıla, Türkiye toplamı (resmî SDMX API, veriportali.tuik.gov.tr). Cari fiyatlarla; son veri ${ks.y}. TÜİK yeni yıl verisini yayımladıkça eklenir.`;
   const meta = document.getElementById('dis-ticaret-meta'); if (meta && !meta.textContent) meta.textContent = `TÜİK: ${tkAyEt(son.d)}`;
 }
 document.getElementById('bde-sec').addEventListener('click', e => {
@@ -909,7 +880,7 @@ document.getElementById('bde-sec').addEventListener('click', e => {
   document.querySelectorAll('#bde-sec button').forEach(x => x.classList.toggle('on', x === b)); tkBdeCiz(b.dataset.k);
 });
 fetch('/data/tuik.json', { cache: 'no-store' }).then(r => r.json()).then(tkCiz)
-  .catch(() => { document.getElementById('card-birimdeger').hidden = true; document.getElementById('card-kbgsyh').hidden = true; });
+  .catch(() => { document.getElementById('card-birimdeger').hidden = true; });
 </script>
 <script id="tcmb-bilanco">
 // ---- TCMB Bilanço (2026-12-19): data/site.json turkiye.tcmb_bilanco, scripts/tcmb_bilanco.py ile her sabah EVDS'den ----

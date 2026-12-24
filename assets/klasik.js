@@ -16,19 +16,18 @@
     'ana.html': [
       ['card-ozet', 'alm', 12, 'bas'], ['card-nabiz', 'alm', 12],
       ['tbl-mb', 'faiz', 12, 'bas'],
-      ['tbl-emtia', 'corp', 12],
       ['card-metod-kaynak', 'metod', 6], ['card-metod-tanim', 'metod', 6],
       ['chartTrfaiz', 'faiz', 12], ['chartPrime', 'faiz', 6], ['chartEuro', 'faiz', 6],
       ['chartAofm', 'faiz', 6], ['chartPolTufe', 'faiz', 6], ['chartUst', 'faiz', 6], ['chartFed10', 'faiz', 6], ['chartTahvilTufe', 'faiz', 12],
-      ['chartYab', 'fx', 12, 'bas'], ['chartCds', 'fx', 6, 'bas'], ['chartVix', 'fx', 6, 'bas'], ['chartRedk', 'fx', 12],
+      ['chartCds', 'fx', 6, 'bas'], ['chartVix', 'fx', 6, 'bas'], ['chartRedk', 'fx', 12], ['chartYab', 'fx', 12],
       ['chartRezervH', 'tcmb', 8], ['chartRezervIthalat', 'tcmb', 4], ['chartFyGsyh', 'macro', 12], ['chartBeklenti', 'macro', 6],
       ['chartM2', 'macro', 12],
       ['chartTurev', 'corp', 12]
     ],
-    'turkiye.html': [['tbl-pka', 'macro', 12, 'once:chartBeklenti'], ['ch-yorunge', 'macro', 6, 'once:chartM2'], ['ch-reelkur', 'macro', 12], ['ch-navlun', 'macro', 12], ['ch-birimdeger', 'macro', 12], ['ch-kbgsyh', 'macro', 12],
+    'turkiye.html': [['tbl-pka', 'macro', 12, 'once:chartBeklenti'], ['ch-yorunge', 'macro', 6, 'once:chartM2'], ['ch-reelkur', 'macro', 12], ['ch-navlun', 'macro', 12], ['ch-birimdeger', 'macro', 12],
       // TCMB Bilanço sekmesi (2026-12-19): akış bileşeni (KPI, diyagram, Δ1H/Δ1A/Δ1Y tablosu; 2026-12-20) ve iki grafik brüt rezerv grafiklerinden önce, net rezerv şelalesi sonda
       ['tbl-tcmb-akis', 'tcmb', 12, 'once:chartRezervH'], ['ch-tcmb-selale', 'tcmb', 6, 'once:chartRezervH'], ['ch-tcmb-ndv', 'tcmb', 6, 'once:chartRezervH'], ['ch-tcmb-nur', 'tcmb', 12]],
-    'kurumsal.html': [['ch-npl', 'corp', 6, 'once:chartTurev'], ['ch-rk', 'corp', 6, 'once:chartTurev'], ['ch-fd', 'corp', 6, 'once:chartTurev'], ['ch-ml', 'corp', 6, 'once:chartTurev'], ['ch-mv', 'corp', 12, 'once:chartTurev']]
+    'kurumsal.html': [['ch-npl', 'corp', 6, 'once:chartTurev'], ['ch-rk', 'corp', 6, 'once:chartTurev'], ['ch-fd', 'corp', 6, 'once:chartTurev'], ['ch-ml', 'corp', 6, 'once:chartTurev'], ['ch-mv', 'corp', 12]]
   };
 
   /* ---------- Renk çevirisi: klasik (açık zemin) renkler koyu zemine ---------- */
@@ -160,7 +159,7 @@
       if (src.enfl === undefined) { try { const r = await fetch('/api/enflasyon', { cache: 'no-store' }); src.enfl = r.ok ? await r.json() : null; } catch (e) { src.enfl = null; } }
       A.veri(src.site || null, src.market || null, src.fred || null, src.abd?.egriler?.length ? src.abd : null, src.enfl || null);
       const tr = src.site?.turkiye || {}, fd = src.fred?.data || {};
-      // Tam çizim: özet, nabız göstergeleri, merkez bankası ve emtia tabloları, grafikler. Hata olursa grafikler tek tek çizilir.
+      // Tam çizim: özet, nabız göstergeleri, merkez bankası tablosu, grafikler. Hata olursa grafikler tek tek çizilir.
       try { A.render(); } catch (e) {
         console.warn('[kaynak ana] render', e);
         for (const [ad, fn] of [['renderCharts', () => A.renderCharts(tr, fd)], ['EK', () => A.EK(tr)], ['faizYuku', () => A.faizYuku(tr)], ['ustEgri', () => src.abd?.egriler?.length && A.ustEgri(src.abd)]]) {
