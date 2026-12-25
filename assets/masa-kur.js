@@ -95,6 +95,32 @@ function fxTabloCiz() {
     r('VIX Volatilite', num(M.vix, 2), vd != null ? sNum(vd, 2) + 'p' : '-', vd > 0 ? 'neg' : vd < 0 ? 'pos' : '', `Önceki: ${num(M.vixPrev, 2)}`);
 }
 
+// Güncel eğrinin noktalarına yalnız oran yazılır. Yazı önceki eğrinin ters tarafında durur; dar ekranda sırayla üste ve alta geçer
+const zimniOran = { id: 'zimniOran', afterDatasetsDraw(ch) {
+  if (!ch.isDatasetVisible(0)) return;
+  const { ctx } = ch, dar = ch.width < 520, normal = document.documentElement.classList.contains('tema-normal');
+  const v = ch.data.datasets[0].data, o = ch.$zimniOnceki && ch.isDatasetVisible(1) ? ch.data.datasets[1].data : [];
+  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 3;
+  ctx.font = `bold ${dar ? 9.5 : 11.5}px ${Chart.defaults.font.family}`;
+  ctx.strokeStyle = normal ? '#FFFFFF' : '#0C1D40'; ctx.fillStyle = normal ? '#1A1A1A' : '#F1F3F8';
+  // Önceki eğride o ay yoksa çizginin geçtiği yer komşu iki aydan bulunur
+  const onceki = i => {
+    let a = i, b = i; while (a >= 0 && o[a] == null) a--; while (b < o.length && o[b] == null) b++;
+    if (a < 0 || b >= o.length) return null;
+    return a === b ? o[a] : o[a] + (o[b] - o[a]) * (i - a) / (b - a);
+  };
+  let sira = 0, ust;
+  ch.getDatasetMeta(0).data.forEach((p, i) => {
+    if (v[i] == null) return;
+    if (dar) ust = sira++ % 2 === 0; else { const e = onceki(i); ust = e == null || v[i] >= e; }
+    const t = pct(v[i], dar ? 1 : 2), yari = ctx.measureText(t).width / 2;
+    // Yazı eksen değerlerinin üstüne binmez, kartın kenarından taşmaz
+    const x = Math.min(Math.max(p.x, ch.chartArea.left + yari + (dar ? -9 : 3)), ch.width - yari - 2), y = p.y + (ust || p.y + 20 > ch.chartArea.bottom ? -12 : 13);
+    ctx.strokeText(t, x, y); ctx.fillText(t, x, y);
+  });
+  ctx.restore();
+} };
+
 function zimniCiz() {
   const Z = window.TERMINAL_DATA.zimni, M = window.TERMINAL_DATA.meta;
   if (!Z) return;
@@ -118,7 +144,7 @@ function zimniCiz() {
   ciz('zimniChart', { type: 'line', data: { labels: lab, datasets: ds },
     options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
       plugins: { tooltip: { callbacks: { title: c => `${c[0].label} vadesi${n[c[0].dataIndex] ? ` (${n[c[0].dataIndex].gun} gün)` : ''}`, label: c => `${c.dataset.label}: ${pct(c.parsed.y, 2)}` } } },
-      scales: { x: { ticks: { maxRotation: 0 } }, y: yuzdeEksen(1) } } });
+      scales: { x: { ticks: { maxRotation: 0 } }, y: { ...yuzdeEksen(1), grace: '8%' } } }, plugins: [{ id: 'zimniOnceki', beforeInit(ch) { ch.$zimniOnceki = !!O; } }, zimniOran] });
   $('zimniSub').textContent = `${Z.baslangic_etiket} kontratı vadesinden başlayan ileri dönemler için, piyasa fiyatlamasının ima ettiği basit yıllık TL faizi. USD faizi: SOFR ${pct(Z.sofr, 2)} (${tarihTR(Z.sofr_tarih)}).`;
   $('zimniNot').textContent = 'Hesaplama: zımni TL faizi = ((F vadeli / F başlangıç) x (1 + SOFR x gün/360) - 1) x 365/gün. F başlangıç en yakın vadeli kontrattır, böylece hesap spot kura bağlı kalmaz. Hacmi 1 milyon TL altındaki kontratlar dışarıda bırakılır; o aylarda nokta yoktur. Kontrat ve kur fiyatları yayımlanmaz. Piyasa fiyatlamasıdır, MacroLenz tahmini değildir.'
     + (O ? ` Kesik çizgi ${tarihTR(O.tarih)} tarihli eğridir${O.bir_ay ? '' : '; günlük kayıt bir ayı doldurduğunda bir ay önceki eğri gösterilir'}.` : '');
