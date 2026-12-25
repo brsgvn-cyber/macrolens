@@ -56,7 +56,7 @@
       <div class="card-sub" id="not-eb" style="margin-top:8px;"></div>
     </div>
         <div class="card" id="card-tahvil-tufe" hidden><div class="card-head"><div><div class="card-title">10 yıllık tahvil faizi ve yıllık TÜFE: reel getiri patikası, 2022'den bugüne</div><div class="card-sub" id="sub-tahvil-tufe"></div></div><div class="card-son" id="son-tahvil-tufe"></div></div><div class="chart-wrap" style="height:520px;"><canvas id="chartTahvilTufe"></canvas></div><div class="card-sub" id="not-tahvil-tufe" style="margin-top:8px;"></div></div>
-    <div class="card" id="card-poltufe" hidden><div class="card-head"><div><div class="card-title">TCMB politika faizi ve yıllık TÜFE, Ocak 2019'dan bugüne</div><div class="card-sub" id="sub-poltufe"></div></div><div class="card-son" id="son-poltufe"></div></div><div class="chart-wrap" style="height:300px;"><canvas id="chartPolTufe"></canvas></div><div class="card-sub" id="not-poltufe" style="margin-top:8px;"></div></div>
+    <div class="card" id="card-poltufe" hidden><div class="card-head"><div><div class="card-title">TCMB politika faizi, ağırlıklı ortalama fonlama maliyeti (AOFM) ve yıllık TÜFE, Ocak 2019'dan bugüne</div><div class="card-sub" id="sub-poltufe"></div></div><div class="card-son" id="son-poltufe"></div></div><div class="chart-wrap" style="height:420px;"><canvas id="chartPolTufe"></canvas></div><div class="card-sub" id="not-poltufe" style="margin-top:8px;"></div></div>
     <div class="card" id="card-trfaiz" hidden><div class="card-title" id="title-trfaiz">Türkiye: politika faizi, 2 yıllık tahvil faizi ve ticari TL kredi faizi, son 3 yıl</div><div class="card-sub" id="sub-trfaiz"></div><div class="chart-wrap" style="height:280px;"><canvas id="chartTrfaiz"></canvas></div><div class="card-sub" id="not-trfaiz" style="margin-top:8px;"></div></div>
     <div class="card" id="card-beklenti" hidden><div class="card-title">12 ay sonrası yıllık TÜFE beklentileri ve gerçekleşen TÜFE, 2015'ten bugüne</div><div class="card-sub" id="sub-beklenti"></div><div class="chart-wrap" style="height:300px;"><canvas id="chartBeklenti"></canvas></div><div class="card-sub" id="not-beklenti" style="margin-top:8px;"></div></div>
   </section>
@@ -91,7 +91,6 @@
     <div class="card" id="card-yab" hidden><div class="card-head sarmal"><div><div class="card-title">Yabancı yatırımcıların hisse senedi ve DİBS hareketi: kümülatif net değişim (milyar $)</div><div class="card-sub" id="sub-yab"></div></div><div class="secici" id="sec-yab"><button data-k="yilbasi" class="on" id="yab-btn-yil"></button><button data-k="tum" id="yab-btn-tum"></button></div></div><div class="chart-wrap" style="height:300px;"><canvas id="chartYab"></canvas></div><div class="toplamlar" id="top-yab"></div><div class="card-sub" style="margin-top:8px;">Kaynak: <a href="https://evds3.tcmb.gov.tr" target="_blank" rel="noopener">TCMB EVDS</a>, Yurt Dışı Yerleşikler Menkul Kıymet Portföyü, net değişim (TP.MKNETHAR.M7 hisse senedi, TP.MKNETHAR.M8 DİBS kesin alım), haftalık. TCMB net değişimi fiyat ve kur değişimlerinden arındırılmış olarak yayımlar; pozitif değer net alım, negatif değer net satımdır.</div></div>
     <h3 class="grp-title">Kur, Likidite ve Fonlama</h3>
     <div class="card" id="card-redk" hidden><div class="card-head"><div><div class="card-title">Reel efektif döviz kuru (TÜFE ve ÜFE bazlı), Ocak 2016'dan bugüne</div><div class="card-sub" id="sub-redk"></div></div><div class="card-son" id="son-redk"></div></div><div class="chart-wrap" style="height:300px;"><canvas id="chartRedk"></canvas></div><div class="redk-esd" id="esd-redk"></div><div class="card-sub" id="not-redk" style="margin-top:8px;"></div></div>
-    <div class="card" id="card-aofm" hidden><div class="card-head"><div><div class="card-title">TCMB ağırlıklı ortalama fonlama maliyeti (AOFM) ve politika faizi, 2021'den bugüne</div><div class="card-sub" id="sub-aofm"></div></div><div class="card-son" id="son-aofm"></div></div><div class="chart-wrap" style="height:300px;"><canvas id="chartAofm"></canvas></div><div class="card-sub" id="not-aofm" style="margin-top:8px;"></div></div>
     <div class="card" id="card-m2" hidden><div class="card-head sarmal"><div><div class="card-title" id="title-m2"></div><div class="card-sub" id="sub-m2"></div></div><div class="secici" id="sec-m2"><button data-k="reel" class="on">Reel M2</button><button data-k="nominal">Nominal M2</button></div></div><div class="chart-wrap" style="height:460px;"><canvas id="chartM2"></canvas></div><div class="yorum" id="yorum-m2"></div><div class="card-sub" style="margin-top:8px;">Kaynak: <a href="https://evds3.tcmb.gov.tr" target="_blank" rel="noopener">TCMB EVDS</a>, M2 para arzı (TP.PBD.H09, ay sonu); TÜFE (TP.FG.J0 ve TP.TUKFIY2025.GENEL zincirlenerek); politika faizi TCMB bir hafta vadeli repo (çeyreğin son günündeki oran).</div></div>
   </section>
 
@@ -274,7 +273,7 @@ function cizim(id, labels, datasets, yfmt, tip = 'line', ekstra = {}) {
       responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK,
       interaction: { mode: 'index', intersect: false },
       plugins: { legend: { display: datasets.filter(d => !d.gizliEtiket).length > 1, labels: { boxWidth: 12, color: '#5E6678', filter: (l, d) => !d.datasets[l.datasetIndex].gizliEtiket } },
-        tooltip: { filter: c => !c.dataset.gizliEtiket && c.parsed.y != null, callbacks: { label: c => `${c.dataset.label}: ${yfmt(c.parsed.y)}` } },
+        tooltip: { filter: c => !c.dataset.gizliEtiket && c.parsed.y != null, callbacks: ekstra.ipucu || { label: c => `${c.dataset.label}: ${yfmt(c.parsed.y)}` } },
         zirve: ekstra.zirve || {} },
       scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxTicksLimit: ekstra.xTick || 8, maxRotation: 0 } },
         y: { grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => yfmt(v) }, ...(ekstra.zirve ? { grace: '14%' } : {}) } }
@@ -624,39 +623,33 @@ function renderCharts(tr, fd, k) {
     document.getElementById('card-rezerv-h').hidden = false;
   }
 
-  // Politika faizi ve yıllık TÜFE, aylık, 2019'dan
+  // Politika faizi, AOFM ve yıllık TÜFE, 2019'dan (2026-12-25: iki kart birleştirildi)
+  // Eksen AOFM'nin iş günleridir. TÜFE ayda bir gözlemdir: ayın son iş gününe konur, aradaki günler yalnız çizimi
+  // birleştirmek için doğrusaldır; bilgi kutusunda günün ara değeri değil açıklanan aylık değer yazar.
+  const af = (tr.aofm?.seri || []).filter(p => p.t >= '2019-01-01');
   const ttS = (tr.tahvil10_tufe?.seri || []).filter(p => p.tufe != null && p.t >= '2019-01');
-  if (ttS.length && pgD.length) {
-    const sonGun = t => { const [y, m] = t.split('-').map(Number); return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); };
-    cizim('chartPolTufe', ttS.map(p => etiket(p.t)), [
-      { label: 'Politika faizi (ay sonu)', data: ttS.map(p => polAt(sonGun(p.t))), borderColor: '#0B1C3F', borderWidth: 2.4, pointRadius: 0, stepped: true, fill: false },
-      { label: 'Yıllık TÜFE', data: ttS.map(p => p.tufe), borderColor: '#B0413E', borderWidth: 2.2, pointRadius: 0, tension: 0.15,
+  if (af.length && ttS.length && pgD.length) {
+    const aySonu = {}; af.forEach((p, i) => { aySonu[p.t.slice(0, 7)] = i; });
+    const T = Object.fromEntries(ttS.map(p => [p.t, p.tufe])), tufe = af.map(() => null);
+    const nk = ttS.filter(p => aySonu[p.t] != null).map(p => [aySonu[p.t], p.tufe]);
+    nk.forEach(([i, v], n) => { tufe[i] = v; if (n) { const [i0, v0] = nk[n - 1]; for (let k = i0 + 1; k < i; k++) tufe[k] = v0 + (v - v0) * (k - i0) / (i - i0); } });
+    cizim('chartPolTufe', af.map(p => etiket(p.t)), [
+      { label: 'Politika faizi', data: af.map(p => polAt(p.t)), borderColor: '#0B1C3F', borderWidth: 2.4, pointRadius: 0, stepped: true, fill: false },
+      { label: 'AOFM', data: af.map(p => p.v), borderColor: '#C9A84C', borderWidth: 2, pointRadius: 0, tension: 0, fill: false },
+      { label: 'Yıllık TÜFE', data: tufe, borderColor: '#B0413E', borderWidth: 2.2, pointRadius: 0, tension: 0,
         fill: { target: 0, above: 'rgba(176,65,62,0.14)', below: 'rgba(46,125,91,0.12)' } },
-    ], v => '%' + num(v, 0), 'line', { xTick: 12 });
-    const s = ttS[ttS.length - 1], ps = polAt(bugunTR()), fark = ps - s.tufe;
-    document.getElementById('sub-poltufe').textContent = `Aylık. Son gözlem: yıllık TÜFE %${num(s.tufe)} (${ayEtiket(s.t)}), politika faizi %${num(ps)} (bugün itibarıyla).`;
-    document.getElementById('son-poltufe').innerHTML = `<div class="card-son-val">${(fark >= 0 ? '+' : '-') + num(Math.abs(fark))}<small> puan</small></div><div class="card-son-dt">reel politika faizi, ${ayEtiket(s.t)}</div>`;
+    ], v => '%' + num(v, 0), 'line', { xTick: 12, ipucu: {
+      title: c => trDate(af[c[0].dataIndex].t),
+      label: c => { const ay = af[c.dataIndex].t.slice(0, 7);
+        return c.datasetIndex === 2 ? (T[ay] == null ? null : `Yıllık TÜFE (${ayEtiket(ay)}): %${num(T[ay])}`) : `${c.dataset.label}: %${num(c.parsed.y)}`; } } });
+    const isaretli = v => (v >= 0 ? '+' : '-') + num(Math.abs(v));
+    const s = ttS[ttS.length - 1], ps = polAt(bugunTR()), son = af[af.length - 1], pv = polAt(son.t);
+    document.getElementById('sub-poltufe').textContent = `Faizler günlük, TÜFE aylık. Son gözlem: AOFM %${num(son.v)} (${trDate(son.t)}), politika faizi %${num(ps)} (bugün itibarıyla), yıllık TÜFE %${num(s.tufe)} (${ayEtiket(s.t)}). AOFM ile politika faizi farkı ${isaretli(son.v - pv)} puan.`;
+    document.getElementById('son-poltufe').innerHTML = `<div class="card-son-val">${isaretli(ps - s.tufe)}<small> puan</small></div><div class="card-son-dt">reel politika faizi, ${ayEtiket(s.t)}</div>`;
     const not = document.getElementById('not-poltufe');
-    not.textContent = 'Kaynak: '; not.appendChild(a(POL_URL, 'TCMB, bir hafta vadeli repo faizi')); not.append('; '); not.appendChild(a(tr.tahvil10_tufe.url_tufe, tr.tahvil10_tufe.kaynak_tufe));
-    not.append('. Kırmızı alan yıllık enflasyonun politika faizinin üzerinde olduğu, yani reel politika faizinin negatif olduğu dönemleri; yeşil alan politika faizinin enflasyonun üzerinde kaldığı, yani para politikasının reel olarak sıkı olduğu dönemleri gösterir.');
+    not.textContent = 'Kaynak: '; not.appendChild(a(POL_URL, 'TCMB, bir hafta vadeli repo faizi')); not.append('; '); not.appendChild(a(tr.aofm.url, tr.aofm.kaynak)); not.append('; '); not.appendChild(a(tr.tahvil10_tufe.url_tufe, tr.tahvil10_tufe.kaynak_tufe));
+    not.append(". Kırmızı alan yıllık enflasyonun politika faizinin üzerinde olduğu, yani reel politika faizinin negatif olduğu dönemleri; yeşil alan politika faizinin enflasyonun üzerinde kaldığı, yani para politikasının reel olarak sıkı olduğu dönemleri gösterir. AOFM, TCMB'nin bankalara farklı kanallardan (bir hafta vadeli repo, gecelik borç verme ve diğer araçlar) sağladığı fonlamanın ağırlıklı ortalama maliyetidir. AOFM'nin politika faizinin üzerine çıkması, TCMB'nin fonlamayı daha pahalı kanallardan vererek parasal koşulları politika faizinin ima ettiğinden daha sıkı tuttuğuna işaret eder; altında kalması ise tersini gösterir. TÜFE her ayın son iş gününe yerleştirilir; noktalar arasındaki çizgi yalnız görsel bağlantıdır.");
     document.getElementById('card-poltufe').hidden = false;
-  }
-
-  // Ağırlıklı ortalama fonlama maliyeti (AOFM) ve politika faizi, günlük, 2021'den
-  const af = tr.aofm?.seri;
-  if (af?.length && pgD.length) {
-    const s = af.filter(p => p.t >= '2021-01-01');
-    cizim('chartAofm', s.map(p => etiket(p.t)), [
-      { label: 'AOFM', data: s.map(p => p.v), borderColor: '#C9A84C', borderWidth: 2, pointRadius: 0, tension: 0, fill: false },
-      { label: 'Politika faizi', data: s.map(p => polAt(p.t)), borderColor: '#0B1C3F', borderWidth: 2.2, pointRadius: 0, stepped: true, fill: false },
-    ], v => '%' + num(v, 0), 'line', { xTick: 12 });
-    const son = s[s.length - 1], pv = polAt(son.t), fark = son.v - pv;
-    document.getElementById('sub-aofm').textContent = `Günlük. Son gözlem (${trDate(son.t)}): AOFM %${num(son.v)}, politika faizi %${num(pv)}; fark ${fark >= 0 ? '+' : '-'}${num(Math.abs(fark))} puan.`;
-    document.getElementById('son-aofm').innerHTML = `<div class="card-son-val">%${num(son.v)}<small> AOFM</small></div><div class="card-son-dt">${trDate(son.t)}</div>`;
-    const not = document.getElementById('not-aofm');
-    not.textContent = 'Kaynak: '; not.appendChild(a(tr.aofm.url, tr.aofm.kaynak)); not.append('; '); not.appendChild(a(POL_URL, 'TCMB, bir hafta vadeli repo faizi'));
-    not.append(". AOFM, TCMB'nin bankalara farklı kanallardan (bir hafta vadeli repo, gecelik borç verme ve diğer araçlar) sağladığı fonlamanın ağırlıklı ortalama maliyetidir. AOFM'nin politika faizinin üzerine çıkması, TCMB'nin fonlamayı daha pahalı kanallardan vererek parasal koşulları politika faizinin ima ettiğinden daha sıkı tuttuğuna işaret eder; altında kalması ise tersini gösterir.");
-    document.getElementById('card-aofm').hidden = false;
   }
 }
 

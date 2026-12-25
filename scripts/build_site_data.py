@@ -331,8 +331,8 @@ def ek_grafikler(eski_tr):
                                 "toplam": nk(rz["TP.AB.TOPLAM"], True), "kaynak": "TCMB EVDS (TP.AB.TOPLAM, TP.AB.C1, TP.AB.C2)", "url": EVDS_SAYFA}
     elif eski_tr.get("rezerv_haftalik"):
         g["rezerv_haftalik"] = eski_tr["rezerv_haftalik"]
-    # TCMB ağırlıklı ortalama fonlama maliyeti (günlük), 2021'den
-    a = evds_parcali("TP.APIFON4", date(2021, 1, 1))
+    # TCMB ağırlıklı ortalama fonlama maliyeti (günlük), 2019'dan
+    a = evds_parcali("TP.APIFON4", date(2019, 1, 1))
     if a:
         g["aofm"] = {"seri": nk(a, True), "kaynak": "TCMB EVDS (TP.APIFON4)", "url": EVDS_SAYFA}
     elif eski_tr.get("aofm"):
