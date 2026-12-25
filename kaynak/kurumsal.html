@@ -327,7 +327,7 @@ function npl(s) {
 function dovizPoz(s) {
   const ilk = s[0], son = s[s.length - 1];
   const zk = s.reduce((m, p) => p.kisa > m.kisa ? p : m, s[0]);
-  document.getElementById('fd-sub').textContent = `${ayUzun(ilk.t)} ile ${ayUzun(son.t)} arası; çubuk net pozisyon (türevler dahil), kesikli çizgi türevler hariç net pozisyon, altın çizgi bir yıl içinde vadesi gelen varlık ve yükümlülüklerin farkı`;
+  document.getElementById('fd-sub').textContent = `${ayUzun(ilk.t)} ile ${ayUzun(son.t)} arası; çubuk net pozisyon (türevler dahil), kesikli çizgi türevler hariç net pozisyon, düz çizgi bir yıl içinde vadesi gelen varlık ve yükümlülüklerin farkı`;
   sonKutu('fd-son', `${sayi(son.net, 1)}<small>milyar $</small>`, `net pozisyon, ${ayUzun(son.t)}`);
   new Chart(document.getElementById('ch-fd'), {
     data: { labels: s.map(p => p.t), datasets: [
