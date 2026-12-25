@@ -1,6 +1,7 @@
 """TL Carry / Risk Primi Rejim Sinyali: Sinyal = Z(reel faiz farkı) / Z(CDS oranı)."""
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -35,6 +36,33 @@ class Sinyal(unittest.TestCase):
         self.assertEqual(fx.rejim(-1.0, -1.0), "ikisi_dusuk")
         self.assertEqual(fx.rejim(0.1, 1.0), "notr")
         self.assertEqual(fx.rejim(1.0, 0.1), "tanimsiz")
+
+
+class CdsYedegi(unittest.TestCase):
+    """Günlük CDS gelmediğinde geçmiş değişmez."""
+    def dosya(self, meta, seri):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        yol = Path(d.name) / "x.json"
+        yol.write_text(json.dumps({"meta": {"siklik": "haftalik", **meta}, "seri": seri}), encoding="utf-8")
+        return yol
+
+    SERI = [{"date": "2026-12-18", "cds_tr": 280.0, "cds_us": 32.27, "neden_24": None, "z_cds_24": 2.49},
+            {"date": "2026-12-24", "cds_tr": 277.0, "cds_us": 31.54, "neden_24": None, "z_cds_24": 2.10},
+            {"date": "2027-01-01", "cds_tr": 270.0, "cds_us": 31.54, "neden_24": None, "z_cds_24": 1.0}]
+
+    def test_yalniz_tam_cekime_kadar_korunur(self):
+        k = {"tarih": "2026-12-24", "tr": ["2026-12-23", 277.0], "abd": ["2026-12-23", 31.54]}
+        iyi = fx.son_iyi(self.dosya({"cds_son_tam_cekim": k}, self.SERI), "haftalik")
+        satirlar = [{"date": "2026-12-18", "z_cds_24": 9.0}, {"date": "2027-01-01", "z_cds_24": 9.0}]
+        fx.sabitle(satirlar, iyi, ["z_cds_24"])
+        self.assertEqual([s["z_cds_24"] for s in satirlar], [2.49, 9.0])
+        self.assertEqual(iyi["abd"], ["2026-12-23", 31.54])
+
+    def test_kayit_yoksa_normal_hesap(self):
+        self.assertIsNone(fx.son_iyi(self.dosya({"cds_abd_sabah_cekimi": None}, self.SERI), "haftalik"))
+        self.assertIsNone(fx.son_iyi(self.dosya({"cds_abd_sabah_cekimi": "2026-12-24"}, self.SERI), "gunluk"))
+        self.assertIsNone(fx.son_iyi("/yok/boyle.json", "haftalik"))
 
 
 class KayitliVeri(unittest.TestCase):

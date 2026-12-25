@@ -37,6 +37,8 @@ Veri ve yayım gecikmesi (geleceği görme hatası olmasın diye her gözlem yal
   - ABD 5Y CDS: data/gecmis/cds_abd_5y_wgb_haftalik.csv (worldgovernmentbonds.com, Nisan 2017'den haftalık). Seyrek ve
     zaman zaman donuk bir seridir: 7 günden eski ya da 3 haftadır değişmeyen değerle hesaplanan satırlar is_cds_proxy: true.
     ABD dosyası yoksa CDS bileşeni yalnız TR CDS'nin z-skorudur ve tüm satırlar proxy işaretlenir.
+  - Günlük CDS çekimi (inbox) iki ülke için birden gelmezse geçmiş haftalık yedekle yeniden hesaplanmaz: önceki çıktıda son
+    tam çekime kadar olan satırlar aynen korunur, son CDS değerleri oradan taşınır (meta.cds_son_tam_cekim, 2026-12-25).
 
 Bu bir rejim okumasıdır, kur veya faiz için tahmin, hedef ya da seviye değildir.
 
@@ -228,6 +230,35 @@ def yuvarla(x, n):
     return None if x is None or (isinstance(x, float) and math.isnan(x)) else round(x, n)
 
 
+CDS_ALAN = ("cds_tr", "cds_us", "cds_ratio", "is_cds_proxy")
+
+
+def son_iyi(yol, siklik):
+    """Önceki çıktıda günlük CDS'nin tam geldiği son çekim: {"tarih", "tr": [t, v], "abd": [t, v], "satirlar": {date: satır}} ya da None."""
+    try:
+        d = json.loads(Path(yol).read_text(encoding="utf-8"))
+        m, seri = d["meta"], d["seri"]
+        if m.get("siklik") != siklik or not seri or "neden_24" not in seri[0]:
+            return None
+        k = m.get("cds_son_tam_cekim")
+        if not k:
+            if not m.get("cds_abd_sabah_cekimi"):
+                return None
+            k = {"tarih": m["cds_abd_sabah_cekimi"], "tr": [m["girdi_son"]["cds_tr"], seri[-1]["cds_tr"]],
+                 "abd": [m["girdi_son"]["cds_abd"], seri[-1]["cds_us"]]}
+        return {**k, "satirlar": {s["date"]: s for s in seri if s["date"] <= k["tarih"]}}
+    except (OSError, ValueError, KeyError, TypeError, IndexError):
+        return None
+
+
+def sabitle(satirlar, iyi, alanlar):
+    """Son tam çekime kadar olan satırlarda verilen alanlar önceki çıktıdan aynen alınır."""
+    for s in satirlar:
+        e = (iyi or {}).get("satirlar", {}).get(s["date"])
+        if e:
+            s.update({k: e[k] for k in alanlar if k in e})
+
+
 def main(argv=None):
     global FRED_ONBELLEK_YAZ
     ap = argparse.ArgumentParser()
@@ -286,12 +317,18 @@ def main(argv=None):
     # TR CDS: worldgovernmentbonds.com haftalık (2015'ten) + Barış'ın günlük dışa aktarımı (2022'den, çakışan günde geçerli)
     #         + site geçmişi ve günlük cds.json kayıtları (son günler)
     G = KOK / "data" / "gecmis"
+    tr_gunluk = wgb_inbox(a.os, "cds_tr5y.json")[0]
+    abd_gunluk, abd_inbox = wgb_inbox(a.os, "cds_us5y.json")   # sabah çekimi (günlük, tam geçmiş) varsa geçerli
+    tam_cekim = bool(tr_gunluk and abd_gunluk)
+    iyi = None if tam_cekim or a.tr_cds or a.abd_cds else son_iyi(a.cikti, a.siklik)
     cds_d = {}
     for kaynak in (csv_oku(G / "cds_tr_5y_wgb_haftalik.csv"), csv_oku(G / "cds_5y_haftalik.csv"),
                    [(date.fromisoformat(p["t"]), float(p["v"])) for p in site.get("cds_5y_haftalik", {}).get("seri", [])],
                    csv_oku(G / "cds_tr_5y_gunluk_baris.csv"), csv_oku(a.tr_cds) if a.tr_cds else [],
-                   wgb_inbox(a.os, "cds_tr5y.json")[0]):
+                   tr_gunluk):
         cds_d.update(dict(kaynak))
+    if iyi:
+        cds_d.setdefault(date.fromisoformat(iyi["tr"][0]), iyi["tr"][1])
     cds_n = sorted(cds_d.items())
     tr_cds = Basamak(cds_n, tasima_gun=21)
     tr_tarih = Basamak([(t, t) for t, _ in cds_n])
@@ -300,7 +337,8 @@ def main(argv=None):
     # 7 günden eski ya da 3+ hafta değişmeyen değer kullanıldığında satır is_cds_proxy: true işaretlenir.
     abd_yol = a.abd_cds or (G / "cds_abd_5y_wgb_haftalik.csv")
     abd_n = csv_oku(abd_yol) if Path(abd_yol).exists() else []
-    abd_gunluk, abd_inbox = wgb_inbox(a.os, "cds_us5y.json")   # sabah çekimi (günlük, tam geçmiş) varsa geçerli
+    if iyi:
+        abd_n = sorted({**dict(abd_n), date.fromisoformat(iyi["abd"][0]): iyi["abd"][1]}.items())
     if abd_gunluk:
         abd_d = dict(abd_n)
         abd_d.update(dict(abd_gunluk))
@@ -352,6 +390,7 @@ def main(argv=None):
             "is_cds_proxy": proxy,
         })
 
+    sabitle(satirlar, iyi, CDS_ALAN)
     rd = [s["real_diff"] for s in satirlar]
     # CDS bileşeni: ABD CDS dosyası varsa oran (eski/donuk ABD değeriyle hesaplananlar proxy işaretli);
     # ABD CDS hiç yoksa yalnız TR CDS (tüm satırlar proxy). İki tür aynı pencerede karışmaz.
@@ -364,6 +403,7 @@ def main(argv=None):
             sig, neden = sinyal(zr[i], zc[i])
             s[f"z_real_{ay}"], s[f"z_cds_{ay}"], s[f"signal_{ay}"] = yuvarla(zr[i], 3), yuvarla(zc[i], 3), yuvarla(sig, 3)
             s[f"neden_{ay}"], s[f"rejim_{ay}"] = neden, rejim(zr[i], zc[i])
+        sabitle(satirlar, iyi, [f"{k}_{ay}" for k in ("z_real", "z_cds", "signal", "neden", "rejim")])
         hesap = [s for s in satirlar if s[f"neden_{ay}"] != "veri"]     # iki z-skoru da var (payda tanımsız olabilir)
         gecerli = [s for s in hesap if s[f"signal_{ay}"] is not None]
         ozet = lambda s: {"date": s["date"], "signal": s[f"signal_{ay}"], "z_real": s[f"z_real_{ay}"], "z_cds": s[f"z_cds_{ay}"],
@@ -397,6 +437,8 @@ def main(argv=None):
             "cds_tr_baslangic": cds_ilk.isoformat() if cds_ilk else None,
             "cds_abd_baslangic": abd_n[0][0].isoformat() if abd_n else None,
             "cds_abd_sabah_cekimi": abd_inbox,
+            "cds_son_tam_cekim": {"tarih": yaz[-1]["date"], "tr": [cds_n[-1][0].isoformat(), cds_n[-1][1]], "abd": [abd_n[-1][0].isoformat(), abd_n[-1][1]]}
+                                 if tam_cekim and yaz else {k: iyi[k] for k in ("tarih", "tr", "abd")} if iyi else None,
             "is_cds_proxy": proxy_hepsi,
             "proxy_satir": proxy_sayisi,
             "son_gozlem": yaz[-1]["date"] if yaz else None,
