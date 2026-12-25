@@ -67,6 +67,7 @@ KARTLAR = {
     "chartM2": [("M2", "TP.PBD.H09", K), TUFE, ("Politika faizi", "@ppk", "TCMB")],
     "chartTurev": [("", "TP.FDVY47", K)],
     "tbl-pka": [("", "TP.PKAUO.S01.E.U", K)],
+    "ch-konutkart": [("", "TP.HPBITABLO6.3", K)],
     "ch-yorunge": [("", "TP.MEA.TOPLAM.TIG08", KT)],
     "ch-reelkur": [("İTO endeksi", "TP.FG.B01.95", "İTO (TCMB EVDS)"), TUFE, ("Dış ticaret ve reel kur", "@reelkur", "OECD ve BIS (FRED)")],
     "ch-tcmb-selale": [("", "TP.AB.A02", K)], "ch-tcmb-ndv": [("", "TP.AB.A02", K)],

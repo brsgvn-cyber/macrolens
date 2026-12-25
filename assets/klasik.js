@@ -25,7 +25,7 @@
       ['chartM2', 'macro', 12],
       ['chartTurev', 'corp', 12]
     ],
-    'turkiye.html': [['tbl-pka', 'macro', 12, 'once:chartBeklenti'], ['ch-yorunge', 'macro', 6, 'once:chartM2'], ['ch-reelkur', 'macro', 12], ['ch-navlun', 'macro', 12], ['ch-birimdeger', 'macro', 12],
+    'turkiye.html': [['tbl-pka', 'macro', 12, 'once:chartBeklenti'], ['ch-yorunge', 'macro', 6, 'once:chartM2'], ['ch-konutkart', 'macro', 12, 'once:chartM2'], ['ch-reelkur', 'macro', 12], ['ch-navlun', 'macro', 12], ['ch-birimdeger', 'macro', 12],
       // TCMB Bilanço sekmesi (2026-12-19): akış bileşeni (KPI, diyagram, Δ1H/Δ1A/Δ1Y tablosu; 2026-12-20) ve iki grafik brüt rezerv grafiklerinden önce, net rezerv şelalesi sonda
       ['tbl-tcmb-akis', 'tcmb', 12, 'once:chartRezervH'], ['ch-tcmb-selale', 'tcmb', 6, 'once:chartRezervH'], ['ch-tcmb-ndv', 'tcmb', 6, 'once:chartRezervH'], ['ch-tcmb-nur', 'tcmb', 12]],
     'kurumsal.html': [['ch-npl', 'corp', 6, 'once:chartTurev'], ['ch-rk', 'corp', 6, 'once:chartTurev'], ['ch-fd', 'corp', 6, 'once:chartTurev'], ['ch-ml', 'corp', 6, 'once:chartTurev'], ['ch-mv', 'corp', 12]]
