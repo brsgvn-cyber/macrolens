@@ -24580,7 +24580,7 @@
     "kaynak": "TEFAS fon fiyatları; TCMB EVDS gösterge USD/TL (TP.DK.USD.A.YTL/S.YTL ortalaması); MacroLenz hesabı. Stopaj ve kur makası hariç; geçmiş getiridir, tahmin değildir."
    },
    "zimni": {
-    "olusturma_zamani": "2026-12-24T19:28:00+00:00",
+    "olusturma_zamani": "2026-12-25T19:25:31+00:00",
     "baslangic_vadesi": "2026-12-31",
     "baslangic_etiket": "Aralık 2026",
     "sofr": 4.19,
@@ -24590,61 +24590,31 @@
       "vade": "2027-01-29",
       "etiket": "Ocak 2027",
       "gun": 29,
-      "zimni_tl": 34.42
+      "zimni_tl": 34.21
      },
      {
       "vade": "2027-02-26",
       "etiket": "Şubat 2027",
       "gun": 57,
-      "zimni_tl": 34.63
+      "zimni_tl": 34.0
      },
      {
       "vade": "2027-03-31",
       "etiket": "Mart 2027",
       "gun": 90,
-      "zimni_tl": 35.3
+      "zimni_tl": 34.52
      },
      {
       "vade": "2027-04-30",
       "etiket": "Nisan 2027",
       "gun": 120,
-      "zimni_tl": 35.4
-     },
-     {
-      "vade": "2027-05-31",
-      "etiket": "Mayıs 2027",
-      "gun": 151,
-      "zimni_tl": 35.15
-     },
-     {
-      "vade": "2027-06-30",
-      "etiket": "Haziran 2027",
-      "gun": 181,
-      "zimni_tl": 35.44
-     },
-     {
-      "vade": "2027-07-30",
-      "etiket": "Temmuz 2027",
-      "gun": 211,
-      "zimni_tl": 35.76
-     },
-     {
-      "vade": "2027-09-30",
-      "etiket": "Eylül 2027",
-      "gun": 273,
-      "zimni_tl": 36.96
-     },
-     {
-      "vade": "2027-10-27",
-      "etiket": "Ekim 2027",
-      "gun": 300,
-      "zimni_tl": 38.16
+      "zimni_tl": 35.08
      },
      {
       "vade": "2027-12-31",
       "etiket": "Aralık 2027",
       "gun": 365,
-      "zimni_tl": 38.76
+      "zimni_tl": 38.53
      }
     ],
     "kaynak": "VİOP USD/TL vadeli kontratları (Borsa İstanbul; OYAK Yatırım, 15 dakika gecikmeli), SOFR (FRED); MacroLenz hesabı. Kontrat fiyatı yayımlanmaz.",
@@ -24700,6 +24670,18 @@
        "2027-10-27": 38.16,
        "2027-12-31": 38.76
       }
+     },
+     {
+      "tarih": "2026-12-25",
+      "baslangic_vadesi": "2026-12-31",
+      "sofr": 4.19,
+      "oranlar": {
+       "2027-01-29": 34.21,
+       "2027-02-26": 34.0,
+       "2027-03-31": 34.52,
+       "2027-04-30": 35.08,
+       "2027-12-31": 38.53
+      }
      }
     ],
     "onceki": {
@@ -24712,6 +24694,7 @@
       "2027-04-30": 35.82,
       "2027-06-30": 35.81,
       "2027-07-30": 35.88,
+      "2027-08-31": 36.12,
       "2027-09-30": 37.22,
       "2027-12-31": 38.37
      }
