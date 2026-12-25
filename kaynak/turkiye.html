@@ -348,6 +348,13 @@
     <div class="chart-wrap" style="height:460px"><canvas id="ch-yorunge"></canvas></div>
     <div class="src">Kaynak: TÜİK Temel İşgücü Göstergeleri (15+ yaş, mevsim etkisinden arındırılmış), EVDS bie_tisguc.</div>
   </div>
+  <div class="card" id="card-konutkart">
+    <div class="card-title">Konut Kredisi ve Bireysel Kredi Kartı Bakiyesi</div>
+    <div class="card-sub">Bankacılık sektörü, haftalık, trilyon TL. Tutarlar nominaldir, enflasyondan arındırılmamıştır.</div>
+    <div class="chart-wrap" style="height:400px"><canvas id="ch-konutkart"></canvas></div>
+    <div class="yorum" id="konutkart-yorum"></div>
+    <div class="src">Kaynak: TCMB EVDS, Bankacılık Sektörü Seçilmiş Kredi Büyüklükleri (yurt içi şubeler; konut kredisi TP.HPBITABLO6.3, bireysel kredi kartları TP.HPBITABLO6.16, TL ve yabancı para toplamı). 28 Haziran 2024 öncesi, EVDS arşiv tablosundaki (bie_bftukkre) mevduat, kalkınma ve yatırım ile katılım bankalarının toplamıdır; iki tablo ortak haftalarda aynı sonucu verir. Takipteki alacaklar ve finansman şirketleri dahil değildir. Kart bakiyesi taksitli ve taksitsiz harcamaların tamamını kapsar; tümü faiz işleyen borç değildir.</div>
+  </div>
   <div class="sec-head" id="dis-ticaret"><div class="sec-titles"><h2 class="sec-title">Dış Ticaret ve Navlun</h2><p class="sec-subtitle">Reel kur ile dış ticaret dengesi, Asya çıkışlı konteyner taşıma maliyetleri</p></div><span class="sec-line"></span><span class="sec-meta" id="dis-ticaret-meta"></span></div>
   <div class="card" id="card-reelkur">
     <div class="card-title">Reel Kur ile İhracatın İthalatı Karşılama Oranı</div>
@@ -703,10 +710,37 @@ function yorungeCiz(n) {
     plugins: [etiket]
   });
 }
+function konutKartCiz(d) {
+  const n = d.t.length, son = n - 1, trn = v => sayi(v / 1000, 2), gun = t => { const [y, a, g] = t.split('-').map(Number); return `${g} ${AY_UZUN[a - 1]} ${y}`; };
+  const yilBasi = d.t.map((t, i) => i === 0 || t.slice(0, 4) !== d.t[i - 1].slice(0, 4) ? i : -1).filter(i => i >= 0);
+  new Chart(document.getElementById('ch-konutkart'), {
+    type: 'line',
+    data: { labels: d.t, datasets: [
+      { label: 'Bireysel kredi kartı', data: d.kart.map(v => v / 1000), borderColor: '#0B1C3F', backgroundColor: '#0B1C3F', borderWidth: 2.4, pointRadius: 0, pointHoverRadius: 4 },
+      { label: 'Konut kredisi', data: d.konut.map(v => v / 1000), borderColor: '#C9A84C', backgroundColor: '#C9A84C', borderWidth: 2.4, pointRadius: 0, pointHoverRadius: 4 } ] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { boxWidth: 12, color: '#5E6678' } },
+        tooltip: { callbacks: { title: c => gun(d.t[c[0].dataIndex]), label: c => `${c.dataset.label}: ${sayi(c.parsed.y, 2)} trilyon TL`,
+          afterBody: c => { const i = c[0].dataIndex; return `Kart bakiyesi / konut kredisi: ${sayi(d.kart[i] / d.konut[i], 2)}`; } } } },
+      scales: {
+        // Yıl etiketi o yılın ilk haftasına yazılır; dar ekranda iki yılda bir
+        x: { grid: { display: false }, afterBuildTicks: x => { x.ticks = yilBasi.filter((_, k) => x.chart.width >= 600 || k % 2 === 0).map(value => ({ value })); }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: false, callback: v => d.t[v].slice(0, 4) } },
+        y: { min: 0, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => sayi(v, Number.isInteger(v) ? 0 : 1) }, title: { display: true, text: 'Trilyon TL', color: '#5E6678' } } } }
+  });
+  // Kısa değerlendirme: yalnız gerçekleşen veri
+  let g = son; while (g >= 0 && d.kart[g] > d.konut[g]) g--;
+  const yil = (s, i) => (s[i] / s[i - 52] - 1) * 100, degis = v => `%${sayi(Math.abs(v), 1)} ${v < 0 ? 'azaldı' : 'arttı'}`, kat = d.kart[son] / d.konut[son];
+  const yk = yil(d.kart, son), yh = yil(d.konut, son);
+  document.getElementById('konutkart-yorum').innerHTML = '<b>Kısa değerlendirme.</b> ' +
+    (g < son && g >= 0 ? `Bireysel kredi kartı bakiyesi ${gun(d.t[g + 1])} haftasında konut kredisini geçti ve o tarihten bu yana üzerinde kaldı. ` : '') +
+    `${gun(d.t[son])} itibarıyla kart bakiyesi ${trn(d.kart[son])} trilyon TL, konut kredisi ${trn(d.konut[son])} trilyon TL; kart bakiyesi konut kredisinin ${sayi(kat, 1)} katı. ${gun(d.t[0])} haftasında bu oran ${sayi(d.kart[0] / d.konut[0], 1)} idi. ` +
+    `Son 52 haftada kart bakiyesi ${degis(yk)}, konut kredisi ${degis(yh)}.`;
+}
 fetch('/data/makro_seriler.json', { cache: 'no-store' }).then(r => r.json()).then(m => {
+  try { konutKartCiz(m.konut_kart); } catch (e) { console.warn(e); document.getElementById('card-konutkart').hidden = true; }
   barroCiz(m.barro); IKIZ = m.ikiz; ikizCiz('k12'); yorungeCiz(m.yorunge);
   document.getElementById('makro-meta').textContent = `Son gözlemler: ${m.barro[m.barro.length - 1].c.replace('-Ç', ' Ç')}, ${AY_TAM(m.yorunge[m.yorunge.length - 1].t)}`;
-}).catch(() => { document.getElementById('makro').hidden = true; ['card-barro', 'card-ikiz', 'card-yorunge'].forEach(i => document.getElementById(i).hidden = true); });
+}).catch(() => { document.getElementById('makro').hidden = true; ['card-barro', 'card-ikiz', 'card-yorunge', 'card-konutkart'].forEach(i => document.getElementById(i).hidden = true); });
 document.getElementById('ikiz-sec').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('#ikiz-sec button').forEach(x => x.classList.toggle('on', x === b)); ikizCiz(b.dataset.k);

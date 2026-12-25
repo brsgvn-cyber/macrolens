@@ -68,6 +68,7 @@
     chartFyGsyh: { seriler: [[null, 'ana'], [null, 'kesik']] },
     chartFyVergi: { seriler: [[null, 'ana'], [null, 'kesik']] },
     chartBeklenti: { seriler: [['Piyasa katılımcıları', 'ana'], ['Reel sektör', 'kesik'], ['Hanehalkı', 'nokta'], ['Gerçekleşen TÜFE', 'acik']], yaz: yuzde(1) },
+    'ch-konutkart': { seriler: [['Kredi kartı', 'ana'], ['Konut kredisi', 'kesik']], yaz: birim(2, ' trn TL') },
     'ch-reelkur': { seriler: [['Karşılama oranı', 'ana'], ['Reel kur, TÜFE', 'kesik'], ['Reel kur, İTO', 'nokta']], yaz: (v, n) => n ? sayi(v, 1) : yuzde(1)(v) },
     'ch-birimdeger': { seriler: ds => ds.length === 3 ? [['İhracat', 'ana'], ['İthalat', 'kesik'], ['Hadler (sağ)', 'nokta']] : [['İhracat', 'ana'], ['İthalat', 'kesik']], yaz: birim(1) },
     // 5. TCMB bilanço

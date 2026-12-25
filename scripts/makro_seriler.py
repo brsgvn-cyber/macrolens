@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Türkiye Detay makro yapı grafikleri verisi (2026-12-14): Barro sefalet endeksi + REDK, ikiz açık, işsizlik-istihdam yörüngesi, sanayi üretimi.
+"""Türkiye Detay makro yapı grafikleri verisi (2026-12-14): Barro sefalet endeksi + REDK, ikiz açık, işsizlik-istihdam yörüngesi, sanayi üretimi;
+konut kredisi ve bireysel kredi kartı bakiyesi (haftalık, 2026-12-25).
 
 Veri doğrudan EVDS'den çekilir (2026-12-23); build_site_data.py her sabah çağırır. Çıktı: data/makro_seriler.json.
 Çekim eksikse ya da yeni sonuç öncekinden eski bir döneme aitse önceki dosya korunur.
 Kullanım: python3 scripts/makro_seriler.py
 """
+import csv
 import json
 import sys
 from collections import defaultdict
@@ -13,6 +15,8 @@ from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
 CIKTI = KOK / "data" / "makro_seriler.json"
+KONUT_KART_ARSIV = KOK / "data" / "gecmis" / "konut_kart_arsiv.csv"
+KONUT, KART = "TP.HPBITABLO6.3", "TP.HPBITABLO6.16"   # konut kredisi, bireysel kredi kartları (TL + YP, bin TL)
 # Seri kodu -> başlangıç yılı
 KODLAR = {
     "TP.GENENDEKS.T1": 2000, "TP.MEA.TOPLAM.TIG08": 2000, "TP.MEA.TOPLAM.TIG07": 2000, "TP.BISPOLFAIZ.TUR": 1999,
@@ -117,15 +121,50 @@ def hesapla(g, usd_ay):
     return yuvarla(out)
 
 
+def konut_kart_birlestir(arsiv, konut, kart):
+    """Arşiv [(tarih, konut, kart)] (milyar TL) + güncel EVDS serileri {tarih: bin TL} -> sütunlar (milyar TL). Çakışmada güncel seri geçerlidir."""
+    s = {t: (k, c) for t, k, c in arsiv}
+    s.update({t: (konut[t] / 1e6, kart[t] / 1e6) for t in konut if t in kart})
+    t = sorted(s)
+    return {"t": t, "konut": [round(s[x][0], 1) for x in t], "kart": [round(s[x][1], 1) for x in t]}
+
+
+def konut_kart():
+    """Konut kredisi ve bireysel kredi kartı bakiyesi, bankacılık sektörü, haftalık. Arşiv bölümü sabittir (data/gecmis/KAYNAK.md)."""
+    import build_site_data as b
+    with KONUT_KART_ARSIV.open(encoding="utf-8") as f:
+        arsiv = [(r["tarih"], float(r["konut"]), float(r["kart"])) for r in csv.DictReader(f, delimiter=";")]
+    d = b.evds_cek([KONUT, KART], date(2024, 6, 28))
+    if not d or not d[KONUT] or not d[KART]:
+        raise RuntimeError("konut kredisi veya kredi kartı serisi alınamadı")
+    return konut_kart_birlestir(arsiv, *({t.isoformat(): v for t, v in d[k]} for k in (KONUT, KART)))
+
+
+def yaz(out):
+    CIKTI.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def guncelle():
-    """build_site_data.py'den çağrılır; hata olursa önceki dosya korunur."""
-    out = json.loads(json.dumps(hesapla(*cek())))
+    """build_site_data.py'den çağrılır; hata olursa önceki dosya korunur. Haftalık kredi serisi diğerlerinden bağımsız güncellenir."""
     eski = json.loads(CIKTI.read_text(encoding="utf-8")) if CIKTI.exists() else None
+    kk = onceki = (eski or {}).get("konut_kart")
+    try:
+        yeni = konut_kart()
+        if onceki and yeni["t"][-1] < onceki["t"][-1]:
+            raise RuntimeError("yeni veri öncekinden eski")
+        kk = yeni
+        if eski and kk != onceki:
+            yaz({**eski, "konut_kart": kk})
+    except Exception as e:  # noqa: BLE001
+        print(f"konut_kart atlandı: {e}")
+    out = json.loads(json.dumps(hesapla(*cek())))
+    if kk:
+        out["konut_kart"] = kk
     if eski:
         for ad, alan in (("barro", "c"), ("ikiz", "d"), ("yorunge", "t")):
             if not out[ad] or out[ad][-1][alan] < eski[ad][-1][alan]:
                 raise RuntimeError(f"{ad}: yeni veri öncekinden eski")
-    CIKTI.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    yaz(out)
     print("yazıldı data/makro_seriler.json", out["barro"][-1]["c"], out["ikiz"][-1]["d"], out["yorunge"][-1]["t"])
 
 
