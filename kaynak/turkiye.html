@@ -226,7 +226,7 @@
   .okuma b { color: var(--navy); }
   .selale-efsane { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 8px; }
   .selale-efsane i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
-  .selale-efsane i.sv { background: #0B1C3F; } .selale-efsane i.ar { background: #2E7D5B; } .selale-efsane i.az { background: #B3403A; }
+  .selale-efsane i.sv { background: var(--yalin-ana, #1A1A1A); } .selale-efsane i.ar { background: var(--yalin-artis, #8A8A8A); } .selale-efsane i.az { background: var(--yalin-azalis, #FFFFFF); box-shadow: inset 0 0 0 1.4px var(--yalin-artis, #8A8A8A); }
   .selale-not { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
   /* TCMB Bilanço akış bileşeni (2026-12-20): durum çubuğu, KPI şeridi, akış diyagramı ve Δ1H/Δ1A/Δ1Y tablosu; renkler sitenin paletinden */
   .akis-durum { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
@@ -403,7 +403,7 @@
     <div class="chart-wrap" style="height:360px"><canvas id="ch-tcmb-selale"></canvas></div>
     <div class="selale-efsane" id="tcmb-selale-efsane"></div>
     <div class="selale-not" id="tcmb-selale-not"></div>
-    <div class="okuma"><b>Nasıl okunur?</b> Soldaki koyu çubuk bir hafta önceki, sağdaki son günün rezerv parasıdır. Aradaki çubuklar farkı hangi kalemin yarattığını gösterir: yeşil artırır, kırmızı azaltır. Net dış varlıklardaki artış çoğunlukla TCMB'nin döviz almasından kaynaklanır ve piyasaya TL verir; düşüş ise döviz satışına ya da döviz yükümlülüklerindeki artışa işaret edebilir. Açık piyasa işlemleri TCMB'nin bankalara verdiği ya da onlardan geri çektiği TL'yi gösterir. Kamuya net kredideki azalış, Hazine'nin TCMB'deki mevduatının arttığına, yani piyasadan TL çekildiğine işaret eder.</div>
+    <div class="okuma"><b>Nasıl okunur?</b> En soldaki çubuk bir hafta önceki, en sağdaki son günün rezerv parasıdır. Aradaki çubuklar farkı hangi kalemin yarattığını gösterir: dolu gri artırır, içi boş çubuk azaltır. Net dış varlıklardaki artış çoğunlukla TCMB'nin döviz almasından kaynaklanır ve piyasaya TL verir; düşüş ise döviz satışına ya da döviz yükümlülüklerindeki artışa işaret edebilir. Açık piyasa işlemleri TCMB'nin bankalara verdiği ya da onlardan geri çektiği TL'yi gösterir. Kamuya net kredideki azalış, Hazine'nin TCMB'deki mevduatının arttığına, yani piyasadan TL çekildiğine işaret eder.</div>
     <div class="src">Kaynak: TCMB Analitik Bilanço (EVDS).</div>
   </div>
   <div class="card" id="card-tcmb-ndv">
@@ -783,7 +783,7 @@ function navlunCiz(d) {
       c.font = `bold ${dar ? 12 : 13}px ${yazi}`; c.fillStyle = '#1B2333'; c.textAlign = 'left';
       c.fillText(sayi(E[k], 0), bar.x + (dar ? 5 : 8), bar.y);
       c.textAlign = 'right';
-      SUTUN.forEach((s, n) => { const v = s.v[k]; if (v == null) return; c.fillStyle = v >= 0 ? '#2E7D5B' : '#B3403A'; c.fillText(yzI(v), sag(n), bar.y); }); });
+      SUTUN.forEach((s, n) => { const v = s.v[k]; if (v == null) return; c.fillStyle = '#1B2333'; c.fillText(yzI(v), sag(n), bar.y); }); });
     c.restore(); } };
   const enB = Math.max(...R.map(x => E[x.k]));
   new Chart(document.getElementById('ch-navlun'), {
