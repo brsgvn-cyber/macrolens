@@ -797,8 +797,8 @@ function navlunCiz(d) {
         y: { grid: { display: false }, ticks: { color: '#1B2333', font: { size: 13, weight: 'bold' } } } } },
     plugins: [degEtiket]
   });
-  // Haftalık seyir: en az 3 hafta biriktiğinde görünür
-  if (H.length >= 3) {
+  // Haftalık seyir: en az 14 hafta biriktiğinde görünür (Baris, 2026-12-25)
+  if (H.length >= 14) {
     document.getElementById('navlun-gecmis-kap').hidden = false;
     const RENKLER = { akdeniz: '#C9A84C', kuzey_avrupa: '#1A2E57', abd_dogu: '#0B1C3F', abd_bati: '#9AA0AE', guney_amerika: '#B3403A' };
     new Chart(document.getElementById('ch-navlun-gecmis'), {
@@ -822,7 +822,7 @@ function navlunCiz(d) {
   document.getElementById('navlun-yorum').innerHTML = metin;
   document.getElementById('navlun-kaynak').innerHTML =
     `Kaynak: <a href="${d.kaynak_url}" target="_blank" rel="noopener">${d.kaynak}</a>; ${tarih(son.hafta)} haftası. CCFI sözleşmeli ve spot navlunu birlikte, SCFI yalnız Şanghay çıkışlı spot navlunu ölçer; bu nedenle ikisi farklı yönde hareket edebilir. ` +
-    `Değerler gerçekleşmiştir; MacroLenz navlun için seviye tahmini vermez. Haftalık seyir grafiği en az üç hafta biriktiğinde görünür.`;
+    `Değerler gerçekleşmiştir; MacroLenz navlun için seviye tahmini vermez.`;
   document.getElementById('dis-ticaret-meta').textContent = `Navlun: ${tarih(son.hafta)} haftası`;
 }
 fetch('/data/navlun.json', { cache: 'no-store' }).then(r => r.json()).then(navlunCiz)
