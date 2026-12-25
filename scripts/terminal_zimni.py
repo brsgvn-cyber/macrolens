@@ -88,7 +88,8 @@ def kontrat_sec(kontratlar: list[dict], bugun: date) -> list[dict]:
 
 
 GECMIS_GUN = 60  # saklanan takvim günü
-EN_AZ_NOKTA = 8  # daha az vade varsa sayfa eksiktir, önceki eğri korunur
+TAM_SAYFA = 12  # fiyatı dolu kontrat sayısı bundan azsa sayfa eksiktir, önceki eğri korunur
+EN_AZ_NOKTA = 3  # düşük hacimli günde eğri daha az vadeyle de yayımlanır; bundan azıyla yayımlanmaz
 EN_AZ_FARK_GUN = 5  # daha yeni kayıt "önceki eğri" sayılmaz
 
 
@@ -135,11 +136,11 @@ def gecmis_ekle(z: dict, eski: dict | None) -> dict:
     kayitlar[bugun.isoformat()] = kayit(z)
     sinir = (bugun - timedelta(days=GECMIS_GUN)).isoformat()
     z["gecmis"] = [kayitlar[t] for t in sorted(kayitlar) if t >= sinir]
-    hedef, vadeler = bir_ay_once(bugun), {n["vade"] for n in z["noktalar"]}
+    hedef, son_vade = bir_ay_once(bugun), z["noktalar"][-1]["vade"]
     adaylar = []
     for k in z["gecmis"]:
         t = date.fromisoformat(k["tarih"])
-        oran = {v: o for v, o in yeniden_bazla(k, z["baslangic_vadesi"]).items() if v in vadeler}
+        oran = {v: o for v, o in yeniden_bazla(k, z["baslangic_vadesi"]).items() if v <= son_vade}
         if (bugun - t).days >= EN_AZ_FARK_GUN and len(oran) >= 3:
             adaylar.append((abs((t - hedef).days), k["tarih"], oran))
     z.pop("onceki", None)
@@ -158,9 +159,13 @@ def zimni_faiz() -> dict | None:
     if not seans_kapandi(datetime.now(timezone.utc)):
         print("zimni faiz: seans kapanmadan alınmaz; önceki değer korunur")
         return None
-    k = kontrat_sec(viop_usdtry(), date.today())
+    sayfa = viop_usdtry()
+    if len(sayfa) < TAM_SAYFA:
+        print(f"zimni faiz: sayfada yalnız {len(sayfa)} kontratın fiyatı var, sayfa eksik; önceki değer korunur")
+        return None
+    k = kontrat_sec(sayfa, date.today())
     if len(k) < EN_AZ_NOKTA + 1:
-        print(f"zimni faiz: yalnız {len(k)} kontrat var, eğri eksik; önceki değer korunur")
+        print(f"zimni faiz: yalnız {len(k)} kontrat yeterli işlem gördü; önceki değer korunur")
         return None
     r_usd, sofr_tarih = sofr()
     baz = k[0]

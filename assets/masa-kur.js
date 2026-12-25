@@ -98,22 +98,28 @@ function fxTabloCiz() {
 function zimniCiz() {
   const Z = window.TERMINAL_DATA.zimni, M = window.TERMINAL_DATA.meta;
   if (!Z) return;
-  const n = Z.noktalar, lab = n.map(p => p.etiket);
+  // Eksende her ay yer alır; o gün yeterli işlem görmeyen vadede nokta yoktur, çizgi komşu noktaları birleştirir
+  const ayNo = v => +v.slice(0, 4) * 12 + +v.slice(5, 7) - 1, ayBul = {};
+  Z.noktalar.forEach(p => { ayBul[ayNo(p.vade)] = p; });
+  const ilk = ayNo(Z.baslangic_vadesi) + 1, n = Array.from({ length: ayNo(son(Z.noktalar).vade) - ilk + 1 }, (_, i) => ayBul[ilk + i] || null);
+  const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  const lab = n.map((_, i) => `${AYLAR[(ilk + i) % 12]} ${Math.floor((ilk + i) / 12)}`);
   const yatay = (label, v, renk, dash) => ({ label, data: lab.map(() => v), borderColor: renk, borderDash: dash, borderWidth: 1.8, pointRadius: 0 });
-  const ds = [{ label: `Zımni TL faizi (${tarihTR(Z.baslangic_vadesi)} vadesinden itibaren)`, data: n.map(p => p.zimni_tl), borderColor: C.gold, backgroundColor: C.gold, borderWidth: 2.4, pointRadius: 3.5, tension: 0.25 },
+  const ds = [{ label: `Zımni TL faizi (${tarihTR(Z.baslangic_vadesi)} vadesinden itibaren)`, data: n.map(p => p ? p.zimni_tl : null), borderColor: C.gold, backgroundColor: C.gold, borderWidth: 2.4, pointRadius: 3.5, tension: 0.25, spanGaps: true },
     yatay(`Politika faizi ${pct(M.policyRate)}`, M.policyRate, '#F1F3F8', [8, 4])];
   if (M.tlref != null) ds.push(yatay(`TLREF ${pct(M.tlref)}`, M.tlref, C.red, [2, 3]));
   // Önceki eğri: bir ay önceki kayıt; kayıt bir ayı doldurana kadar eldeki en eski kayıt, tarihiyle
   const O = Z.onceki;
   if (O) {
     const gunFark = Math.round((new Date(Z.olusturma_zamani.slice(0, 10)) - new Date(O.tarih)) / 864e5);
-    ds.splice(1, 0, { label: `${O.bir_ay ? 'Bir ay önce' : `${gunFark} gün önce`} (${tarihTR(O.tarih)})`, data: n.map(p => O.oranlar[p.vade] ?? null), borderColor: C.grey, backgroundColor: C.grey, borderDash: [5, 4], borderWidth: 1.8, pointRadius: 2.5, tension: 0.25, spanGaps: true });
+    const onceki = {}; Object.entries(O.oranlar).forEach(([v, o]) => { onceki[ayNo(v)] = o; });
+    ds.splice(1, 0, { label: `${O.bir_ay ? 'Bir ay önce' : `${gunFark} gün önce`} (${tarihTR(O.tarih)})`, data: n.map((_, i) => onceki[ilk + i] ?? null), borderColor: C.grey, backgroundColor: C.grey, borderDash: [5, 4], borderWidth: 1.8, pointRadius: 2.5, tension: 0.25, spanGaps: true });
   }
   ciz('zimniChart', { type: 'line', data: { labels: lab, datasets: ds },
     options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
-      plugins: { tooltip: { callbacks: { title: c => `${c[0].label} vadesi (${n[c[0].dataIndex].gun} gün)`, label: c => `${c.dataset.label}: ${pct(c.parsed.y, 2)}` } } },
+      plugins: { tooltip: { callbacks: { title: c => `${c[0].label} vadesi${n[c[0].dataIndex] ? ` (${n[c[0].dataIndex].gun} gün)` : ''}`, label: c => `${c.dataset.label}: ${pct(c.parsed.y, 2)}` } } },
       scales: { x: { ticks: { maxRotation: 0 } }, y: yuzdeEksen(1) } } });
   $('zimniSub').textContent = `${Z.baslangic_etiket} kontratı vadesinden başlayan ileri dönemler için, piyasa fiyatlamasının ima ettiği basit yıllık TL faizi. USD faizi: SOFR ${pct(Z.sofr, 2)} (${tarihTR(Z.sofr_tarih)}).`;
-  $('zimniNot').textContent = 'Hesaplama: zımni TL faizi = ((F vadeli / F başlangıç) x (1 + SOFR x gün/360) - 1) x 365/gün. F başlangıç en yakın vadeli kontrattır, böylece hesap spot kura bağlı kalmaz. Hacmi 1 milyon TL altındaki kontratlar dışarıda bırakılır. Kontrat ve kur fiyatları yayımlanmaz. Piyasa fiyatlamasıdır, MacroLenz tahmini değildir.'
+  $('zimniNot').textContent = 'Hesaplama: zımni TL faizi = ((F vadeli / F başlangıç) x (1 + SOFR x gün/360) - 1) x 365/gün. F başlangıç en yakın vadeli kontrattır, böylece hesap spot kura bağlı kalmaz. Hacmi 1 milyon TL altındaki kontratlar dışarıda bırakılır; o aylarda nokta yoktur. Kontrat ve kur fiyatları yayımlanmaz. Piyasa fiyatlamasıdır, MacroLenz tahmini değildir.'
     + (O ? ` Kesik çizgi ${tarihTR(O.tarih)} tarihli eğridir${O.bir_ay ? '' : '; günlük kayıt bir ayı doldurduğunda bir ay önceki eğri gösterilir'}.` : '');
 }
