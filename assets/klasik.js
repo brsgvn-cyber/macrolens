@@ -19,7 +19,7 @@
       ['tbl-mb', 'faiz', 12, 'bas'],
       ['card-metod-kaynak', 'metod', 6], ['card-metod-tanim', 'metod', 6],
       ['chartTrfaiz', 'faiz', 12], ['chartPrime', 'faiz', 6], ['chartEuro', 'faiz', 6],
-      ['chartAofm', 'faiz', 6], ['chartPolTufe', 'faiz', 6], ['chartUst', 'faiz', 6], ['chartFed10', 'faiz', 6], ['chartTahvilTufe', 'faiz', 12],
+      ['chartPolTufe', 'faiz', 12], ['chartUst', 'faiz', 6], ['chartFed10', 'faiz', 6], ['chartTahvilTufe', 'faiz', 12],
       ['chartCds', 'fx', 6, 'bas'], ['chartVix', 'fx', 6, 'bas'], ['chartRedk', 'fx', 12], ['chartYab', 'fx', 12],
       ['chartRezervH', 'tcmb', 8], ['chartRezervIthalat', 'tcmb', 4], ['chartFyGsyh', 'macro', 12], ['chartBeklenti', 'macro', 6],
       ['chartM2', 'macro', 12],

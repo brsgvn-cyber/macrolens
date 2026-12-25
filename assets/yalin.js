@@ -44,8 +44,7 @@
     chartTrfaiz: { seriler: [['Politika faizi', 'ana'], ['2Y tahvil', 'kesik'], ['Ticari kredi', 'nokta']], yaz: yuzde(2) },
     chartPrime: { seriler: [['Fed alt sınır', 'soluk'], ['Fed üst sınır', 'ana'], ['Prime Rate', 'kesik'], ['TR USD kredi', 'nokta']], yaz: yuzde(2), dolgu: true },
     chartEuro: { seriler: [['ECB mevduat', 'ana'], ['Euro B. kredi', 'kesik'], ['TR EUR kredi', 'nokta']], yaz: yuzde(2) },
-    chartAofm: { seriler: [['AOFM', 'acik'], ['Politika faizi', 'ana']], yaz: yuzde(2) },
-    chartPolTufe: { seriler: [['Politika faizi', 'ana'], ['Yıllık TÜFE', 'kesik']], yaz: yuzde(2), dolgu: true },
+    chartPolTufe: { seriler: [['Politika faizi', 'ana'], ['AOFM', 'acik'], ['Yıllık TÜFE', 'kesik']], yaz: yuzde(2), dolgu: true },
     chartUst: { seriler: [[null, 'ana'], [null, 'kesik'], [null, 'nokta'], [null, 'acik']], gosterge: true, nokta: [3, 0, 0, 0] },
     chartFed10: { seriler: [['ABD 10Y', 'ana'], ['Fed üst sınır', 'acik'], [null, 'esik']], yaz: yuzde(2), gosterge: true, nokta: [2, 2, 0] },
     // 3. Kur, risk ve carry (carry çizgisinin ucu senaryo varsayımı olduğu için uca değer yazılmaz)
