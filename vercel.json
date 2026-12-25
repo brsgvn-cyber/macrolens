@@ -5,5 +5,8 @@
   ],
   "redirects": [
     { "source": "/terminal/index.html", "destination": "/terminal", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/assets/chart-4.4.0.js", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
   ]
 }
