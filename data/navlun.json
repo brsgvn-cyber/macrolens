@@ -47,6 +47,17 @@
     "guney_amerika": 1210.54
    },
    "scfi": 3812.91
+  },
+  {
+   "hafta": "2026-12-25",
+   "ccfi": {
+    "akdeniz": 3123.62,
+    "kuzey_avrupa": 2096.73,
+    "abd_dogu": 1729.41,
+    "abd_bati": 1525.6,
+    "guney_amerika": 1244.24
+   },
+   "scfi": 3881.2
   }
  ]
 }
