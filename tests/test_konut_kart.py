@@ -22,7 +22,7 @@ class KonutKart(unittest.TestCase):
         with tempfile.TemporaryDirectory() as k:
             yol = Path(k) / "m.json"
             yol.write_text(json.dumps(ESKI), encoding="utf-8")
-            with mock.patch.object(m, "CIKTI", yol), mock.patch.object(m, "konut_kart", **kk), mock.patch.object(m, "cek", return_value=({}, {})), mock.patch.object(m, "hesapla", **hesap):
+            with mock.patch.object(m, "CIKTI", yol), mock.patch.object(m, "konut_kart", **kk), mock.patch.object(m, "beklenti_gercek", side_effect=RuntimeError), mock.patch.object(m, "cek", return_value=({}, {})), mock.patch.object(m, "hesapla", **hesap):
                 try:
                     m.guncelle()
                 except RuntimeError:

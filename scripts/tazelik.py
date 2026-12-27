@@ -66,6 +66,7 @@ KARTLAR = {
     "chartBeklenti": [("Beklentiler", "TP.ENFBEK.PKA12ENF", K), ("Piyasa Katılımcıları Anketi", "TP.PKAUO.S01.E.U", K), TUFE],
     "chartM2": [("M2", "TP.PBD.H09", K), TUFE, ("Politika faizi", "@ppk", "TCMB")],
     "chartTurev": [("", "TP.FDVY47", K)],
+    "ch-bg-enf": [("Enflasyon", "TP.TUKFIY2025.GENEL", KT), ("Anket", "TP.PKAUO.S01.E.U", K), ("Politika faizi", "@ppk", "TCMB")],
     "tbl-pka": [("", "TP.PKAUO.S01.E.U", K)],
     "ch-konutkart": [("", "TP.HPBITABLO6.3", K)],
     "ch-yorunge": [("", "TP.MEA.TOPLAM.TIG08", KT)],
