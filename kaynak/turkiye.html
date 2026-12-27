@@ -128,6 +128,14 @@
   .toplamlar.carry-kutular { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   @media (max-width: 900px) { .toplamlar.carry-kutular { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 520px) { .toplamlar.carry-kutular { grid-template-columns: 1fr; } }
+  .ta-vurgu { font-size: 1.1em; font-weight: 700; color: var(--accent-gold2); margin-bottom: 6px; }
+  .ta-bas { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; margin: 16px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); font-weight: 700; color: var(--navy); }
+  .ta-bas span { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .ta-tablo { overflow-x: auto; }
+  #tbl-tahvilanket th { text-transform: none; letter-spacing: 0; }
+  #tbl-tahvilanket td small { display: block; font-size: 11px; color: var(--muted); }
+  #tbl-tahvilanket td:last-child { font-weight: 700; color: var(--navy); }
+  @media (max-width: 520px) { #tbl-tahvilanket { font-size: 12px; } #tbl-tahvilanket th, #tbl-tahvilanket td { padding: 6px 3px; } #tbl-tahvilanket th { font-size: 10.5px; } }
   .pka-tablo { overflow-x: auto; }
   #tbl-pka { font-size: 13px; }
   #tbl-pka th, #tbl-pka td { padding: 6px 6px; white-space: nowrap; }
@@ -347,6 +355,19 @@
     <div class="card-sub">Her nokta bir ay; çizgi aylar boyunca izlenen yolu gösterir. Yatay eksen istihdam oranı, dikey eksen işsizlik oranı (%). Kırmızı bölüm son 12 ay; üçgenler dönemin en yüksek ve en düşük işsizlik ayları ile son veriyi işaretler.</div>
     <div class="chart-wrap" style="height:460px"><canvas id="ch-yorunge"></canvas></div>
     <div class="src">Kaynak: TÜİK Temel İşgücü Göstergeleri (15+ yaş, mevsim etkisinden arındırılmış), EVDS bie_tisguc.</div>
+  </div>
+  <div class="card" id="card-tahvilanket">
+    <div class="card-title">Tahviller TCMB anketinden ne zaman koptu?</div>
+    <div class="ta-vurgu" id="ta-vurgu"></div>
+    <div class="card-sub">Ocak 2023'ten bu yana TCMB anketini, kâğıdın ihraç edildiği Mayıs 2024'ten bu yana tahvilleri izliyoruz. Ocak 2025'te tahvillerin dediği enflasyon anketin yaklaşık 6 puan üstündeydi; Mart 2025'te tahviller %33'e çıktı, anket %19'da kaldı. Ara o günden beri kapanmadı.</div>
+    <div class="ta-bas">Tahviller ve TCMB anketi ne diyor?<span>ikisi de Mayıs 2029'a kadar yıllık ortalama</span></div>
+    <div class="secici" id="ta-sec"><button data-bas="2023" class="on">Tümü (2023–2026)</button><button data-bas="2025">2025–2026</button></div>
+    <div class="chart-wrap" style="height:400px"><canvas id="ch-tahvilanket"></canvas></div>
+    <div class="ta-bas">Vadeye göre tahvillerin dediği<span id="ta-tarih"></span></div>
+    <div class="ta-tablo"><table id="tbl-tahvilanket"><thead><tr><th>TÜFE'li tahvil</th><th class="num">İşlem, mn TRL</th><th class="num">Sabit, eğri</th><th class="num">TÜFE'li, reel</th><th class="num">Enflasyon</th></tr></thead><tbody></tbody></table></div>
+    <div class="src"><b>Kapsam:</b> Anket Ocak 2023, tahviller Mayıs 2024 – 24 Aralık 2026. TÜFE'li TRT020529T18 (ilk ihraç 8 Mayıs 2024), sabit getiri aynı vade. Vergi hariç.<br>
+      <b>Yöntem:</b> Ankette ilk yıl 12 ay, sonrası 24 ay beklentisi. Grafikte ay sonları, TCMB'nin gösterge niteliğindeki tahvil değerlerinden MacroLenz hesabı; son nokta ve tablo 24 Aralık işlemlerinden. Tabloda günde en az 5 mn TRL işlem. Endeks gecikmesi düzeltilmedi. Tahvillerin dediği enflasyon risk primini de içerir; MacroLenz tahmini değildir.<br>
+      <b>Kaynak:</b> Borsa İstanbul, Hazine ve Maliye Bakanlığı, TÜİK, TCMB (EVDS).</div>
   </div>
   <div class="card" id="card-konutkart">
     <div class="card-title">Konut Kredisi ve Bireysel Kredi Kartı Bakiyesi</div>
@@ -736,6 +757,49 @@ function konutKartCiz(d) {
     `${gun(d.t[son])} itibarıyla kart bakiyesi ${trn(d.kart[son])} trilyon TL, konut kredisi ${trn(d.konut[son])} trilyon TL; kart bakiyesi konut kredisinin ${sayi(kat, 1)} katı. ${gun(d.t[0])} haftasında bu oran ${sayi(d.kart[0] / d.konut[0], 1)} idi. ` +
     `Son 52 haftada kart bakiyesi ${degis(yk)}, konut kredisi ${degis(yh)}.`;
 }
+// ---- Tahvillerin dediği enflasyon ve TCMB anketi (data/tahvil_anket.json, scripts/tahvil_anket.py; 2026-12-27) ----
+let taChart = null;
+function tahvilAnketCiz(d, bas) {
+  if (taChart) taChart.destroy();
+  const r = d.seri.filter(x => +x.t.slice(0, 4) >= bas), n = r.length, son = r[n - 1], tuval = document.getElementById('ch-tahvilanket');
+  // Renk ve yazı tipi sayfa temasının değişkenlerinden gelir; çizgi stilleri assets/yalin.js listesindedir
+  const st = getComputedStyle(tuval), renk = ad => st.getPropertyValue(ad).trim();
+  const olay = r.findIndex(x => x.t.startsWith('2025-03'));
+  const isaret = { id: 'tahvilAnketIsaret', afterDatasetsDraw(ch) {
+    const c = ch.ctx, a = ch.chartArea, X = i => ch.scales.x.getPixelForValue(i), Y = v => ch.scales.y.getPixelForValue(v);
+    c.save(); c.font = `bold 12px ${Chart.defaults.font.family}`; c.fillStyle = c.strokeStyle = renk('--muted'); c.textBaseline = 'middle';
+    c.setLineDash([4, 4]); c.beginPath(); c.moveTo(X(olay), a.top); c.lineTo(X(olay), a.bottom); c.stroke(); c.setLineDash([]);
+    c.textAlign = 'left'; c.fillText(AY_TAM(r[olay].t.slice(0, 7)), X(olay) + 6, a.top + 8);
+    c.textAlign = 'right'; c.fillText(`${sayi(son.tahvil - son.anket, 0)} puan fark`, X(n - 1) - 8, Y(son.anket + (son.tahvil - son.anket) * 0.33));
+    c.restore(); } };
+  taChart = new Chart(tuval, {
+    type: 'line',
+    data: { labels: r.map(x => x.t), datasets: [
+      { label: 'Tahviller', data: r.map(x => x.tahvil), borderColor: renk('--navy'), backgroundColor: renk('--navy') + '14', fill: '+1', pointRadius: 0, pointHoverRadius: 4 },
+      { label: 'TCMB anketi', data: r.map(x => x.anket), borderColor: renk('--gold'), backgroundColor: renk('--gold'), pointRadius: 0, pointHoverRadius: 4 } ] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { color: renk('--muted') } },
+        tooltip: { filter: c => c.raw != null, callbacks: { title: c => { const t = r[c[0].dataIndex].t; return c[0].dataIndex === n - 1 ? `${+t.slice(8)} ${AY_TAM(t.slice(0, 7))}` : AY_TAM(t.slice(0, 7)); },
+          label: c => `${c.dataset.label}: %${sayi(c.raw, 1)}`,
+          afterBody: c => { const x = r[c[0].dataIndex]; return x.tahvil == null ? 'Tahvil henüz ihraç edilmemişti' : `Fark: ${sayi(x.tahvil - x.anket, 1)} puan`; } } } },
+      scales: {
+        x: { grid: { display: false }, afterBuildTicks: x => { x.ticks = r.map((_, i) => i).filter(i => i === n - 1 || r[i].t.slice(5, 7) === '01').map(value => ({ value })); },
+          ticks: { color: renk('--muted'), autoSkip: false, maxRotation: 0, callback: function (v) { const e = AY_TAM(r[v].t.slice(0, 7)); return this.chart.width < 700 ? e.split(' ') : e; } } },
+        y: { grace: '8%', border: { dash: [3, 4] }, grid: { color: renk('--line') }, ticks: { color: renk('--muted'), callback: v => '%' + sayi(v, 0) } } } },
+    plugins: [isaret]
+  });
+}
+fetch('/data/tahvil_anket.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
+  const son = d.seri[d.seri.length - 1], gun = `${+d.tablo_tarih.slice(8)} ${AY_UZUN[+d.tablo_tarih.slice(5, 7) - 1]}`;
+  document.getElementById('ta-vurgu').textContent = `Mart 2025'te. Fark bugün ${sayi(son.tahvil - son.anket, 0)} puan.`;
+  document.getElementById('ta-tarih').textContent = `vadeye kadar yıllık ortalama, ${gun}`;
+  document.querySelector('#tbl-tahvilanket tbody').innerHTML = d.tablo.map(x => `<tr><td>${x.kod}<small>${AY_TAM(x.vade)}</small></td><td class="num">${sayi(x.islem, 1)}</td><td class="num">%${sayi(x.sabit, 2)}</td><td class="num">%${sayi(x.reel, 2)}</td><td class="num">%${sayi(((1 + x.sabit / 100) / (1 + x.reel / 100) - 1) * 100, 1)}</td></tr>`).join('');
+  tahvilAnketCiz(d, 2023);
+  document.getElementById('ta-sec').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('#ta-sec button').forEach(x => x.classList.toggle('on', x === b)); tahvilAnketCiz(d, +b.dataset.bas);
+  });
+}).catch(e => { console.warn(e); document.getElementById('card-tahvilanket').hidden = true; });
 fetch('/data/makro_seriler.json', { cache: 'no-store' }).then(r => r.json()).then(m => {
   try { konutKartCiz(m.konut_kart); } catch (e) { console.warn(e); document.getElementById('card-konutkart').hidden = true; }
   barroCiz(m.barro); IKIZ = m.ikiz; ikizCiz('k12'); yorungeCiz(m.yorunge);
