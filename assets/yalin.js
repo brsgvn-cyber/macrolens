@@ -86,7 +86,23 @@
     // 6. Ödemeler dengesi
     bopCariChart: { seriler: [[null, 'acik'], [null, 'soluk'], [null, 'silik'], [null, 'orta'], ['Cari denge', 'ana'], ['Çekirdek cari', 'kesikKoyu']], yaz: birim(1), gosterge: true },
     bopKopruChart: { seriler: [[null, 'selale']] },
-    // 7. Kurumsal radar
+    // 7. Likidite ve finansal koşullar
+    lkFke: { seriler: ds => [['FKE', 'ana'], ...(ds.length > 1 ? [['CDS dahil', 'kesik']] : [])], yaz: birim(2), dolgu: true, nokta: [2.6, 0] },
+    lkKatki: { seriler: [[null, 'koyu'], [null, 'acik'], [null, 'soluk'], [null, 'silik']], gosterge: true },
+    lkIki: { seriler: ds => ds.map(d => d.label.startsWith('Finansal') ? ['FKE', 'ana'] : ['Likidite', 'kesik']), yaz: birim(2) },
+    lkPara: { seriler: [['M1', 'nokta'], ['M2', 'ana'], ['M3', 'kesik']], yaz: birim(1, ' trn') },
+    lkReelM2: { seriler: [['Reel M2', 'ana'], ['Nominal M2', 'nokta']], yaz: yuzde(1), dolgu: true },
+    lkKredi: { seriler: [['Reel', 'ana'], ['Nominal', 'nokta'], ['Kur etkisiz', 'kesik']], yaz: yuzde(1) },
+    lkKm: { seriler: [['Kredi/mevduat', 'ana']], yaz: yuzde(1) },
+    lkFon: { seriler: [['Net fonlama', 'son'], ['Serbest mevduat', 'kesikKoyu']], yaz: birim(0) },
+    lkFaiz: { seriler: [['Politika faizi', 'ana'], ['AOFM', 'acik'], ['Reel faiz', 'kesik']], yaz: yuzde(1) },
+    lkCds: { seriler: ds => [['5Y CDS', 'ana'], ...(ds.length > 1 ? [['Dosyanız', 'kesik']] : [])], yaz: birim(0, ' bp') },
+    lkRez: { seriler: [['Brüt toplam', 'ana'], ['Brüt döviz', 'acik'], ['Net', 'kesik'], ['Swap hariç net', 'nokta']], yaz: birim(1) },
+    lkRezD: { seriler: [['Aylık değişim', 'son']], yaz: birim(1) },
+    lkBuyume: { seriler: [['Fark, puan', 'son'], ['Kredi', 'ana'], ['Nominal GSYH', 'kesikKoyu']], yaz: birim(1) },
+    lkOran: { seriler: [['Banka kredisi', 'ana'], ['BIS oranı', 'kesik'], ['BIS trendi', 'nokta']], yaz: yuzde(1) },
+    lkAcik: { seriler: [['Kredi açığı', 'son']], yaz: birim(1) },
+    // 8. Kurumsal radar
     chartTurev: { seriler: [['Net türev', 'son']], yaz: birim(1, ' mlr $') },
     'ch-rk': { seriler: [['TÜFE\'ye göre', 'son'], ['Beklentiye göre', 'kesikKoyu']], yaz: birim(1) },
     'ch-fd': { seriler: [['Net pozisyon', 'soluk'], ['Türevler hariç', 'kesikKoyu'], ['Kısa vadeli', 'ana']], yaz: birim(1, ' mlr $') },

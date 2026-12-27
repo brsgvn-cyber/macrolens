@@ -151,17 +151,23 @@ def tahvil_anket(onceki):
     return ta.veri(onceki)
 
 
+def likidite(tr):
+    import likidite as lk
+    return lk.veri(tr)
+
+
 def yaz(out):
     CIKTI.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
-def guncelle():
+def guncelle(tr=None):
     """build_site_data.py'den çağrılır; hata olursa önceki dosya korunur. Kredi ve anket serileri diğerlerinden bağımsız güncellenir."""
     eski = json.loads(CIKTI.read_text(encoding="utf-8")) if CIKTI.exists() else None
     ek = {}
     for ad, cek_fn, son in (("konut_kart", konut_kart, lambda d: d["t"][-1]),
                             ("beklenti_gercek", beklenti_gercek, lambda d: [d["monthlyData"][-1]["month"], d["son_anket"]["month"]]),
-                            ("tahvil_anket", lambda: tahvil_anket((eski or {}).get("tahvil_anket")), lambda d: d["gun"])):
+                            ("tahvil_anket", lambda: tahvil_anket((eski or {}).get("tahvil_anket")), lambda d: d["gun"]),
+                            ("likidite", lambda: likidite(tr), lambda d: [d["son"][k] for k in ("tufe", "fonlama", "net", "m")])):
         onceki = (eski or {}).get(ad)
         if onceki:
             ek[ad] = onceki
@@ -172,6 +178,8 @@ def guncelle():
             ek[ad] = yeni
         except Exception as e:  # noqa: BLE001
             print(f"{ad} atlandı: {e}")
+            if ad == "likidite" and onceki:   # sayfa, verinin yenilenemediğini söyler
+                ek[ad] = {**onceki, "hata": str(e)[:160] or type(e).__name__}
     if eski and any(eski.get(k) != v for k, v in ek.items()):
         yaz({**eski, **ek})
     out = json.loads(json.dumps(hesapla(*cek())))

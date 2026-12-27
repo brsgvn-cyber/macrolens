@@ -170,7 +170,7 @@ function ariaBasiliHepsi() { document.querySelectorAll(SECICI_DUGME).forEach(ari
 new MutationObserver(ms => ms.forEach(m => { if (m.target.matches && m.target.matches(SECICI_DUGME)) ariaBasili(m.target); }))
   .observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
 // Doğrudan bağlantı: /#odemeler, /?masa=odemeler (eş adlar: #bop, #odemeler-dengesi). Geri/ileri ve bfcache dönüşünde sekme korunur.
-const MASA_ES = { bop: 'odemeler', 'odemeler-dengesi': 'odemeler', 'ulke-bilancosu': 'odemeler' };
+const MASA_ES = { bop: 'odemeler', 'odemeler-dengesi': 'odemeler', 'ulke-bilancosu': 'odemeler', 'finansal-kosullar': 'likidite', fke: 'likidite' };
 function istenenMasa() {
   const h = decodeURIComponent((location.hash || '').slice(1)) || new URLSearchParams(location.search).get('masa') || 'alm';
   return MASA_ES[h] || h;
@@ -571,6 +571,7 @@ const MASA = {
   macro: { kaynak: ['site', 'makro', 'pmi', 'tuik', 'reelkur', 'navlun'], sayfa: ['ana.html', 'turkiye.html'], modul: ['/assets/masa-makro.js'] },
   tcmb: { kaynak: ['site'], sayfa: ['ana.html', 'turkiye.html'] },
   odemeler: { kaynak: ['site'], modul: ['/assets/masa-odemeler.js'], hazir: () => { const s = bopSnapshotOku(); if (s && bekliyor('site')) bopCiz(s.veri, { tip: 'onbellek', alinma: s.alinma }); } },
+  likidite: { kaynak: ['makro'], modul: ['/assets/masa-likidite.js'] },
   corp: { kaynak: ['site'], sayfa: ['ana.html', 'kurumsal.html'] },
   zihnisinir: { kaynak: ['rejim'], modul: ['/assets/masa-zihnisinir.js'] },
   news: { kaynak: [], modul: ['/assets/haber.js'], hazir: () => window.haberAc() },
@@ -595,6 +596,7 @@ const PANELLER = [
   { masa: 'macro', p: 'pmi', gerek: [], ciz: () => pmiCiz() },
   { masa: 'macro', p: 'pmiSektor', gerek: ['pmi'], ciz: () => pmiSektorCiz() },
   { masa: 'odemeler', p: 'bop', gerek: ['site'], ciz: () => bopYukle(SRC) },
+  { masa: 'likidite', p: 'likidite', gerek: ['makro'], ciz: () => likiditeCiz(SRC.makro?.likidite) },
   { masa: 'zihnisinir', p: 'fxRejim', gerek: ['rejim'], ciz: () => zsYukle(SRC.rejim) }
 ];
 const PANEL_ES = { almRight: 'realPath', pmiIsi: 'pmiSektor' };   // aynı veriyle dolan ikinci paneller

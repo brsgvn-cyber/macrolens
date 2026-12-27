@@ -56,10 +56,11 @@
     <button class="desk-tab" data-desk="macro">4. TÜRKİYE DETAY ve MAKRO</button>
     <button class="desk-tab" data-desk="tcmb">5. TCMB BİLANÇO</button>
     <button class="desk-tab" data-desk="odemeler">6. ÖDEMELER DENGESİ ve ÜLKE BİLANÇOSU</button>
-    <button class="desk-tab" data-desk="corp">7. KURUMSAL RADAR</button>
-    <button class="desk-tab" data-desk="zihnisinir">8. ZİHNİSİNİR</button>
-    <button class="desk-tab" data-desk="news">9. NEWS</button>
-    <button class="desk-tab" data-desk="metod">10. KAYNAKLAR ve METODOLOJİ</button>
+    <button class="desk-tab" data-desk="likidite">7. LİKİDİTE ve FİNANSAL KOŞULLAR</button>
+    <button class="desk-tab" data-desk="corp">8. KURUMSAL RADAR</button>
+    <button class="desk-tab" data-desk="zihnisinir">9. ZİHNİSİNİR</button>
+    <button class="desk-tab" data-desk="news">10. NEWS</button>
+    <button class="desk-tab" data-desk="metod">11. KAYNAKLAR ve METODOLOJİ</button>
   </nav>
   <div class="topbar-right mono">
     <a class="view-switch" id="viewSwitch" href="/terminal">Terminal Görünümü</a>
@@ -438,6 +439,25 @@
         </div>
       </div>
     </div>
+  </div>
+</main>
+
+<!-- MASA: LİKİDİTE ve FİNANSAL KOŞULLAR (2026-12-27). Veri: data/makro_seriler.json "likidite" (scripts/likidite.py, sabah ve gün içi EVDS akışı).
+     Adres: /#likidite (Terminal: /terminal#likidite). Kartlar assets/masa-likidite.js ile kurulur. -->
+<main class="workspace" id="desk-likidite">
+  <div class="bop lk">
+    <div class="panel bop-durum" data-panel="likidite">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">Türkiye Makro Finans: Likidite ve Finansal Koşullar</div>
+          <div class="panel-subtitle">Para ve kredi genişliyor mu, finansal koşullar sıkı mı, risk primi ve rezervler son 12 ayda nasıl değişti?</div>
+        </div>
+        <div class="lk-secim" id="lkDonem" role="group" aria-label="Grafik dönemi"></div>
+      </div>
+      <div class="bop-gozlem mono" id="lkGozlem"><span>Veri yükleniyor</span></div>
+      <div class="bop-onbellek" id="lkUyari" hidden></div>
+    </div>
+    <div id="lkKap"></div>
   </div>
 </main>
 
