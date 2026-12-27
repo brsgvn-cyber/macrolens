@@ -98,8 +98,8 @@ class Endeks(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             lk.endeks(B, lk.AGIRLIK_FKE, P)
 
-    def test_referans_60_ay(self):
-        self.assertEqual(len(lk.aylar(*lk.REFERANS)), 60)
+    def test_referans_24_ay(self):
+        self.assertEqual(len(lk.aylar(*lk.REFERANS)), 24)
 
     def test_matris(self):
         self.assertEqual(lk.matris(0.5, -0.5), "likidite_azaliyor_siki")
@@ -144,6 +144,13 @@ class Dosya(unittest.TestCase):
         for x in self.d["aylik"]:
             if x["a"] > self.d["son"]["tufe"]:
                 self.assertEqual([x[k] for k in ("m2_r", "kr_r", "fke", "lik", "m2r")], [None] * 5)
+
+    def test_endeks_referans_penceresinde(self):
+        dolu = [x["a"] for x in self.d["aylik"] if x["fke"] is not None]
+        self.assertEqual(self.d["model"]["referans"], list(lk.REFERANS))
+        self.assertEqual(dolu[:24], lk.aylar(*lk.REFERANS))   # pencerenin 24 ayı eksiksiz, öncesi yayımlanmaz
+        v = [x["fke"] for x in self.d["aylik"] if x["fke"] is not None][:24]
+        self.assertAlmostEqual(sum(v) / 24, 0, delta=0.01)
 
     def test_metin_dili(self):
         t = " ".join(self.d["yorum"] + [x["sonuc"] + x["neden"] for x in self.d["durum"]])

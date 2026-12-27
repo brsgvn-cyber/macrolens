@@ -16,7 +16,7 @@ KOK = Path(__file__).resolve().parent.parent
 GECMIS = KOK / "data" / "gecmis"
 BAS = date(2018, 12, 1)            # hesap başlangıcı (yıllık büyüme için bir yıl önceden)
 ILK_AY = "2020-12"                 # dosyaya yazılan ilk ay (5 yıl ve bir önceki yılın karşılaştırması)
-REFERANS = ("2021-12", "2026-11")  # sabit 60 aylık standartlaştırma penceresi; yeni ay geldikçe geçmiş değerler oynamaz
+REFERANS = ("2024-12", "2026-11")  # sabit 24 aylık standartlaştırma penceresi (Baris, 2026-12-27; önce 60 aydı); yeni ay geldikçe geçmiş değerler oynamaz
 
 # Ana model CDS içerir (Baris, 2026-12-27). İstemdeki dört bileşenin oranı korunur, hepsi 0,80 ile küçültülür; CDS hariç model yalnız karşılaştırma içindir
 AGIRLIK_FKE = {"reel_faiz": 0.24, "marj": 0.20, "reel_kredi": -0.20, "oynaklik": 0.16, "cds": 0.20}
@@ -208,10 +208,10 @@ def okuma(out):
         d.append({"ad": ad, "sonuc": sonuc, "neden": neden, "donem": donem, "ton": ton})
     seviye = "ortalamaya yakın" if abs(x["fke"]) < YATAY else "sıkı" if x["fke"] > 0 else "gevşek"
     if f3 is not None:
-        ekle("Finansal koşullar", f"Tarihsel {'ortalamaya yakın' if seviye == 'ortalamaya yakın' else 'ortalamadan ' + seviye}; 3 ayda {dict(kisa, artıyor='sıkılaştı', azalıyor='gevşedi')[yon(f3)]}",
+        ekle("Finansal koşullar", f"24 aylık {'ortalamaya yakın' if seviye == 'ortalamaya yakın' else 'ortalamadan ' + seviye}; 3 ayda {dict(kisa, artıyor='sıkılaştı', azalıyor='gevşedi')[yon(f3)]}",
              f"FKE {sy(x['fke'], isaret=True)}, 3 aylık değişim {sy(f3, isaret=True)}", a, 0 if seviye == "ortalamaya yakın" else -1 if x["fke"] > 0 else 1)
     if l3 is not None:
-        ekle("Likidite", f"Tarihsel ortalama{'ya yakın' if abs(x['lik']) < YATAY else 'nın üzerinde' if x['lik'] > 0 else 'nın altında'}; 3 ayda {kisa[yon(l3)]}",
+        ekle("Likidite", f"24 aylık ortalama{'ya yakın' if abs(x['lik']) < YATAY else 'nın üzerinde' if x['lik'] > 0 else 'nın altında'}; 3 ayda {kisa[yon(l3)]}",
              f"Likidite Endeksi {sy(x['lik'], isaret=True)}, 3 aylık değişim {sy(l3, isaret=True)}", a, 0 if abs(x["lik"]) < YATAY else 1 if x["lik"] > 0 else -1)
     for ad, r, n, son in (("Reel para arzı (M2)", "m2_r", "m2_y", "küçülüyor"), ("Reel kredi", "kr_r", "kr_y", "küçülüyor")):
         ekle(ad, "Yıllık olarak " + ("büyüyor" if x[r] > 0 else son), f"nominal {yz(x[n])}, TÜFE {yz(x['tufe'])}, reel {yz(x[r])}", a, 1 if x[r] > 0 else -1)
@@ -360,6 +360,9 @@ def hesapla(v, tr, bugun=None):
     B = {"reel_faiz": r_faiz, "marj": marj, "reel_kredi": r_kr, "oynaklik": oyn, "reel_m2": r_m2, "cds": cds_ort}
     B = {k: {a: x for a, x in s.items() if a in tam} for k, s in B.items()}
     fke, fke_cdssiz, lik = endeks(B, AGIRLIK_FKE), endeks(B, AGIRLIK_FKE_CDSSIZ), endeks(B, AGIRLIK_LIKIDITE)
+
+    # Referans penceresinden önceki aylar 24 aylık ölçeğin çok dışında kalır (ör. 2021 sonu kur oynaklığı); endeks yalnız pencereden itibaren yayımlanır
+    fke, fke_cdssiz, lik = ({a: x for a, x in e.items() if a >= REFERANS[0]} for e in (fke, fke_cdssiz, lik))
 
     ms = {k: aylik_son(v[c]) for k, c in M.items()}
     krs, mvs = aylik_son(kredi), aylik_son(mev.items())
