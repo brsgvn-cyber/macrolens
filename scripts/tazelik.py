@@ -68,6 +68,7 @@ KARTLAR = {
     "chartTurev": [("", "TP.FDVY47", K)],
     "ch-bg-enf": [("Enflasyon", "TP.TUKFIY2025.GENEL", KT), ("Anket", "TP.PKAUO.S01.E.U", K), ("Politika faizi", "@ppk", "TCMB")],
     "tbl-pka": [("", "TP.PKAUO.S01.E.U", K)],
+    "ch-anket-tahvil": [("Tahvil değerleri", "TP.TRT020529T18", K), ("Enflasyon beklentisi", "TP.PKAUO.S01.E.U", K), TUFE],
     "ch-tahvilanket": [("Tahvil değerleri", "TP.TRT020529T18", K), ("Enflasyon beklentisi", "TP.PKAUO.S01.E.U", K)],
     "ch-konutkart": [("", "TP.HPBITABLO6.3", K)],
     "ch-yorunge": [("", "TP.MEA.TOPLAM.TIG08", KT)],
