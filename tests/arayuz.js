@@ -71,6 +71,30 @@ const durum = p => p.evaluate(() => ({
     denet(`${et}: verisi boş grafik yok`, !s.cizilmeyen.length, s.cizilmeyen.join());
     await p.click('.desk-tab[data-desk="alm"]'); await p.evaluate(() => document.getElementById('realYieldPathChart').scrollIntoView({ block: 'center' })); await p.waitForTimeout(300);
     denet(`${et}: 10Y reel patika çiziliyor`, await p.evaluate(() => !!Chart.getChart('realYieldPathChart')?.data.datasets[0].data.length));
+    // Yan yana kartlarda ilk grafik veya tablo aynı yükseklikte başlar, grafikler aynı yükseklikte biter (assets/hiza.js)
+    const egri = [];
+    for (const m of MASALAR) {
+      await p.click(`.desk-tab[data-desk="${m}"]`); await p.waitForFunction(m => MASA_DURUM[m]?.bitti, m); await p.waitForTimeout(400);
+      egri.push(...await p.evaluate(m => {
+        const satir = {}, kotu = [];
+        for (const k of document.querySelectorAll(`#desk-${m} .grid-12 > *`)) {
+          const g = k.offsetParent && [...k.querySelectorAll('.chart-wrap, .table-wrap')].find(e => e.offsetParent);
+          if (g) (satir[Math.round(k.getBoundingClientRect().top + scrollY)] ??= []).push(g);
+        }
+        const fark = a => Math.max(...a) - Math.min(...a);
+        for (const g of Object.values(satir)) {
+          const c = g.filter(e => e.matches('.chart-wrap')), ad = `${m}:${g.map(e => e.firstElementChild?.id).join('/')}`;
+          if (fark(g.map(e => e.getBoundingClientRect().top)) > 1 || (c.length && fark(c.map(e => e.offsetHeight)) > 1)) kotu.push(ad);
+        }
+        return kotu;
+      }, m));
+    }
+    denet(`${et}: yan yana grafikler hizalı`, !egri.length, egri.join(' '));
+    const boy = await p.evaluate(() => {
+      const f = s => [...new Set([...document.querySelectorAll(s)].map(e => getComputedStyle(e).fontSize))];
+      return [f('.workspace .panel:not(.bop-durum) .panel-title, .klasik.card .card-title'), f('.workspace .soru-cevap'), f('.workspace .panel .panel-subtitle, .klasik.card .card-sub'), f('.workspace .panel .panel-note, .klasik.card .src')];
+    });
+    denet(`${et}: aynı görevdeki yazılar aynı boyutta`, boy.every(x => x.length === 1), JSON.stringify(boy));
     const tas = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     denet(`${et}: yatay taşma yok`, tas <= 0, `${tas}px`);
     denet(`${et}: konsol temiz`, !p.kayit.length, p.kayit.slice(0, 3).join(' | '));

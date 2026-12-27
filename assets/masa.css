@@ -109,8 +109,8 @@ html:not([data-masa="alm"]) .kpi-strip, html:not([data-masa="alm"]) .sayfa-basli
 .panel-title { font-size: 12.5px; font-weight: 700; color: #fff; }
 /* Soru başlığının altındaki cevap (assets/soru.js) */
 .soru-cevap { font-size: 1.1em; font-weight: 700; line-height: 1.35; color: var(--accent-gold2); margin: 2px 0 6px; }
-.panel .soru-cevap { font-size: 13px; }
-.tema-normal .panel .soru-cevap { font-size: 16.5px; }
+.panel .soru-cevap, .klasik.card .soru-cevap { font-size: 13px; }
+.tema-normal .panel .soru-cevap, .tema-normal .klasik.card .soru-cevap { font-size: 16.5px; }
 .soru-cevap[hidden] { display: none; }
 .panel-subtitle { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
 .panel-controls { display: flex; gap: 5px; flex-wrap: wrap; }
@@ -402,3 +402,15 @@ details.yasal p { margin-top: 6px; line-height: 1.5; }
 .tema-normal .lk-durum span, .tema-normal .lk-olcu { font-size: 13px; }
 .tema-normal .lk-yorum p { font-size: 16px; }
 .tema-normal .lk summary { font-size: 15px; }
+
+/* Yazı boyutu eşitliği (Baris, 2026-12-27): sayfanın kendi panelleri ile kaynak kartlarda aynı görevdeki
+   yazı aynı boyuttadır. Boyutlar yalnız buradaki değişkenlerden değişir. */
+.workspace { --yazi-baslik: 13px; --yazi-alt: 12px; --yazi-not: 11px; --yazi-tablo: 12px; --yazi-sutun: 11px; }
+.tema-normal .workspace { --yazi-baslik: 18px; --yazi-alt: 13.5px; --yazi-not: 12.5px; --yazi-tablo: 14px; --yazi-sutun: 12.5px; }
+.workspace .panel .panel-title { font-size: var(--yazi-baslik); }
+.workspace .panel .panel-subtitle, .workspace .klasik.card .card-sub, .workspace .klasik.card .ta-bas span, .workspace .klasik.card .at-ust span,
+.workspace .klasik.card .bg-gosterge, .workspace .klasik.card .bg-ust, .workspace .klasik.card .bg-eksen { font-size: var(--yazi-alt); }
+.workspace .panel .panel-note, .workspace .klasik.card .src, .workspace .panel .stamp, .workspace .klasik-damga, .workspace .tazelik { font-size: var(--yazi-not); }
+.workspace .klasik.card #tbl-tahvilanket, .workspace #bopCevirmeTablo, .workspace #bopDovizTablo, .workspace #bopFinansTablo { font-size: var(--yazi-tablo); }
+.workspace .klasik.card #tbl-tahvilanket th, .workspace .klasik.card #tbl-tahvilanket td small,
+.workspace #bopCevirmeTablo th, .workspace #bopDovizTablo th, .workspace #bopFinansTablo th { font-size: var(--yazi-sutun); }
