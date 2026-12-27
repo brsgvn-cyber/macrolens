@@ -711,7 +711,7 @@ def gun_ici_guncelle(cikti):
         import makro_seriler
         yol = Path(makro_seriler.CIKTI)
         once = yol.read_text(encoding="utf-8") if yol.exists() else None
-        makro_seriler.guncelle()
+        makro_seriler.guncelle(tr)
         if once and damgasiz(json.loads(once)) == damgasiz(oku_json(yol)):
             yol.write_text(once, encoding="utf-8")
     except Exception as e:  # noqa: BLE001
@@ -883,7 +883,7 @@ def main():
         print(f"navlun atlandı: {e}")
     try:  # Barro, ikiz açık, işsizlik-istihdam, sanayi üretimi (data/makro_seriler.json; alınamazsa önceki dosya korunur)
         import makro_seriler
-        makro_seriler.guncelle()
+        makro_seriler.guncelle(tr)
     except Exception as e:  # noqa: BLE001
         print(f"makro_seriler atlandı: {e}")
     try:  # Carry getirisi ve seçim takvimi (data/carry.json; alınamazsa önceki dosya korunur)

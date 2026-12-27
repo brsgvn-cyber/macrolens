@@ -3,7 +3,7 @@
 // Gerekli: playwright. Geç ve bozuk kaynak denetimi: tests/yukleme.js
 const { chromium } = require('playwright');
 const kok = (process.argv[2] || 'http://localhost:8102').replace(/\/$/, '');
-const MASALAR = ['alm', 'faiz', 'fx', 'macro', 'tcmb', 'odemeler', 'corp', 'zihnisinir', 'news', 'metod'];
+const MASALAR = ['alm', 'faiz', 'fx', 'macro', 'tcmb', 'odemeler', 'likidite', 'corp', 'zihnisinir', 'news', 'metod'];
 let hata = 0;
 const denet = (ad, kosul, ek = '') => { if (!kosul) hata++; console.log(`${kosul ? 'TAMAM' : 'HATA '} ${ad}${ek ? ' · ' + ek : ''}`); };
 
@@ -34,7 +34,7 @@ const durum = p => p.evaluate(() => ({
       const d = await durum(p);
       if (d.masa !== m || d.kutu !== (m === 'alm') || (m !== 'alm' && d.bosluk > 1)) kotu.push(JSON.stringify(d));
     }
-    denet(`${et}: 10 masada gezinme ve üst kutular`, !kotu.length, kotu.join(' '));
+    denet(`${et}: 11 masada gezinme ve üst kutular`, !kotu.length, kotu.join(' '));
     await p.goBack(); const g = await durum(p); await p.goForward(); const i = await durum(p);
     denet(`${et}: geri ve ileri`, g.masa === 'news' && i.masa === 'metod');
     denet(`${et}: görünüm bağlantısı sekmeyi korur`, (await p.getAttribute('#viewSwitch', 'href')).endsWith('#metod'));

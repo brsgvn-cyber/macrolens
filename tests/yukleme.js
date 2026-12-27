@@ -2,7 +2,7 @@
 // Çalıştırma: depo kökünü ve /api uçlarını sunan bir adresle  node tests/yukleme.js http://localhost:8102
 const { chromium } = require('playwright');
 const kok = (process.argv[2] || 'http://localhost:8102').replace(/\/$/, '');
-const MASALAR = ['alm', 'faiz', 'fx', 'macro', 'tcmb', 'odemeler', 'corp', 'zihnisinir', 'news', 'metod'];
+const MASALAR = ['alm', 'faiz', 'fx', 'macro', 'tcmb', 'odemeler', 'likidite', 'corp', 'zihnisinir', 'news', 'metod'];
 let hata = 0;
 const denet = (ad, kosul, ek = '') => { if (!kosul) hata++; console.log(`${kosul ? 'TAMAM' : 'HATA '} ${ad}${ek ? ' · ' + ek : ''}`); };
 

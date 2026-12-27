@@ -18,3 +18,7 @@ TCMB EVDS'deki tüm veri gruplarının kodu, adı ve frekansı (igmevdsms-dis/da
 
 ## Tahvil ve anket makası (2026-12-27)
 - `data/makro_seriler.json` içindeki `tahvil_anket`: scripts/tahvil_anket.py her iş günü EVDS'den hesaplar (bie_pydibs gösterge değerleri, TÜFE, Piyasa Katılımcıları Anketi 12 ve 24 ay). Borsa İstanbul işlem tutarı EVDS'de olmadığı için tabloda yoktur. TRT020529T18 ilk kez 8 Mayıs 2024'te ihraç edildiği için tahvil serisi o aydan başlar; öncesi null'dur.
+
+## Likidite ve finansal koşullar (2026-12-27)
+- `data/makro_seriler.json` içindeki `likidite`: scripts/likidite.py, makro_seriler.guncelle() ile her sabah ve gün içi EVDS akışında yenilenir. Seri kodları, FKE ağırlıkları ve sabit referans dönemi betiğin başındadır.
+- `net_rezerv_aylik.csv`: ay sonu ham net rezerv (TP.AB.A02 - A11 - A14, USD/TL ile milyar dolar) ve yurt içi swap stoku, Ocak 2021 - Kasım 2026, EVDS'ten. Sonraki aylar kendiliğinden EVDS'ten eklenir. build_site_data.KALIBRASYON tarihi değişirse likidite.KALIBRASYON_HAM da güncellenir.
