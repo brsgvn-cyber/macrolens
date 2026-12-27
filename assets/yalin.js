@@ -5,6 +5,7 @@
    YENİ GRAFİK: tuval kimliği listeye eklenir. seriler: veri setleriyle aynı sırada [uçta yazan ad, stil]; stiller STIL tablosunda.
      ad null ise uca bir şey yazılmaz · yaz: son değerin biçimi · gosterge: true ise seri adları üstteki göstergede kalır
      dolgu: true ise anlam taşıyan dolgu (ör. reel faiz pozitif ve negatif) korunur · nokta: gözlem noktasının yarıçapı
+     yalnizDeger: true ise uçta ad yazmaz, gösterge gizlenir (ortak gösterge kartın HTML'inde) · sag: sağ boşluğun en az genişliği
    ÇUBUKLAR (2026-12-25): çubuk serileri aynı listede, CUBUK tablosundaki stillerle durur. 'son': yalnız son gözlem koyu;
      'selale': ilk ve son çubuk koyu, artış dolu gri, azalış içi boş; diğerleri tek ton.
    Rejim sinyali grafiği (zsRejimChart), yılları renkle ayıran saçılımlar ve PMI ısı tablosu bu dilin dışındadır.
@@ -70,6 +71,9 @@
     chartBeklenti: { seriler: [['Piyasa katılımcıları', 'ana'], ['Reel sektör', 'kesik'], ['Hanehalkı', 'nokta'], ['Gerçekleşen TÜFE', 'acik']], yaz: yuzde(1) },
     'ch-anket-tahvil': { seriler: [[null, 'ana'], ['Tahviller', 'ana'], ['TCMB anketi', 'kesik']], yaz: yuzde(1), dolgu: true, nokta: [4, 4, 4] },
     'ch-tahvilanket': { seriler: [['Tahviller', 'ana'], ['Enflasyon beklentisi', 'kesik']], yaz: yuzde(1), dolgu: true },
+    // Üç panelli tek kart: çizgi uçlarında yalnız değer yazar, sağ boşluk üç panelde eşittir (aylar alt alta gelsin)
+    ...Object.fromEntries([['ch-bg-enf', yuzde(2)], ['ch-bg-faiz', v => '%' + Number(v).toLocaleString('tr-TR')], ['ch-bg-reel', yuzde(1)]].map(([k, yaz]) =>
+      [k, { seriler: [['Gerçekleşen', 'ana'], [null, 'kesik']], yaz, dolgu: true, yalnizDeger: true, sag: 44 }])),
     'ch-konutkart': { seriler: [['Kredi kartı', 'ana'], ['Konut kredisi', 'kesik']], yaz: birim(2, ' trn TL') },
     'ch-reelkur': { seriler: [['Karşılama oranı', 'ana'], ['Reel kur, TÜFE', 'kesik'], ['Reel kur, İTO', 'nokta']], yaz: (v, n) => n ? sayi(v, 1) : yuzde(1)(v) },
     'ch-birimdeger': { seriler: ds => ds.length === 3 ? [['İhracat', 'ana'], ['İthalat', 'kesik'], ['Hadler (sağ)', 'nokta']] : [['İhracat', 'ana'], ['İthalat', 'kesik']], yaz: birim(1) },
@@ -103,7 +107,7 @@
       const ad = (A.seriler[n] || [])[0]; if (!ad) return null;
       const i = sonIndis(d.data); if (i < 0) return null;
       const t = A.yaz(d.data[i], n);
-      return { n, i, cubuk: cubukMu(ch, d), metin: ch.width < DAR || A.gosterge ? [t] : [ad, t] };
+      return { n, i, cubuk: cubukMu(ch, d), metin: ch.width < DAR || A.gosterge || A.yalnizDeger ? [t] : [ad, t] };
     }).filter(Boolean);
   }
   // Göstergedeki örnek çizgi de grafikteki gibi düz, kesikli veya noktalı görünür
@@ -137,7 +141,7 @@
     });
     const o = ch.config.options, S = satirlar(ch, A);
     if (S.length) {
-      let en = 0;
+      let en = A.sag || 0;
       ch.ctx.save();
       S.forEach(s => s.metin.forEach((t, k) => { ch.ctx.font = font(ch, k === s.metin.length - 1); en = Math.max(en, ch.ctx.measureText(t).width); }));
       ch.ctx.restore();
@@ -146,7 +150,7 @@
     o.plugins = o.plugins || {};
     if (S.length || A.gosterge) {
       const L = o.plugins.legend = { ...o.plugins.legend };
-      L.display = ch.data.datasets.length > 1 && (ch.width < DAR || !!A.gosterge);
+      L.display = !A.yalnizDeger && ch.data.datasets.length > 1 && (ch.width < DAR || !!A.gosterge);
       L.labels = { ...L.labels, usePointStyle: true, pointStyle: 'line', pointStyleWidth: 26, generateLabels: gosterge(L.labels?.generateLabels) };
     }
     const kategori = o.indexAxis === 'y' ? 'y' : 'x';

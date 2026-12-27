@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Türkiye Detay makro yapı grafikleri verisi (2026-12-14): Barro sefalet endeksi + REDK, ikiz açık, işsizlik-istihdam yörüngesi, sanayi üretimi;
-konut kredisi ve bireysel kredi kartı bakiyesi (haftalık, 2026-12-25).
+konut kredisi ve bireysel kredi kartı bakiyesi (haftalık, 2026-12-25); 12 ay önce beklenen ve gerçekleşen (beklenti_gercek.py, 2026-12-27).
 
 Veri doğrudan EVDS'den çekilir (2026-12-23); build_site_data.py her sabah çağırır. Çıktı: data/makro_seriler.json.
 Çekim eksikse ya da yeni sonuç öncekinden eski bir döneme aitse önceki dosya korunur.
@@ -140,26 +140,35 @@ def konut_kart():
     return konut_kart_birlestir(arsiv, *({t.isoformat(): v for t, v in d[k]} for k in (KONUT, KART)))
 
 
+def beklenti_gercek():
+    import beklenti_gercek as bg
+    return bg.veri()
+
+
 def yaz(out):
     CIKTI.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 def guncelle():
-    """build_site_data.py'den çağrılır; hata olursa önceki dosya korunur. Haftalık kredi serisi diğerlerinden bağımsız güncellenir."""
+    """build_site_data.py'den çağrılır; hata olursa önceki dosya korunur. Kredi ve anket serileri diğerlerinden bağımsız güncellenir."""
     eski = json.loads(CIKTI.read_text(encoding="utf-8")) if CIKTI.exists() else None
-    kk = onceki = (eski or {}).get("konut_kart")
-    try:
-        yeni = konut_kart()
-        if onceki and yeni["t"][-1] < onceki["t"][-1]:
-            raise RuntimeError("yeni veri öncekinden eski")
-        kk = yeni
-        if eski and kk != onceki:
-            yaz({**eski, "konut_kart": kk})
-    except Exception as e:  # noqa: BLE001
-        print(f"konut_kart atlandı: {e}")
+    ek = {}
+    for ad, cek_fn, son in (("konut_kart", konut_kart, lambda d: d["t"][-1]),
+                            ("beklenti_gercek", beklenti_gercek, lambda d: [d["monthlyData"][-1]["month"], d["son_anket"]["month"]])):
+        onceki = (eski or {}).get(ad)
+        if onceki:
+            ek[ad] = onceki
+        try:
+            yeni = json.loads(json.dumps(cek_fn()))
+            if onceki and son(yeni) < son(onceki):
+                raise RuntimeError("yeni veri öncekinden eski")
+            ek[ad] = yeni
+        except Exception as e:  # noqa: BLE001
+            print(f"{ad} atlandı: {e}")
+    if eski and any(eski.get(k) != v for k, v in ek.items()):
+        yaz({**eski, **ek})
     out = json.loads(json.dumps(hesapla(*cek())))
-    if kk:
-        out["konut_kart"] = kk
+    out.update(ek)
     if eski:
         for ad, alan in (("barro", "c"), ("ikiz", "d"), ("yorunge", "t")):
             if not out[ad] or out[ad][-1][alan] < eski[ad][-1][alan]:
