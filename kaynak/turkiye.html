@@ -278,6 +278,25 @@
   @media (max-width: 700px) { #tbl-tcmb-akis td.sinyal, #tbl-tcmb-akis th:last-child { display: none; } #tbl-tcmb-akis .sinyal-alt { display: block; font-size: 11px; font-weight: 400; color: var(--muted); white-space: normal; }
     #tbl-tcmb-akis td:first-child { white-space: normal; } #tbl-tcmb-akis tr.grup td { white-space: normal; } }
   @media (max-width: 700px) { .akis-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); } .akis-kutu-deger { font-size: 20px; } #tbl-tcmb-akis { font-size: 12px; } #tbl-tcmb-akis th, #tbl-tcmb-akis td { padding: 5px 4px; } }
+  /* Anket ve tahvil enflasyonu (2026-12-27) */
+  .at-ust { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+  .at-ust b { color: var(--navy); }
+  .at-ust span { font-size: 12px; color: var(--muted); }
+  .at-tablo { margin-top: 6px; }
+  .at-tablo td small { display: block; font-size: 12px; color: var(--muted); }
+  .at-nasil { margin-top: 12px; border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; font-size: 14px; }
+  .at-nasil summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+  .at-nasil p, .at-nasil ol { margin-top: 10px; }
+  .at-nasil ol { padding-left: 20px; }
+  .at-nasil li { margin-bottom: 6px; }
+  @media (max-width: 620px) {
+    .at-tablo thead { display: none; }
+    .at-tablo table, .at-tablo tbody { display: block; }
+    .at-tablo tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .at-tablo td, .at-tablo td.num { display: block; border: none; padding: 0; text-align: left; }
+    .at-tablo td:first-child { grid-column: 1 / -1; }
+    .at-tablo td.num::before { content: attr(data-ad); display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+  }
   .makro-tablo { overflow-x: auto; margin-top: 12px; }
   .makro-tablo table { font-size: 13px; }
   .makro-tablo th, .makro-tablo td { padding: 5px 8px; white-space: nowrap; }
@@ -307,6 +326,27 @@
   <div class="card" id="card-pka">
     <div class="pka-tablo"><table id="tbl-pka"><thead></thead><tbody></tbody></table></div>
     <div class="esd-not">Kaynak: TCMB Piyasa Katılımcıları Anketi (EVDS, bie_pkauo, uygun ortalamalar). Tablodaki tüm rakamlar anket katılımcılarının beklentileridir; <b>TCMB anketi sonucudur, MacroLenz tahmini değildir.</b> Cari işlemler dengesi milyon dolardan milyar dolara çevrilmiştir. Eğilim sütunu aynı 12 ayın seyrini gösterir.</div>
+  </div>
+
+  <!-- Anket ve tahvil enflasyonu (2026-12-27): rakamlar 24 Aralık 2026 kesitidir, AT sabitinde durur; kendiliğinden güncellenmez. -->
+  <div class="card" id="card-anket-tahvil">
+    <div class="card-title">Enflasyon Düşecek mi? Anket ile Tahvil Fiyatları Farklı Yönleri Gösteriyor</div>
+    <div class="card-sub">Yıl sonu yıllık enflasyon, %. TCMB anketine katılan piyasa profesyonelleri enflasyonun gerilemesini bekliyor. Hazine tahvillerinin fiyatlarından hesaplanan başabaş enflasyon ise gerilemeye işaret etmiyor.</div>
+    <div class="chart-wrap" style="height:400px"><canvas id="ch-anket-tahvil" role="img" aria-label="Yıl sonu enflasyonu: 2025 ve Kasım 2026 gerçekleşen, 2027 ve 2028 için tahvillerin ima ettiği oran ve TCMB anketi"></canvas></div>
+    <div class="at-ust"><b>Oranlar hangi tahvilden geliyor?</b><span>24 Aralık 2026 işlemleri</span></div>
+    <div class="at-tablo"><table id="tbl-anket-tahvil"><thead><tr><th>TÜFE'ye endeksli tahvil</th><th class="num">Sabit getiri</th><th class="num">Reel getiri</th><th class="num">Yıl</th><th class="num">Tahviller</th><th class="num">TCMB anketi</th><th class="num">Fark, puan</th></tr></thead><tbody></tbody></table></div>
+    <div class="yorum"><b>Tablo nasıl okunur?</b> 2027 oranı doğrudan Aralık 2027 vadeli tahvilden gelir. Mayıs 2029 vadeli tahvil, vadesine kadarki toplam enflasyonu verir; 2027'nin payı çıkarılınca 2028 oranı kalır.</div>
+    <details class="at-nasil"><summary>Nasıl hesaplandı?</summary>
+      <ol>
+        <li><b>İki getiri karşılaştırılır.</b> 24 Aralık'ta Mayıs 2029 vadeli TÜFE'ye endeksli tahvil, enflasyonun üzerine yıllık %6,25 getiri sunuyordu. Hazine eğrisinde aynı vadenin sabit getirisi %41,65 idi.</li>
+        <li><b>Başabaş enflasyon bulunur.</b> İki tahvilin aynı kazancı sağladığı enflasyon oranı 1,4165 / 1,0625 - 1 işlemiyle %33,3 çıkar. Bu, vadeye kadarki yıllık ortalamadır.</li>
+        <li><b>Ortalama yıllara ayrılır.</b> Aralık 2027 vadeli tahvil 2027 için %32,3 verir. Bu oran Mayıs 2029'a kadarki toplamdan çıkarılınca 2028 için %33,6 kalır. Hesapta endeksin üç aylık gecikmesi ve mevsim etkisi dikkate alınır; kuponların, enflasyonun üzerine tahvilin reel getirisi kadar faizle yeniden yatırıldığı varsayılır.</li>
+        <li><b>Anket aynı süreye getirilir.</b> İlk yıl için 12 ay sonrası beklentisi (%24,1), kalan 1,4 yıl için 24 ay sonrası beklentisi (%18,6) alınır. Yıllık ortalama %20,9 olur; tahvillerle arasındaki fark 12,4 puandır.</li>
+      </ol>
+      <p><b>Farkın tamamı beklenti değildir.</b> Sabit getirili tahvil alan yatırımcı enflasyon riskini üstlenir ve bunun için ek getiri ister; bu risk primi de başabaş oranın içindedir. TÜFE'ye endeksli tahvillerin az işlem görmesi ise ters yönde çalışır: düşük likidite reel getiriyi yükseltir, bu da hesaplanan enflasyonu olduğundan düşük gösterebilir.</p>
+      <p><b>Tahviller de yanılabilir.</b> Ekim 2021'de tahvil fiyatları Haziran 2025'e kadar yıllık ortalama %16,3 enflasyona işaret ediyordu; gerçekleşen oran yaklaşık %58 oldu.</p>
+    </details>
+    <div class="src">Kapsam: 24 Aralık 2026; sabit getiri Hazine eğrisinden, aynı vade; vergi hariç. 2029'un ilk aylarında enflasyonun 2028 hızıyla sürdüğü varsayılır. Kaynak: Borsa İstanbul, Hazine ve Maliye Bakanlığı, TÜİK, TCMB. Oranlar tahvil fiyatlarının ima ettiği değerler ve anket sonucudur, <b>MacroLenz tahmini değildir.</b> Getiri eğrilerinden enflasyon telafisi hesabı için: Murat Duran, Eda Gülşen ve Refet Gürkaynak, Türkiye İçin Getiri Eğrileri Kullanılarak Enflasyon Telafisi Tahmin Edilmesi, TCMB Çalışma Tebliği 11/22, 2011.</div>
   </div>
 
   <div class="sec-head"><div class="sec-titles"><h2 class="sec-title">Carry Getirisi ve Seçim Takvimi</h2><p class="sec-subtitle">Eylül 2023'te doları TL'ye çevirip politika faizinde tutanın birikmiş USD getirisi ve seçime kadar kalan getiri</p></div><span class="sec-line"></span><span class="sec-meta" id="carry-meta"></span></div>
@@ -731,6 +771,44 @@ function yorungeCiz(n) {
     plugins: [etiket]
   });
 }
+// ---- Anket ve tahvil enflasyonu (2026-12-27): 24 Aralık 2026 kesiti ----
+const AT = { t: ['2025', 'Kasım 2026', '2027', '2028'], gercek: [30.9, 30.1, null, null], tahvil: [null, 30.1, 32.3, 33.6], anket: [null, 30.1, 24.1, 18.6],
+  kagit: [{ kod: 'TRT151227T16', vade: 'Aralık 2027', sabit: 41.33, reel: 7.14, i: 2 }, { kod: 'TRT020529T18', vade: 'Mayıs 2029', sabit: 41.65, reel: 6.25, i: 3 }] };
+function anketTahvilCiz(d) {
+  const fark = i => d.tahvil[i] - d.anket[i], BUGUN = 1;
+  document.querySelector('#tbl-anket-tahvil tbody').innerHTML = d.kagit.map(k => `<tr><td>${k.kod}<small>${k.vade}</small></td>` +
+    [['Sabit getiri', '%' + sayi(k.sabit, 2)], ['Reel getiri', '%' + sayi(k.reel, 2)], ['Yıl', d.t[k.i]], ['Tahviller', `<b>%${sayi(d.tahvil[k.i])}</b>`], ['TCMB anketi', '%' + sayi(d.anket[k.i])], ['Fark, puan', sayi(fark(k.i))]]
+      .map(([ad, v]) => `<td class="num" data-ad="${ad}">${v}</td>`).join('') + '</tr>').join('');
+  // Gerçekleşen dönemin gölgesi, ayırma çizgisi ve nokta değerleri; çizgi uçlarındaki ad ve değeri assets/yalin.js yazar
+  const cerceve = { id: 'atCerceve',
+    beforeDatasetsDraw(ch) {
+      const { ctx: c, chartArea: a } = ch, x = ch.scales.x.getPixelForValue(BUGUN);
+      c.save(); c.fillStyle = 'rgba(11,28,63,0.05)'; c.fillRect(a.left, a.top, x - a.left, a.bottom - a.top);
+      c.strokeStyle = '#5E6678'; c.lineWidth = 1; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(x, a.top); c.lineTo(x, a.bottom); c.stroke();
+      c.font = `bold 12px ${Chart.defaults.font.family}`; c.fillStyle = '#5E6678'; c.textBaseline = 'top';
+      c.textAlign = 'right'; c.fillText('Gerçekleşen', x - 8, a.top + 6); c.textAlign = 'left'; c.fillText('Gelecek', x + 8, a.top + 6); c.restore();
+    },
+    afterDatasetsDraw(ch) {
+      const c = ch.ctx; c.save(); c.font = `bold 13px ${Chart.defaults.font.family}`; c.fillStyle = '#0B1C3F'; c.textBaseline = 'middle';
+      for (const [n, i, dy, hiza] of [[0, 0, 18, 'left'], [0, 1, 18, 'right'], [1, 2, -16, 'center'], [2, 2, 14, 'right']]) {
+        if (!ch.isDatasetVisible(n)) continue;
+        const p = ch.getDatasetMeta(n).data[i]; c.textAlign = hiza; c.fillText('%' + sayi(ch.data.datasets[n].data[i]), p.x - (hiza === 'right' ? 8 : 0), p.y + dy);
+      }
+      c.restore();
+    } };
+  const seri = (label, data, ek = {}) => ({ label, data, borderColor: '#0B1C3F', backgroundColor: 'rgba(94,102,120,0.10)', borderWidth: 2.4, pointRadius: 4, pointHoverRadius: 6, ...ek });
+  new Chart(document.getElementById('ch-anket-tahvil'), {
+    type: 'line', plugins: [cerceve],
+    data: { labels: d.t, datasets: [seri('Gerçekleşen', d.gercek), seri('Tahviller', d.tahvil, { fill: '+1' }), seri('TCMB anketi', d.anket)] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { boxWidth: 12, color: '#5E6678', filter: l => l.datasetIndex > 0 } },
+        tooltip: { filter: o => o.dataIndex !== BUGUN || o.datasetIndex === 0,
+          callbacks: { label: o => `${o.dataset.label}: %${sayi(o.parsed.y)}`, afterBody: o => o.length && o[0].dataIndex > BUGUN ? `Fark: ${sayi(fark(o[0].dataIndex))} puan` : '' } } },
+      scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: false } },
+        y: { min: 15, max: 40, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', stepSize: 5, callback: v => '%' + v } } } }
+  });
+}
+anketTahvilCiz(AT);
 function konutKartCiz(d) {
   const n = d.t.length, son = n - 1, trn = v => sayi(v / 1000, 2), gun = t => { const [y, a, g] = t.split('-').map(Number); return `${g} ${AY_UZUN[a - 1]} ${y}`; };
   const yilBasi = d.t.map((t, i) => i === 0 || t.slice(0, 4) !== d.t[i - 1].slice(0, 4) ? i : -1).filter(i => i >= 0);
