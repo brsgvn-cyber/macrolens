@@ -2,7 +2,7 @@
 import json
 import sys
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
@@ -26,12 +26,30 @@ class TahvilAnket(unittest.TestCase):
         p = [(date(2028, 1, 1), 40), (date(2028, 1, 11), 30), (date(2030, 1, 1), 0)]
         self.assertAlmostEqual(m.ara_deger(p, date(2028, 1, 6)), 35)
 
+    def test_yayimlanmamis_gun_ve_saklanan_aylar(self):
+        """Bugünün değeri yoksa önceki iş gününe dönülür; saklanan aylar değişmeden kalır, yeni ay eklenir."""
+        gunler = [date(2026, 11, 1) + timedelta(days=i) for i in range(46)]      # 1 Kasım - 16 Aralık
+        fiyat = {k: {t: 100.0 for t in gunler} for k in [*m.TUFELI, *m.SABIT]}
+        kupon = {k: 2.0 if k in m.TUFELI else 15.0 for k in fiyat}
+        tufe = {date(y, a, 1): 100.0 for y in range(2023, 2027) for a in range(1, 13)}
+        gun = m.son_gozlem(fiyat, kupon, tufe, date(2026, 12, 18))
+        self.assertEqual(gun, date(2026, 12, 16))
+        self.assertEqual(m.son_gozlem({**fiyat, m.KAGIT: {t: 100.0 for t in gunler[:44]}}, kupon, tufe, gun), date(2026, 12, 14))
+        eski = [{"t": "2026-10-31", "tahvil": 1.0, "anket": 2.0}]
+        anket = {date(2026, 11, 1): 20.0}
+        d = m.hesapla(fiyat, kupon, tufe, anket, anket, gun, eski)
+        self.assertEqual([r["t"] for r in d["seri"]], ["2026-10-31", "2026-11-30", "2026-12-16"])
+        self.assertEqual(d["seri"][0], eski[0])
+        self.assertEqual(d["seri"][-1]["anket"], 20.0)      # Aralık anketi yok: Kasım anketi kullanılır
+        self.assertEqual(len(d["tablo"]), len(m.TUFELI))
+
     def test_yayimlanan_dosya(self):
-        d = json.loads((KOK / "data" / "tahvil_anket.json").read_text(encoding="utf-8"))
+        d = json.loads((KOK / "data" / "makro_seriler.json").read_text(encoding="utf-8"))["tahvil_anket"]
         self.assertEqual(d["seri"][0]["t"], "2023-01-31")
-        self.assertEqual(d["seri"][-1]["t"], d["tablo_tarih"])
+        self.assertEqual(d["seri"][-1]["t"], d["gun"])
+        self.assertTrue(d["tablo"])
         for r in d["seri"]:
-            self.assertEqual(r["tahvil"] is None, r["t"] < d["ihrac"], r)
+            self.assertEqual(r["tahvil"] is None, r["t"] < m.IHRAC.isoformat(), r)
             self.assertIsNotNone(r["anket"])
 
 
