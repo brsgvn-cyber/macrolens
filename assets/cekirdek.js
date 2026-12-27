@@ -418,14 +418,6 @@ document.getElementById('toggleUstCurve').addEventListener('click', function () 
    ========================================================= */
 // Açlık sınırı ve net asgari ücret: kaynak/turkiye.html "Gelirler ve Açlık Sınırı" ile aynı kaynaklı seri (Türk-İş, Ocak ve Temmuz).
 // Yeni dönem açıklandığında kaynak/turkiye.html ile birlikte buraya da eklenir.
-const GELIR = {
-  donem: (() => { const d = []; for (let y = 2017; y <= 2026; y++) { d.push(`${y}-01`); d.push(`${y}-07`); } return d; })(),
-  aclik: [1479.18, 1479.66, 1615.49, 1738.37, 2008.66, 2075.24, 2219.45, 2406.46, 2651.87, 2903.41, 4249.95, 6839.64, 8864.48, 11658.10, 15048.89, 19234.43, 22131.06, 26413.17, 31223.88, 36939.87],
-  asgari: [1404.06, 1404.06, 1603.12, 1603.12, 2020.90, 2020.90, 2324.71, 2324.71, 2825.90, 2825.90, 4253.40, 5500.35, 8506.80, 11402.32, 17002.12, 17002.12, 22104.67, 22104.67, 28075.50, 28075.50],
-  emekli: [null, null, null, null, 1000, 1000, 1000, 1500, 1500, 1500, 2500, 3500, 5500, 7500, 10000, 12500, 14469, 16881, 20000, 23552],
-  memur: [2558, 2721, 2893, 3133, 3512, 3747, 4000, 4230, 4500, 4881, 6429, 9105, 11848, 22017, 32861, 39177, 43726, 50503, 61890, 70224]
-};
-
 function besle(src) {
   const D = window.TERMINAL_DATA, M = D.meta;
   const S = src.site?.turkiye, ok = (ad, f) => { try { f(); } catch (e) { console.warn('[terminal besleme]', ad, e); } };
@@ -493,8 +485,9 @@ function besle(src) {
   });
 
   ok('gelir', () => {
+    const GELIR = src.gelir; if (!GELIR?.donem?.length) return;
     D.hungerWage = { labels: GELIR.donem.map(t => `${t.endsWith('01') ? 'Oca' : 'Tem'} ${t.slice(2, 4)}`), hungerTl: GELIR.aclik, minWageTl: GELIR.asgari, emekliTl: GELIR.emekli, memurTl: GELIR.memur };
-    kay('hunger', '2026-07', 'Türk-İş açlık sınırı; net asgari ücret; SGK en düşük emekli aylığı; Hazine ve Maliye Bakanlığı memur maaşı (Türkiye Detay sayfasıyla aynı seri)'); });
+    kay('hunger', son(GELIR.donem), 'Türk-İş açlık sınırı' + (GELIR.son_aclik ? ` (son açıklama ${tarihTR(GELIR.son_aclik.ay)}: ${GELIR.son_aclik.v.toLocaleString('tr-TR', { minimumFractionDigits: 2 })} TL)` : '') + '; net asgari ücret; SGK en düşük emekli aylığı; Hazine ve Maliye Bakanlığı memur maaşı (Türkiye Detay sayfasıyla aynı seri)'); });
 
   ok('piyasa', () => { const it = src.market?.items; if (!it) return;
     const q = k => it[k]?.price != null ? it[k] : null;
@@ -558,17 +551,17 @@ function besle(src) {
    YENİ PANEL: çizim fonksiyonu masanın modülüne, satırı PANELLER listesine yazılır. YENİ KAYNAK: KAYNAK ve KAYNAK_AD listelerine.
    ========================================================= */
 const KAYNAK = { site: '/data/site.json', market: '/api/market', abd: '/api/abd_egri', fred: '/api/fred', enfl: '/api/enflasyon', fed10y: '/api/fed10y',
-  carry: '/data/carry.json', ppf: '/data/ppf.json', makro: '/data/makro_seriler.json', pmi: '/data/pmi.json', tuik: '/data/tuik.json',
+  carry: '/data/carry.json', ppf: '/data/ppf.json', makro: '/data/makro_seriler.json', pmi: '/data/pmi.json', gelir: '/data/gelir.json', tuik: '/data/tuik.json',
   reelkur: '/data/reelkur_ticaret.json', navlun: '/data/navlun.json', rejim: '/data/fx_regime_signal.json' };
 const KAYNAK_AD = { site: 'Türkiye verileri', market: 'Kur ve piyasa fiyatları', abd: 'ABD Hazine eğrisi', fred: 'ABD ve Euro Bölgesi faizleri (FRED, ECB)', enfl: 'İngiltere ve Japonya enflasyonu',
-  fed10y: 'Fed faizi ve ABD 10Y', carry: 'Carry getirisi', ppf: 'Para piyasası fonları', makro: 'Makro seriler', pmi: 'Sektörel PMI', tuik: 'TÜİK serileri',
+  fed10y: 'Fed faizi ve ABD 10Y', carry: 'Carry getirisi', ppf: 'Para piyasası fonları', makro: 'Makro seriler', pmi: 'Sektörel PMI', gelir: 'Gelirler ve açlık sınırı', tuik: 'TÜİK serileri',
   reelkur: 'Reel kur ve dış ticaret', navlun: 'Navlun', rejim: 'Rejim sinyali' };
 // Masa: kaynak = istenen veriler, sayfa = kartları içeren kaynak sayfalar (assets/klasik.js), modul = masanın kendi kodu
 const MASA = {
   alm: { kaynak: ['site', 'market', 'abd'], sayfa: ['ozet.html'] },
   faiz: { kaynak: ['site', 'fred', 'abd', 'enfl', 'fed10y'], sayfa: ['ana.html'] },
   fx: { kaynak: ['site', 'market', 'abd', 'carry'], sayfa: ['ana.html'], modul: ['/assets/masa-kur.js'] },
-  macro: { kaynak: ['site', 'makro', 'pmi', 'tuik', 'reelkur', 'navlun'], sayfa: ['ana.html', 'turkiye.html'], modul: ['/assets/masa-makro.js'] },
+  macro: { kaynak: ['site', 'makro', 'pmi', 'gelir', 'tuik', 'reelkur', 'navlun'], sayfa: ['ana.html', 'turkiye.html'], modul: ['/assets/masa-makro.js'] },
   tcmb: { kaynak: ['site'], sayfa: ['ana.html', 'turkiye.html'] },
   odemeler: { kaynak: ['site'], modul: ['/assets/masa-odemeler.js'], hazir: () => { const s = bopSnapshotOku(); if (s && bekliyor('site')) bopCiz(s.veri, { tip: 'onbellek', alinma: s.alinma }); } },
   likidite: { kaynak: ['makro'], modul: ['/assets/masa-likidite.js'] },
@@ -589,7 +582,7 @@ const PANELLER = [
   { masa: 'fx', p: 'implied', gerek: ['site'], ciz: () => impliedCiz() },
   { masa: 'fx', p: 'fxTable', gerek: ['site', 'market'], ek: ['abd'], ciz: () => fxTabloCiz() },
   { masa: 'fx', p: 'zimni', gerek: ['site'], ciz: () => zimniCiz() },
-  { masa: 'macro', p: 'hunger', gerek: [], ciz: () => hungerCiz() },
+  { masa: 'macro', p: 'hunger', gerek: ['gelir'], ciz: () => hungerCiz() },
   { masa: 'macro', p: 'misery', gerek: ['makro'], ciz: () => miseryCiz() },
   { masa: 'macro', p: 'twin', gerek: ['makro'], ciz: () => twinCiz() },
   { masa: 'macro', p: 'ipgdp', gerek: ['makro', 'tuik'], ciz: () => ipCiz() },

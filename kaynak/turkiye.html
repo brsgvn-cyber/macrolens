@@ -339,25 +339,20 @@
     <div class="esd-not">Kaynak: TCMB Piyasa Katılımcıları Anketi (EVDS, bie_pkauo, uygun ortalamalar). Tablodaki tüm rakamlar anket katılımcılarının beklentileridir; <b>TCMB anketi sonucudur, MacroLenz tahmini değildir.</b> Cari işlemler dengesi milyon dolardan milyar dolara çevrilmiştir. Eğilim sütunu aynı 12 ayın seyrini gösterir.</div>
   </div>
 
-  <!-- Anket ve tahvil enflasyonu (2026-12-27): rakamlar 24 Aralık 2026 kesitidir, AT sabitinde durur; kendiliğinden güncellenmez. -->
+  <!-- Anket ve tahvil enflasyonu (2026-12-27): rakamlar ve metin data/makro_seriler.json tahvil_anket.yillar verisinden yazılır (scripts/tahvil_anket.py, her iş günü) -->
   <div class="card" id="card-anket-tahvil">
-    <div class="card-title">Enflasyon Düşecek mi? Anket ile Tahvil Fiyatları Farklı Yönleri Gösteriyor</div>
-    <div class="card-sub">Yıl sonu yıllık enflasyon, %. TCMB anketine katılan piyasa profesyonelleri enflasyonun gerilemesini bekliyor. Hazine tahvillerinin fiyatlarından hesaplanan başabaş enflasyon ise gerilemeye işaret etmiyor.</div>
-    <div class="chart-wrap" style="height:400px"><canvas id="ch-anket-tahvil" role="img" aria-label="Yıl sonu enflasyonu: 2025 ve Kasım 2026 gerçekleşen, 2027 ve 2028 için tahvillerin ima ettiği oran ve TCMB anketi"></canvas></div>
-    <div class="at-ust"><b>Oranlar hangi tahvilden geliyor?</b><span>24 Aralık 2026 işlemleri</span></div>
+    <div class="card-title" id="at-baslik">Enflasyon Düşecek mi?</div>
+    <div class="card-sub">Yıl sonu yıllık enflasyon, %. <span id="at-alt"></span></div>
+    <div class="chart-wrap" style="height:400px"><canvas id="ch-anket-tahvil" role="img" aria-label="Yıl sonu enflasyonu: gerçekleşen, tahvillerin ima ettiği oran ve TCMB anketi"></canvas></div>
+    <div class="at-ust"><b>Oranlar hangi tahvilden geliyor?</b><span id="at-tarih"></span></div>
     <div class="at-tablo"><table id="tbl-anket-tahvil"><thead><tr><th>TÜFE'ye endeksli tahvil</th><th class="num">Sabit getiri</th><th class="num">Reel getiri</th><th class="num">Yıl</th><th class="num">Tahviller</th><th class="num">TCMB anketi</th><th class="num">Fark, puan</th></tr></thead><tbody></tbody></table></div>
-    <div class="yorum"><b>Tablo nasıl okunur?</b> 2027 oranı doğrudan Aralık 2027 vadeli tahvilden gelir. Mayıs 2029 vadeli tahvil, vadesine kadarki toplam enflasyonu verir; 2027'nin payı çıkarılınca 2028 oranı kalır.</div>
+    <div class="yorum"><b>Tablo nasıl okunur?</b> <span id="at-okuma"></span></div>
     <details class="at-nasil"><summary>Nasıl hesaplandı?</summary>
-      <ol>
-        <li><b>İki getiri karşılaştırılır.</b> 24 Aralık'ta Mayıs 2029 vadeli TÜFE'ye endeksli tahvil, enflasyonun üzerine yıllık %6,25 getiri sunuyordu. Hazine eğrisinde aynı vadenin sabit getirisi %41,65 idi.</li>
-        <li><b>Başabaş enflasyon bulunur.</b> İki tahvilin aynı kazancı sağladığı enflasyon oranı 1,4165 / 1,0625 - 1 işlemiyle %33,3 çıkar. Bu, vadeye kadarki yıllık ortalamadır.</li>
-        <li><b>Ortalama yıllara ayrılır.</b> Aralık 2027 vadeli tahvil 2027 için %32,3 verir. Bu oran Mayıs 2029'a kadarki toplamdan çıkarılınca 2028 için %33,6 kalır. Hesapta endeksin üç aylık gecikmesi ve mevsim etkisi dikkate alınır; kuponların, enflasyonun üzerine tahvilin reel getirisi kadar faizle yeniden yatırıldığı varsayılır.</li>
-        <li><b>Anket aynı süreye getirilir.</b> İlk yıl için 12 ay sonrası beklentisi (%24,1), kalan 1,4 yıl için 24 ay sonrası beklentisi (%18,6) alınır. Yıllık ortalama %20,9 olur; tahvillerle arasındaki fark 12,4 puandır.</li>
-      </ol>
+      <ol id="at-adim"></ol>
       <p><b>Farkın tamamı beklenti değildir.</b> Sabit getirili tahvil alan yatırımcı enflasyon riskini üstlenir ve bunun için ek getiri ister; bu risk primi de başabaş oranın içindedir. TÜFE'ye endeksli tahvillerin az işlem görmesi ise ters yönde çalışır: düşük likidite reel getiriyi yükseltir, bu da hesaplanan enflasyonu olduğundan düşük gösterebilir.</p>
       <p><b>Tahviller de yanılabilir.</b> Ekim 2021'de tahvil fiyatları Haziran 2025'e kadar yıllık ortalama %16,3 enflasyona işaret ediyordu; gerçekleşen oran yaklaşık %58 oldu.</p>
     </details>
-    <div class="src">Kapsam: 24 Aralık 2026; sabit getiri Hazine eğrisinden, aynı vade; vergi hariç. 2029'un ilk aylarında enflasyonun 2028 hızıyla sürdüğü varsayılır. Kaynak: Borsa İstanbul, Hazine ve Maliye Bakanlığı, TÜİK, TCMB. Oranlar tahvil fiyatlarının ima ettiği değerler ve anket sonucudur, <b>MacroLenz tahmini değildir.</b> Getiri eğrilerinden enflasyon telafisi hesabı için: Murat Duran, Eda Gülşen ve Refet Gürkaynak, Türkiye İçin Getiri Eğrileri Kullanılarak Enflasyon Telafisi Tahmin Edilmesi, TCMB Çalışma Tebliği 11/22, 2011.</div>
+    <div class="src"><span id="at-kapsam"></span> Kaynak: TCMB (EVDS), Hazine ve Maliye Bakanlığı, TÜİK. Oranlar tahvil fiyatlarının ima ettiği değerler ve anket sonucudur, <b>MacroLenz tahmini değildir.</b> Getiri eğrilerinden enflasyon telafisi hesabı için: Murat Duran, Eda Gülşen ve Refet Gürkaynak, Türkiye İçin Getiri Eğrileri Kullanılarak Enflasyon Telafisi Tahmin Edilmesi, TCMB Çalışma Tebliği 11/22, 2011.</div>
   </div>
 
   <!-- 12 ay önce beklenen ve gerçekleşen (2026-12-27): data/makro_seriler.json beklenti_gercek; metindeki sayılar veriden yazılır -->
@@ -390,7 +385,7 @@
     <div class="src" id="carry-kaynak"></div>
   </div>
 
-  <div class="sec-head"><div class="sec-titles"><h2 class="sec-title">Gelirler ve Açlık Sınırı</h2><p class="sec-subtitle">Açlık sınırı, net asgari ücret, en düşük emekli aylığı ve memur maaşı, 2017-2026</p></div><span class="sec-line"></span></div>
+  <div class="sec-head"><div class="sec-titles"><h2 class="sec-title">Gelirler ve Açlık Sınırı</h2><p class="sec-subtitle">Açlık sınırı, net asgari ücret, en düşük emekli aylığı ve memur maaşı, <span id="gelir-yil"></span></p></div><span class="sec-line"></span></div>
   <div class="card" id="card-gelir">
     <div class="card-head">
       <div><div class="card-title">Aylık net tutarlar (TL)</div>
@@ -571,17 +566,12 @@ function anket(a) {
 
 // ---------- Gelirler ve açlık sınırı ----------
 // Dönem: yıl ve ay (1 = Ocak, 7 = Temmuz). null = o dönemde kaynaklı değer yok.
-const DONEM = [];
-for (let y = 2017; y <= 2026; y++) { DONEM.push(`${y}-01`); DONEM.push(`${y}-07`); }
+let DONEM = [], SON_ACLIK;   // data/gelir.json
 const G = {
-  aclik: { ad: 'Açlık sınırı (Türk-İş, 4 kişilik aile)', renk: '#B3403A', kesik: [6, 4],
-    v: [1479.18, 1479.66, 1615.49, 1738.37, 2008.66, 2075.24, 2219.45, 2406.46, 2651.87, 2903.41, 4249.95, 6839.64, 8864.48, 11658.10, 15048.89, 19234.43, 22131.06, 26413.17, 31223.88, 36939.87] },
-  asgari: { ad: 'Net asgari ücret', renk: '#0B1C3F',
-    v: [1404.06, 1404.06, 1603.12, 1603.12, 2020.90, 2020.90, 2324.71, 2324.71, 2825.90, 2825.90, 4253.40, 5500.35, 8506.80, 11402.32, 17002.12, 17002.12, 22104.67, 22104.67, 28075.50, 28075.50] },
-  emekli: { ad: 'En düşük emekli aylığı', renk: '#C9A84C',
-    v: [null, null, null, null, 1000, 1000, 1000, 1500, 1500, 1500, 2500, 3500, 5500, 7500, 10000, 12500, 14469, 16881, 20000, 23552] },
-  memur: { ad: 'En düşük memur maaşı (evli, eşi çalışmayan, 2 çocuklu)', renk: '#2E7D5B',
-    v: [2558, 2721, 2893, 3133, 3512, 3747, 4000, 4230, 4500, 4881, 6429, 9105, 11848, 22017, 32861, 39177, 43726, 50503, 61890, 70224] },
+  aclik: { ad: 'Açlık sınırı (Türk-İş, 4 kişilik aile)', renk: '#B3403A', kesik: [6, 4], v: [] },
+  asgari: { ad: 'Net asgari ücret', renk: '#0B1C3F', v: [] },
+  emekli: { ad: 'En düşük emekli aylığı', renk: '#C9A84C', v: [] },
+  memur: { ad: 'En düşük memur maaşı (evli, eşi çalışmayan, 2 çocuklu)', renk: '#2E7D5B', v: [] },
 };
 const donemAd = t => `${t.slice(5) === '01' ? 'Ocak' : 'Temmuz'} ${t.slice(0, 4)}`;
 let gelirChart;
@@ -598,14 +588,14 @@ function gelir(olcek) {
         tooltip: { filter: c => c.parsed.y != null, itemSort: (a, b) => b.parsed.y - a.parsed.y,
           callbacks: { title: c => donemAd(DONEM[c[0].dataIndex]), label: c => {
             const a = G.aclik.v[c.dataIndex], y = c.parsed.y;
-            const ek = c.dataset.label.startsWith('Açlık') ? '' : `  (açlık sınırının %${sayi(y / a * 100, 0)}'i)`;
+            const ek = c.dataset.label.startsWith('Açlık') || a == null ? '' : `  (açlık sınırının %${sayi(y / a * 100, 0)}'i)`;
             return `${c.dataset.label}: ${sayi(y, 2)} TL${ek}`; } } } },
       scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } },
         y: { type: olcek, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => olcek === 'logarithmic' && ![1000, 2000, 5000, 10000, 20000, 50000, 100000].includes(v) ? '' : sayi(v, 0) + ' TL' } } } }
   });
 }
 function altinda(k) {
-  return DONEM.filter((t, i) => G[k].v[i] != null && G[k].v[i] < G.aclik.v[i]);
+  return DONEM.filter((t, i) => G[k].v[i] != null && G.aclik.v[i] != null && G[k].v[i] < G.aclik.v[i]);
 }
 function aralik(liste) {
   // ardışık dönemleri "Temmuz 2017 - Ocak 2018" biçiminde birleştir
@@ -616,14 +606,14 @@ function aralik(liste) {
 }
 function gelirMetin() {
   const asg = altinda('asgari'), em = altinda('emekli'), me = altinda('memur');
-  const emDolu = G.emekli.v.filter(v => v != null).length;
+  const emDolu = G.emekli.v.filter((v, i) => v != null && G.aclik.v[i] != null).length;
   document.getElementById('gelir-yorum').innerHTML =
-    `<b>Kısa değerlendirme.</b> Net asgari ücret incelenen 20 dönemin ${asg.length}'inde Türk-İş açlık sınırının altında kaldı: ${aralik(asg)}. ` +
-    `Ocak zammıyla açlık sınırının üzerine çıktığı yıllar: ${DONEM.filter((t, i) => t.endsWith('-01') && G.asgari.v[i] >= G.aclik.v[i]).map(t => t.slice(0, 4)).join(', ')}. Bu yıllarda da Temmuz'a gelindiğinde gıda fiyatlarındaki artış farkı yeniden açtı. ` +
+    `<b>Kısa değerlendirme.</b> Net asgari ücret incelenen ${DONEM.filter((t, i) => G.asgari.v[i] != null && G.aclik.v[i] != null).length} dönemin ${asg.length}'inde Türk-İş açlık sınırının altında kaldı: ${aralik(asg)}. ` +
+    `Ocak zammıyla açlık sınırının üzerine çıktığı yıllar: ${DONEM.filter((t, i) => t.endsWith('-01') && G.aclik.v[i] != null && G.asgari.v[i] >= G.aclik.v[i]).map(t => t.slice(0, 4)).join(', ')}. Bu yıllarda da Temmuz'a gelindiğinde gıda fiyatlarındaki artış farkı yeniden açtı. ` +
     `Ocak döneminde bile açlık sınırının altında başlanan yıllar: ${DONEM.filter((t, i) => t.endsWith('-01') && G.asgari.v[i] < G.aclik.v[i]).map(t => t.slice(0, 4)).join(', ')}. ` +
     `En düşük emekli aylığı, uygulamanın başladığı 2019'dan bu yana ${emDolu} dönemin ${em.length === emDolu ? 'tamamında' : em.length + "'inde"} açlık sınırının altında kaldı. ` +
     `En düşük memur maaşı (aile yardımı dahil) ${me.length ? 'şu dönemlerde açlık sınırının altına indi: ' + aralik(me) : 'incelenen dönemlerin hiçbirinde açlık sınırının altına inmedi'}; Temmuz 2023'teki seyyanen ödemeyle fark belirgin biçimde açıldı. ` +
-    `Türk-İş'e göre açlık sınırı Ekim 2026'da 38.024,03 TL oldu.`;
+    (SON_ACLIK ? `Türk-İş'e göre açlık sınırı ${AY_TAM(SON_ACLIK.ay)} döneminde ${sayi(SON_ACLIK.v, 2)} TL oldu.` : '');
   document.getElementById('gelir-kaynak').innerHTML =
     `Kaynaklar: ` +
     `<b>Açlık sınırı:</b> Türk-İş Açlık ve Yoksulluk Sınırı araştırması, ilgili yılın Ocak ve Temmuz ayı açıklamaları (4 kişilik aile, aylık gıda harcaması). ` +
@@ -719,7 +709,11 @@ document.getElementById('carry-sec').addEventListener('click', e => {
 
 const gncl = z => { if (!z) return; const d = new Date(z); const t = d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false }).replace(':', '.'); document.getElementById('guncel-veri').innerHTML = `Son veri güncellemesi: ${t}`; };
 fetch('/data/site.json', { cache: 'no-store' }).then(r => r.json()).then(d => { gncl(d.olusturma_zamani); if (d.turkiye?.anket) anket(d.turkiye.anket); else document.getElementById('card-pka').hidden = true; });
-gelir('linear'); gelirMetin();
+fetch('/data/gelir.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
+  DONEM = d.donem; SON_ACLIK = d.son_aclik; for (const k in G) G[k].v = d[k];
+  document.getElementById('gelir-yil').textContent = `${DONEM[0].slice(0, 4)}-${DONEM[DONEM.length - 1].slice(0, 4)}`;
+  gelir('linear'); gelirMetin();
+}).catch(e => { console.warn(e); document.getElementById('card-gelir').hidden = true; });
 document.getElementById('gelir-sec').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('#gelir-sec button').forEach(x => x.classList.toggle('on', x === b)); gelir(b.dataset.k);
@@ -799,11 +793,10 @@ function yorungeCiz(n) {
     plugins: [etiket]
   });
 }
-// ---- Anket ve tahvil enflasyonu (2026-12-27): 24 Aralık 2026 kesiti ----
-const AT = { t: ['2025', 'Kasım 2026', '2027', '2028'], gercek: [30.9, 30.1, null, null], tahvil: [null, 30.1, 32.3, 33.6], anket: [null, 30.1, 24.1, 18.6],
-  kagit: [{ kod: 'TRT151227T16', vade: 'Aralık 2027', sabit: 41.33, reel: 7.14, i: 2 }, { kod: 'TRT020529T18', vade: 'Mayıs 2029', sabit: 41.65, reel: 6.25, i: 3 }] };
+// ---- Anket ve tahvil enflasyonu (data/makro_seriler.json tahvil_anket; her iş günü) ----
 function anketTahvilCiz(d) {
   const fark = i => d.tahvil[i] - d.anket[i], BUGUN = 1;
+  const hepsi = [...d.gercek, ...d.tahvil, ...d.anket].filter(v => v != null), alt = Math.floor((Math.min(...hepsi) - 2.5) / 5) * 5, ust = Math.ceil((Math.max(...hepsi) + 2.5) / 5) * 5;
   document.querySelector('#tbl-anket-tahvil tbody').innerHTML = d.kagit.map(k => `<tr><td>${k.kod}<small>${k.vade}</small></td>` +
     [['Sabit getiri', '%' + sayi(k.sabit, 2)], ['Reel getiri', '%' + sayi(k.reel, 2)], ['Yıl', d.t[k.i]], ['Tahviller', `<b>%${sayi(d.tahvil[k.i])}</b>`], ['TCMB anketi', '%' + sayi(d.anket[k.i])], ['Fark, puan', sayi(fark(k.i))]]
       .map(([ad, v]) => `<td class="num" data-ad="${ad}">${v}</td>`).join('') + '</tr>').join('');
@@ -833,10 +826,27 @@ function anketTahvilCiz(d) {
         tooltip: { filter: o => o.dataIndex !== BUGUN || o.datasetIndex === 0,
           callbacks: { label: o => `${o.dataset.label}: %${sayi(o.parsed.y)}`, afterBody: o => o.length && o[0].dataIndex > BUGUN ? `Fark: ${sayi(fark(o[0].dataIndex))} puan` : '' } } },
       scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: false } },
-        y: { min: 15, max: 40, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', stepSize: 5, callback: v => '%' + v } } } }
+        y: { min: alt, max: ust, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', stepSize: 5, callback: v => '%' + v } } } }
   });
 }
-anketTahvilCiz(AT);
+function anketTahvilKur(T) {
+  const { gercek: g, satir: s } = T.yillar, yaz = (id, h) => { document.getElementById(id).innerHTML = h; };
+  const gun = `${+T.gun.slice(8)} ${AY_TAM(T.gun.slice(0, 7))}`, son = g[1].v, [y1, y2] = s, getiri = k => T.tablo.find(x => x.kod === k.kod);
+  // Son nokta ile ikinci yıl karşılaştırılır; yarım puandan küçük fark yatay sayılır
+  const yon = v => v < son - 0.5 ? -1 : v > son + 0.5 ? 1 : 0, ya = yon(y2.anket), yt = yon(y2.tahvil);
+  yaz('at-baslik', `Enflasyon Düşecek mi? ${ya < 0 && yt >= 0 ? 'Anket ile Tahvil Fiyatları Farklı Yönleri Gösteriyor' : 'Anket ve Tahvil Fiyatları Ne Diyor?'}`);
+  yaz('at-alt', `TCMB anketine katılan piyasa profesyonelleri enflasyonun ${['gerilemesini', 'yatay seyretmesini', 'yükselmesini'][ya + 1]} bekliyor. Hazine tahvillerinin fiyatlarından hesaplanan başabaş enflasyon ${ya < 0 && yt >= 0 ? 'ise gerilemeye işaret etmiyor' : ['gerilemeye', 'yatay seyre', 'yükselişe'][yt + 1] + ' işaret ediyor'}.`);
+  yaz('at-tarih', `${gun} değerleri`);
+  yaz('at-okuma', `${y1.yil} oranı ${AY_TAM(y1.vade)} vadeli tahvilden gelir. ${AY_TAM(y2.vade)} vadeli tahvil, vadesine kadarki toplam enflasyonu verir; önceki dönemin payı çıkarılınca ${y2.yil} oranı kalır.`);
+  yaz('at-kapsam', `Kapsam: ${gun}; TCMB'nin gösterge niteliğindeki günlük tahvil değerlerinden MacroLenz hesabı. Sabit getiri aynı vade için en yakın iki sabit kuponlu tahvilin ara değeri; vergi hariç. Son tahvilin ${y2.yil} sonrasına uzanan aylarında enflasyonun ${y2.yil} hızıyla sürdüğü varsayılır.`);
+  const k = getiri(y2), uc = T.seri[T.seri.length - 1], m29 = T.tablo.find(x => x.kod === 'TRT020529T18'), kalan = (new Date('2029-05-02') - new Date(T.gun)) / 864e5 / 365 - 1;
+  yaz('at-adim', `<li><b>İki getiri karşılaştırılır.</b> ${gun} tarihinde ${AY_TAM(y2.vade)} vadeli TÜFE'ye endeksli tahvil, enflasyonun üzerine yıllık %${sayi(k.reel, 2)} getiri sunuyordu. Aynı vadenin sabit getirisi %${sayi(k.sabit, 2)} idi.</li>` +
+    `<li><b>Başabaş enflasyon bulunur.</b> İki tahvilin aynı kazancı sağladığı enflasyon oranı ${sayi(1 + k.sabit / 100, 4)} / ${sayi(1 + k.reel / 100, 4)} - 1 işlemiyle %${sayi(k.enflasyon)} çıkar. Bu, vadeye kadarki yıllık ortalamadır.</li>` +
+    `<li><b>Ortalama yıllara ayrılır.</b> ${AY_TAM(y1.vade)} vadeli tahvil ${y1.yil} için %${sayi(y1.tahvil)} verir. Bu oran ${AY_TAM(y2.vade)} vadesine kadarki toplamdan çıkarılınca ${y2.yil} için %${sayi(y2.tahvil)} kalır. Hesapta endeksin üç aylık gecikmesi ve son on yılın TÜFE verisinden bulunan mevsim etkisi dikkate alınır; kuponların, enflasyonun üzerine tahvilin reel getirisi kadar faizle yeniden yatırıldığı varsayılır.</li>` +
+    (m29 && kalan > 0 ? `<li><b>Anket aynı süreye getirilir.</b> Mayıs 2029 vadesi için ilk yılda 12 ay sonrası, kalan ${sayi(kalan)} yılda 24 ay sonrası beklentisi alınır. Yıllık ortalama %${sayi(uc.anket)} olur; tahvillerle arasındaki fark ${sayi(uc.tahvil - uc.anket)} puandır. Grafikteki ${y1.yil} ve ${y2.yil} anket değerleri, yıl sonuna kalan süreye göre aynı beklentilerden gelir.</li>` : ''));
+  anketTahvilCiz({ t: [g[0].t.slice(0, 4), AY_TAM(g[1].t), `${y1.yil}`, `${y2.yil}`], gercek: [g[0].v, son, null, null], tahvil: [null, son, y1.tahvil, y2.tahvil], anket: [null, son, y1.anket, y2.anket],
+    kagit: s.map((x, i) => ({ kod: x.kod, vade: AY_TAM(x.vade), sabit: getiri(x).sabit, reel: getiri(x).reel, i: i + 2 })) });
+}
 // ---- 12 ay önce beklenen ve gerçekleşen (2026-12-27): üç panel, ortak imleç. Veri: scripts/beklenti_gercek.py ----
 function beklentiGercekCiz({ monthlyData: d, ozet: o, son_anket: a, ilk_anket }) {
   const $i = k => document.getElementById(k), kart = $i('card-bg'), son = d[d.length - 1];
@@ -972,12 +982,13 @@ function tahvilAnketKur(d) {
   });
 }
 fetch('/data/makro_seriler.json', { cache: 'no-store' }).then(r => r.json()).then(m => {
+  try { anketTahvilKur(m.tahvil_anket); } catch (e) { console.warn(e); document.getElementById('card-anket-tahvil').hidden = true; }
   try { tahvilAnketKur(m.tahvil_anket); } catch (e) { console.warn(e); document.getElementById('card-tahvilanket').hidden = true; }
   try { konutKartCiz(m.konut_kart); } catch (e) { console.warn(e); document.getElementById('card-konutkart').hidden = true; }
   try { beklentiGercekCiz(m.beklenti_gercek); } catch (e) { console.warn(e); document.getElementById('card-bg').hidden = true; }
   barroCiz(m.barro); IKIZ = m.ikiz; ikizCiz('k12'); yorungeCiz(m.yorunge);
   document.getElementById('makro-meta').textContent = `Son gözlemler: ${m.barro[m.barro.length - 1].c.replace('-Ç', ' Ç')}, ${AY_TAM(m.yorunge[m.yorunge.length - 1].t)}`;
-}).catch(() => { document.getElementById('makro').hidden = true; ['card-barro', 'card-ikiz', 'card-yorunge', 'card-konutkart', 'card-bg', 'card-tahvilanket'].forEach(i => document.getElementById(i).hidden = true); });
+}).catch(() => { document.getElementById('makro').hidden = true; ['card-barro', 'card-ikiz', 'card-yorunge', 'card-konutkart', 'card-bg', 'card-tahvilanket', 'card-anket-tahvil'].forEach(i => document.getElementById(i).hidden = true); });
 document.getElementById('ikiz-sec').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('#ikiz-sec button').forEach(x => x.classList.toggle('on', x === b)); ikizCiz(b.dataset.k);
