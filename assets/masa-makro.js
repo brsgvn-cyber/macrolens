@@ -11,6 +11,7 @@ function hungerCiz() {
       plugins: { tooltip: { filter: c => c.parsed.y != null, itemSort: (a, b) => b.parsed.y - a.parsed.y, callbacks: { label: c => `${c.dataset.label}: ${num(c.parsed.y, 0)} TL` +
         (c.datasetIndex > 0 && D.hungerTl[c.dataIndex] ? ` (açlık sınırının %${num(c.parsed.y / D.hungerTl[c.dataIndex] * 100, 0)}'i)` : '') } } },
       scales: { x: { ticks: { maxRotation: 0, autoSkip: true } }, y: { ticks: { callback: v => num(v, 0) } } } } });
+  SORU.yaz($('hungerWageChart').closest('.panel'), SORU.asgari(SRC.gelir));
 }
 
 function miseryCiz() {

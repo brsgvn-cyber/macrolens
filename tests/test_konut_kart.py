@@ -18,6 +18,12 @@ class KonutKart(unittest.TestCase):
         r = m.konut_kart_birlestir([("2024-06-21", 446.04, 1440.06), ("2024-06-28", 1, 1)], {"2024-06-28": 446684702.0, "2024-07-05": 1.0}, {"2024-06-28": 1467956694.0})
         self.assertEqual(r, {"t": ["2024-06-21", "2024-06-28"], "konut": [446.0, 446.7], "kart": [1440.1, 1468.0]})
 
+    def test_hanehalki_borcu(self):
+        s = {k: {"2025-12-19": 1e6 * i, "2026-12-18": 2e6 * i} for i, k in enumerate(m.BORC, 1)}
+        r = m.hanehalki_borcu(s)
+        self.assertEqual((r["t"], r["kart"]), (["2025-12-19", "2026-12-18"], [5.0, 10.0]))
+        self.assertIsNone(m.hanehalki_borcu({**s, "kart": {"2026-12-18": 1.0}}))
+
     def guncelle(self, kk, hesap):
         with tempfile.TemporaryDirectory() as k:
             yol = Path(k) / "m.json"

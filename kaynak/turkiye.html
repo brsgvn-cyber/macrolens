@@ -128,7 +128,6 @@
   .toplamlar.carry-kutular { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   @media (max-width: 900px) { .toplamlar.carry-kutular { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 520px) { .toplamlar.carry-kutular { grid-template-columns: 1fr; } }
-  .ta-vurgu { font-size: 1.1em; font-weight: 700; color: var(--accent-gold2); margin-bottom: 6px; }
   .ta-bas { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; margin: 16px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); font-weight: 700; color: var(--navy); }
   .ta-bas span { font-size: 12px; font-weight: 400; color: var(--muted); }
   .ta-tablo { overflow-x: auto; }
@@ -298,7 +297,7 @@
     .at-tablo td.num::before { content: attr(data-ad); display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
   }
   /* 12 ay önce beklenen ve gerçekleşen, üç panel (2026-12-27); renkler tema değişkenlerinden */
-  .bg-vurgu { font-weight: 700; color: var(--down); margin-bottom: 4px; }
+  .bg-soru { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
   .bg-gosterge { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; font-size: 13px; color: var(--muted); margin-top: 6px; }
   .bg-gosterge b { color: var(--navy); }
   .bg-gosterge i { display: inline-block; width: 28px; border-top: 2px solid var(--text); vertical-align: middle; margin-right: 6px; }
@@ -357,14 +356,14 @@
 
   <!-- 12 ay önce beklenen ve gerçekleşen (2026-12-27): data/makro_seriler.json beklenti_gercek; metindeki sayılar veriden yazılır -->
   <div class="card" id="card-bg">
-    <div class="card-title" id="bg-baslik">12 Ay Önce Beklenen ve Gerçekleşen Enflasyon</div>
-    <div class="bg-vurgu" id="bg-vurgu"></div>
+    <div class="card-title">12 Ay Önce Beklenen ve Gerçekleşen Enflasyon</div>
     <div class="card-sub">TCMB, Piyasa Katılımcıları Anketi'nde her ay 12 ay sonrasının enflasyonunu ve politika faizini sorar. Kesikli çizgi bir yıl önceki beklentiyi, düz çizgi aynı ayda gerçekleşeni gösterir; aradaki alan tahmin hatasıdır.</div>
     <div class="bg-gosterge"><b>12 ay önce beklenen ve gerçekleşen, %</b><span><i class="kesik"></i>12 ay önce beklenen</span><span><i></i>Gerçekleşen</span></div>
     <div class="bg-ust"><b>Yıllık enflasyon</b><span id="bg-durum-enf"></span></div>
     <div class="chart-wrap" style="height:210px"><canvas id="ch-bg-enf" role="img" aria-label="Yıllık enflasyon: 12 ay önce beklenen ve gerçekleşen, aylık"></canvas></div>
     <div class="bg-ust"><b>Politika faizi</b><span id="bg-durum-faiz"></span></div>
     <div class="chart-wrap" style="height:160px"><canvas id="ch-bg-faiz" role="img" aria-label="Politika faizi: 12 ay önce beklenen ve gerçekleşen, aylık"></canvas></div>
+    <div class="bg-soru" id="bg-reel-soru"><div class="card-title">Reel politika faizi</div></div>
     <div class="bg-ust"><b>Reel politika faizi</b><span id="bg-durum-reel"></span></div>
     <div class="chart-wrap" style="height:190px"><canvas id="ch-bg-reel" role="img" aria-label="Reel politika faizi: 12 ay önce beklenen ve gerçekleşen, aylık"></canvas></div>
     <div class="bg-eksen">Gerçekleştiği ay →</div>
@@ -417,11 +416,10 @@
     <div class="card-title">İşsizlik Oranı ve İstihdam Oranı (mevsim etkisinden arındırılmış, 2020'den bugüne)</div>
     <div class="card-sub">Her nokta bir ay; çizgi aylar boyunca izlenen yolu gösterir. Yatay eksen istihdam oranı, dikey eksen işsizlik oranı (%). Kırmızı bölüm son 12 ay; üçgenler dönemin en yüksek ve en düşük işsizlik ayları ile son veriyi işaretler.</div>
     <div class="chart-wrap" style="height:460px"><canvas id="ch-yorunge"></canvas></div>
-    <div class="src">Kaynak: TÜİK Temel İşgücü Göstergeleri (15+ yaş, mevsim etkisinden arındırılmış), EVDS bie_tisguc.</div>
+    <div class="src">Kaynak: TÜİK Temel İşgücü Göstergeleri (15+ yaş, mevsim etkisinden arındırılmış), EVDS bie_tisguc. Başlıktaki karşılaştırma son üç ayın ortalamasını bir yıl önceki aynı üç ayla yapar; 0,2 puandan küçük değişim yatay sayılır.</div>
   </div>
   <div class="card" id="card-tahvilanket">
     <div class="card-title">Tahviller TCMB anketinden ne zaman koptu?</div>
-    <div class="ta-vurgu" id="ta-vurgu"></div>
     <div class="card-sub">Anket, TCMB Piyasa Katılımcıları Anketi'ndeki 12 ve 24 ay sonrası yıllık enflasyon (TÜFE) beklentisidir. Anketi Ocak 2023'ten, tahvilleri kâğıdın ihraç edildiği Mayıs 2024'ten bu yana izliyoruz. Ocak 2025'te tahvillerin dediği enflasyon anketin yaklaşık 6 puan üstündeydi; Mart 2025'te tahviller %33'e çıktı, anket %19'da kaldı.<span id="ta-ara"></span></div>
     <div class="ta-bas">Tahviller ve TCMB anketindeki enflasyon beklentisi ne diyor?<span>ikisi de Mayıs 2029'a kadar yıllık ortalama</span></div>
     <div class="secici" id="ta-sec"><button data-bas="2023" class="on">Tümü (2023–2026)</button><button data-bas="2025">2025–2026</button></div>
@@ -429,7 +427,7 @@
     <div class="ta-bas">Vadeye göre tahvillerin dediği<span id="ta-tarih"></span></div>
     <div class="ta-tablo"><table id="tbl-tahvilanket"><thead><tr><th>TÜFE'li tahvil</th><th class="num">Sabit, eğri</th><th class="num">TÜFE'li, reel</th><th class="num">Enflasyon</th></tr></thead><tbody></tbody></table></div>
     <div class="src"><b>Kapsam:</b> Anket Ocak 2023, tahviller Mayıs 2024 – <span id="ta-son"></span>. TÜFE'li TRT020529T18 (ilk ihraç 8 Mayıs 2024), sabit getiri aynı vade. Vergi hariç.<br>
-      <b>Yöntem:</b> TCMB Piyasa Katılımcıları Anketi'nde ilk yıl için 12 ay, sonrası için 24 ay sonrası yıllık TÜFE beklentisi; anketi yanıtlayanların beklentisidir, TCMB'nin kendi tahmini veya politika faizi beklentisi değildir. Tahvil getirileri TCMB'nin gösterge niteliğindeki günlük tahvil değerlerinden MacroLenz hesabıdır; grafikte ay sonları ve son iş günü. Sabit getiri, vadeye en yakın iki sabit kuponlu tahvilin ara değeridir. Endeks gecikmesi düzeltilmedi. Tahvillerin dediği enflasyon risk primini de içerir; MacroLenz tahmini değildir.<br>
+      <b>Yöntem:</b> TCMB Piyasa Katılımcıları Anketi'nde ilk yıl için 12 ay, sonrası için 24 ay sonrası yıllık TÜFE beklentisi; anketi yanıtlayanların beklentisidir, TCMB'nin kendi tahmini veya politika faizi beklentisi değildir. Tahvil getirileri TCMB'nin gösterge niteliğindeki günlük tahvil değerlerinden MacroLenz hesabıdır; grafikte ay sonları ve son iş günü. Sabit getiri, vadeye en yakın iki sabit kuponlu tahvilin ara değeridir. Kopma, farkın ilk kez 10 puanı aştığı aydır. Endeks gecikmesi düzeltilmedi. Tahvillerin dediği enflasyon risk primini de içerir; MacroLenz tahmini değildir.<br>
       <b>Kaynak:</b> TCMB (EVDS), Hazine ve Maliye Bakanlığı, TÜİK.</div>
   </div>
   <div class="card" id="card-konutkart">
@@ -437,7 +435,7 @@
     <div class="card-sub">Bankacılık sektörü, haftalık, trilyon TL. Tutarlar nominaldir, enflasyondan arındırılmamıştır.</div>
     <div class="chart-wrap" style="height:400px"><canvas id="ch-konutkart"></canvas></div>
     <div class="yorum" id="konutkart-yorum"></div>
-    <div class="src">Kaynak: TCMB EVDS, Bankacılık Sektörü Seçilmiş Kredi Büyüklükleri (yurt içi şubeler; konut kredisi TP.HPBITABLO6.3, bireysel kredi kartları TP.HPBITABLO6.16, TL ve yabancı para toplamı). 28 Haziran 2024 öncesi, EVDS arşiv tablosundaki (bie_bftukkre) mevduat, kalkınma ve yatırım ile katılım bankalarının toplamıdır; iki tablo ortak haftalarda aynı sonucu verir. Takipteki alacaklar ve finansman şirketleri dahil değildir. Kart bakiyesi taksitli ve taksitsiz harcamaların tamamını kapsar; tümü faiz işleyen borç değildir.</div>
+    <div class="src">Kaynak: TCMB EVDS, Bankacılık Sektörü Seçilmiş Kredi Büyüklükleri (yurt içi şubeler; konut kredisi TP.HPBITABLO6.3, bireysel kredi kartları TP.HPBITABLO6.16, TL ve yabancı para toplamı). Başlıktaki dağılım, tüketici kredileri ve bireysel kredi kartları toplamının (TP.HPBITABLO6.2) son 52 haftadaki artışından hesaplanır; ihtiyaç kredisi kredili mevduat hesabını da içerir ve grafikte gösterilmez. 28 Haziran 2024 öncesi, EVDS arşiv tablosundaki (bie_bftukkre) mevduat, kalkınma ve yatırım ile katılım bankalarının toplamıdır; iki tablo ortak haftalarda aynı sonucu verir. Takipteki alacaklar ve finansman şirketleri dahil değildir. Kart bakiyesi taksitli ve taksitsiz harcamaların tamamını kapsar; tümü faiz işleyen borç değildir.</div>
   </div>
   <div class="sec-head" id="dis-ticaret"><div class="sec-titles"><h2 class="sec-title">Dış Ticaret ve Navlun</h2><p class="sec-subtitle">Reel kur ile dış ticaret dengesi, Asya çıkışlı konteyner taşıma maliyetleri</p></div><span class="sec-line"></span><span class="sec-meta" id="dis-ticaret-meta"></span></div>
   <div class="card" id="card-reelkur">
@@ -848,7 +846,8 @@ function anketTahvilKur(T) {
     kagit: s.map((x, i) => ({ kod: x.kod, vade: AY_TAM(x.vade), sabit: getiri(x).sabit, reel: getiri(x).reel, i: i + 2 })) });
 }
 // ---- 12 ay önce beklenen ve gerçekleşen (2026-12-27): üç panel, ortak imleç. Veri: scripts/beklenti_gercek.py ----
-function beklentiGercekCiz({ monthlyData: d, ozet: o, son_anket: a, ilk_anket }) {
+function beklentiGercekCiz(veri, aylik) {
+  const { monthlyData: d, ozet: o, son_anket: a, ilk_anket } = veri;
   const $i = k => document.getElementById(k), kart = $i('card-bg'), son = d[d.length - 1];
   const renk = ad => getComputedStyle(kart).getPropertyValue(ad).trim();
   const yzd = (v, n = 2) => (v < 0 ? '-%' : '%') + sayi(Math.abs(v), n);
@@ -858,13 +857,13 @@ function beklentiGercekCiz({ monthlyData: d, ozet: o, son_anket: a, ilk_anket })
   const durum = s => s.seri >= 24 ? `${s.seri === s.toplam ? '' : 'son '}${s.seri} ankette beklentinin üstünde gerçekleşti` : `son 24 anketin ${inde(s.son24)} beklentinin üstünde gerçekleşti`;
   const onceki = t => `${+t.slice(0, 4) - 1}${t.slice(4)}`, E = o.enflasyon;
 
-  $i('bg-baslik').textContent = E.seri > 1 ? `Enflasyon ${E.seri} Aydır Anket Beklentisinin Üzerinde Gerçekleşiyor` : '12 Ay Önce Beklenen ve Gerçekleşen Enflasyon';
-  $i('bg-vurgu').textContent = `Ankete katılanların ${AY_TAM(a.hedef)} beklentisi ${yzd(a.inf)}`;
-  $i('bg-ozet').innerHTML = `<b>${AY_TAM(a.month)} anketi, ${AY_TAM(a.hedef)} için:</b> politika faizi ${yzd(a.rate)}, reel politika faizi ${yzd(a.real, 1)}.`;
+  SORU.yaz(kart, SORU.enflasyon(veri));
+  SORU.yaz($i('bg-reel-soru'), SORU.reelFaiz(veri, aylik));
+  $i('bg-ozet').innerHTML = `<b>${AY_TAM(a.month)} anketi, ${AY_TAM(a.hedef)} için:</b> enflasyon ${yzd(a.inf)}, politika faizi ${yzd(a.rate)}, reel politika faizi ${yzd(a.real, 1)}.`;
   $i('bg-kaynak').innerHTML = `Kapsam: ${AY_TAM(onceki(d[0].month))} - ${AY_TAM(onceki(son.month))} anketleri, gerçekleşen ${AY_TAM(d[0].month)} - ${AY_TAM(son.month)}, aylık. ` +
     (E.seri > d.length ? `${E.seri} aylık kesintisiz dönem ${AY_TAM(E.seri_bas)} ile başlar; grafik ${AY_TAM(d[0].month)} sonrasını gösterir. ` : '') +
     `${AY_TAM(ilk_anket)} anketinden bu yana ${E.toplam} anketin ${inde(E.ustunde)} enflasyon beklentiyi aştı. ` +
-    'Yöntem: reel politika faizi (1 + faiz) / (1 + enflasyon) - 1 ile hesaplanır, politika faizi ay sonu değeridir; gösterge, yatırımcı getirisi değildir. ' +
+    'Yöntem: reel politika faizi (1 + faiz) / (1 + enflasyon) - 1 ile hesaplanır, politika faizi ay sonu değeridir; gösterge, yatırımcı getirisi değildir. 12 ay sonrasının beklentisiyle hesaplanan oranda aynı ayın anketi ve politika faizinin aylık ortalaması kullanılır. ' +
     'Kaynak: TCMB Piyasa Katılımcıları Anketi (EVDS) ve politika faizi, TÜİK TÜFE. Beklentiler <b>TCMB anketi sonucudur, MacroLenz tahmini değildir.</b>';
 
   // [tuval eki, gerçekleşen, beklenen, sayım, beklentiyi aşması olumsuz mu]
@@ -926,6 +925,7 @@ function konutKartCiz(d) {
         x: { grid: { display: false }, afterBuildTicks: x => { x.ticks = yilBasi.filter((_, k) => x.chart.width >= 600 || k % 2 === 0).map(value => ({ value })); }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: false, callback: v => d.t[v].slice(0, 4) } },
         y: { min: 0, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => sayi(v, Number.isInteger(v) ? 0 : 1) }, title: { display: true, text: 'Trilyon TL', color: '#5E6678' } } } }
   });
+  SORU.yaz(document.getElementById('card-konutkart'), SORU.hanehalki(d.borc));
   // Kısa değerlendirme: yalnız gerçekleşen veri
   let g = son; while (g >= 0 && d.kart[g] > d.konut[g]) g--;
   const yil = (s, i) => (s[i] / s[i - 52] - 1) * 100, degis = v => `%${sayi(Math.abs(v), 1)} ${v < 0 ? 'azaldı' : 'arttı'}`, kat = d.kart[son] / d.konut[son];
@@ -942,12 +942,14 @@ function tahvilAnketCiz(d, bas) {
   const r = d.seri.filter(x => +x.t.slice(0, 4) >= bas), n = r.length, son = r[n - 1], tuval = document.getElementById('ch-tahvilanket');
   // Renk ve yazı tipi sayfa temasının değişkenlerinden gelir; çizgi stilleri assets/yalin.js listesindedir
   const st = getComputedStyle(tuval), renk = ad => st.getPropertyValue(ad).trim();
-  const olay = r.findIndex(x => x.t.startsWith('2025-03'));
+  const olay = SORU.kopma(r);   // farkın ilk kez 10 puanı aştığı ay
   const isaret = { id: 'tahvilAnketIsaret', afterDatasetsDraw(ch) {
     const c = ch.ctx, a = ch.chartArea, X = i => ch.scales.x.getPixelForValue(i), Y = v => ch.scales.y.getPixelForValue(v);
     c.save(); c.font = `bold 12px ${Chart.defaults.font.family}`; c.fillStyle = c.strokeStyle = renk('--muted'); c.textBaseline = 'middle';
-    c.setLineDash([4, 4]); c.beginPath(); c.moveTo(X(olay), a.top); c.lineTo(X(olay), a.bottom); c.stroke(); c.setLineDash([]);
-    c.textAlign = 'left'; c.fillText(AY_TAM(r[olay].t.slice(0, 7)), X(olay) + 6, a.top + 8);
+    if (olay >= 0) {
+      c.setLineDash([4, 4]); c.beginPath(); c.moveTo(X(olay), a.top); c.lineTo(X(olay), a.bottom); c.stroke(); c.setLineDash([]);
+      c.textAlign = 'left'; c.fillText(AY_TAM(r[olay].t.slice(0, 7)), X(olay) + 6, a.top + 8);
+    }
     c.textAlign = 'right'; c.fillText(`${sayi(son.tahvil - son.anket, 0)} puan fark`, X(n - 1) - 8, Y(son.anket + (son.tahvil - son.anket) * 0.33));
     c.restore(); } };
   taChart = new Chart(tuval, {
@@ -969,7 +971,7 @@ function tahvilAnketCiz(d, bas) {
 }
 function tahvilAnketKur(d) {
   const son = d.seri[d.seri.length - 1], gun = `${+d.gun.slice(8)} ${AY_TAM(d.gun.slice(0, 7))}`, yil = d.gun.slice(0, 4);
-  document.getElementById('ta-vurgu').textContent = `Mart 2025'te. Fark bugün ${sayi(son.tahvil - son.anket, 0)} puan.`;
+  SORU.yaz(document.getElementById('card-tahvilanket'), SORU.tahvil(d));
   document.getElementById('ta-ara').textContent = Math.min(...d.seri.filter(x => x.t >= '2025-03').map(x => x.tahvil - x.anket)) > 5 ? ' Ara o günden beri kapanmadı.' : '';
   document.getElementById('ta-son').textContent = gun;
   document.querySelectorAll('#ta-sec button').forEach(b => { b.textContent = b.dataset.bas === '2023' ? `Tümü (2023–${yil})` : `2025–${yil}`; });
@@ -985,7 +987,8 @@ fetch('/data/makro_seriler.json', { cache: 'no-store' }).then(r => r.json()).the
   try { anketTahvilKur(m.tahvil_anket); } catch (e) { console.warn(e); document.getElementById('card-anket-tahvil').hidden = true; }
   try { tahvilAnketKur(m.tahvil_anket); } catch (e) { console.warn(e); document.getElementById('card-tahvilanket').hidden = true; }
   try { konutKartCiz(m.konut_kart); } catch (e) { console.warn(e); document.getElementById('card-konutkart').hidden = true; }
-  try { beklentiGercekCiz(m.beklenti_gercek); } catch (e) { console.warn(e); document.getElementById('card-bg').hidden = true; }
+  try { beklentiGercekCiz(m.beklenti_gercek, m.likidite?.aylik); } catch (e) { console.warn(e); document.getElementById('card-bg').hidden = true; }
+  SORU.yaz(document.getElementById('card-yorunge'), SORU.istihdam(m.yorunge));
   barroCiz(m.barro); IKIZ = m.ikiz; ikizCiz('k12'); yorungeCiz(m.yorunge);
   document.getElementById('makro-meta').textContent = `Son gözlemler: ${m.barro[m.barro.length - 1].c.replace('-Ç', ' Ç')}, ${AY_TAM(m.yorunge[m.yorunge.length - 1].t)}`;
 }).catch(() => { document.getElementById('makro').hidden = true; ['card-barro', 'card-ikiz', 'card-yorunge', 'card-konutkart', 'card-bg', 'card-tahvilanket', 'card-anket-tahvil'].forEach(i => document.getElementById(i).hidden = true); });

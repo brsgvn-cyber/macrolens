@@ -238,6 +238,7 @@ function lkRiskRezerv() {
 function lkGsyh() {
   const n = lkCeyrekSay(), Q = LK.ceyrek.slice(-n), et = c => `${c.slice(2, 4)} Ç${c.at(-1)}`, p1 = v => pct(v, 1), pu = v => sNum(v, 1) + ' puan';
   $('lkBuyumeAlt').textContent = `Aynı çeyrek, yıllık %; çubuk farkı puan olarak gösterir. Son gözlem ${lkTarih(LK.son.gsyh)}`;
+  SORU.yaz($('lkBuyume').closest('.panel'), SORU.kredi(LK.ceyrek));
   lkGrafik('lkBuyume', Q.map(o => et(o.c)), [lkCubuk('Fark, puan', Q.map(o => o.fark), { bicim: pu }), lkCizgi('Kredi büyümesi', Q.map(o => o.kredi)), lkCizgi('Nominal GSYH büyümesi', Q.map(o => o.gsyh))], p1, { eksen: v => num(v, 0) });
   lkGrafik('lkOran', Q.map(o => et(o.c)), [lkCizgi('Banka kredisi/GSYH', Q.map(o => o.oran)), lkCizgi('BIS toplam kredi/GSYH', Q.map(o => o.bis?.oran)), lkCizgi('BIS uzun dönem trendi', Q.map(o => o.bis?.trend))], p1, { eksen: v => pct(v, 0) });
   const B = LK.bis.slice(-n);

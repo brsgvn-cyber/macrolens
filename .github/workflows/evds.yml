@@ -14,7 +14,7 @@ on:
     - cron: "12 16 * * 1-5"   # 19.12 TSİ
   workflow_dispatch:
   pull_request:
-    paths: ["scripts/**", "assets/tazelik.js", "data/fx_regime_signal.json", "tests/**", ".github/workflows/evds.yml"]
+    paths: ["scripts/**", "assets/tazelik.js", "assets/soru.js", "data/fx_regime_signal.json", "tests/**", ".github/workflows/evds.yml"]
 
 concurrency:
   group: evds-${{ github.event_name }}
@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -s tests -v
-      - run: node --test tests/tazelik.test.js
+      - run: node --test tests/tazelik.test.js tests/soru.test.js
 
   guncelle:
     if: github.event_name != 'pull_request'

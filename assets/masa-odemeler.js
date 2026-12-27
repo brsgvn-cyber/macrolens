@@ -127,6 +127,9 @@ function bopCiz(B, durum) {
     notlar.push(`Döviz kırılımı ${ceyrekTR(DV.donem)}; vade orijinal vadeye göredir (&lt;1Y kısa, &gt;1Y uzun). "Diğer": JPY, SDR ve diğer para birimleri; TL ${num(s.kisa.tl + s.uzun.tl, 1)} mlr $.`);
   } else { $('bopT3Son').textContent = '-'; $('bopDovizTablo').innerHTML = '<tbody><tr><td>Brüt dış borç döviz kırılımı</td><td class="num">-</td></tr></tbody>'; notlar.push('Döviz ve vade kırılımı henüz yayımlanmadı veya alınamadı.'); }
   notlar.push('Çevirme oranı %100\'ün üzerindeyse dönemde ödenenden fazla yeni dış borç kullanılmıştır.');
+  const KV = K.kvdb_rezerv, VP = KV?.vade_payi;
+  SORU.yaz($('bopRiskNot').closest('.panel'), SORU.disBorc(KV));
+  if (VP) notlar.unshift(`Bir yıl içinde vadesi dolan borç kalan vadeye göredir: ${ceyrekTR(VP.donem)} ${mlr(VP.borc)}, toplam brüt dış borç ${mlr(VP.toplam)}. Rezerv oranı ${tarihTR(KV.donem)}: ${mlr(KV.borc)} borç, ${mlr(KV.rezerv)} brüt rezerv. Vadesi dolan borcun tamamı geri ödenmez, bir bölümü yenilenir.`);
   $('bopRiskNot').innerHTML = notlar.join(' ');
 }
 
