@@ -41,7 +41,7 @@ YAYIN = [
     ("TP.KB.", "aylik", "bie_kbgen", 1), ("TP.TSANAYTKVM2021", "aylik", "bie_tsanaymt2021", 2),
     ("TP.UYPUCAY", "ceyreklik", "bie_uypucay", 4), ("TP.BRUTDBDOVKOMP", "ceyreklik", "bie_brutdbsdds", 4),
     ("TP.AB.A", "gunluk", None, None), ("TP.APIFON4", "gunluk", None, None), ("TP.DK.USD", "gunluk", None, None),
-    ("TP.BISTTLREF", "gunluk", None, None), ("TP.SWAPTEKTAR", "gunluk", None, None),
+    ("TP.TRT020529T18", "gunluk", None, None), ("TP.BISTTLREF", "gunluk", None, None), ("TP.SWAPTEKTAR", "gunluk", None, None),
     # EVDS takviminde olmayan yayınlar: yalnız sıklık bilinir, tarih yazılmaz
     ("TP.ITHALATBEC", "aylik", None, None), ("TP.ODEROLL", "aylik", None, None), ("TP.MEA.", "aylik", None, None),
     ("TP.BISPOLFAIZ", "aylik", None, None), ("TP.FG.B01", "aylik", None, None), ("TP.GSYIH20", "ceyreklik", None, None),
@@ -68,6 +68,7 @@ KARTLAR = {
     "chartTurev": [("", "TP.FDVY47", K)],
     "ch-bg-enf": [("Enflasyon", "TP.TUKFIY2025.GENEL", KT), ("Anket", "TP.PKAUO.S01.E.U", K), ("Politika faizi", "@ppk", "TCMB")],
     "tbl-pka": [("", "TP.PKAUO.S01.E.U", K)],
+    "ch-tahvilanket": [("Tahvil değerleri", "TP.TRT020529T18", K), ("Enflasyon beklentisi", "TP.PKAUO.S01.E.U", K)],
     "ch-konutkart": [("", "TP.HPBITABLO6.3", K)],
     "ch-yorunge": [("", "TP.MEA.TOPLAM.TIG08", KT)],
     "ch-reelkur": [("İTO endeksi", "TP.FG.B01.95", "İTO (TCMB EVDS)"), TUFE, ("Dış ticaret ve reel kur", "@reelkur", "OECD ve BIS (FRED)")],

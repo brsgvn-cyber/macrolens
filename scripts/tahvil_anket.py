@@ -1,27 +1,29 @@
 #!/usr/bin/env python3
-"""Tahvillerin ima ettiği enflasyon ile TCMB Piyasa Katılımcıları Anketi makası (2026-12-27): data/tahvil_anket.json.
+"""Tahvillerin ima ettiği enflasyon ile TCMB Piyasa Katılımcıları Anketi makası (2026-12-27).
+Çıktı data/makro_seriler.json "tahvil_anket"; makro_seriler.guncelle() sabah ve gün içi akışta çağırır.
 
-Tahvil: TÜFE'li TRT020529T18 ile aynı vadeye getirilmiş sabit kuponlu getiriden başabaş enflasyon, (1 + sabit) / (1 + reel) - 1.
-  Fiyatlar EVDS bie_pydibs (DİBS gösterge niteliğindeki değerler), her ayın son günü. Reel getiri, fiyat referans endeks
-  oranına (3 ay gecikmeli TÜFE, gün bazında ara değer) bölünerek bulunur. Sabit getiri, vadenin iki yanındaki en yakın
-  sabit kuponlu tahvilden vadeye göre doğrusal ara değerdir. Kâğıt 8 Mayıs 2024'te ihraç edildi; öncesi boş (null) kalır.
+Tahvil: TÜFE'li kâğıt ile aynı vadeye getirilmiş sabit kuponlu getiriden başabaş enflasyon, (1 + sabit) / (1 + reel) - 1.
+  Fiyatlar EVDS bie_pydibs (DİBS gösterge niteliğindeki değerler). Reel getiri, fiyat referans endeks oranına (3 ay
+  gecikmeli TÜFE, gün bazında ara değer) bölünerek bulunur. Sabit getiri, vadenin iki yanındaki en yakın sabit kuponlu
+  tahvilden vadeye göre doğrusal ara değerdir. Grafik kâğıdı 8 Mayıs 2024'te ihraç edildi; öncesi boş (null) kalır.
 Anket: 12 ay (ilk yıl) ve 24 ay (kalan süre) sonrası TÜFE beklentisinin vadeye kadar yıllık bileşik ortalaması.
-Tablo: 'tablo' bölümü elle girilir ve korunur (Borsa İstanbul işlemleri; EVDS'de yoktur). Tablo gününün ayında grafik
-  noktası tablodaki getirilerden hesaplanır; böylece grafik ucu ile tablo aynı değeri gösterir.
-Kullanım: python3 scripts/tahvil_anket.py   (günlük akışa bağlı değildir; tablo ile birlikte yenilenir)
+Seri ay sonlarıdır; içinde bulunulan ayda son iş günü. O ayın anketi yayımlanana kadar önceki anket kullanılır.
+Tamamlanan aylar dosyada saklanır; her çalışmada yalnız önceki ay ve bu ay yeniden hesaplanır.
 """
-import json
-import sys
 from calendar import monthrange
 from datetime import date, timedelta
-from pathlib import Path
 
-CIKTI = Path(__file__).resolve().parent.parent / "data" / "tahvil_anket.json"
-KAGIT, IHRAC, VADE = "TRT020529T18", date(2024, 5, 8), date(2029, 5, 2)
-SABIT = {"TRT081128T15": date(2028, 11, 8), "TRT120929T12": date(2029, 9, 12), "TRT131130T14": date(2030, 11, 13)}
+KAGIT, VADE = "TRT020529T18", date(2029, 5, 2)          # grafikteki kâğıt
+TUFELI = {"TRT180827T19": (date(2024, 8, 21), date(2027, 8, 18)), "TRT151227T16": (date(2024, 12, 18), date(2027, 12, 15)),
+          KAGIT: (date(2024, 5, 8), VADE), "TRT080530T27": (date(2026, 5, 13), date(2030, 5, 8))}   # (ihraç, vade)
+IHRAC = TUFELI[KAGIT][0]
+SABIT = {"TRT110827T16": date(2027, 8, 11), "TRT150927T11": date(2027, 9, 15), "TRT131027T36": date(2027, 10, 13),
+         "TRT160228T16": date(2028, 2, 16), "TRT081128T15": date(2028, 11, 8), "TRT120929T12": date(2029, 9, 12),
+         "TRT100730T13": date(2030, 7, 10), "TRT131130T14": date(2030, 11, 13)}
 A12, A24 = "TP.PKAUO.S01.E.U", "TP.PKAUO.S01.F.U"
 TUFE_ESKI, TUFE_YENI = "TP.FG.J0", "TP.TUKFIY2025.GENEL"
 BASLANGIC = date(2023, 1, 1)
+EN_KISA = 60                                             # vadesine bundan az gün kalan kâğıtta getiri hesaplanmaz
 
 
 def referans_endeks(tufe, t):
@@ -68,52 +70,91 @@ def anket_ortalama(a12, a24, t, vade=VADE):
     return (((1 + a12 / 100) * (1 + a24 / 100) ** (n - 1)) ** (1 / n) - 1) * 100
 
 
-def cek(bugun):
-    import build_site_data as b
+def yuvarla(x):
+    return None if x is None else round(x, 2)
 
-    def seri(kod, bas, parcali=False):
-        d = b.evds_parcali(kod, bas) if parcali else (b.evds_cek([kod], bas) or {}).get(kod)
-        if not d:
-            raise RuntimeError(f"{kod} alınamadı")
-        return dict(d)
-    fiyat = {k: seri(f"TP.{k}", IHRAC, True) for k in (KAGIT, *SABIT)}
-    kupon = {k: next(iter(seri(f"TP.{k}.ORAN", bugun - timedelta(days=30)).values())) for k in (KAGIT, *SABIT)}
-    eski, yeni = seri(TUFE_ESKI, date(2024, 1, 1)), seri(TUFE_YENI, date(2025, 1, 1))
+
+def son_is_gunu(t):
+    while t.weekday() > 4:
+        t -= timedelta(days=1)
+    return t
+
+
+def getiriler(kod, fiyat, kupon, tufe, t):
+    """(sabit, reel) %: TÜFE'li kâğıdın reel getirisi ve aynı vadedeki sabit getiri. Hesaplanamıyorsa None."""
+    ihrac, vade = TUFELI[kod]
+    if t not in fiyat.get(kod, {}) or (vade - t).days < EN_KISA:
+        return None
+    egri = [(v, getiri(fiyat[k][t], kupon[k], v, t)) for k, v in SABIT.items() if t in fiyat.get(k, {}) and (v - t).days >= EN_KISA]
+    if not any(v <= vade for v, _ in egri) or not any(v >= vade for v, _ in egri):
+        return None
+    reel = getiri(fiyat[kod][t] * referans_endeks(tufe, ihrac) / referans_endeks(tufe, t), kupon[kod], vade, t)
+    return ara_deger(egri, vade), reel
+
+
+def hesapla(fiyat, kupon, tufe, a12, a24, gun, saklanan=()):
+    """saklanan: önceki dosyadan aynen alınan ay satırları (sırayla, kesintisiz)."""
+    seri = list(saklanan)
+    ay = date.fromisoformat(seri[-1]["t"]).replace(day=1) if seri else BASLANGIC - timedelta(days=1)
+    anket_ay = sorted(set(a12) & set(a24))
+    while True:
+        ay = (ay + timedelta(days=32)).replace(day=1) if seri else BASLANGIC
+        if ay > gun:
+            break
+        t = min(ay.replace(day=monthrange(ay.year, ay.month)[1]), gun)
+        g = getiriler(KAGIT, fiyat, kupon, tufe, t) if t >= IHRAC else None
+        if t >= IHRAC and not g:
+            raise RuntimeError(f"{KAGIT} {t}: getiri hesaplanamadı")
+        m = [x for x in anket_ay if x <= ay][-1]
+        seri.append({"t": t.isoformat(), "tahvil": yuvarla(basabas(*g)) if g else None, "anket": yuvarla(anket_ortalama(a12[m], a24[m], t))})
+    tablo = []
+    for kod, (_, vade) in TUFELI.items():
+        g = getiriler(kod, fiyat, kupon, tufe, gun)
+        if g:
+            tablo.append({"kod": kod, "vade": vade.isoformat()[:7], "sabit": yuvarla(g[0]), "reel": yuvarla(g[1]), "enflasyon": yuvarla(basabas(*g))})
+    return {"gun": gun.isoformat(), "seri": seri, "tablo": tablo}
+
+
+def son_gozlem(fiyat, kupon, tufe, gun):
+    """Tablodaki bütün kâğıtların hesaplanabildiği son iş günü (bugünün değeri henüz yayımlanmamış olabilir)."""
+    for n in range(15):
+        t = gun - timedelta(days=n)
+        kodlar = [k for k, (i, v) in TUFELI.items() if i <= t and (v - t).days >= EN_KISA]
+        if t.weekday() < 5 and KAGIT in kodlar and all(getiriler(k, fiyat, kupon, tufe, t) for k in kodlar):
+            return t
+    raise RuntimeError("son 15 günde hesaplanabilen iş günü yok")
+
+
+def veri(onceki=None, bugun=None):
+    import build_site_data as b
+    gun = son_is_gunu(bugun or date.today())
+    onceki_ay = (gun.replace(day=1) - timedelta(days=1)).replace(day=1)
+    # Önceki aydan eskisi saklanır; dosyada boşluk varsa boşluktan itibaren yeniden hesaplanır
+    saklanan = [r for r in (onceki or {}).get("seri", []) if r["t"] < onceki_ay.isoformat()]
+    bas = max(IHRAC, (date.fromisoformat(saklanan[-1]["t"]) + timedelta(days=1)) if saklanan else IHRAC)
+
+    def seri(kodlar, a, bit=None):
+        """Birden çok seri, en çok 300 günlük parçalarla (EVDS yanıt sınırı)."""
+        top, bit = {k: {} for k in kodlar}, bit or gun
+        while a <= bit:
+            d = b.evds_cek(kodlar, a, bit=min(bit, a + timedelta(days=300)))
+            if not d:
+                raise RuntimeError(f"{kodlar[0]} ve diğerleri alınamadı")
+            for k in kodlar:
+                top[k].update(dict(d[k]))
+            a += timedelta(days=301)
+        return top
+    kodlar = [k for k, (_, v) in TUFELI.items() if v > gun] + [k for k, v in SABIT.items() if v > gun]
+    fiyat, kupon = {}, {}
+    for i in range(0, len(kodlar), 4):
+        grup = kodlar[i:i + 4]
+        fiyat.update({k[3:]: v for k, v in seri([f"TP.{k}" for k in grup], bas).items()})
+        for k, v in seri([f"TP.{k}.ORAN" for k in grup], gun - timedelta(days=14)).items():
+            if v:
+                kupon[k[3:-5]] = v[max(v)]
+    fiyat = {k: v for k, v in fiyat.items() if k in kupon}
+    eski, yeni = seri([TUFE_ESKI], date(2024, 1, 1), date(2026, 1, 1))[TUFE_ESKI], seri([TUFE_YENI], date(2025, 1, 1))[TUFE_YENI]
     ortak = max(set(eski) & set(yeni))
     tufe = {**{t: v * eski[ortak] / yeni[ortak] for t, v in yeni.items()}, **eski}
-    return fiyat, kupon, tufe, seri(A12, BASLANGIC), seri(A24, BASLANGIC)
-
-
-def hesapla(fiyat, kupon, tufe, a12, a24, tablo, tablo_tarih):
-    tablo_gun = date.fromisoformat(tablo_tarih)
-    kagit = next(r for r in tablo if r["kod"] == KAGIT)
-    seri = []
-    for ay in sorted(set(a12) & set(a24)):
-        if (ay.year, ay.month) > (tablo_gun.year, tablo_gun.month):
-            break                                   # grafik tablo gününde biter; ikisi birlikte yenilenir
-        t = ay.replace(day=monthrange(ay.year, ay.month)[1])
-        sabit = reel = None
-        if (ay.year, ay.month) == (tablo_gun.year, tablo_gun.month):
-            t, sabit, reel = tablo_gun, kagit["sabit"], kagit["reel"]
-        elif t >= IHRAC:
-            reel = getiri(fiyat[KAGIT][t] * referans_endeks(tufe, IHRAC) / referans_endeks(tufe, t), kupon[KAGIT], VADE, t)
-            sabit = ara_deger([(v, getiri(fiyat[k][t], kupon[k], v, t)) for k, v in SABIT.items() if t in fiyat[k]], VADE)
-        y = lambda x: None if x is None else round(x, 2)
-        seri.append({"t": t.isoformat(), "sabit": y(sabit), "reel": y(reel),
-                     "tahvil": None if sabit is None else y(basabas(sabit, reel)), "anket": y(anket_ortalama(a12[ay], a24[ay], t))})
-    return seri
-
-
-def main():
-    eski = json.loads(CIKTI.read_text(encoding="utf-8"))
-    seri = hesapla(*cek(date.today()), eski["tablo"], eski["tablo_tarih"])
-    out = {**eski, "kagit": KAGIT, "ihrac": IHRAC.isoformat(), "vade": VADE.isoformat(), "seri": seri}
-    satir = lambda x: json.dumps(x, ensure_ascii=False)
-    govde = ",\n".join(f' "{k}": ' + ("[\n  " + ",\n  ".join(map(satir, v)) + "\n ]" if isinstance(v, list) else satir(v)) for k, v in out.items())
-    CIKTI.write_text("{\n" + govde + "\n}\n", encoding="utf-8")
-    print("yazıldı", CIKTI.name, len(seri), "ay, son:", seri[-1])
-
-
-if __name__ == "__main__":
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    main()
+    a = seri([A12, A24], BASLANGIC if not saklanan else onceki_ay - timedelta(days=62))
+    return hesapla(fiyat, kupon, tufe, a[A12], a[A24], son_gozlem(fiyat, kupon, tufe, gun), saklanan)

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Türkiye Detay makro yapı grafikleri verisi (2026-12-14): Barro sefalet endeksi + REDK, ikiz açık, işsizlik-istihdam yörüngesi, sanayi üretimi;
-konut kredisi ve bireysel kredi kartı bakiyesi (haftalık, 2026-12-25); 12 ay önce beklenen ve gerçekleşen (beklenti_gercek.py, 2026-12-27).
+konut kredisi ve bireysel kredi kartı bakiyesi (haftalık, 2026-12-25); 12 ay önce beklenen ve gerçekleşen (beklenti_gercek.py, 2026-12-27);
+tahvillerin dediği enflasyon ve anket (tahvil_anket.py, günlük, 2026-12-27).
 
 Veri doğrudan EVDS'den çekilir (2026-12-23); build_site_data.py her sabah çağırır. Çıktı: data/makro_seriler.json.
 Çekim eksikse ya da yeni sonuç öncekinden eski bir döneme aitse önceki dosya korunur.
@@ -145,6 +146,11 @@ def beklenti_gercek():
     return bg.veri()
 
 
+def tahvil_anket(onceki):
+    import tahvil_anket as ta
+    return ta.veri(onceki)
+
+
 def yaz(out):
     CIKTI.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
@@ -154,7 +160,8 @@ def guncelle():
     eski = json.loads(CIKTI.read_text(encoding="utf-8")) if CIKTI.exists() else None
     ek = {}
     for ad, cek_fn, son in (("konut_kart", konut_kart, lambda d: d["t"][-1]),
-                            ("beklenti_gercek", beklenti_gercek, lambda d: [d["monthlyData"][-1]["month"], d["son_anket"]["month"]])):
+                            ("beklenti_gercek", beklenti_gercek, lambda d: [d["monthlyData"][-1]["month"], d["son_anket"]["month"]]),
+                            ("tahvil_anket", lambda: tahvil_anket((eski or {}).get("tahvil_anket")), lambda d: d["gun"])):
         onceki = (eski or {}).get(ad)
         if onceki:
             ek[ad] = onceki
