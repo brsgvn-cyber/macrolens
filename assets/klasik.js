@@ -25,7 +25,7 @@
       ['chartM2', 'macro', 12],
       ['chartTurev', 'corp', 12]
     ],
-    'turkiye.html': [['tbl-pka', 'macro', 12, 'once:chartBeklenti'], ['ch-anket-tahvil', 'macro', 12, 'once:chartBeklenti'], ['ch-yorunge', 'macro', 6, 'once:chartM2'], ['ch-konutkart', 'macro', 12, 'once:chartM2'], ['ch-reelkur', 'macro', 12], ['ch-navlun', 'macro', 12], ['ch-birimdeger', 'macro', 12],
+    'turkiye.html': [['tbl-pka', 'macro', 12, 'once:chartBeklenti'], ['ch-anket-tahvil', 'macro', 12, 'once:chartBeklenti'], ['ch-yorunge', 'macro', 6, 'once:chartM2'], ['ch-tahvilanket', 'macro', 12, 'once:chartM2'], ['ch-konutkart', 'macro', 12, 'once:chartM2'], ['ch-reelkur', 'macro', 12], ['ch-navlun', 'macro', 12], ['ch-birimdeger', 'macro', 12],
       // TCMB Bilanço sekmesi (2026-12-19): akış bileşeni (KPI, diyagram, Δ1H/Δ1A/Δ1Y tablosu; 2026-12-20) ve iki grafik brüt rezerv grafiklerinden önce, net rezerv şelalesi sonda
       ['tbl-tcmb-akis', 'tcmb', 12, 'once:chartRezervH'], ['ch-tcmb-selale', 'tcmb', 6, 'once:chartRezervH'], ['ch-tcmb-ndv', 'tcmb', 6, 'once:chartRezervH'], ['ch-tcmb-nur', 'tcmb', 12]],
     'kurumsal.html': [['ch-npl', 'corp', 6, 'once:chartTurev'], ['ch-rk', 'corp', 6, 'once:chartTurev'], ['ch-fd', 'corp', 6, 'once:chartTurev'], ['ch-ml', 'corp', 6, 'once:chartTurev'], ['ch-mv', 'corp', 12]]
@@ -177,7 +177,7 @@
   /* ---------- Kaynak sayfaların verisi: ortak veri katmanından (assets/yukleme.js) ---------- */
   const ONCE = { 'turkiye.html': ['ana.html'], 'kurumsal.html': ['ana.html'] };
   // Yalnız belirli bir masada kullanılan veriler o masa açılana kadar istenmez; null: kartı masalarda yok, hiç istenmez
-  const MASA_VERISI = { '/api/fed10y': 'faiz', '/data/makro_seriler.json': 'macro', '/data/reelkur_ticaret.json': 'macro', '/data/navlun.json': 'macro', '/data/tuik.json': 'macro', '/data/carry.json': null };
+  const MASA_VERISI = { '/api/fed10y': 'faiz', '/data/makro_seriler.json': 'macro', '/data/reelkur_ticaret.json': 'macro', '/data/navlun.json': 'macro', '/data/tuik.json': 'macro', '/data/tahvil_anket.json': 'macro', '/data/carry.json': null };
   const acik = new Set(), bekleyen = [];
   const masaAcilinca = m => acik.has(m) ? Promise.resolve() : new Promise(z => bekleyen.push([m, z]));
   window.klasikMasa = m => { acik.add(m); bekleyen.filter(x => x[0] === m).forEach(x => x[1]()); };
