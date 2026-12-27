@@ -385,7 +385,7 @@
     <div class="src" id="carry-kaynak"></div>
   </div>
 
-  <div class="sec-head"><div class="sec-titles"><h2 class="sec-title">Gelirler ve Açlık Sınırı</h2><p class="sec-subtitle">Açlık sınırı, net asgari ücret, en düşük emekli aylığı ve memur maaşı, 2017-2026</p></div><span class="sec-line"></span></div>
+  <div class="sec-head"><div class="sec-titles"><h2 class="sec-title">Gelirler ve Açlık Sınırı</h2><p class="sec-subtitle">Açlık sınırı, net asgari ücret, en düşük emekli aylığı ve memur maaşı, <span id="gelir-yil"></span></p></div><span class="sec-line"></span></div>
   <div class="card" id="card-gelir">
     <div class="card-head">
       <div><div class="card-title">Aylık net tutarlar (TL)</div>
@@ -566,17 +566,12 @@ function anket(a) {
 
 // ---------- Gelirler ve açlık sınırı ----------
 // Dönem: yıl ve ay (1 = Ocak, 7 = Temmuz). null = o dönemde kaynaklı değer yok.
-const DONEM = [];
-for (let y = 2017; y <= 2026; y++) { DONEM.push(`${y}-01`); DONEM.push(`${y}-07`); }
+let DONEM = [], SON_ACLIK;   // data/gelir.json
 const G = {
-  aclik: { ad: 'Açlık sınırı (Türk-İş, 4 kişilik aile)', renk: '#B3403A', kesik: [6, 4],
-    v: [1479.18, 1479.66, 1615.49, 1738.37, 2008.66, 2075.24, 2219.45, 2406.46, 2651.87, 2903.41, 4249.95, 6839.64, 8864.48, 11658.10, 15048.89, 19234.43, 22131.06, 26413.17, 31223.88, 36939.87] },
-  asgari: { ad: 'Net asgari ücret', renk: '#0B1C3F',
-    v: [1404.06, 1404.06, 1603.12, 1603.12, 2020.90, 2020.90, 2324.71, 2324.71, 2825.90, 2825.90, 4253.40, 5500.35, 8506.80, 11402.32, 17002.12, 17002.12, 22104.67, 22104.67, 28075.50, 28075.50] },
-  emekli: { ad: 'En düşük emekli aylığı', renk: '#C9A84C',
-    v: [null, null, null, null, 1000, 1000, 1000, 1500, 1500, 1500, 2500, 3500, 5500, 7500, 10000, 12500, 14469, 16881, 20000, 23552] },
-  memur: { ad: 'En düşük memur maaşı (evli, eşi çalışmayan, 2 çocuklu)', renk: '#2E7D5B',
-    v: [2558, 2721, 2893, 3133, 3512, 3747, 4000, 4230, 4500, 4881, 6429, 9105, 11848, 22017, 32861, 39177, 43726, 50503, 61890, 70224] },
+  aclik: { ad: 'Açlık sınırı (Türk-İş, 4 kişilik aile)', renk: '#B3403A', kesik: [6, 4], v: [] },
+  asgari: { ad: 'Net asgari ücret', renk: '#0B1C3F', v: [] },
+  emekli: { ad: 'En düşük emekli aylığı', renk: '#C9A84C', v: [] },
+  memur: { ad: 'En düşük memur maaşı (evli, eşi çalışmayan, 2 çocuklu)', renk: '#2E7D5B', v: [] },
 };
 const donemAd = t => `${t.slice(5) === '01' ? 'Ocak' : 'Temmuz'} ${t.slice(0, 4)}`;
 let gelirChart;
@@ -593,14 +588,14 @@ function gelir(olcek) {
         tooltip: { filter: c => c.parsed.y != null, itemSort: (a, b) => b.parsed.y - a.parsed.y,
           callbacks: { title: c => donemAd(DONEM[c[0].dataIndex]), label: c => {
             const a = G.aclik.v[c.dataIndex], y = c.parsed.y;
-            const ek = c.dataset.label.startsWith('Açlık') ? '' : `  (açlık sınırının %${sayi(y / a * 100, 0)}'i)`;
+            const ek = c.dataset.label.startsWith('Açlık') || a == null ? '' : `  (açlık sınırının %${sayi(y / a * 100, 0)}'i)`;
             return `${c.dataset.label}: ${sayi(y, 2)} TL${ek}`; } } } },
       scales: { x: { grid: { display: false }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } },
         y: { type: olcek, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', callback: v => olcek === 'logarithmic' && ![1000, 2000, 5000, 10000, 20000, 50000, 100000].includes(v) ? '' : sayi(v, 0) + ' TL' } } } }
   });
 }
 function altinda(k) {
-  return DONEM.filter((t, i) => G[k].v[i] != null && G[k].v[i] < G.aclik.v[i]);
+  return DONEM.filter((t, i) => G[k].v[i] != null && G.aclik.v[i] != null && G[k].v[i] < G.aclik.v[i]);
 }
 function aralik(liste) {
   // ardışık dönemleri "Temmuz 2017 - Ocak 2018" biçiminde birleştir
@@ -611,14 +606,14 @@ function aralik(liste) {
 }
 function gelirMetin() {
   const asg = altinda('asgari'), em = altinda('emekli'), me = altinda('memur');
-  const emDolu = G.emekli.v.filter(v => v != null).length;
+  const emDolu = G.emekli.v.filter((v, i) => v != null && G.aclik.v[i] != null).length;
   document.getElementById('gelir-yorum').innerHTML =
-    `<b>Kısa değerlendirme.</b> Net asgari ücret incelenen 20 dönemin ${asg.length}'inde Türk-İş açlık sınırının altında kaldı: ${aralik(asg)}. ` +
-    `Ocak zammıyla açlık sınırının üzerine çıktığı yıllar: ${DONEM.filter((t, i) => t.endsWith('-01') && G.asgari.v[i] >= G.aclik.v[i]).map(t => t.slice(0, 4)).join(', ')}. Bu yıllarda da Temmuz'a gelindiğinde gıda fiyatlarındaki artış farkı yeniden açtı. ` +
+    `<b>Kısa değerlendirme.</b> Net asgari ücret incelenen ${DONEM.filter((t, i) => G.asgari.v[i] != null && G.aclik.v[i] != null).length} dönemin ${asg.length}'inde Türk-İş açlık sınırının altında kaldı: ${aralik(asg)}. ` +
+    `Ocak zammıyla açlık sınırının üzerine çıktığı yıllar: ${DONEM.filter((t, i) => t.endsWith('-01') && G.aclik.v[i] != null && G.asgari.v[i] >= G.aclik.v[i]).map(t => t.slice(0, 4)).join(', ')}. Bu yıllarda da Temmuz'a gelindiğinde gıda fiyatlarındaki artış farkı yeniden açtı. ` +
     `Ocak döneminde bile açlık sınırının altında başlanan yıllar: ${DONEM.filter((t, i) => t.endsWith('-01') && G.asgari.v[i] < G.aclik.v[i]).map(t => t.slice(0, 4)).join(', ')}. ` +
     `En düşük emekli aylığı, uygulamanın başladığı 2019'dan bu yana ${emDolu} dönemin ${em.length === emDolu ? 'tamamında' : em.length + "'inde"} açlık sınırının altında kaldı. ` +
     `En düşük memur maaşı (aile yardımı dahil) ${me.length ? 'şu dönemlerde açlık sınırının altına indi: ' + aralik(me) : 'incelenen dönemlerin hiçbirinde açlık sınırının altına inmedi'}; Temmuz 2023'teki seyyanen ödemeyle fark belirgin biçimde açıldı. ` +
-    `Türk-İş'e göre açlık sınırı Ekim 2026'da 38.024,03 TL oldu.`;
+    (SON_ACLIK ? `Türk-İş'e göre açlık sınırı ${AY_TAM(SON_ACLIK.ay)} döneminde ${sayi(SON_ACLIK.v, 2)} TL oldu.` : '');
   document.getElementById('gelir-kaynak').innerHTML =
     `Kaynaklar: ` +
     `<b>Açlık sınırı:</b> Türk-İş Açlık ve Yoksulluk Sınırı araştırması, ilgili yılın Ocak ve Temmuz ayı açıklamaları (4 kişilik aile, aylık gıda harcaması). ` +
@@ -714,7 +709,11 @@ document.getElementById('carry-sec').addEventListener('click', e => {
 
 const gncl = z => { if (!z) return; const d = new Date(z); const t = d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false }).replace(':', '.'); document.getElementById('guncel-veri').innerHTML = `Son veri güncellemesi: ${t}`; };
 fetch('/data/site.json', { cache: 'no-store' }).then(r => r.json()).then(d => { gncl(d.olusturma_zamani); if (d.turkiye?.anket) anket(d.turkiye.anket); else document.getElementById('card-pka').hidden = true; });
-gelir('linear'); gelirMetin();
+fetch('/data/gelir.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
+  DONEM = d.donem; SON_ACLIK = d.son_aclik; for (const k in G) G[k].v = d[k];
+  document.getElementById('gelir-yil').textContent = `${DONEM[0].slice(0, 4)}-${DONEM[DONEM.length - 1].slice(0, 4)}`;
+  gelir('linear'); gelirMetin();
+}).catch(e => { console.warn(e); document.getElementById('card-gelir').hidden = true; });
 document.getElementById('gelir-sec').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('#gelir-sec button').forEach(x => x.classList.toggle('on', x === b)); gelir(b.dataset.k);

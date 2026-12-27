@@ -177,7 +177,7 @@
   /* ---------- Kaynak sayfaların verisi: ortak veri katmanından (assets/yukleme.js) ---------- */
   const ONCE = { 'turkiye.html': ['ana.html'], 'kurumsal.html': ['ana.html'] };
   // Yalnız belirli bir masada kullanılan veriler o masa açılana kadar istenmez; null: kartı masalarda yok, hiç istenmez
-  const MASA_VERISI = { '/api/fed10y': 'faiz', '/data/makro_seriler.json': 'macro', '/data/reelkur_ticaret.json': 'macro', '/data/navlun.json': 'macro', '/data/tuik.json': 'macro', '/data/carry.json': null };
+  const MASA_VERISI = { '/api/fed10y': 'faiz', '/data/makro_seriler.json': 'macro', '/data/gelir.json': 'macro', '/data/reelkur_ticaret.json': 'macro', '/data/navlun.json': 'macro', '/data/tuik.json': 'macro', '/data/carry.json': null };
   const acik = new Set(), bekleyen = [];
   const masaAcilinca = m => acik.has(m) ? Promise.resolve() : new Promise(z => bekleyen.push([m, z]));
   window.klasikMasa = m => { acik.add(m); bekleyen.filter(x => x[0] === m).forEach(x => x[1]()); };
