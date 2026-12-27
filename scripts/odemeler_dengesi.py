@@ -255,6 +255,11 @@ def hesapla():
                     "toplam": mlr(g(1), 1)}
         risk["doviz"] = {"donem": ceyrek(ts[-1]), "onceki_donem": ceyrek(ts[-2]), "son": kirilim(dv[ts[-1]]), "onceki": kirilim(dv[ts[-2]]),
                          "kaynak": "TCMB EVDS Brüt Dış Borç Döviz Dağılımı (bie_brutdbdovkomp: TP.BRUTDBDOVKOMP.G1-G21; orijinal vade)"}
+        # 12 ay içinde vadesi dolan borcun toplam brüt dış borçtaki payı: iki tutar da aynı çeyrek sonundan (EVDS çeyreği ilk ayıyla tarihler)
+        q = date(ts[-1].year, ts[-1].month + 2, 1)
+        if q in kv and "kvdb_rezerv" in kpi:
+            kisa, toplam = kv[q]["TP.KALANVADE.K20"], dv[ts[-1]]["TP.BRUTDBDOVKOMP.G1"]
+            kpi["kvdb_rezerv"]["vade_payi"] = {"donem": ceyrek(ts[-1]), "borc": mlr(kisa, 1), "toplam": mlr(toplam, 1), "pay": round(100 * kisa / toplam, 1)}
     else:
         cikti["eksik"].append("doviz")
     cikti["kpi"] = kpi

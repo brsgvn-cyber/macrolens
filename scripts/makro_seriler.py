@@ -11,13 +11,14 @@ import csv
 import json
 import sys
 from collections import defaultdict
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
 CIKTI = KOK / "data" / "makro_seriler.json"
 KONUT_KART_ARSIV = KOK / "data" / "gecmis" / "konut_kart_arsiv.csv"
 KONUT, KART = "TP.HPBITABLO6.3", "TP.HPBITABLO6.16"   # konut kredisi, bireysel kredi kartları (TL + YP, bin TL)
+BORC = {"toplam": "TP.HPBITABLO6.2", "konut": KONUT, "tasit": "TP.HPBITABLO6.7", "ihtiyac": "TP.HPBITABLO6.11", "kart": KART}   # tüketici kredileri ve kartlar
 # Seri kodu -> başlangıç yılı
 KODLAR = {
     "TP.GENENDEKS.T1": 2000, "TP.MEA.TOPLAM.TIG08": 2000, "TP.MEA.TOPLAM.TIG07": 2000, "TP.BISPOLFAIZ.TUR": 1999,
@@ -130,15 +131,26 @@ def konut_kart_birlestir(arsiv, konut, kart):
     return {"t": t, "konut": [round(s[x][0], 1) for x in t], "kart": [round(s[x][1], 1) for x in t]}
 
 
+def hanehalki_borcu(seriler):
+    """{ad: {tarih: bin TL}} -> son hafta ve 52 hafta öncesi, milyar TL ({ad: [önceki, son]}); ortak gözlem yoksa None."""
+    ortak = sorted(set.intersection(*(set(seriler[k]) for k in BORC)))
+    son = ortak[-1] if ortak else None
+    once = son and (date.fromisoformat(son) - timedelta(weeks=52)).isoformat()
+    if once not in ortak:
+        return None
+    return {"t": [once, son], **{k: [round(seriler[k][t] / 1e6, 1) for t in (once, son)] for k in BORC}}
+
+
 def konut_kart():
     """Konut kredisi ve bireysel kredi kartı bakiyesi, bankacılık sektörü, haftalık. Arşiv bölümü sabittir (data/gecmis/KAYNAK.md)."""
     import build_site_data as b
     with KONUT_KART_ARSIV.open(encoding="utf-8") as f:
         arsiv = [(r["tarih"], float(r["konut"]), float(r["kart"])) for r in csv.DictReader(f, delimiter=";")]
-    d = b.evds_cek([KONUT, KART], date(2024, 6, 28))
+    d = b.evds_cek(list(BORC.values()), date(2024, 6, 28))
     if not d or not d[KONUT] or not d[KART]:
         raise RuntimeError("konut kredisi veya kredi kartı serisi alınamadı")
-    return konut_kart_birlestir(arsiv, *({t.isoformat(): v for t, v in d[k]} for k in (KONUT, KART)))
+    s = {ad: {t.isoformat(): v for t, v in d[k]} for ad, k in BORC.items()}
+    return {**konut_kart_birlestir(arsiv, s["konut"], s["kart"]), "borc": hanehalki_borcu(s)}
 
 
 def beklenti_gercek():
