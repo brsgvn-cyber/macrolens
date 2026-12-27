@@ -87,8 +87,8 @@
     bopCariChart: { seriler: [[null, 'acik'], [null, 'soluk'], [null, 'silik'], [null, 'orta'], ['Cari denge', 'ana'], ['Çekirdek cari', 'kesikKoyu']], yaz: birim(1), gosterge: true },
     bopKopruChart: { seriler: [[null, 'selale']] },
     // 7. Likidite ve finansal koşullar
-    lkFke: { seriler: ds => [['FKE', 'ana'], ...(ds.length > 1 ? [['CDS dahil', 'kesik']] : [])], yaz: birim(2), dolgu: true, nokta: [2.6, 0] },
-    lkKatki: { seriler: [[null, 'koyu'], [null, 'acik'], [null, 'soluk'], [null, 'silik']], gosterge: true },
+    lkFke: { seriler: ds => [['FKE', 'ana'], ...(ds.length > 1 ? [['CDS hariç', 'kesik']] : [])], yaz: birim(2), dolgu: true, nokta: [2.6, 0] },
+    lkKatki: { seriler: [[null, 'koyu'], [null, 'acik'], [null, 'soluk'], [null, 'silik'], [null, 'orta']], gosterge: true },
     lkIki: { seriler: ds => ds.map(d => d.label.startsWith('Finansal') ? ['FKE', 'ana'] : ['Likidite', 'kesik']), yaz: birim(2) },
     lkPara: { seriler: [['M1', 'nokta'], ['M2', 'ana'], ['M3', 'kesik']], yaz: birim(1, ' trn') },
     lkReelM2: { seriler: [['Reel M2', 'ana'], ['Nominal M2', 'nokta']], yaz: yuzde(1), dolgu: true },

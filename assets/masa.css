@@ -376,10 +376,6 @@ details.yasal p { margin-top: 6px; line-height: 1.5; }
 .lk-durum > div.eksi { border-top-color: var(--accent-red); }
 .lk-durum b { display: block; font-size: 12.5px; color: var(--text-primary); margin: 2px 0; }
 .lk-durum span { display: block; font-size: 10.5px; color: var(--text-muted); }
-.lk-matris { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; flex: 1; }
-.lk-matris > div { border: 1px solid var(--border-subtle); border-radius: 4px; padding: 10px; font-size: 11px; color: var(--text-muted); }
-.lk-matris > div.on { border: 2px solid var(--accent-gold); color: var(--text-primary); font-weight: 700; }
-.lk-matris-not { margin: 8px 0 0; font-size: 11.5px; color: var(--text-primary); }
 .lk-yorum p { font-size: 12.5px; line-height: 1.6; color: var(--text-primary); }
 .lk-yorum p + p { margin-top: 5px; }
 .lk-olcu { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11px; color: var(--text-secondary); margin-bottom: 6px; }
@@ -398,7 +394,6 @@ details.yasal p { margin-top: 6px; line-height: 1.5; }
 .tema-normal .lk .grid-12 + .grid-12 { margin-top: 0; }
 .tema-normal .lk-baslik { font-size: 20px; margin: 26px 2px 12px; }
 .tema-normal .lk-durum b { font-size: 15.5px; }
-.tema-normal .lk-durum span, .tema-normal .lk-matris > div, .tema-normal .lk-olcu { font-size: 13px; }
-.tema-normal .lk-matris-not { font-size: 14px; }
+.tema-normal .lk-durum span, .tema-normal .lk-olcu { font-size: 13px; }
 .tema-normal .lk-yorum p { font-size: 16px; }
 .tema-normal .lk summary { font-size: 15px; }

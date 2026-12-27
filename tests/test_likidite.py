@@ -68,9 +68,10 @@ class Endeks(unittest.TestCase):
         return {**sabit, **{k: {a: v * x[a] for a in AY6} for k, v in ek.items()}}
 
     def test_agirliklar(self):
-        for w in (lk.AGIRLIK_FKE, lk.AGIRLIK_FKE_CDS, lk.AGIRLIK_LIKIDITE):
+        for w in (lk.AGIRLIK_FKE, lk.AGIRLIK_FKE_CDSSIZ, lk.AGIRLIK_LIKIDITE):
             self.assertAlmostEqual(sum(abs(v) for v in w.values()), 1)
-        self.assertEqual(lk.AGIRLIK_FKE, {"reel_faiz": 0.30, "marj": 0.25, "reel_kredi": -0.25, "oynaklik": 0.20})
+        self.assertEqual({k: round(v * 0.8, 9) for k, v in lk.AGIRLIK_FKE_CDSSIZ.items()} | {"cds": 0.20}, lk.AGIRLIK_FKE)
+        self.assertEqual(lk.AGIRLIK_FKE_CDSSIZ, {"reel_faiz": 0.30, "marj": 0.25, "reel_kredi": -0.25, "oynaklik": 0.20})
 
     def test_yeniden_standart_ve_katki_toplami(self):
         e = lk.endeks(self.bilesen(reel_faiz=1), lk.AGIRLIK_FKE, P)
@@ -81,7 +82,7 @@ class Endeks(unittest.TestCase):
             self.assertAlmostEqual(sum(e[a]["katki"].values()), e[a]["v"])
 
     def test_yonler(self):
-        for k, isaret in (("reel_faiz", 1), ("marj", 1), ("reel_kredi", -1), ("oynaklik", 1)):
+        for k, isaret in (("reel_faiz", 1), ("marj", 1), ("reel_kredi", -1), ("oynaklik", 1), ("cds", 1)):
             B = self.bilesen()
             B[k] = dict(zip(AY6, (1.0, 2, 3, 4, 5, 6)))
             c = [x["katki"][k] for x in lk.endeks(B, lk.AGIRLIK_FKE, P).values()]
@@ -103,7 +104,7 @@ class Endeks(unittest.TestCase):
     def test_matris(self):
         self.assertEqual(lk.matris(0.5, -0.5), "likidite_azaliyor_siki")
         self.assertEqual(lk.matris(-0.5, 0.5), "likidite_artiyor_gevsek")
-        self.assertEqual(lk.matris(0.1, 0.5), "yatay")
+        self.assertEqual(lk.matris(0.01, -0.02), "likidite_azaliyor_siki")   # küçük değişimde de bölge işaretlenir
         self.assertIsNone(lk.matris(None, 0.5))
 
 

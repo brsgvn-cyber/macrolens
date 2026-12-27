@@ -18,8 +18,9 @@ BAS = date(2018, 12, 1)            # hesap başlangıcı (yıllık büyüme içi
 ILK_AY = "2020-12"                 # dosyaya yazılan ilk ay (5 yıl ve bir önceki yılın karşılaştırması)
 REFERANS = ("2021-12", "2026-11")  # sabit 60 aylık standartlaştırma penceresi; yeni ay geldikçe geçmiş değerler oynamaz
 
-AGIRLIK_FKE = {"reel_faiz": 0.30, "marj": 0.25, "reel_kredi": -0.25, "oynaklik": 0.20}
-AGIRLIK_FKE_CDS = {"reel_faiz": 0.24, "marj": 0.20, "reel_kredi": -0.20, "oynaklik": 0.16, "cds": 0.20}
+# Ana model CDS içerir (Baris, 2026-12-27). İstemdeki dört bileşenin oranı korunur, hepsi 0,80 ile küçültülür; CDS hariç model yalnız karşılaştırma içindir
+AGIRLIK_FKE = {"reel_faiz": 0.24, "marj": 0.20, "reel_kredi": -0.20, "oynaklik": 0.16, "cds": 0.20}
+AGIRLIK_FKE_CDSSIZ = {"reel_faiz": 0.30, "marj": 0.25, "reel_kredi": -0.25, "oynaklik": 0.20}
 AGIRLIK_LIKIDITE = {"reel_m2": 0.50, "reel_kredi": 0.50}
 YATAY = 0.25                       # 3 aylık endeks değişimi bu bandın içindeyse yön "yatay" (standart sapma)
 
@@ -178,12 +179,10 @@ def ay_ad(a):
 
 
 def matris(dfke, dlik):
-    """Son 3 aylık değişimlerden dört bölge; biri yatay bandın içindeyse "yatay", biri eksikse None."""
+    """Son 3 aylık değişimlerin işaretine göre dört bölgeden biri; değişim küçükse de en yakın bölge seçilir. Biri eksikse None."""
     if dfke is None or dlik is None:
         return None
-    if "yatay" in (yon(dfke), yon(dlik)):
-        return "yatay"
-    return ("likidite_artiyor" if dlik > 0 else "likidite_azaliyor") + ("_siki" if dfke > 0 else "_gevsek")
+    return ("likidite_artiyor" if dlik >= 0 else "likidite_azaliyor") + ("_siki" if dfke >= 0 else "_gevsek")
 
 
 def okuma(out):
@@ -236,7 +235,7 @@ def okuma(out):
         ekle("Kredi ve ekonomi", "Kredi nominal GSYH'den " + ("hızlı" if q["fark"] > 0 else "yavaş") + " büyüdü",
              f"kredi {yz(q['kredi'])}, nominal GSYH {yz(q['gsyh'])}, fark {sy(q['fark'], 1, True)} puan", q["c"], 0)
 
-    KAT = {"reel_faiz": "beklenen reel faiz", "marj": "ticari kredi marjı", "reel_kredi": "reel kredi büyümesi", "oynaklik": "kur oynaklığı"}
+    KAT = {"reel_faiz": "beklenen reel faiz", "marj": "ticari kredi marjı", "reel_kredi": "reel kredi büyümesi", "oynaklik": "kur oynaklığı", "cds": "5 yıllık CDS"}
     kt = sorted(x["katki"].items(), key=lambda k: k[1])
     y = [f"{ay_ad(a)} itibarıyla Finansal Sıkılık Endeksi {sy(x['fke'], isaret=True)} standart sapmadadır. Sıfır, {ay_ad(REFERANS[0])} ile {ay_ad(REFERANS[1])} arasındaki ortalamayı gösterir; "
          f"koşullar bu ortalamaya {'yakındır' if seviye == 'ortalamaya yakın' else 'göre daha sıkıdır' if seviye == 'sıkı' else 'göre daha gevşektir'}.",
@@ -360,7 +359,7 @@ def hesapla(v, tr, bugun=None):
     tam = {a for a in tum if a < bugun.isoformat()[:7]}
     B = {"reel_faiz": r_faiz, "marj": marj, "reel_kredi": r_kr, "oynaklik": oyn, "reel_m2": r_m2, "cds": cds_ort}
     B = {k: {a: x for a, x in s.items() if a in tam} for k, s in B.items()}
-    fke, fke_cds, lik = endeks(B, AGIRLIK_FKE), endeks(B, AGIRLIK_FKE_CDS), endeks(B, AGIRLIK_LIKIDITE)
+    fke, fke_cdssiz, lik = endeks(B, AGIRLIK_FKE), endeks(B, AGIRLIK_FKE_CDSSIZ), endeks(B, AGIRLIK_LIKIDITE)
 
     ms = {k: aylik_son(v[c]) for k, c in M.items()}
     krs, mvs = aylik_son(kredi), aylik_son(mev.items())
@@ -384,7 +383,7 @@ def hesapla(v, tr, bugun=None):
                       "pol": pol.get(a), "bek": bek.get(a), "rf": r_faiz.get(a), "rf_aofm": reel_faiz(aofm.get(a), bek.get(a)),
                       "tic": ticari.get(a), "mevf": mevf.get(a), "marj": marj.get(a), "oyn": oyn.get(a),
                       "fke": fke[a]["v"] if a in fke else None, "katki": fke[a]["katki"] if a in fke else None,
-                      "fke_cds": fke_cds[a]["v"] if a in fke_cds else None, "lik": lik[a]["v"] if a in lik else None,
+                      "fke_cdssiz": fke_cdssiz[a]["v"] if a in fke_cdssiz else None, "lik": lik[a]["v"] if a in lik else None,
                       "lik_katki": lik[a]["katki"] if a in lik else None,
                       "cds": cds_son[a][1] if a in cds_son else None,
                       "brut": rz["toplam"][a][1] / 1000 if a in rz["toplam"] else None, "doviz": rz["doviz"][a][1] / 1000 if a in rz["doviz"] else None,
@@ -408,7 +407,7 @@ def hesapla(v, tr, bugun=None):
         "gun": yuvarla({"fon": v["fon_son"][FONLAMA][-1][1] / 1000, "aofm": v["fon_son"][AOFM][-1][1], "srb": v["fon_son"][SERBEST][-1][1] / 1000, "pol": deg[-1][1],
                         "pol_onceki": next((x for _, x in reversed(deg) if x != deg[-1][1]), None), "pol_t": next(t for i, (t, x) in enumerate(deg) if all(y == deg[-1][1] for _, y in deg[i:]))}),
         "son": {k: x if isinstance(x, str) else x.isoformat() for k, x in son.items()},
-        "model": {"referans": REFERANS, "fke": AGIRLIK_FKE, "fke_cds": AGIRLIK_FKE_CDS, "likidite": AGIRLIK_LIKIDITE, "yatay": YATAY,
+        "model": {"referans": REFERANS, "fke": AGIRLIK_FKE, "fke_cdssiz": AGIRLIK_FKE_CDSSIZ, "likidite": AGIRLIK_LIKIDITE, "yatay": YATAY,
                   "olcek": yuvarla({k: olcek(s) for k, s in B.items()}, 3)},
         "cekildi": datetime.now(timezone.utc).isoformat(timespec="seconds")})
     return okuma(out)

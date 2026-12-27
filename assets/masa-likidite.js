@@ -3,9 +3,9 @@
    Veri ve bütün hesaplar scripts/likidite.py'den gelir (makro_seriler.json "likidite"); burada yalnız gösterilir.
    Eksik gözlem çizilmez ve tabloda "veri yok" yazar. Yüklenen CDS dosyası yalnız bu tarayıcıda, ayrı çizgi olarak durur.
    ========================================================= */
-let LK = null, lkAy = 12, lkReel = false, lkCdsli = false, lkKapali = {}, lkDosya = null;
+let LK = null, lkAy = 12, lkReel = false, lkCdssiz = false, lkKapali = {}, lkDosya = null;
 const LK_DONEM = [[3, '3 ay'], [6, '6 ay'], [12, '12 ay'], [24, '24 ay'], [36, '36 ay'], [60, '5 yıl']];
-const LK_KATKI = [['reel_faiz', 'Beklenen reel faiz'], ['marj', 'Ticari kredi marjı'], ['reel_kredi', 'Reel kredi büyümesi'], ['oynaklik', 'Kur oynaklığı']];
+const LK_KATKI = [['reel_faiz', 'Beklenen reel faiz'], ['marj', 'Ticari kredi marjı'], ['reel_kredi', 'Reel kredi büyümesi'], ['oynaklik', 'Kur oynaklığı'], ['cds', '5 yıllık CDS']];
 const EVDS_URL = 'https://evds3.tcmb.gov.tr';
 const lkUzunAy = a => `${AY_UZUN[+a.slice(5, 7) - 1]} ${a.slice(0, 4)}`;
 const lkTarih = t => !t ? '-' : /Ç/.test(t) ? t.replace('-Ç', ' ') + '. çeyrek' : t.length === 7 ? lkUzunAy(t) : tarihTR(t);
@@ -49,13 +49,13 @@ function lkKur() {
   const grid = h => `<div class="grid-12">${h}</div>`, bas = t => `<div class="lk-baslik">${t}</div>`;
   $('lkDonem').innerHTML = LK_DONEM.map(([n, ad]) => lkBtn('donem', ad, `data-n="${n}"`)).join('');
   $('lkKap').innerHTML = `<div class="bop-kpi" id="lkKpi"></div>`
-    + grid(lkKart('lkFke', 12, 'Finansal Sıkılık Endeksi (FKE)', '', `Sıfırın üstü ${R[0]} ile ${R[1]} arasındaki ortalamadan daha sıkı, altı daha gevşek koşulları gösterir. MacroLenz modelidir, TCMB'nin resmî endeksi değildir. Ağırlıklar örnek model tercihidir.`,
-      { ust: lkBtn('cdsli', 'CDS dahil modeli de göster'), sinif: 'lk-uzun' }))
+    + grid(lkKart('lkFke', 12, 'Finansal Sıkılık Endeksi (FKE)', '', `Artı değer (kırmızı) ${R[0]} ile ${R[1]} arasındaki ortalamadan daha sıkı, eksi değer (yeşil) daha gevşek koşulları gösterir. CDS endekse dahildir. MacroLenz modelidir, TCMB'nin resmî endeksi değildir. Ağırlıklar örnek model tercihidir.`,
+      { ust: lkBtn('cdssiz', 'CDS hariç modeli de göster'), sinif: 'lk-uzun' }))
     + grid(`<div class="panel col-12"><div class="panel-header"><div><div class="panel-title">Ekonomik Durum Paneli</div><div class="panel-subtitle">Her satır, altında yazan göstergelerden hesaplanır. Yatay sayılan değişim: endekslerde 0,25 standart sapma, CDS'te 10 bp, rezervde 2 milyar doların altı</div></div></div><div class="lk-durum" id="lkDurum"></div></div>`)
-    + grid(lkKart('lkKatki', 12, 'FKE bileşenlerinin katkısı', 'Standart sapma; dört katkının toplamı endeksi verir', 'Artı katkı sıkılaştırır, eksi katkı gevşetir. Reel kredi büyümesi ters işaretlidir: kredi yavaşladıkça endeks yükselir.'))
+    + grid(lkKart('lkKatki', 12, 'FKE bileşenlerinin katkısı', 'Standart sapma; beş katkının toplamı endeksi verir', 'Artı katkı sıkılaştırır, eksi katkı gevşetir. Reel kredi büyümesi ters işaretlidir: kredi yavaşladıkça endeks yükselir.'))
     + grid(lkKart('lkIki', 7, 'Finansal sıkılık ve likidite birlikte', 'İki endeks aynı referans döneminde standartlaştırılmıştır', 'Likidite Endeksi reel M2 ve reel kredi büyümesinin eşit ağırlıklı ortalamasıdır. Piyasadaki toplam likiditenin doğrudan ölçümü değildir; bankacılık likiditesi ayrı grafiktedir.',
-      { ust: lkBtn('iki', 'FKE', 'data-n="0"') + lkBtn('iki', 'Likidite', 'data-n="1"') })
-      + `<div class="panel col-5"><div class="panel-header"><div><div class="panel-title">Son 3 ayın yönü</div><div class="panel-subtitle" id="lkMatrisAlt"></div></div></div><div class="lk-matris" id="lkMatris"></div><p class="lk-matris-not" id="lkMatrisNot"></p></div>`)
+      { ust: lkBtn('iki', 'FKE', 'data-n="0"') + lkBtn('iki', 'Likidite', 'data-n="1"'), sinif: 'lk-uzun' })
+      + lkKart('lkMatris', 5, 'Son 12 ay hangi bölgede?', '', '', { sinif: 'lk-uzun' }))
     + bas('Para ve kredi')
     + grid(lkKart('lkPara', 6, 'Para arzı', '', 'M1 vadesiz mevduat ve dolaşımdaki parayı, M2 vadeli mevduatı da, M3 ayrıca repo ve para piyasası fonlarını içerir.', { ust: lkBtn('reel', 'Nominal', 'data-n="0"') + lkBtn('reel', 'Reel', 'data-n="1"') })
       + lkKart('lkReelM2', 6, 'M2 büyümesi', 'Yıllık değişim, %', 'Reel büyüme = (1 + nominal büyüme) / (1 + yıllık TÜFE) eksi 1. Sıfırın altında para arzı fiyatlardan yavaş büyür.'))
@@ -64,7 +64,7 @@ function lkKur() {
     + grid(lkKart('lkFon', 6, 'TCMB net fonlaması ve bankaların serbest mevduatı', 'Aylık ortalama, milyar TL', 'Eksi net fonlama, TCMB\'nin piyasadan likidite çektiğini gösterir. Tutar tek başına gevşeme veya sıkılaşma olarak okunmaz: rezerv işlemleri ve Hazine hesabı da etkiler.')
       + lkKart('lkFaiz', 6, 'Politika faizi, AOFM ve beklenen reel faiz', 'Aylık ortalama, %', 'Beklenen reel faiz = (1 + politika faizi) / (1 + 12 ay sonrası TÜFE beklentisi) eksi 1. Politika faizi bir haftalık, beklenti 12 aylıktır; vade farkı düzeltilmemiştir.'))
     + bas('Risk primi ve rezervler')
-    + grid(lkKart('lkCds', 6, 'Türkiye 5 yıllık CDS', 'Baz puan (bp); yükseliş risk priminin arttığını gösterir', 'Kaynak: worldgovernmentbonds.com. FKE\'nin ana modeline girmez.',
+    + grid(lkKart('lkCds', 6, 'Türkiye 5 yıllık CDS', 'Baz puan (bp); yükseliş risk priminin arttığını gösterir', 'Kaynak: worldgovernmentbonds.com. FKE\'nin beş bileşeninden biridir.',
       { ust: `<label class="mini-btn">CSV yükle<input type="file" id="lkCdsDosya" accept=".csv,text/csv"></label>` + lkBtn('dosyasil', 'Dosyayı kaldır', 'hidden id="lkDosyaSil"') })
       + lkKart('lkRez', 6, 'TCMB rezervleri', 'Ay sonu, milyar dolar', 'Brüt toplam döviz ve altından oluşur. Net ve swap hariç net rezerv MacroLenz hesabıdır, resmî seri değildir. Rezerv artışı TL likiditesinin arttığı anlamına gelmez.'))
     + grid(lkKart('lkRezD', 6, 'Swap hariç net rezervde aylık değişim', 'Milyar dolar', 'Son çubuk içinde bulunulan ayın bugüne kadarki değişimidir.')
@@ -76,10 +76,10 @@ function lkKur() {
     + grid(`<div class="panel col-12"><div class="panel-header"><div><div class="panel-title">Veri tablosu</div><div class="panel-subtitle" id="lkTabloAlt"></div></div><div class="lk-secim">${lkBtn('csv', 'CSV indir')}</div></div><div class="table-wrap"><table class="desk-table" id="lkTablo"></table></div><div class="panel-note">Üç aylık göstergeler o çeyreğin aylarında aynı değerle yazılır. Son satır tamamlanmamış aydır; o ayın TÜFE'si yayımlanmadan reel büyüme ve endeksler hesaplanmaz.</div></div>`)
     + grid(`<div class="panel col-12 bop-metod"><div class="panel-title">Yöntem ve kaynaklar</div>
       <details><summary>Finansal Sıkılık Endeksi nasıl hesaplanır?</summary>
-        <p>Beklenen reel faiz (${y(W.fke.reel_faiz)}), ticari kredi marjı (${y(W.fke.marj)}), reel kredi büyümesi (${y(W.fke.reel_kredi)}, ters işaretli) ve kur oynaklığı (${y(W.fke.oynaklik)}) ayrı ayrı standartlaştırılır: değerden referans dönemi ortalaması çıkarılır, standart sapmaya bölünür. Ağırlıklı toplam aynı dönemde yeniden standartlaştırılır.</p>
+        <p>Beklenen reel faiz (${y(W.fke.reel_faiz)}), ticari kredi marjı (${y(W.fke.marj)}), reel kredi büyümesi (${y(W.fke.reel_kredi)}, ters işaretli), kur oynaklığı (${y(W.fke.oynaklik)}) ve Türkiye 5 yıllık CDS (${y(W.fke.cds)}, aylık ortalama) ayrı ayrı standartlaştırılır: değerden referans dönemi ortalaması çıkarılır, standart sapmaya bölünür. Ağırlıklı toplam aynı dönemde yeniden standartlaştırılır.</p>
         <p>Referans dönemi ${R[0]} ile ${R[1]} arasındaki 60 aydır ve sabittir; yeni veri geldikçe geçmiş değerler kaymaz. Bu dönem 2022 ve 2023'ün çok düşük reel faizlerini ve Aralık 2021'in çok yüksek kur oynaklığını içerir. Bu yüzden bugünkü pozitif reel faiz endekste sınırlı bir sıkılık olarak görünür.</p>
         <p>Ticari kredi marjı, TL ticari kredi faizi eksi toplam TL mevduat faizidir. Kur oynaklığı günlük logaritmik USD/TL değişiminin ay içi standart sapmasıdır, yıllıklandırılmaz. Bir bileşen eksikse o ay endeks hesaplanmaz, ağırlıklar kalanlara dağıtılmaz.</p>
-        <p>CDS dahil model ayrı bir seçenektir: ana ağırlıklar beşte dört oranında küçültülür, CDS'e ${y(W.fke_cds.cds)} verilir.</p></details>
+        <p>CDS hariç model karşılaştırma için ayrı düğmededir. Ağırlıkları ${y(W.fke_cdssiz.reel_faiz)}, ${y(W.fke_cdssiz.marj)}, ${y(W.fke_cdssiz.reel_kredi)} ve ${y(W.fke_cdssiz.oynaklik)} olur; ana modelde bu dört ağırlık aynı oranda küçültülüp CDS'e yer açılmıştır.</p></details>
       <details><summary>Net ve swap hariç net rezerv nasıl hesaplanır?</summary>
         <p>TCMB analitik bilançosunda dış varlıklardan dış yükümlülükler ve bankaların döviz ve altın mevduatı çıkarılır, USD/TL ile dolara çevrilir. Düzey, 13 Kasım 2026 tarihli referans rezerv değerine göre ayarlanır ve bu ayar geçmişe sabit uygulanır.</p>
         <p>Swap hariç seri, yurt içi bankalarla yapılan swap stokundaki değişimi izler; yabancı merkez bankalarıyla yapılan swapların tutarı referans günündeki gibi sabit sayılır. Swaplar yalnız bir kez düşülür. Resmî aylık döviz likiditesi tablosuyla karşılaştırmada yön aynıdır, düzey farkı çoğu ayda 1 ile 8 milyar dolar arasındadır. Geçmiş değerler bu nedenle yaklaşıktır.</p></details>
@@ -97,8 +97,11 @@ const lkCizgi = (ad, veri, ek = {}) => ({ type: 'line', label: ad, data: veri, b
 const lkCubuk = (ad, veri, ek = {}) => ({ type: 'bar', label: ad, data: veri, backgroundColor: C.grey, barPercentage: 0.75, ...ek });
 const LK_ISARET = { fill: { target: 'origin', above: 'rgba(217,96,90,0.28)', below: 'rgba(76,175,130,0.28)' } };
 const LK_ISARET_TERS = { fill: { target: 'origin', above: 'rgba(76,175,130,0.22)', below: 'rgba(217,96,90,0.22)' } };
-function lkGrafik(id, etiket, seri, bicim, { eksen = bicim, y = {}, ipucu, sifir = false } = {}) {
-  const sifirCiz = { id: 'lkSifir', beforeDatasetsDraw(ch) { const v = ch.scales.y; if (!sifir || v.min > 0 || v.max < 0) return; const p = v.getPixelForValue(0), a = ch.chartArea; ch.ctx.save(); ch.ctx.strokeStyle = 'rgba(169,179,199,0.8)'; ch.ctx.lineWidth = 1; ch.ctx.beginPath(); ch.ctx.moveTo(a.left, p); ch.ctx.lineTo(a.right, p); ch.ctx.stroke(); ch.ctx.restore(); } };
+function lkGrafik(id, etiket, seri, bicim, { eksen = bicim, y = {}, ipucu, sifir = false, bolge = null } = {}) {
+  const sifirCiz = { id: 'lkSifir', beforeDatasetsDraw(ch) { const v = ch.scales.y; if (!sifir || v.min > 0 || v.max < 0) return; const p = v.getPixelForValue(0), a = ch.chartArea; ch.ctx.save(); ch.ctx.strokeStyle = 'rgba(169,179,199,0.8)'; ch.ctx.lineWidth = 1; ch.ctx.beginPath(); ch.ctx.moveTo(a.left, p); ch.ctx.lineTo(a.right, p); ch.ctx.stroke(); ch.ctx.restore(); },
+    // bolge: [sıfırın üstünün adı, altının adı]; çizginin üstüne yazılır ki işaretin anlamı açık olsun
+    afterDatasetsDraw(ch) { const v = ch.scales.y; if (!bolge || v.min >= 0 || v.max <= 0) return; const p = v.getPixelForValue(0), c = ch.ctx; c.save(); c.font = `bold 13px ${Chart.defaults.font.family}`; c.textAlign = 'right';
+      c.fillStyle = C.red; c.textBaseline = 'bottom'; c.fillText(bolge[0], ch.chartArea.right - 8, p - 8); c.fillStyle = C.green; c.textBaseline = 'bottom'; c.fillText(bolge[1], ch.chartArea.right - 8, ch.chartArea.bottom - 8); c.restore(); } };
   ciz(id, { type: seri.some(d => d.type === 'bar') ? 'bar' : 'line', data: { labels: etiket, datasets: seri }, plugins: [sifirCiz], options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
     plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: c => c.parsed.y == null ? null : `${c.dataset.label}: ${(c.dataset.bicim || bicim)(c.parsed.y)}`, ...(ipucu ? { footer: t => ipucu(t[0].dataIndex) } : {}) } } },
     scales: { x: { stacked: !!y.stacked, grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 13 } }, y: { ...y, ticks: { callback: v => eksen(v) } } } } });
@@ -138,18 +141,57 @@ function lkEndeksler() {
   $('lkFkeAlt').textContent = `Standart sapma · son tam ay ${lkUzunAy(Y.ay)}`;
   $('lkFkeOlcu').innerHTML = `<div class="lk-olcu"><span>Düzey: <b>${z(son.fke)}</b></span><span>Önceki aya göre: <b>${z(Y.fke1)}</b></span><span>3 aylık değişim: <b>${z(Y.fke3)}</b></span><span>12 aylık değişim: <b>${z(Y.fke12)}</b></span></div>`;
   const s = [lkCizgi('FKE', D.map(o => o.fke), LK_ISARET)];
-  if (lkCdsli) s.push(lkCizgi('CDS dahil model', D.map(o => o.fke_cds)));
-  lkGrafik('lkFke', L, s, z, { eksen: v => num(v, 1), sifir: true, ipucu: i => { const o = D[i], a = onceki(o, 'fke', 1), b = onceki(o, 'fke', 3); return [a == null ? '' : `Önceki aya göre: ${z(o.fke - a)}`, b == null ? '' : `3 aylık değişim: ${z(o.fke - b)}`].filter(Boolean); } });
+  if (lkCdssiz) s.push(lkCizgi('CDS hariç model', D.map(o => o.fke_cdssiz)));
+  lkGrafik('lkFke', L, s, z, { eksen: v => num(v, 1), sifir: true, bolge: ['Sıkı bölge', 'Gevşek bölge'], y: { suggestedMax: 0.4, suggestedMin: -0.4 }, ipucu: i => { const o = D[i], a = onceki(o, 'fke', 1), b = onceki(o, 'fke', 3); return [a == null ? '' : `Önceki aya göre: ${z(o.fke - a)}`, b == null ? '' : `3 aylık değişim: ${z(o.fke - b)}`].filter(Boolean); } });
   lkGrafik('lkKatki', L, LK_KATKI.map(([k, ad]) => lkCubuk(ad, D.map(o => o.katki[k]), { stack: 'k' })), z, { eksen: v => num(v, 1), y: { stacked: true }, ipucu: i => `FKE: ${z(D[i].fke)}` });
   const iki = [lkCizgi('Finansal Sıkılık Endeksi', D.map(o => o.fke)), lkCizgi('Likidite Endeksi', D.map(o => o.lik))].filter((_, i) => !lkKapali[i]);
   lkGrafik('lkIki', L, iki, z, { eksen: v => num(v, 1), sifir: true });
   $('lkDurum').innerHTML = LK.durum.map(d => `<div class="${d.ton > 0 ? 'arti' : d.ton < 0 ? 'eksi' : ''}"><span>${lkIz(d.ad)}</span><b>${lkIz(d.sonuc)}</b><span>${lkIz(d.neden)}</span><span>${lkTarih(d.donem)}</span></div>`).join('');
-  $('lkMatrisAlt').textContent = `${lkUzunAy(Y.ay)}: FKE ${z(Y.fke3)}, Likidite Endeksi ${z(Y.lik3)}`;
-  $('lkMatris').innerHTML = [['likidite_artiyor_siki', 'Likidite artıyor, koşullar sıkılaşıyor'], ['likidite_artiyor_gevsek', 'Likidite artıyor, koşullar gevşiyor'], ['likidite_azaliyor_siki', 'Likidite azalıyor, koşullar sıkılaşıyor'], ['likidite_azaliyor_gevsek', 'Likidite azalıyor, koşullar gevşiyor']]
-    .map(([k, t]) => `<div class="${Y.matris === k ? 'on' : ''}">${t}</div>`).join('');
-  const esik = num(LK.model.yatay, 2), yt = v => Math.abs(v) < LK.model.yatay;
-  $('lkMatrisNot').textContent = Y.matris == null ? 'Veri eksik olduğu için sınıflandırma yapılmadı.'
-    : (Y.matris === 'yatay' ? (yt(Y.fke3) && yt(Y.lik3) ? 'İki endeks de yatay; hiçbir bölge işaretlenmedi. ' : `${yt(Y.fke3) ? 'FKE' : 'Likidite Endeksi'} yatay; hiçbir bölge işaretlenmedi. `) : '') + `3 aylık değişim ${esik} standart sapmanın altındaysa yön yatay sayılır.`;
+  lkBolgeler();
+}
+
+// Dört bölge: yatay eksen koşulların, dikey eksen likiditenin 3 aylık değişimi. Çizgi son 12 ayı dolaşır, son ayın bölgesi her zaman işaretlidir
+const LK_BOLGE = { likidite_artiyor_siki: ['Likidite artıyor', 'koşullar sıkılaşıyor', 0, 0], likidite_artiyor_gevsek: ['Likidite artıyor', 'koşullar gevşiyor', 1, 0],
+  likidite_azaliyor_siki: ['Likidite azalıyor', 'koşullar sıkılaşıyor', 0, 1], likidite_azaliyor_gevsek: ['Likidite azalıyor', 'koşullar gevşiyor', 1, 1] };
+function lkBolgeler() {
+  const A = LK.aylik, z = v => sNum(v, 2), Y = LK.yon, B = LK_BOLGE[Y.matris];
+  const P = A.map((o, i) => ({ a: o.a, x: o.fke == null || A[i - 3]?.fke == null ? null : o.fke - A[i - 3].fke, y: o.lik == null || A[i - 3]?.lik == null ? null : o.lik - A[i - 3].lik })).filter(o => o.x != null && o.y != null).slice(-12);
+  $('lkMatrisAlt').textContent = `Her nokta bir ayı, yeri o aydaki 3 aylık değişimi gösterir`;
+  if (!B || !P.length) { $('lkMatrisNot').textContent = 'Veri eksik olduğu için bölge belirlenemedi.'; return; }
+  const zayif = [[Y.fke3, 'FKE'], [Y.lik3, 'Likidite Endeksi']].filter(([v]) => Math.abs(v) < LK.model.yatay).map(x => x[1]);
+  $('lkMatrisOlcu').innerHTML = `<div class="lk-olcu"><span>${lkUzunAy(Y.ay)}: <b>${B[0]}, ${B[1]}</b></span></div>`;
+  $('lkMatrisNot').textContent = `3 aylık değişim: FKE ${z(Y.fke3)}, Likidite Endeksi ${z(Y.lik3)}. ${zayif.length ? `${zayif.join(' ve ')} için değişim ${num(LK.model.yatay, 2)} standart sapmanın altında; nokta merkeze yakın, bölge işareti zayıf okunmalıdır.` : 'Değişimler belirgindir.'}`;
+  const sinir = (k, pay) => Math.ceil(Math.max(0.5, ...P.map(o => Math.abs(o[k]))) * pay * 5) / 5, mx = sinir('x', 1.25), my = sinir('y', 1.6)   /* köşedeki bölge adlarına yer */;
+  const zeminRenk = getComputedStyle($('lkMatris').closest('.panel')).backgroundColor;
+  const zemin = { id: 'lkBolge', beforeDatasetsDraw(ch) {
+    const { ctx: c, chartArea: a, scales: { x, y } } = ch, x0 = x.getPixelForValue(0), y0 = y.getPixelForValue(0), F = Chart.defaults.font.family;
+    c.save();
+    for (const [k, [s1, s2, sag, alt]] of Object.entries(LK_BOLGE)) {
+      const on = k === Y.matris, l = sag ? x0 : a.left, r = sag ? a.right : x0, u = alt ? y0 : a.top, d = alt ? a.bottom : y0;
+      if (on) { c.fillStyle = 'rgba(201,168,76,0.18)'; c.fillRect(l, u, r - l, d - u); }
+      c.fillStyle = on ? '#E9EDF5' : '#7A86A0'; c.font = `${on ? 'bold ' : ''}11px ${F}`; c.textAlign = sag ? 'right' : 'left'; c.textBaseline = 'top';
+      const tx = sag ? r - 6 : l + 6, ty = alt ? d - 32 : u + 6; c.fillText(s1, tx, ty); c.fillText(s2, tx, ty + 13);
+    }
+    c.strokeStyle = 'rgba(169,179,199,0.8)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x0, a.top); c.lineTo(x0, a.bottom); c.moveTo(a.left, y0); c.lineTo(a.right, y0); c.stroke(); c.restore();
+  }, afterDatasetsDraw(ch) {
+    // Ay adları: sondan başa yazılır, başka bir adın veya noktanın üstüne gelecek ad atlanır (ipucunda durur)
+    const c = ch.ctx, m = ch.getDatasetMeta(0).data, dolu = [], cakis = (p, q) => p[0] < q[2] && q[0] < p[2] && p[1] < q[3] && q[1] < p[3];
+    c.save(); c.textBaseline = 'middle'; c.textAlign = 'left';
+    for (let i = P.length - 1; i >= 0; i--) {
+      const son = i === P.length - 1, t = ayEt(P[i].a); c.font = `${son ? 'bold 12' : '10'}px ${Chart.defaults.font.family}`; const w = c.measureText(t).width, n = m[i];
+      for (const [dx, dy] of [[9, 0], [-9 - w, 0], [-w / 2, -13], [-w / 2, 13]]) {
+        const k = [n.x + dx - 1, n.y + dy - 6, n.x + dx + w + 1, n.y + dy + 6];
+        if (k[0] < ch.chartArea.left || k[2] > ch.chartArea.right || dolu.some(q => cakis(k, q)) || m.some((q, j) => j !== i && cakis(k, [q.x - 4, q.y - 4, q.x + 4, q.y + 4]))) continue;
+        c.strokeStyle = zeminRenk; c.lineWidth = 3; c.lineJoin = 'round'; c.strokeText(t, n.x + dx, n.y + dy); c.fillStyle = son ? '#E9EDF5' : '#A9B3C7'; c.fillText(t, n.x + dx, n.y + dy); dolu.push(k); break;
+      }
+    }
+    c.restore();
+  } };
+  const son = P.length - 1, nk = i => i === son ? C.gold : C.grey;
+  ciz('lkMatris', { type: 'scatter', data: { datasets: [{ label: 'Son 12 ay', data: P, showLine: true, tension: 0, borderColor: C.grey, borderWidth: 1.6, pointRadius: P.map((_, i) => i === son ? 7 : 3), pointHoverRadius: 8, pointBackgroundColor: P.map((_, i) => nk(i)), pointBorderColor: P.map((_, i) => nk(i)) }] },
+    plugins: [zemin], options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { title: t => lkUzunAy(P[t[0].dataIndex].a), label: t => [`FKE, 3 aylık değişim: ${z(t.raw.x)}`, `Likidite Endeksi, 3 aylık değişim: ${z(t.raw.y)}`] } } },
+      scales: { x: { reverse: true, min: -mx, max: mx, grid: { display: false }, title: { display: true, text: 'FKE değişimi (solda sıkılaşma, sağda gevşeme)' }, ticks: { callback: v => sNum(v, 1), maxTicksLimit: 7 } },
+        y: { min: -my, max: my, grid: { display: false }, title: { display: true, text: 'Likidite Endeksi değişimi' }, ticks: { callback: v => sNum(v, 1), maxTicksLimit: 7 } } } } });
 }
 
 function lkParaKredi() {
@@ -227,14 +269,14 @@ function lkCdsYukle(metin) {
 
 /* ---------- Kurulum ---------- */
 function lkHepsi() {
-  document.querySelectorAll('#desk-likidite [data-is]').forEach(b => { const n = +b.dataset.n, on = { donem: n === lkAy, reel: !!n === lkReel, iki: !lkKapali[n], cdsli: lkCdsli }[b.dataset.is]; if (on !== undefined) { b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); } });
+  document.querySelectorAll('#desk-likidite [data-is]').forEach(b => { const n = +b.dataset.n, on = { donem: n === lkAy, reel: !!n === lkReel, iki: !lkKapali[n], cdssiz: lkCdssiz }[b.dataset.is]; if (on !== undefined) { b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); } });
   lkEndeksler(); lkParaKredi(); lkRiskRezerv(); lkGsyh(); lkTablo();
 }
 function lkTikla(e) {
   const b = e.target.closest('[data-is]'); if (!b || !LK) return; const n = +b.dataset.n;
   if (b.dataset.is === 'donem') lkAy = n;
   else if (b.dataset.is === 'reel') lkReel = !!n;
-  else if (b.dataset.is === 'cdsli') lkCdsli = !lkCdsli;
+  else if (b.dataset.is === 'cdssiz') lkCdssiz = !lkCdssiz;
   else if (b.dataset.is === 'iki') { if (!lkKapali[n] && lkKapali[1 - n]) return; lkKapali[n] = !lkKapali[n]; }   // en az bir çizgi açık kalır
   else if (b.dataset.is === 'dosyasil') { lkDosya = null; $('lkCdsNot').textContent = 'Yüklenen dosya kaldırıldı. Kaynak: worldgovernmentbonds.com.'; }
   else if (b.dataset.is === 'csv') return lkCsvIndir();
