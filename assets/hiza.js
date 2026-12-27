@@ -3,7 +3,9 @@
    ayrı yüksekliklerde başlıyordu. Aynı satırdaki kartlarda:
      1. panel başlığı bölümleri eşit yükseklik alır (alt çizgileri aynı hizada),
      2. ilk grafik veya tablo aynı yükseklikte başlar,
-     3. ilk grafikler aynı yükseklikte olur, böylece alt eksenleri de aynı hizada biter.
+     3. ilk grafikler aynı yükseklikte olur, böylece alt eksenleri de aynı hizada biter,
+     4. komşusundan kısa kalan kartta altta boşluk oluşuyorsa kartın son grafiği o boşluğu doldurur
+        (Baris, 2026-12-27). Yalnız tablo olan kart olduğu gibi kalır.
    Tek sütunlu düzende (telefon) hiçbir ek boşluk kalmaz. Yeni kart için ayrıca bir şey yazılmaz. */
 (function () {
   const GOVDE = '.chart-wrap, .table-wrap';
@@ -21,6 +23,18 @@
   const isaretle = (e, yukseklik) => {
     if (e.dataset.hiza === undefined || yukseklik !== undefined) e.dataset.hiza = yukseklik ?? '-';
   };
+
+  const BOSLUK = 30; // px; bundan küçük boşlukta alt eksenlerin aynı hizada kalması yeğlenir
+  function doldur(kart) {
+    const grafik = [...kart.querySelectorAll('.chart-wrap')].filter(e => e.offsetParent).pop();
+    if (!grafik) return;
+    const c = getComputedStyle(kart), dip = kart.getBoundingClientRect().bottom - parseFloat(c.paddingBottom) - parseFloat(c.borderBottomWidth);
+    const son = Math.max(...[...kart.children].filter(e => e.offsetParent).map(e => e.getBoundingClientRect().bottom + (parseFloat(getComputedStyle(e).marginBottom) || 0)));
+    const bos = Math.floor(dip - son);
+    if (bos < BOSLUK) return;
+    if (grafik.dataset.hiza === undefined || grafik.dataset.hiza === '-') isaretle(grafik, grafik.style.height);
+    grafik.style.height = grafik.offsetHeight + bos + 'px';
+  }
 
   function satirlar(izgara) {
     const s = new Map();
@@ -41,7 +55,7 @@
       basliklar.filter(b => b.offsetHeight < enBas).forEach(b => { isaretle(b); b.style.minHeight = enBas + 'px'; });
 
       const g = kartlar.map(govde).filter(Boolean);
-      if (g.length < 2) continue;
+      if (g.length < 2) { kartlar.forEach(doldur); continue; }
       // İkinci tur: üstteki yazının alt boşluğu eklenen boşlukla iç içe geçtiyse kalan fark kapanır.
       for (let tur = 0; tur < 2; tur++) {
         const ust = g.map(e => e.getBoundingClientRect().top), enUst = Math.max(...ust);
@@ -54,6 +68,7 @@
       const grafik = g.filter(e => e.matches('.chart-wrap'));
       const enBoy = Math.max(0, ...grafik.map(e => e.offsetHeight));
       grafik.filter(e => e.offsetHeight < enBoy).forEach(e => { isaretle(e, e.style.height); e.style.height = enBoy + 'px'; });
+      kartlar.forEach(doldur);
     }
   }
 

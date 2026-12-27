@@ -763,7 +763,7 @@ function yorungeCiz(n) {
   const kirmizi = n.slice(-13);
   const isaret = [[enY, 'En yüksek işsizlik'], [enD, 'En düşük işsizlik'], [son, 'Son veri']];
   const etiket = { id: 'etiket', afterDatasetsDraw(ch) {
-    const c = ch.ctx, xs = ch.scales.x, ys = ch.scales.y; c.save(); c.font = '12px Arial'; c.fillStyle = '#1B2333';
+    const c = ch.ctx, xs = ch.scales.x, ys = ch.scales.y; c.save(); c.font = '12px Arial'; c.fillStyle = '#1B2333'; c.textBaseline = 'alphabetic';
     isaret.forEach(([p, ad], i) => {
       const x = xs.getPixelForValue(p.x), y = ys.getPixelForValue(p.y);
       const sag = x < ch.chartArea.left + (ch.chartArea.right - ch.chartArea.left) * 0.6;
