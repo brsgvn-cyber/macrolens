@@ -71,7 +71,7 @@ const durum = p => p.evaluate(() => ({
     denet(`${et}: verisi boş grafik yok`, !s.cizilmeyen.length, s.cizilmeyen.join());
     await p.click('.desk-tab[data-desk="alm"]'); await p.evaluate(() => document.getElementById('realYieldPathChart').scrollIntoView({ block: 'center' })); await p.waitForTimeout(300);
     denet(`${et}: 10Y reel patika çiziliyor`, await p.evaluate(() => !!Chart.getChart('realYieldPathChart')?.data.datasets[0].data.length));
-    // Yan yana kartlarda ilk grafik veya tablo aynı yükseklikte başlar, grafikler aynı yükseklikte biter (assets/hiza.js)
+    // Yan yana kartlarda ilk grafik veya tablo aynı yükseklikte başlar, altta boşluk kalmaz (assets/hiza.js)
     const egri = [];
     for (const m of MASALAR) {
       await p.click(`.desk-tab[data-desk="${m}"]`); await p.waitForFunction(m => MASA_DURUM[m]?.bitti, m); await p.waitForTimeout(400);
@@ -83,13 +83,19 @@ const durum = p => p.evaluate(() => ({
         }
         const fark = a => Math.max(...a) - Math.min(...a);
         for (const g of Object.values(satir)) {
-          const c = g.filter(e => e.matches('.chart-wrap')), ad = `${m}:${g.map(e => e.firstElementChild?.id).join('/')}`;
-          if (fark(g.map(e => e.getBoundingClientRect().top)) > 1 || (c.length && fark(c.map(e => e.offsetHeight)) > 1)) kotu.push(ad);
+          if (fark(g.map(e => e.getBoundingClientRect().top)) > 1) kotu.push(`${m}:${g.map(e => e.firstElementChild?.id).join('/')}`);
+        }
+        // Grafiği olan kartın altında boş alan kalmaz: grafik kartın sonuna kadar uzar
+        for (const k of document.querySelectorAll(`#desk-${m} .grid-12 > *`)) {
+          if (!k.offsetParent || ![...k.querySelectorAll('.chart-wrap')].some(e => e.offsetParent)) continue;
+          const son = Math.max(...[...k.children].filter(e => e.offsetParent).map(e => e.getBoundingClientRect().bottom));
+          const bos = k.getBoundingClientRect().bottom - parseFloat(getComputedStyle(k).paddingBottom) - son;
+          if (bos > 32) kotu.push(`${m}:${k.querySelector('canvas')?.id} altında ${Math.round(bos)} px boş`);
         }
         return kotu;
       }, m));
     }
-    denet(`${et}: yan yana grafikler hizalı`, !egri.length, egri.join(' '));
+    denet(`${et}: yan yana grafikler hizalı, altları dolu`, !egri.length, egri.join(' '));
     const boy = await p.evaluate(() => {
       const f = s => [...new Set([...document.querySelectorAll(s)].map(e => getComputedStyle(e).fontSize))];
       return [f('.workspace .panel:not(.bop-durum) .panel-title, .klasik.card .card-title'), f('.workspace .soru-cevap'), f('.workspace .panel .panel-subtitle, .klasik.card .card-sub'), f('.workspace .panel .panel-note, .klasik.card .src')];
