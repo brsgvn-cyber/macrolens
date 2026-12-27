@@ -338,3 +338,18 @@ details.yasal p { margin-top: 6px; line-height: 1.5; }
 .tema-normal .zs-ozet, .tema-normal .zs-kural { font-size: 13px; }
 .tema-normal .zs-rozet { font-family: Arial, Helvetica, sans-serif; font-size: 12px; }
 .tema-normal .zs-rozet.ince, .tema-normal .zs-rozet.proxy { font-size: 11px; }
+
+/* =========================================================
+   NEWS sekmesi: haber ve takvim araçlarının çerçevesi (2026-12-24; 2026-12-27'de haber.css'ten buraya taşındı,
+   çünkü hızlandırma sonrası o dosya hiçbir yerden yüklenmiyordu ve kutular aracın 150 px'lik varsayılan boyuna düşmüştü)
+   ========================================================= */
+.haber-kutu { position: relative; width: 100%; height: 640px; overflow: hidden; border: 1px solid var(--border-subtle); border-radius: 4px; }
+.panel.haber + .panel.haber { margin-top: 18px; }
+.haber-kutu .te-embed, .haber-kutu iframe { width: 100% !important; height: 100% !important; border: 0; }
+.haber-durum { color: var(--text-muted); padding: 12px 0; }
+.haber-kutu .haber-durum { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; }
+.haber-kutu .haber-durum[hidden] { display: none; }
+/* Haber akışı (Baris, 2026-12-27): kutu önceki boyunun 3 katı, yazı %20 küçük. Araçta yazı boyutu ayarı yok:
+   çerçeve %125 boyutta çizilip 0,8 ölçekle kutuya oturtulur. */
+#haberKutu { height: 470px; }
+#haberKutu iframe { display: block; width: 125% !important; height: 125% !important; transform: scale(0.8); transform-origin: 0 0; }
