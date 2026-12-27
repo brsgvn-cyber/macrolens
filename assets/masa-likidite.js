@@ -53,9 +53,9 @@ function lkKur() {
       { ust: lkBtn('cdssiz', 'CDS hariç modeli de göster'), sinif: 'lk-uzun' }))
     + grid(`<div class="panel col-12"><div class="panel-header"><div><div class="panel-title">Ekonomik Durum Paneli</div><div class="panel-subtitle">Her satır, altında yazan göstergelerden hesaplanır. Yatay sayılan değişim: endekslerde 0,25 standart sapma, CDS'te 10 bp, rezervde 2 milyar doların altı</div></div></div><div class="lk-durum" id="lkDurum"></div></div>`)
     + grid(lkKart('lkKatki', 12, 'FKE bileşenlerinin katkısı', 'Standart sapma; beş katkının toplamı endeksi verir', 'Artı katkı sıkılaştırır, eksi katkı gevşetir. Reel kredi büyümesi ters işaretlidir: kredi yavaşladıkça endeks yükselir.'))
-    + grid(lkKart('lkIki', 7, 'Finansal sıkılık ve likidite birlikte', 'İki endeks aynı referans döneminde standartlaştırılmıştır', 'Likidite Endeksi reel M2 ve reel kredi büyümesinin eşit ağırlıklı ortalamasıdır. Piyasadaki toplam likiditenin doğrudan ölçümü değildir; bankacılık likiditesi ayrı grafiktedir.',
+    + grid(lkKart('lkIki', 7, 'Finansal sıkılık ve likidite hangi düzeyde?', 'Sıfır çizgisi, iki endeksin de 24 aylık ortalamasıdır', 'FKE\'de sıfırın üstü sıkı, altı gevşektir. Likidite Endeksi\'nde sıfırın üstü bol, altı düşük likiditedir. Bir çizginin diğerinin üstünde olması sıkılık göstermez. Likidite Endeksi reel M2 ve reel kredi büyümesinin eşit ağırlıklı ortalamasıdır. Piyasadaki toplam likiditenin doğrudan ölçümü değildir; bankacılık likiditesi ayrı grafiktedir.',
       { ust: lkBtn('iki', 'FKE', 'data-n="0"') + lkBtn('iki', 'Likidite', 'data-n="1"'), sinif: 'lk-uzun' })
-      + lkKart('lkMatris', 5, 'Son 12 ay hangi bölgede?', '', '', { sinif: 'lk-uzun' }))
+      + lkKart('lkMatris', 5, 'Koşullar ve likidite ne yöne gidiyor?', '', '', { sinif: 'lk-uzun' }))
     + bas('Para ve kredi')
     + grid(lkKart('lkPara', 6, 'Para arzı', '', 'M1 vadesiz mevduat ve dolaşımdaki parayı, M2 vadeli mevduatı da, M3 ayrıca repo ve para piyasası fonlarını içerir.', { ust: lkBtn('reel', 'Nominal', 'data-n="0"') + lkBtn('reel', 'Reel', 'data-n="1"') })
       + lkKart('lkReelM2', 6, 'M2 büyümesi', 'Yıllık değişim, %', 'Reel büyüme = (1 + nominal büyüme) / (1 + yıllık TÜFE) eksi 1. Sıfırın altında para arzı fiyatlardan yavaş büyür.'))
@@ -135,18 +135,29 @@ function lkKpiler() {
     <div class="kpi-sub"><span class="mono">${lkYon(o.f)}${o.ft}</span></div><div class="kpi-sub"><span>${o.not}</span></div><div class="kpi-date">${o.donem} · Kaynak: ${o.k}</div></div>`).join('');
 }
 
+// Düzey (24 aylık ortalamaya göre) ile yön (3 aylık değişim) ayrı kavramlardır; yazılar ikisini hep ayrı söyler
+const lkDuzey = (v, ust, alt) => Math.abs(v) < LK.model.yatay ? 'ortalamaya yakın' : v > 0 ? ust : alt;
+const lkSiki = v => Math.abs(v) < LK.model.yatay ? 'yatay' : v > 0 ? 'sıkılaştı' : 'gevşedi';
+function lkDuzeyYon(fke, f3) {
+  const d = lkDuzey(fke, 'sıkı', 'gevşek'), y = lkSiki(f3), once = lkDuzey(fke - f3, 'sıkı', 'gevşek');
+  if (d === 'ortalamaya yakın') return `Koşullar son üç ayda ${y === 'yatay' ? 'yatay kaldı' : y}; düzeyi 24 aylık ortalamaya yakın.`;
+  const ters = (y === 'sıkılaştı') === (d === 'gevşek') && y !== 'yatay';
+  return `Koşullar son üç ayda ${y === 'yatay' ? 'yatay kaldı' : y}${ters ? ' ama' : ' ve'} 24 aylık ortalamaya göre ${once === d ? 'hâlâ ' : ''}${d}.`;
+}
+
 function lkEndeksler() {
   // FKE ve katkı grafiği referans dönemi kadar, en az 24 ay gösterilir; ikili grafik seçilen döneme uyar
   const E = LK.aylik.filter(o => o.fke != null), D = E.slice(-Math.max(24, lkAy)), I = E.slice(-lkAy), L = D.map(o => ayEt(o.a)), Y = LK.yon, z = v => sNum(v, 2), son = LK.aylik.find(o => o.a === Y.ay);
   const onceki = (o, k, n) => LK.aylik[LK.aylik.indexOf(o) - n]?.[k];
   $('lkFkeAlt').textContent = `Son ${D.length} ay, standart sapma · son tam ay ${lkUzunAy(Y.ay)}`;
-  $('lkFkeOlcu').innerHTML = `<div class="lk-olcu"><span>Düzey: <b>${z(son.fke)}</b></span><span>Önceki aya göre: <b>${z(Y.fke1)}</b></span><span>3 aylık değişim: <b>${z(Y.fke3)}</b></span><span>12 aylık değişim: <b>${z(Y.fke12)}</b></span></div>`;
+  $('lkFkeOlcu').innerHTML = `<div class="lk-olcu"><span>Düzey: <b>${z(son.fke)}, ${lkDuzey(son.fke, 'sıkı', 'gevşek')}</b></span><span>Önceki aya göre: <b>${z(Y.fke1)}</b></span><span>3 aylık değişim: <b>${z(Y.fke3)}, ${lkSiki(Y.fke3)}</b></span><span>12 aylık değişim: <b>${z(Y.fke12)}</b></span></div>`;
   const s = [lkCizgi('FKE', D.map(o => o.fke), LK_ISARET)];
   if (lkCdssiz) s.push(lkCizgi('CDS hariç model', D.map(o => o.fke_cdssiz)));
   lkGrafik('lkFke', L, s, z, { eksen: v => num(v, 1), sifir: true, bolge: ['Sıkı bölge', 'Gevşek bölge'], y: { suggestedMax: 0.4, suggestedMin: -0.4 }, ipucu: i => { const o = D[i], a = onceki(o, 'fke', 1), b = onceki(o, 'fke', 3); return [a == null ? '' : `Önceki aya göre: ${z(o.fke - a)}`, b == null ? '' : `3 aylık değişim: ${z(o.fke - b)}`].filter(Boolean); } });
   lkGrafik('lkKatki', L, LK_KATKI.map(([k, ad]) => lkCubuk(ad, D.map(o => o.katki[k]), { stack: 'k' })), z, { eksen: v => num(v, 1), y: { stacked: true }, ipucu: i => `FKE: ${z(D[i].fke)}` });
   const iki = [lkCizgi('Finansal Sıkılık Endeksi', I.map(o => o.fke)), lkCizgi('Likidite Endeksi', I.map(o => o.lik))].filter((_, i) => !lkKapali[i]);
   lkGrafik('lkIki', I.map(o => ayEt(o.a)), iki, z, { eksen: v => num(v, 1), sifir: true });
+  $('lkIkiOlcu').innerHTML = `<div class="lk-olcu"><span>${lkUzunAy(Y.ay)}, FKE: <b>${z(son.fke)}, ${lkDuzey(son.fke, 'sıkı', 'gevşek')}</b></span><span>Likidite Endeksi: <b>${z(son.lik)}, ${lkDuzey(son.lik, 'ortalamanın üstünde', 'ortalamanın altında')}</b></span></div>`;
   $('lkDurum').innerHTML = LK.durum.map(d => `<div class="${d.ton > 0 ? 'arti' : d.ton < 0 ? 'eksi' : ''}"><span>${lkIz(d.ad)}</span><b>${lkIz(d.sonuc)}</b><span>${lkIz(d.neden)}</span><span>${lkTarih(d.donem)}</span></div>`).join('');
   lkBolgeler();
 }
@@ -155,13 +166,13 @@ function lkEndeksler() {
 const LK_BOLGE = { likidite_artiyor_siki: ['Likidite artıyor', 'koşullar sıkılaşıyor', 0, 0], likidite_artiyor_gevsek: ['Likidite artıyor', 'koşullar gevşiyor', 1, 0],
   likidite_azaliyor_siki: ['Likidite azalıyor', 'koşullar sıkılaşıyor', 0, 1], likidite_azaliyor_gevsek: ['Likidite azalıyor', 'koşullar gevşiyor', 1, 1] };
 function lkBolgeler() {
-  const A = LK.aylik, z = v => sNum(v, 2), Y = LK.yon, B = LK_BOLGE[Y.matris];
+  const A = LK.aylik, z = v => sNum(v, 2), Y = LK.yon, B = LK_BOLGE[Y.matris], son0 = A.find(o => o.a === Y.ay);
   const P = A.map((o, i) => ({ a: o.a, x: o.fke == null || A[i - 3]?.fke == null ? null : o.fke - A[i - 3].fke, y: o.lik == null || A[i - 3]?.lik == null ? null : o.lik - A[i - 3].lik })).filter(o => o.x != null && o.y != null).slice(-12);
-  $('lkMatrisAlt').textContent = 'Çizgi aydan aya ilerler, işaretler yönünü gösterir; dolu daire son aydır';
+  $('lkMatrisAlt').textContent = 'Her nokta üç ay öncesine göre değişimdir, düzeyi göstermez; dolu daire son aydır';
   if (!B || !P.length) { $('lkMatrisNot').textContent = 'Veri eksik olduğu için bölge belirlenemedi.'; return; }
   const zayif = [[Y.fke3, 'FKE'], [Y.lik3, 'Likidite Endeksi']].filter(([v]) => Math.abs(v) < LK.model.yatay).map(x => x[1]);
-  $('lkMatrisOlcu').innerHTML = `<div class="lk-olcu"><span>${lkUzunAy(Y.ay)}: <b>${B[0]}, ${B[1]}</b></span></div>`;
-  $('lkMatrisNot').textContent = `3 aylık değişim: FKE ${z(Y.fke3)}, Likidite Endeksi ${z(Y.lik3)}. ${zayif.length ? `${zayif.join(' ve ')} için değişim ${num(LK.model.yatay, 2)} standart sapmanın altında; nokta merkeze yakın, bölge işareti zayıf okunmalıdır.` : `İkisi de ${num(LK.model.yatay, 2)} eşiğinin üzerindedir.`}`;
+  $('lkMatrisOlcu').innerHTML = `<div class="lk-olcu"><span>Yön, son 3 ay: <b>${B[0]}, ${B[1]}</b></span><span>Düzey, ${lkUzunAy(Y.ay)}: <b>FKE ${z(son0.fke)}, ${lkDuzey(son0.fke, 'sıkı', 'gevşek')}</b></span></div>`;
+  $('lkMatrisNot').textContent = `${lkDuzeyYon(son0.fke, Y.fke3)} 3 aylık değişim: FKE ${z(Y.fke3)}, Likidite Endeksi ${z(Y.lik3)}. ${zayif.length ? `${zayif.join(' ve ')} için değişim ${num(LK.model.yatay, 2)} standart sapmanın altında; nokta merkeze yakın, bölge işareti zayıf okunmalıdır.` : `İkisi de ${num(LK.model.yatay, 2)} eşiğinin üzerindedir.`}`;
   const sinir = (k, pay) => Math.ceil(Math.max(0.5, ...P.map(o => Math.abs(o[k]))) * pay * 5) / 5, mx = sinir('x', 1.25), my = sinir('y', 1.4)   /* köşedeki bölge adlarına yer */;
   const zeminRenk = getComputedStyle($('lkMatris').closest('.panel')).backgroundColor;
   const zemin = { id: 'lkBolge', beforeDatasetsDraw(ch) {
@@ -201,8 +212,8 @@ function lkBolgeler() {
   const son = P.length - 1, nk = i => i === son ? C.gold : C.grey;
   ciz('lkMatris', { type: 'scatter', data: { datasets: [{ label: 'Son 12 ay', data: P, showLine: true, tension: 0, borderColor: C.grey, borderWidth: 1.6, pointRadius: P.map((_, i) => i === son ? 7 : 0), pointHitRadius: 12, pointHoverRadius: 7, pointBackgroundColor: P.map((_, i) => nk(i)), pointBorderColor: P.map((_, i) => nk(i)) }] },
     plugins: [zemin], options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { title: t => lkUzunAy(P[t[0].dataIndex].a), label: t => [`FKE, 3 aylık değişim: ${z(t.raw.x)}`, `Likidite Endeksi, 3 aylık değişim: ${z(t.raw.y)}`] } } },
-      scales: { x: { reverse: true, min: -mx, max: mx, grid: { display: false }, title: { display: true, text: 'FKE değişimi (solda sıkılaşma, sağda gevşeme)' }, ticks: { callback: v => sNum(v, 1), maxTicksLimit: 7 } },
-        y: { min: -my, max: my, grid: { display: false }, title: { display: true, text: 'Likidite Endeksi değişimi' }, ticks: { callback: v => sNum(v, 1), maxTicksLimit: 7 } } } } });
+      scales: { x: { reverse: true, min: -mx, max: mx, grid: { display: false }, title: { display: true, text: 'FKE, 3 aylık değişim (solda sıkılaşma, sağda gevşeme)' }, ticks: { callback: v => sNum(v, 1), maxTicksLimit: 7 } },
+        y: { min: -my, max: my, grid: { display: false }, title: { display: true, text: 'Likidite Endeksi, 3 aylık değişim' }, ticks: { callback: v => sNum(v, 1), maxTicksLimit: 7 } } } } });
 }
 
 function lkParaKredi() {
