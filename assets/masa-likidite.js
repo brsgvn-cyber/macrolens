@@ -157,12 +157,12 @@ const LK_BOLGE = { likidite_artiyor_siki: ['Likidite artıyor', 'koşullar sık�
 function lkBolgeler() {
   const A = LK.aylik, z = v => sNum(v, 2), Y = LK.yon, B = LK_BOLGE[Y.matris];
   const P = A.map((o, i) => ({ a: o.a, x: o.fke == null || A[i - 3]?.fke == null ? null : o.fke - A[i - 3].fke, y: o.lik == null || A[i - 3]?.lik == null ? null : o.lik - A[i - 3].lik })).filter(o => o.x != null && o.y != null).slice(-12);
-  $('lkMatrisAlt').textContent = `Her nokta bir ayı, yeri o aydaki 3 aylık değişimi gösterir`;
+  $('lkMatrisAlt').textContent = 'Çizgi aydan aya ilerler, işaretler yönünü gösterir; dolu daire son aydır';
   if (!B || !P.length) { $('lkMatrisNot').textContent = 'Veri eksik olduğu için bölge belirlenemedi.'; return; }
   const zayif = [[Y.fke3, 'FKE'], [Y.lik3, 'Likidite Endeksi']].filter(([v]) => Math.abs(v) < LK.model.yatay).map(x => x[1]);
   $('lkMatrisOlcu').innerHTML = `<div class="lk-olcu"><span>${lkUzunAy(Y.ay)}: <b>${B[0]}, ${B[1]}</b></span></div>`;
   $('lkMatrisNot').textContent = `3 aylık değişim: FKE ${z(Y.fke3)}, Likidite Endeksi ${z(Y.lik3)}. ${zayif.length ? `${zayif.join(' ve ')} için değişim ${num(LK.model.yatay, 2)} standart sapmanın altında; nokta merkeze yakın, bölge işareti zayıf okunmalıdır.` : `İkisi de ${num(LK.model.yatay, 2)} eşiğinin üzerindedir.`}`;
-  const sinir = (k, pay) => Math.ceil(Math.max(0.5, ...P.map(o => Math.abs(o[k]))) * pay * 5) / 5, mx = sinir('x', 1.25), my = sinir('y', 1.6)   /* köşedeki bölge adlarına yer */;
+  const sinir = (k, pay) => Math.ceil(Math.max(0.5, ...P.map(o => Math.abs(o[k]))) * pay * 5) / 5, mx = sinir('x', 1.25), my = sinir('y', 1.4)   /* köşedeki bölge adlarına yer */;
   const zeminRenk = getComputedStyle($('lkMatris').closest('.panel')).backgroundColor;
   const zemin = { id: 'lkBolge', beforeDatasetsDraw(ch) {
     const { ctx: c, chartArea: a, scales: { x, y } } = ch, x0 = x.getPixelForValue(0), y0 = y.getPixelForValue(0), F = Chart.defaults.font.family;
@@ -175,21 +175,31 @@ function lkBolgeler() {
     }
     c.strokeStyle = 'rgba(169,179,199,0.8)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x0, a.top); c.lineTo(x0, a.bottom); c.moveTo(a.left, y0); c.lineTo(a.right, y0); c.stroke(); c.restore();
   }, afterDatasetsDraw(ch) {
-    // Ay adları: sondan başa yazılır, başka bir adın veya noktanın üstüne gelecek ad atlanır (ipucunda durur)
-    const c = ch.ctx, m = ch.getDatasetMeta(0).data, dolu = [], cakis = (p, q) => p[0] < q[2] && q[0] < p[2] && p[1] < q[3] && q[1] < p[3];
-    c.save(); c.textBaseline = 'middle'; c.textAlign = 'left';
-    for (let i = P.length - 1; i >= 0; i--) {
-      const son = i === P.length - 1, t = ayEt(P[i].a); c.font = `${son ? 'bold 12' : '10'}px ${Chart.defaults.font.family}`; const w = c.measureText(t).width, n = m[i];
-      for (const [dx, dy] of [[9, 0], [-9 - w, 0], [-w / 2, -13], [-w / 2, 13]]) {
-        const k = [n.x + dx - 1, n.y + dy - 6, n.x + dx + w + 1, n.y + dy + 6];
-        if (k[0] < ch.chartArea.left || k[2] > ch.chartArea.right || dolu.some(q => cakis(k, q)) || m.some((q, j) => j !== i && cakis(k, [q.x - 4, q.y - 4, q.x + 4, q.y + 4]))) continue;
-        c.strokeStyle = zeminRenk; c.lineWidth = 3; c.lineJoin = 'round'; c.strokeText(t, n.x + dx, n.y + dy); c.fillStyle = son ? '#E9EDF5' : '#A9B3C7'; c.fillText(t, n.x + dx, n.y + dy); dolu.push(k); break;
-      }
+    // Yol: her parçanın ortasında ilerleme yönünü gösteren ">" işareti; çok kısa parçada işaret konmaz
+    const c = ch.ctx, m = ch.getDatasetMeta(0).data, dolu = [], cakis = (p, q) => p[0] < q[2] && q[0] < p[2] && p[1] < q[3] && q[1] < p[3], yol = [];
+    c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+    for (let i = 1; i < m.length; i++) {
+      const p = m[i - 1], q = m[i], boy = Math.hypot(q.x - p.x, q.y - p.y);
+      for (let t = 0; t <= 1; t += 4 / Math.max(boy, 4)) yol.push([p.x + (q.x - p.x) * t, p.y + (q.y - p.y) * t]);
+      if (boy < 16) continue;
+      const u = boy < 30 ? 4.5 : 6.5; c.save(); c.translate((p.x + q.x) / 2, (p.y + q.y) / 2); c.rotate(Math.atan2(q.y - p.y, q.x - p.x));
+      c.strokeStyle = '#A9B3C7'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(-u / 2, -u); c.lineTo(u / 2, 0); c.lineTo(-u / 2, u); c.stroke(); c.restore();
+    }
+    // Ay adı üç ayda bir ve son ayda yazılır; çizginin üstüne en az binen yer seçilir, diğer aylar ipucunda durur
+    const A = ch.chartArea; for (const x of [A.left, A.right - 105]) for (const y of [A.top, A.bottom - 36]) dolu.push([x, y, x + 105, y + 36]);   // köşelerdeki bölge adları
+    c.textBaseline = 'middle'; c.textAlign = 'left';
+    for (const i of [P.length - 1, ...P.keys()].filter((i, n) => !n || i % 3 === 0 && i !== P.length - 1)) {
+      const son = i === P.length - 1, t = ayEt(P[i].a), n = m[i], b = son ? 12 : 7; c.font = `bold ${son ? 12 : 11}px ${Chart.defaults.font.family}`; const w = c.measureText(t).width;
+      const yer = [[b, 0], [-b - w, 0], [-w / 2, -b - 8], [-w / 2, b + 8], [b, -b - 5], [b, b + 5], [-b - w, -b - 5], [-b - w, b + 5]].map(([dx, dy]) => [n.x + dx - 2, n.y + dy - 7, n.x + dx + w + 2, n.y + dy + 7])
+        .filter(k => k[0] >= ch.chartArea.left && k[2] <= ch.chartArea.right && !dolu.some(q => cakis(k, q))).map(k => [yol.filter(([x, y]) => x > k[0] && x < k[2] && y > k[1] && y < k[3]).length, k]).sort((x, y) => x[0] - y[0])[0];
+      if (!yer) continue;
+      const k = yer[1], x = k[0] + 2, y = k[1] + 7; dolu.push(k);
+      c.strokeStyle = zeminRenk; c.lineWidth = 3; c.strokeText(t, x, y); c.fillStyle = son ? '#E9EDF5' : '#A9B3C7'; c.fillText(t, x, y);
     }
     c.restore();
   } };
   const son = P.length - 1, nk = i => i === son ? C.gold : C.grey;
-  ciz('lkMatris', { type: 'scatter', data: { datasets: [{ label: 'Son 12 ay', data: P, showLine: true, tension: 0, borderColor: C.grey, borderWidth: 1.6, pointRadius: P.map((_, i) => i === son ? 7 : 3), pointHoverRadius: 8, pointBackgroundColor: P.map((_, i) => nk(i)), pointBorderColor: P.map((_, i) => nk(i)) }] },
+  ciz('lkMatris', { type: 'scatter', data: { datasets: [{ label: 'Son 12 ay', data: P, showLine: true, tension: 0, borderColor: C.grey, borderWidth: 1.6, pointRadius: P.map((_, i) => i === son ? 7 : 0), pointHitRadius: 12, pointHoverRadius: 7, pointBackgroundColor: P.map((_, i) => nk(i)), pointBorderColor: P.map((_, i) => nk(i)) }] },
     plugins: [zemin], options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { title: t => lkUzunAy(P[t[0].dataIndex].a), label: t => [`FKE, 3 aylık değişim: ${z(t.raw.x)}`, `Likidite Endeksi, 3 aylık değişim: ${z(t.raw.y)}`] } } },
       scales: { x: { reverse: true, min: -mx, max: mx, grid: { display: false }, title: { display: true, text: 'FKE değişimi (solda sıkılaşma, sağda gevşeme)' }, ticks: { callback: v => sNum(v, 1), maxTicksLimit: 7 } },
         y: { min: -my, max: my, grid: { display: false }, title: { display: true, text: 'Likidite Endeksi değişimi' }, ticks: { callback: v => sNum(v, 1), maxTicksLimit: 7 } } } } });
