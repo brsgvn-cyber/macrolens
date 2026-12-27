@@ -359,14 +359,14 @@
   <div class="card" id="card-tahvilanket">
     <div class="card-title">Tahviller TCMB anketinden ne zaman koptu?</div>
     <div class="ta-vurgu" id="ta-vurgu"></div>
-    <div class="card-sub">Ocak 2023'ten bu yana TCMB anketini, kâğıdın ihraç edildiği Mayıs 2024'ten bu yana tahvilleri izliyoruz. Ocak 2025'te tahvillerin dediği enflasyon anketin yaklaşık 6 puan üstündeydi; Mart 2025'te tahviller %33'e çıktı, anket %19'da kaldı. Ara o günden beri kapanmadı.</div>
-    <div class="ta-bas">Tahviller ve TCMB anketi ne diyor?<span>ikisi de Mayıs 2029'a kadar yıllık ortalama</span></div>
+    <div class="card-sub">Anket, TCMB Piyasa Katılımcıları Anketi'ndeki 12 ve 24 ay sonrası yıllık enflasyon (TÜFE) beklentisidir. Anketi Ocak 2023'ten, tahvilleri kâğıdın ihraç edildiği Mayıs 2024'ten bu yana izliyoruz. Ocak 2025'te tahvillerin dediği enflasyon anketin yaklaşık 6 puan üstündeydi; Mart 2025'te tahviller %33'e çıktı, anket %19'da kaldı. Ara o günden beri kapanmadı.</div>
+    <div class="ta-bas">Tahviller ve TCMB anketindeki enflasyon beklentisi ne diyor?<span>ikisi de Mayıs 2029'a kadar yıllık ortalama</span></div>
     <div class="secici" id="ta-sec"><button data-bas="2023" class="on">Tümü (2023–2026)</button><button data-bas="2025">2025–2026</button></div>
     <div class="chart-wrap" style="height:400px"><canvas id="ch-tahvilanket"></canvas></div>
     <div class="ta-bas">Vadeye göre tahvillerin dediği<span id="ta-tarih"></span></div>
     <div class="ta-tablo"><table id="tbl-tahvilanket"><thead><tr><th>TÜFE'li tahvil</th><th class="num">İşlem, mn TRL</th><th class="num">Sabit, eğri</th><th class="num">TÜFE'li, reel</th><th class="num">Enflasyon</th></tr></thead><tbody></tbody></table></div>
     <div class="src"><b>Kapsam:</b> Anket Ocak 2023, tahviller Mayıs 2024 – 24 Aralık 2026. TÜFE'li TRT020529T18 (ilk ihraç 8 Mayıs 2024), sabit getiri aynı vade. Vergi hariç.<br>
-      <b>Yöntem:</b> Ankette ilk yıl 12 ay, sonrası 24 ay beklentisi. Grafikte ay sonları, TCMB'nin gösterge niteliğindeki tahvil değerlerinden MacroLenz hesabı; son nokta ve tablo 24 Aralık işlemlerinden. Tabloda günde en az 5 mn TRL işlem. Endeks gecikmesi düzeltilmedi. Tahvillerin dediği enflasyon risk primini de içerir; MacroLenz tahmini değildir.<br>
+      <b>Yöntem:</b> TCMB Piyasa Katılımcıları Anketi'nde ilk yıl için 12 ay, sonrası için 24 ay sonrası yıllık TÜFE beklentisi; anketi yanıtlayanların beklentisidir, TCMB'nin kendi tahmini veya politika faizi beklentisi değildir. Grafikte ay sonları, TCMB'nin gösterge niteliğindeki tahvil değerlerinden MacroLenz hesabı; son nokta ve tablo 24 Aralık işlemlerinden. Tabloda günde en az 5 mn TRL işlem. Endeks gecikmesi düzeltilmedi. Tahvillerin dediği enflasyon risk primini de içerir; MacroLenz tahmini değildir.<br>
       <b>Kaynak:</b> Borsa İstanbul, Hazine ve Maliye Bakanlığı, TÜİK, TCMB (EVDS).</div>
   </div>
   <div class="card" id="card-konutkart">
@@ -775,8 +775,8 @@ function tahvilAnketCiz(d, bas) {
   taChart = new Chart(tuval, {
     type: 'line',
     data: { labels: r.map(x => x.t), datasets: [
-      { label: 'Tahviller', data: r.map(x => x.tahvil), borderColor: renk('--navy'), backgroundColor: renk('--navy') + '14', fill: '+1', pointRadius: 0, pointHoverRadius: 4 },
-      { label: 'TCMB anketi', data: r.map(x => x.anket), borderColor: renk('--gold'), backgroundColor: renk('--gold'), pointRadius: 0, pointHoverRadius: 4 } ] },
+      { label: 'Tahvillerin dediği enflasyon', data: r.map(x => x.tahvil), borderColor: renk('--navy'), backgroundColor: renk('--navy') + '14', fill: '+1', pointRadius: 0, pointHoverRadius: 4 },
+      { label: 'Enflasyon beklentisi (TCMB anketi)', data: r.map(x => x.anket), borderColor: renk('--gold'), backgroundColor: renk('--gold'), pointRadius: 0, pointHoverRadius: 4 } ] },
     options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, interaction: { mode: 'index', intersect: false },
       plugins: { legend: { labels: { color: renk('--muted') } },
         tooltip: { filter: c => c.raw != null, callbacks: { title: c => { const t = r[c[0].dataIndex].t; return c[0].dataIndex === n - 1 ? `${+t.slice(8)} ${AY_TAM(t.slice(0, 7))}` : AY_TAM(t.slice(0, 7)); },
