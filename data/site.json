@@ -28429,8 +28429,8 @@
   },
   "hazine_ozeti": {
    "tarih": "2026-12-29",
-   "uretim": "2026-12-29T15:52:35+00:00",
-   "gun_ozeti": "Türkiye piyasa göstergelerinde (CDS ve tahvil) son bir haftada belirgin bir bozulma görülmüyor; buna karşın rezervlerdeki erime, kısa vadeli dış borç yükü, cari açık ve imalat sanayindeki zayıflık dikkat gerektiriyor.",
+   "uretim": "2026-12-29T21:08:11+00:00",
+   "gun_ozeti": "Türkiye piyasa göstergelerinde (CDS ve tahvil) son bir haftada belirgin bir bozulma görülmüyor; buna karşın düşük rezerv düzeyi, kısa vadeli dış borç yükü, cari açık ve imalat sanayindeki zayıflık dikkat gerektiriyor.",
    "ne_oldu": [
     {
      "baslik": "Politika faizi ve enflasyon",
@@ -28449,7 +28449,7 @@
    "riskler": [
     {
      "baslik": "TCMB rezervleri",
-     "metin": "Swap hariç net rezerv 5,6 milyar dolar (28 Aralık). Rezervdeki hızlı erime, olası bir dış şokta TCMB'nin kullanabileceği tamponu daraltıyor.",
+     "metin": "Swap hariç net rezerv 5,6 milyar dolar (28 Aralık); son bir ayda 5,6 milyar dolar arttı. Brüt rezerv ise 13 Kasım ile 18 Aralık arasında 15,7 milyar dolar geriledi. Rezerv düzeyi düşük olduğu için, olası bir dış şokta TCMB'nin kullanabileceği tampon sınırlı.",
      "seviye": "yuksek",
      "esikler": [
       "rezerv_swaphar_dusuk"

@@ -684,16 +684,18 @@ function carry(i) {
   const kesAd = t => { const p = t.split('-').map(Number); return `${AY_UZUN[p[1]-1]} ${p[0]}`; };
   document.getElementById('carry-meta').textContent = `Son veri: ${tarihUzun(s.kesit)}`;
   document.getElementById('carry-yorum').innerHTML =
-    `<b>Kısa değerlendirme.</b> Eylül 2023'te dolarını TL'ye çevirip politika faizinde tutan bir yatırımcının birikmiş USD getirisi ${tarihUzun(s.kesit)} itibarıyla ${yzC(R0)} oldu. ` +
+    `<b>Kısa değerlendirme.</b> Eylül 2023'te dolarını TL'ye çevirip politika faizinden repoda tutan bir yatırımcının vergi sonrası birikmiş USD getirisi ${tarihUzun(s.kesit)} itibarıyla ${yzC(R0)} oldu. ` +
     `Birikmiş getiri, seçime kadar kazanılabilecek kalan getiriyi Nisan 2028 senaryosunda ilk kez ${kesAd(ozN.kesisim)}, Kasım 2027 senaryosunda ${kesAd(ozK.kesisim)} döneminde geçti. ` +
     `O tarihten bu yana pozisyonu korumanın getirisi, şimdiye kadar biriken kazanca göre giderek küçülüyor; bu da kur tarafındaki bir sarsıntıya duyarlılığın arttığına işaret ediyor. ` +
     `Yabancının carry cüzdanı ${sayi(C, 1)} milyar USD kabul edildiğinde seçime kalan carry kazancı Nisan 2028 için yaklaşık ${sayi(ozN.G_mlr_usd, 1)}, Kasım 2027 için ${sayi(ozK.G_mlr_usd, 1)} milyar USD. ` +
     `Bu kazancı silmeye yeten kur şoku iki farklı ölçüyle gösterildi: USD/TL kotasyonunda ek sıçrama olarak ${yzC(ozN.olcu1_G_bolu_C)} / ${yzC(ozK.olcu1_G_bolu_C)}, seçim günündeki toplam cüzdan içindeki pay olarak ${yzC(ozN.olcu2_G_bolu_C_arti_G)} / ${yzC(ozK.olcu2_G_bolu_C_arti_G)}. ` +
     `<b>Seçime uzanan kesikli bölüm senaryo varsayımıdır, tahmin değildir;</b> MacroLenz kur veya faiz için seviye ya da hedef vermez.`;
+  const bk = carryVeri.senaryolar[1];
   const yol = carryVeri.faiz_yolu.map(f => `${f[0] === 'kesit' ? 'son veri' : tarihUzun(f[0])} %${sayi(f[1] * 100, 1)}`).join(', ');
   document.getElementById('carry-kaynak').innerHTML =
     `Kaynak ve yöntem: TCMB EVDS USD/TL gösterge kuru (alış ve satış ortalaması, haftanın son iş günü), TCMB politika faizi kararları; haftalık repo ihalesine ara verilen dönemlerde TCMB ağırlıklı ortalama fonlama maliyeti (AOFM). ` +
-    `Başlangıç 1 Eylül 2023, kur 26,61. Her faiz oranının geçerli olduğu gün sayısı için %${sayi(carryVeri.stopaj * 100, 2)} stopaj sonrası basit faiz uygulanır, dönem çarpanları birbirine çarpılır. ` +
+    `Başlangıç 1 Eylül 2023, kur 26,61. Her faiz oranının geçerli olduğu gün sayısı için stopaj sonrası basit faiz uygulanır, dönem çarpanları birbirine çarpılır. Yatırım aracı TL repo kabul edilir ve stopaj repo oranıdır: yalnız TL faizden %${sayi(carryVeri.stopaj * 100, 0)}; yeniden yatırım haftalıktır. ` +
+    (carryVeri.karsilastirma ? `Karşılaştırma: ${tarihUzun(bk.kesit)} itibarıyla aynı faizle vergi öncesi getiri ${yzC(carryVeri.karsilastirma.vergi_oncesi)}, mevduat stopajıyla ${yzC(carryVeri.karsilastirma.mevduat_stopaji)}. ` : '') +
     `Kalan getiri = (1 + seçim günündeki birikmiş getiri) / (1 + bugünkü birikmiş getiri) - 1. ` +
     `Senaryo varsayımları: faiz yolu ${yol} (Ocak 2027 dışındaki PPK günleri ve ara oranlar varsayımdır); kur yıllık %${sayi(s.kur_temposu * 100, 1)} tempoyla değer kaybeder; seçim günleri ${tarihUzun(ozK.secim_tarihi)} ve ${tarihUzun(ozN.secim_tarihi)} kabul edildi. ` +
     `Yabancı carry cüzdanı: TCMB Finansal İstikrar Raporu 2026-II, Tablo IV.1 (Kasım 2026); kaldıraçsız ve cüzdanın tamamı aynı getiriye tabi varsayılır. Mevduat faizleri politika faizinin üzerinde seyrettiği için hesap muhafazakârdır.`;

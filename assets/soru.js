@@ -21,6 +21,9 @@
 
   const KOPMA = 10;   // puan
   const S = {
+    // Reel politika faizi, yüzde (Baris, 2026-12-29): sitedeki tek hesap; scripts/likidite.py reel_faiz ile aynı bağıntı.
+    // İki oranın farkı (puan) yalnız yardımcı bilgi olarak yazılır.
+    reelOran: (faiz, enflasyon) => dolu(faiz, enflasyon) ? ((1 + faiz / 100) / (1 + enflasyon / 100) - 1) * 100 : null,
     // Tahvil ve anket makası (data tahvil_anket.seri): kopma, farkın ilk kez 10 puanı aştığı ay
     kopma: seri => seri.findIndex(x => dolu(x.tahvil, x.anket) && x.tahvil - x.anket > KOPMA),
     tahvil(d) {

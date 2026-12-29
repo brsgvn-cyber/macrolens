@@ -40,7 +40,7 @@
     // 1. ALM ve faiz
     eurobondChart: { seriler: [[null, 'ana'], [null, 'kesik'], [null, 'acik']], gosterge: true, nokta: [2.6, 0, 0] },
     realYieldPathChart: { seriler: [['10Y tahvil', 'ana'], ['Yıllık TÜFE', 'kesik']], yaz: yuzde(2) },
-    inflationSurpriseChart: { seriler: [['Z-skor', 'son']], yaz: birim(2) },
+    inflationSurpriseChart: { seriler: [['Fark', 'son']], yaz: v => (v > 0 ? '+' : '') + sayi(v, 2) + 'p' },
     // 2. Piyasa faizleri
     chartTrfaiz: { seriler: [['Politika faizi', 'ana'], ['2Y tahvil', 'kesik'], ['Ticari kredi', 'nokta']], yaz: yuzde(2) },
     chartPrime: { seriler: [['Fed alt sınır', 'soluk'], ['Fed üst sınır', 'ana'], ['Prime Rate', 'kesik'], ['TR USD kredi', 'nokta']], yaz: yuzde(2), dolgu: true },

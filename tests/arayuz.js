@@ -18,6 +18,8 @@ async function sayfa(b, yol, w) {
   await p.waitForTimeout(500);
   return p;
 }
+// Telefonda masalar menü düğmesinin altındadır
+const masa = async (p, m) => { if (await p.isVisible('#menuDugme') && !await p.isVisible('#deskTabs')) await p.click('#menuDugme'); await p.click(`.desk-tab[data-desk="${m}"]`); };
 const durum = p => p.evaluate(() => ({
   masa: document.querySelector('.workspace.active').id.slice(5), kutu: !!document.getElementById('kpiStrip').offsetParent,
   bosluk: Math.round(document.querySelector('.workspace.active').getBoundingClientRect().top + scrollY - document.querySelector('.topbar').offsetHeight)
@@ -30,7 +32,7 @@ const durum = p => p.evaluate(() => ({
     denet(`${et}: açılış 1. masa, üst kutular görünür`, (await durum(p)).kutu);
     const kotu = [];
     for (const m of MASALAR) {
-      await p.click(`.desk-tab[data-desk="${m}"]`);
+      await masa(p, m);
       const d = await durum(p);
       if (d.masa !== m || d.kutu !== (m === 'alm') || (m !== 'alm' && d.bosluk > 1)) kotu.push(JSON.stringify(d));
     }
@@ -39,7 +41,7 @@ const durum = p => p.evaluate(() => ({
     denet(`${et}: geri ve ileri`, g.masa === 'news' && i.masa === 'metod');
     denet(`${et}: görünüm bağlantısı sekmeyi korur`, (await p.getAttribute('#viewSwitch', 'href')).endsWith('#metod'));
 
-    await p.click('.desk-tab[data-desk="macro"]'); await p.waitForFunction(() => MASA_DURUM.macro?.bitti && !bekliyor('pmi'));
+    await masa(p, 'macro'); await p.waitForFunction(() => MASA_DURUM.macro?.bitti && !bekliyor('pmi'));
     // Grafikler ekrana yaklaşınca çizilir
     await p.evaluate(() => document.getElementById('pmiSektorChart').scrollIntoView({ block: 'center' }));
     await p.waitForFunction(() => Chart.getChart('pmiSektorChart')); await p.waitForTimeout(200);
@@ -69,12 +71,12 @@ const durum = p => p.evaluate(() => ({
     denet(`${et}: net türev, ardından firma mevduatı en altta`, s.corp.slice(-2).join() === 'chartTurev,ch-mv');
     denet(`${et}: kaldırılanlar yok`, !['Kişi Başı Gayrisafi Yurt İçi Hasıla', 'Emtia ve Sanayi Girdi Maliyeti', 'ALM Fonlama', 'Önceki kapanışa göre'].some(x => s.metin.includes(x)));
     denet(`${et}: verisi boş grafik yok`, !s.cizilmeyen.length, s.cizilmeyen.join());
-    await p.click('.desk-tab[data-desk="alm"]'); await p.evaluate(() => document.getElementById('realYieldPathChart').scrollIntoView({ block: 'center' })); await p.waitForTimeout(300);
+    await masa(p, 'alm'); await p.evaluate(() => document.getElementById('realYieldPathChart').scrollIntoView({ block: 'center' })); await p.waitForTimeout(300);
     denet(`${et}: 10Y reel patika çiziliyor`, await p.evaluate(() => !!Chart.getChart('realYieldPathChart')?.data.datasets[0].data.length));
     // Yan yana kartlarda ilk grafik veya tablo aynı yükseklikte başlar, altta boşluk kalmaz (assets/hiza.js)
     const egri = [];
     for (const m of MASALAR) {
-      await p.click(`.desk-tab[data-desk="${m}"]`); await p.waitForFunction(m => MASA_DURUM[m]?.bitti, m); await p.waitForTimeout(400);
+      await masa(p, m); await p.waitForFunction(m => MASA_DURUM[m]?.bitti, m); await p.waitForTimeout(400);
       egri.push(...await p.evaluate(m => {
         const satir = {}, kotu = [];
         for (const k of document.querySelectorAll(`#desk-${m} .grid-12 > *`)) {
@@ -101,6 +103,23 @@ const durum = p => p.evaluate(() => ({
       return [f('.workspace .panel:not(.bop-durum) .panel-title, .klasik.card .card-title'), f('.workspace .soru-cevap'), f('.workspace .panel .panel-subtitle, .klasik.card .card-sub'), f('.workspace .panel .panel-note, .klasik.card .src')];
     });
     denet(`${et}: aynı görevdeki yazılar aynı boyutta`, boy.every(x => x.length === 1), JSON.stringify(boy));
+    // Sade menü: masaüstünde tek satır, telefonda düğme ve en az 44 px yüksek seçenekler
+    const mn = await p.evaluate(() => { const g = () => [...document.querySelectorAll('.desk-tab')].filter(x => x.offsetParent), d = document.getElementById('menuDugme');
+      if (!d.offsetParent) return { satir: new Set(g().map(x => Math.round(x.getBoundingClientRect().top))).size };
+      const kapali = g().length; d.click(); const r = { kapali, acik: g().length, boy: Math.min(d.offsetHeight, ...g().map(x => x.offsetHeight)) }; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return { ...r, son: g().length }; });
+    denet(`${et}: menü`, w > 640 ? mn.satir === 1 : mn.kapali === 0 && mn.acik === 11 && mn.boy >= 44 && mn.son === 0, JSON.stringify(mn));
+    // Grafiğe tıklanınca kart büyür, kapanınca sayfa aynı yerdedir; indirme düğmesi yoktur (assets/buyut.js)
+    const by = [];
+    for (const [m, id] of [['alm', 'realYieldPathChart'], ['macro', 'chartFyGsyh'], ['fx', 'chartCds']]) {
+      await masa(p, m); await p.waitForFunction(m => MASA_DURUM[m]?.bitti, m); await p.waitForTimeout(400);
+      await p.evaluate(i => document.getElementById(i).scrollIntoView({ block: 'center' }), id); await p.waitForTimeout(500);
+      const o = () => p.evaluate(i => { const c = document.getElementById(i), r = c.getBoundingClientRect(); return { h: c.offsetHeight, y: scrollY, x: r.left + r.width / 2, o: r.top + r.height * 0.6, b: !!c.closest('.buyuk') }; }, id);
+      const a = await o(); await p.mouse.click(a.x, a.o); await p.waitForTimeout(400); const c = await o();
+      await p.keyboard.press('Escape'); await p.waitForTimeout(700); const e = await o();
+      if (!c.b || c.h <= a.h || e.b || Math.abs(e.y - a.y) > 1 || Math.abs(e.h - a.h) > 1) by.push(`${id} ${JSON.stringify([a, c, e])}`);
+    }
+    denet(`${et}: grafik tıklanınca büyür, kapanınca yerine döner`, !by.length, by.join(' '));
+    denet(`${et}: indirme düğmesi yok`, await p.evaluate(() => !document.querySelector('a[download]') && ![...document.querySelectorAll('button, a')].some(x => /\bindir\b/i.test(x.textContent))));
     const tas = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     denet(`${et}: yatay taşma yok`, tas <= 0, `${tas}px`);
     denet(`${et}: konsol temiz`, !p.kayit.length, p.kayit.slice(0, 3).join(' | '));

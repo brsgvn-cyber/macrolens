@@ -48,10 +48,7 @@ window.TERMINAL_DATA = {
     bond10y: [24.5, 13.8, 10.6, 26.2, 27.4, 29.1, 31.8, 33.4, 35.9, 38.2, 37.87],
     cpi: [61.1, 83.5, 50.5, 61.5, 68.5, 49.4, 39.1, 33.2, 31.5, 30.8, 30.08]
   },
-  inflationSurprise: {
-    labels: ['Oca 25','Mar 25','May 25','Tem 25','Eyl 25','Kas 25','Oca 26','Mar 26','May 26','Tem 26','Eyl 26','Kas 26'],
-    zScore: [1.45, 0.92, 0.40, -0.25, -0.60, -0.35, 0.55, 0.18, -0.42, -0.78, -0.50, -0.64]
-  },
+  inflationSurprise: { labels: [], zScore: [], gercek: [], beklenti: [], fark: [] },   // gerçek veri gelmezse kart gizlenir
   carryData: {
     labels: ['Oca 26','Şub 26','Mar 26','Nis 26','May 26','Haz 26','Tem 26','Ağu 26','Eyl 26','Eki 26','Kas 26','Ara 26'],
     cumulativeUsdCarryPct: [2.1, 4.3, 6.1, 8.4, 10.9, 13.2, 15.6, 17.8, 19.9, 22.1, 24.3, 25.8],
@@ -136,11 +133,18 @@ window.addEventListener('hashchange', gorunumBaglantisi);
 function updateClock() { $('liveClock').textContent = new Date().toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul' }); }
 setInterval(updateClock, 1000); updateClock();
 
+/* ---------- Telefonda menü düğmesi: masalar tek düğmenin altında açılır (Baris, 2026-12-29) ---------- */
+function menuAc(ac) { $('deskTabs').classList.toggle('acik', ac); $('menuDugme').setAttribute('aria-expanded', ac ? 'true' : 'false'); }
+$('menuDugme').addEventListener('click', () => menuAc(!$('deskTabs').classList.contains('acik')));
+document.addEventListener('click', e => { if (!e.target.closest('.topbar')) menuAc(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('deskTabs').classList.contains('acik')) { menuAc(false); $('menuDugme').focus(); } });
+
 /* ---------- Masa geçişleri (adres çubuğunda #fx gibi hatırlanır) ---------- */
 function masaAc(desk) {
   if (!$('desk-' + desk)) desk = 'alm';
   document.querySelectorAll('.desk-tab').forEach(b => { b.classList.toggle('active', b.dataset.desk === desk); b.setAttribute('aria-pressed', b.dataset.desk === desk ? 'true' : 'false'); });
   document.querySelectorAll('.workspace').forEach(w => w.classList.toggle('active', w.id === 'desk-' + desk));
+  $('menuMasa').textContent = document.querySelector(`.desk-tab[data-desk="${desk}"]`).textContent; menuAc(false);
   document.documentElement.dataset.masa = desk;   // üst gösterge kutuları ve sayfa başlığı yalnız 1. masada (alm)
   masaYukle(desk); masaBildirim();   // ilk açılışta masanın kodu, kartları ve verisi istenir (dosyanın sonunda)
 }
@@ -283,11 +287,11 @@ function kpiCiz() {
   yaz('kpiTlref', M.tlref != null ? pct(M.tlref) : '-');
   yaz('kpiTlrefSub1', tf != null ? `Pol. farkı ${sNum(tf, 2)}p` : 'Veri bekleniyor');
   yaz('kpiTlrefSub2', M.aofm != null && M.tlref != null ? `AOFM farkı ${sNum(M.tlref - M.aofm, 2)}p` : '');
-  const exAnte = M.policyRate - M.cpiExp12M;
-  yaz('kpiRealExAnte', sNum(exAnte, 2) + 'p', 'kpi-value mono ' + cls(exAnte));
+  const exAnte = SORU.reelOran(M.policyRate, M.cpiExp12M);
+  yaz('kpiRealExAnte', pct(exAnte), 'kpi-value mono ' + cls(exAnte));
   renk('kpiCardExAnte', exAnte >= 0);
-  yaz('kpiRealExAnteSub1', `12A Bekl.: ${pct(M.cpiExp12M)}`);
-  yaz('kpiRealExAnteSub2', `Ex post: ${sNum(M.policyRate - M.cpiYoY, 2)}p`);
+  yaz('kpiRealExAnteSub1', `12A Bekl.: ${pct(M.cpiExp12M)}, fark ${sNum(M.policyRate - M.cpiExp12M, 2)}p`);
+  yaz('kpiRealExAnteSub2', `Ex post: ${pct(SORU.reelOran(M.policyRate, M.cpiYoY))}`);
   yaz('kpiCds', num(M.cds5y, 1) + ' bps');
   const dc = M.cds5yPrevWeek != null ? M.cds5y - M.cds5yPrevWeek : null;
   yaz('kpiCdsSub1', `1H önce: ${num(M.cds5yPrevWeek, 2)}`);
@@ -371,28 +375,29 @@ function realPathCiz() {
 
 function surpriseCiz() {
   const D = window.TERMINAL_DATA.inflationSurprise;
+  // Ana gösterge gerçekleşen eksi beklenen (puan). z, farkın kendi 36 aylık ortalamasına göre konumudur; işareti sürprizin yönünü vermez (2026-12-29)
   ciz('inflationSurpriseChart', { type: 'bar',
-    data: { labels: D.labels, datasets: [{ label: 'Enflasyon sürpriz z-skoru', data: D.zScore, backgroundColor: D.zScore.map(v => v > 0 ? C.red : C.cyan) }] },
+    data: { labels: D.labels, datasets: [{ label: 'Enflasyon sürprizi', data: D.fark, backgroundColor: D.fark.map(v => v > 0 ? C.red : C.cyan) }] },
     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: {
-      label: c => `Z-skor: ${num(c.parsed.y, 2)}`,
-      afterLabel: c => D.gercek ? [`Gerçekleşen aylık TÜFE: ${pct(D.gercek[c.dataIndex])}`, `Anket beklentisi: ${pct(D.beklenti[c.dataIndex])}`, `Fark: ${sNum(D.fark[c.dataIndex], 2)} puan`] : '' } } },
+      label: c => `Fark: ${sNum(c.parsed.y, 2)} puan`,
+      afterLabel: c => [`Gerçekleşen aylık TÜFE: ${pct(D.gercek[c.dataIndex])}`, `Anket beklentisi: ${pct(D.beklenti[c.dataIndex])}`, `Son 36 ayın ortalamasına göre z: ${num(D.zScore[c.dataIndex], 2)}`] } } },
       scales: { x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 9 } }, y: { ticks: { callback: v => num(v, 1) } } } } });
-  if (D.gercek) { const i = D.zScore.length - 1;
-    $('surpriseSub').textContent = `Son ay (${D.labels[i]}): gerçekleşen ${pct(D.gercek[i])}, beklenti ${pct(D.beklenti[i])}, z ${num(D.zScore[i], 2)}. Pozitif: enflasyon beklentinin üzerinde.`; }
+  if (D.fark.length) { const i = D.fark.length - 1;
+    $('surpriseSub').textContent = `Son ay (${D.labels[i]}): gerçekleşen ${pct(D.gercek[i])}, beklenti ${pct(D.beklenti[i])}, fark ${sNum(D.fark[i], 2)} puan. Artı: enflasyon beklentinin üzerinde.`; }
 }
 
 function sinyalCiz() {
   const D = window.TERMINAL_DATA, M = D.meta, out = [];
   const I = D.inflationSurprise;
-  if (I.gercek && DURUM.surprise.tip === 'kaynak') { const i = I.zScore.length - 1, f = I.fark[i];
-    out.push({ t: f > 0 ? 'risk' : 'opp', m: `ENFLASYON SÜRPRİZİ · ${I.labels[i].toLocaleUpperCase('tr-TR')}`,
-      x: `Aylık TÜFE (${pct(I.gercek[i])}) anket beklentisinin (${pct(I.beklenti[i])}) ${Math.abs(f) < 0.05 ? 'yakınında gerçekleşti' : f > 0 ? 'üzerinde gerçekleşti' : 'altında gerçekleşti'}; z-skor ${num(I.zScore[i], 2)}.` }); }
+  if (I.fark.length && DURUM.surprise.tip === 'kaynak') { const i = I.fark.length - 1, f = I.fark[i];
+    out.push({ t: Math.abs(f) < 0.05 ? '' : f > 0 ? 'risk' : 'opp', m: `ENFLASYON SÜRPRİZİ · ${I.labels[i].toLocaleUpperCase('tr-TR')}`,
+      x: `Aylık TÜFE (${pct(I.gercek[i])}) anket beklentisinin (${pct(I.beklenti[i])}) ${Math.abs(f) < 0.05 ? 'yakınında gerçekleşti' : f > 0 ? 'üzerinde gerçekleşti' : 'altında gerçekleşti'}; fark ${sNum(f, 2)} puan.` }); }
   const slope = Math.round((M.tr10y - M.tr2y) * 100);
   out.push({ t: slope < 0 ? 'risk' : 'opp', m: `EĞRİ EĞİMİ · ${sNum(slope)} BPS`,
     x: slope < 0 ? `10Y-2Y DİBS eğrisi ters: 2 yıllık getiri (${pct(M.tr2y)}) 10 yıllığın (${pct(M.tr10y)}) üzerinde. Kısa vadeli fonlama maliyeti uzun vadeli getiriyi aşıyor.`
                  : `10Y-2Y DİBS eğrisi pozitif eğimli: 10 yıllık getiri (${pct(M.tr10y)}) 2 yıllığın (${pct(M.tr2y)}) üzerinde.` });
-  const exAnte = M.policyRate - M.cpiExp12M;
-  out.push({ t: exAnte > 0 ? 'opp' : 'risk', m: `EX-ANTE REEL FAİZ · ${sNum(exAnte, 2)}P`,
+  const exAnte = SORU.reelOran(M.policyRate, M.cpiExp12M);
+  out.push({ t: exAnte > 0 ? 'opp' : 'risk', m: `EX-ANTE REEL FAİZ · ${pct(exAnte)}`,
     x: `Politika faizi 12 ay sonrası enflasyon beklentisinin (${pct(M.cpiExp12M)}) ${exAnte > 0 ? 'üzerinde' : 'altında'}; reel faiz tamponu ${exAnte > 0 ? 'pozitif' : 'negatif'}.` });
   if (M.cds5yPrevWeek != null) {
     const dc = M.cds5y - M.cds5yPrevWeek;
@@ -466,6 +471,9 @@ function besle(src) {
       remainingBufferPct: s.K[nis].slice(0, bitis).map(v => v == null ? null : +(v * 100).toFixed(2)), kesitIndex: kes, secimEtiketi: nis.replace(/ \(.*\)/, ''),
       secimler: Object.entries(s.ozet).map(([ad, o]) => ({ i: s.tarih.indexOf(o.secim_tarihi), ad: ad.replace(/ \((.*)\)/, ', $1') })).filter(x => x.i >= 0 && x.i < bitis) };
     $('carrySub').textContent = `Eylül 2023'ten bu yana birikmiş getiri ${pct(s.R[kes] * 100, 1)} (${tarihTR(s.kesit)}). Seçime kalan getiri: Nisan 2028 ${pct(s.ozet[nis].K_bugun * 100, 1)}. Kesikli bölüm senaryo varsayımıdır.`;
+    // Aracı ve vergiyi açıkça yazar: sonuç seçilen araca göre değişir (2026-12-29)
+    const kr = c.karsilastirma;
+    if (kr) $('carryNot').textContent = `Araç: politika faizinden TL repo (haftalık ihaleye ara verilen dönemlerde AOFM), yeniden yatırım haftalık. Stopaj yalnız TL faizden ${pct(c.stopaj * 100, 0)}. Aynı faizle vergi öncesi getiri ${pct(kr.vergi_oncesi * 100, 1)}, TL mevduat stopajıyla ${pct(kr.mevduat_stopaji * 100, 1)}.`;
     kay('carry', s.kesit, 'TCMB EVDS (USD/TL, AOFM), politika faizi kararları; MacroLenz hesabı'); });
 
   ok('makro', () => { const m = src.makro; if (!m) return;

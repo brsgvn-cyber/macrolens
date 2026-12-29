@@ -207,7 +207,7 @@ function renderTables(tr, it, fd, k) {
   const rows = [];
   for (const [banka, k] of Object.entries(mb)) {
     const e = enf[banka];
-    const real = e ? k.deger - e.v : null;
+    const real = e ? SORU.reelOran(k.deger, e.v) : null;
     const sonraki = [k.sonraki_toplanti, ...(k.toplantilar || [])].filter(t => t && t >= bugun && t > k.karar_tarihi).sort()[0];
     const sonrakiMetin = sonraki ? (sonraki === bugun ? `Bugün (${trDate(sonraki)})` : trDate(sonraki)) : '<span class="bekleniyor">Takvim bekleniyor</span>';
     rows.push(`<tr><td>${k.ulke} <span style="color:var(--dim);font-size:12px">(${banka})</span></td>` +
@@ -215,10 +215,10 @@ function renderTables(tr, it, fd, k) {
       `<td>${link(trDate(k.karar_tarihi), k.url)}, ${k.karar}</td>` +
       `<td>${sonraki && k.takvim_url ? link(sonrakiMetin, k.takvim_url) : sonrakiMetin}</td>` +
       `<td class="num">${e ? `${pct(e.v, 1)}<div class="td-alt">${e.et || trDate(String(e.t).slice(0, 7))}</div>` : BEKLE}</td>` +
-      `<td class="num ${real != null ? cls(real) : ''}">${real != null ? sgnNum(real, 1) + ' puan' : BEKLE}</td></tr>`);
+      `<td class="num ${real != null ? cls(real) : ''}">${real != null ? (real < 0 ? '-' : '') + pct(Math.abs(real), 1) : BEKLE}</td></tr>`);
   }
   document.querySelector('#tbl-mb tbody').innerHTML = rows.length ? rows.join('') : `<tr><td colspan="6">${BEKLE}</td></tr>`;
-  document.getElementById('src-mb').textContent = 'Kaynak: merkez bankalarının karar metinleri ve resmi toplantı takvimleri; enflasyon TÜİK, FRED (ABD TÜFE CPIAUCSL, Euro Bölgesi HICP), ONS (İngiltere TÜFE), Japonya İstatistik Bürosu (ulusal TÜFE). Reel faiz, politika faizi (aralıkta üst sınır) eksi yıllık enflasyondur.';
+  document.getElementById('src-mb').textContent = 'Kaynak: merkez bankalarının karar metinleri ve resmi toplantı takvimleri; enflasyon TÜİK, FRED (ABD TÜFE CPIAUCSL, Euro Bölgesi HICP), ONS (İngiltere TÜFE), Japonya İstatistik Bürosu (ulusal TÜFE). Reel faiz = (1 + politika faizi) / (1 + yıllık enflasyon) eksi 1; aralıkta üst sınır alınır.';
 
   // ABD Hazine getiri eğrisi: son gözlem, 1 hafta, 1 ay (gölge) ve 1 yıl önce (api/abd_egri). Alınamazsa FRED tek gün tablosu.
   if (abdEgri) { if (!k || k === 'abd') ustEgri(abdEgri); }
@@ -645,7 +645,7 @@ function renderCharts(tr, fd, k) {
     const isaretli = v => (v >= 0 ? '+' : '-') + num(Math.abs(v));
     const s = ttS[ttS.length - 1], ps = polAt(bugunTR()), son = af[af.length - 1], pv = polAt(son.t);
     document.getElementById('sub-poltufe').textContent = `Faizler günlük, TÜFE aylık. Son gözlem: AOFM %${num(son.v)} (${trDate(son.t)}), politika faizi %${num(ps)} (bugün itibarıyla), yıllık TÜFE %${num(s.tufe)} (${ayEtiket(s.t)}). AOFM ile politika faizi farkı ${isaretli(son.v - pv)} puan.`;
-    document.getElementById('son-poltufe').innerHTML = `<div class="card-son-val">${isaretli(ps - s.tufe)}<small> puan</small></div><div class="card-son-dt">reel politika faizi, ${ayEtiket(s.t)}</div>`;
+    document.getElementById('son-poltufe').innerHTML = `<div class="card-son-val">${(r => (r < 0 ? '-%' : '%') + num(Math.abs(r)))(SORU.reelOran(ps, s.tufe))}</div><div class="card-son-dt">reel politika faizi, ${ayEtiket(s.t)}</div>`;
     const not = document.getElementById('not-poltufe');
     not.textContent = 'Kaynak: '; not.appendChild(a(POL_URL, 'TCMB, bir hafta vadeli repo faizi')); not.append('; '); not.appendChild(a(tr.aofm.url, tr.aofm.kaynak)); not.append('; '); not.appendChild(a(tr.tahvil10_tufe.url_tufe, tr.tahvil10_tufe.kaynak_tufe));
     not.append(". Kırmızı alan yıllık enflasyonun politika faizinin üzerinde olduğu, yani reel politika faizinin negatif olduğu dönemleri; yeşil alan politika faizinin enflasyonun üzerinde kaldığı, yani para politikasının reel olarak sıkı olduğu dönemleri gösterir. AOFM, TCMB'nin bankalara farklı kanallardan (bir hafta vadeli repo, gecelik borç verme ve diğer araçlar) sağladığı fonlamanın ağırlıklı ortalama maliyetidir. AOFM'nin politika faizinin üzerine çıkması, TCMB'nin fonlamayı daha pahalı kanallardan vererek parasal koşulları politika faizinin ima ettiğinden daha sıkı tuttuğuna işaret eder; altında kalması ise tersini gösterir. TÜFE her ayın son iş gününe yerleştirilir; noktalar arasındaki çizgi yalnız görsel bağlantıdır.");

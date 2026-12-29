@@ -104,6 +104,7 @@
     if (!(tuval instanceof HTMLCanvasElement)) return new Asil(tuval, ayar);
     tutucular.get(tuval)?.destroy();
     const t = new Tutucu(tuval, ayar); tutucular.set(tuval, t);
+    if (!tuval.hasAttribute('tabindex')) tuval.tabIndex = 0;   // klavyeyle büyütme: Enter (assets/buyut.js)
     // Ekranda duran grafik yenilenirken (dönem düğmesi, geç gelen veri) boş kare görünmesin diye hemen çizilir
     if (cizilmis.has(tuval) && tuval.offsetParent) t.ciz(); else goz.observe(tuval);
     return t;
