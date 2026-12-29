@@ -50,3 +50,7 @@ test('hanehalkı: paylar artıştan, borç azaldıysa soru yok', () => {
   assert.equal(S.hanehalki(b).cevap, 'En çok kredi kartına. Son 52 haftadaki artışın dağılımı: kredi kartı %52, ihtiyaç kredisi %37, konut kredisi %12.');
   assert.equal(S.hanehalki({ ...b, toplam: [7000, 6900] }), null); assert.equal(S.hanehalki(undefined), null);
 });
+test('reel faiz: tek yöntem (Fisher), veri yoksa boş', () => {
+  assert.equal(S.reelOran(36, 24.11).toFixed(2), '9.58'); assert.equal(S.reelOran(36, 30.08).toFixed(2), '4.55');
+  assert.equal(S.reelOran(null, 24), null); assert.equal(S.reelOran(36, undefined), null);
+});

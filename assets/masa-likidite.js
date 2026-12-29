@@ -73,7 +73,7 @@ function lkKur() {
       + lkKart('lkAcik', 6, 'BIS kredi açığı', 'Kredi/GSYH oranının uzun dönem trendinden farkı, puan', 'BIS hesabıdır ve olduğu gibi gösterilir. Eksi değer oranın trendin altında olduğunu anlatır.'))
     + bas('Otomatik yorum')
     + grid(`<div class="panel col-12 lk-yorum" id="lkYorum"></div>`)
-    + grid(`<div class="panel col-12"><div class="panel-header"><div><div class="panel-title">Veri tablosu</div><div class="panel-subtitle" id="lkTabloAlt"></div></div><div class="lk-secim">${lkBtn('csv', 'CSV indir')}</div></div><div class="table-wrap"><table class="desk-table" id="lkTablo"></table></div><div class="panel-note">Üç aylık göstergeler o çeyreğin aylarında aynı değerle yazılır. Son satır tamamlanmamış aydır; o ayın TÜFE'si yayımlanmadan reel büyüme ve endeksler hesaplanmaz.</div></div>`)
+    + grid(`<div class="panel col-12"><div class="panel-header"><div><div class="panel-title">Veri tablosu</div><div class="panel-subtitle" id="lkTabloAlt"></div></div><div class="lk-secim"></div></div><div class="table-wrap"><table class="desk-table" id="lkTablo"></table></div><div class="panel-note">Üç aylık göstergeler o çeyreğin aylarında aynı değerle yazılır. Son satır tamamlanmamış aydır; o ayın TÜFE'si yayımlanmadan reel büyüme ve endeksler hesaplanmaz.</div></div>`)
     + grid(`<div class="panel col-12 bop-metod"><div class="panel-title">Yöntem ve kaynaklar</div>
       <details><summary>Finansal Sıkılık Endeksi nasıl hesaplanır?</summary>
         <p>Beklenen reel faiz (${y(W.fke.reel_faiz)}), ticari kredi marjı (${y(W.fke.marj)}), reel kredi büyümesi (${y(W.fke.reel_kredi)}, ters işaretli), kur oynaklığı (${y(W.fke.oynaklik)}) ve Türkiye 5 yıllık CDS (${y(W.fke.cds)}, aylık ortalama) ayrı ayrı standartlaştırılır: değerden referans dönemi ortalaması çıkarılır, standart sapmaya bölünür. Ağırlıklı toplam aynı dönemde yeniden standartlaştırılır.</p>
@@ -264,14 +264,6 @@ function lkTablo() {
   $('lkKaynak').innerHTML = '<thead><tr><th>Gösterge</th><th>Kurum</th><th>Seri kodu</th><th>Birim</th><th>Sıklık</th><th>Dönüşüm</th><th>Son gözlem</th></tr></thead><tbody>'
     + LK_KAYNAK.map(k => `<tr><td>${k[0]}</td><td><a href="${k[7] || EVDS_URL}" target="_blank" rel="noopener">${k[1]}</a></td><td>${k[2]}</td><td>${k[3]}</td><td>${k[4]}</td><td>${k[5]}</td><td>${k[6] ? lkTarih(LK.son[k[6]]) : tarihTR(LK.gun.pol_t)}</td></tr>`).join('') + '</tbody>';
 }
-function lkCsvMetni() {
-  const s = v => v == null ? '' : String(v).replace('.', ',');
-  return '\uFEFF' + [['Ay', ...LK_SUTUN.map(x => x[0])].map(x => `"${x}"`).join(';'), ...lkDilim().map(o => [o.a, ...LK_SUTUN.map(x => s(x[1](o)))].join(';'))].join('\r\n');
-}
-function lkCsvIndir() {
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lkCsvMetni()], { type: 'text/csv;charset=utf-8' }));
-  a.download = `macrolenz_likidite_${LK.aylik.at(-1).a}_${lkAy}ay.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-}
 // "tarih;değer" satırları: 2026-12-24 veya 24.12.2026; ondalık virgül veya nokta. Okunamayan satır atlanır ve sayısı söylenir
 function lkCsvOku(metin) {
   const r = [], kotu = [];
@@ -302,7 +294,6 @@ function lkTikla(e) {
   else if (b.dataset.is === 'cdssiz') lkCdssiz = !lkCdssiz;
   else if (b.dataset.is === 'iki') { if (!lkKapali[n] && lkKapali[1 - n]) return; lkKapali[n] = !lkKapali[n]; }   // en az bir çizgi açık kalır
   else if (b.dataset.is === 'dosyasil') { lkDosya = null; $('lkCdsNot').textContent = 'Yüklenen dosya kaldırıldı. Kaynak: worldgovernmentbonds.com.'; }
-  else if (b.dataset.is === 'csv') return lkCsvIndir();
   lkHepsi();
 }
 function likiditeCiz(veri) {

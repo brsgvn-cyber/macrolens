@@ -40,6 +40,7 @@
 <script defer src="/assets/soru.js"></script>
 <script defer src="/assets/klasik.js"></script>
 <script defer src="/assets/hiza.js"></script>
+<script defer src="/assets/buyut.js"></script>
 <script defer src="/assets/yalin.js"></script>
 <script defer src="/assets/cekirdek.js"></script>
 </head>
@@ -51,18 +52,19 @@
     <span class="brand-tag sadece-terminal">TERMİNAL</span>
     <span class="live-badge gunluk" id="liveBadge" title="Veri durumu"><span class="pulse-dot"></span><span id="liveBadgeText">VERİ YÜKLENİYOR</span></span>
   </div>
+  <button class="menu-dugme" id="menuDugme" type="button" aria-expanded="false" aria-controls="deskTabs"><span class="menu-cizgi" aria-hidden="true"></span>Menü<b id="menuMasa">ALM</b></button>
   <nav class="desk-tabs" id="deskTabs" aria-label="Masalar">
-    <button class="desk-tab active" data-desk="alm">1. ALM ve FAİZ MASASI</button>
-    <button class="desk-tab" data-desk="faiz">2. PİYASA FAİZLERİ</button>
-    <button class="desk-tab" data-desk="fx">3. KUR, RİSK ve CARRY</button>
-    <button class="desk-tab" data-desk="macro">4. TÜRKİYE DETAY ve MAKRO</button>
-    <button class="desk-tab" data-desk="tcmb">5. TCMB BİLANÇO</button>
-    <button class="desk-tab" data-desk="odemeler">6. ÖDEMELER DENGESİ ve ÜLKE BİLANÇOSU</button>
-    <button class="desk-tab" data-desk="likidite">7. LİKİDİTE ve FİNANSAL KOŞULLAR</button>
-    <button class="desk-tab" data-desk="corp">8. KURUMSAL RADAR</button>
-    <button class="desk-tab" data-desk="zihnisinir">9. ZİHNİSİNİR</button>
-    <button class="desk-tab" data-desk="news">10. NEWS</button>
-    <button class="desk-tab" data-desk="metod">11. KAYNAKLAR ve METODOLOJİ</button>
+    <button class="desk-tab active" data-desk="alm" title="ALM ve Faiz Masası">ALM</button>
+    <button class="desk-tab" data-desk="faiz" title="Piyasa Faizleri">Faizler</button>
+    <button class="desk-tab" data-desk="fx" title="Kur, Risk ve Carry">Kur ve Carry</button>
+    <button class="desk-tab" data-desk="macro" title="Türkiye Detay ve Makro">Türkiye</button>
+    <button class="desk-tab" data-desk="tcmb" title="TCMB Bilanço">TCMB</button>
+    <button class="desk-tab" data-desk="odemeler" title="Ödemeler Dengesi ve Ülke Bilançosu">Dış Denge</button>
+    <button class="desk-tab" data-desk="likidite" title="Likidite ve Finansal Koşullar">Likidite</button>
+    <button class="desk-tab" data-desk="corp" title="Kurumsal Radar">Kurumsal</button>
+    <button class="desk-tab" data-desk="zihnisinir" title="ZihniSinir">ZihniSinir</button>
+    <button class="desk-tab" data-desk="news" title="Haber akışı ve ekonomik takvim">Haberler</button>
+    <button class="desk-tab" data-desk="metod" title="Kaynaklar ve Metodoloji">Yöntem</button>
   </nav>
   <div class="topbar-right mono">
     <a class="view-switch" id="viewSwitch" href="/terminal">Terminal Görünümü</a>
@@ -154,8 +156,8 @@
     <div class="panel col-4" data-panel="surprise">
       <div class="panel-header">
         <div>
-          <div class="panel-title">Türkiye Enflasyon Sürpriz Endeksi (Z-Skor)</div>
-          <div class="panel-subtitle" id="surpriseSub">Aylık TÜFE ile Piyasa Katılımcıları Anketi cari ay beklentisi farkı, 36 aylık pencerede z-skor</div>
+          <div class="panel-title">Türkiye Enflasyon Sürprizi</div>
+          <div class="panel-subtitle" id="surpriseSub">Aylık TÜFE eksi Piyasa Katılımcıları Anketi cari ay beklentisi, puan</div>
           <div class="stamp" data-stamp="surprise"></div>
         </div>
       </div>
@@ -192,6 +194,7 @@
         </div>
       </div>
       <div class="chart-wrap tall"><canvas id="carryReturnChart"></canvas></div>
+      <div class="panel-note" id="carryNot"></div>
     </div>
 
     <div class="panel col-6" data-panel="ppf">

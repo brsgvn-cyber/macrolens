@@ -44,6 +44,7 @@ ESIKLER = {
     "beklenti_artis": {"deger": 0.25, "aciklama": "12 ay sonrası TÜFE beklentisi bir önceki ankete göre en az 0,25 puan artarsa"},
     "reel_faiz": {"deger": 0.0, "aciklama": "Politika faizi 12 ay sonrası TÜFE beklentisinin altına inerse (ex ante reel faiz negatif)"},
 }
+REZERV_DUSUS = ("rezerv_brut_hafta", "rezerv_swaphar_hafta", "rezerv_swaphar_ay")   # düşüş eşikleri; rezerv_swaphar_dusuk düzey eşiğidir
 # Canlı veriyle sayfada denetlenen eşikler (kaynak/ozet.html)
 ISTEMCI_ESIKLERI = {
     "vix_seviye": {"deger": 25.0, "aciklama": "VIX 25'in üzerindeyse"},
@@ -211,18 +212,28 @@ def riskler(tr, pmi, tarihler):
             cumle.append(f"Son bir haftadaki düşüş {sayi(-sh['dh1'], 1)} milyar dolar.")
             tetik.append("rezerv_swaphar_hafta")
         if sh["son"] < E["rezerv_swaphar_dusuk"]:
-            if not tetik:
-                cumle.append(f"Swap hariç net rezerv {sayi(sh['son'], 1)} milyar dolar ({tarih_tr(sh['t'], False)}).")
+            if "rezerv_swaphar_ay" not in tetik:
+                c = f"Swap hariç net rezerv {sayi(sh['son'], 1)} milyar dolar ({tarih_tr(sh['t'], False)})"
+                if sh.get("da1") is not None and round(sh["da1"], 1) != 0:
+                    c += f"; son bir ayda {sayi(abs(sh['da1']), 1)} milyar dolar {'arttı' if sh['da1'] > 0 else 'azaldı'}"
+                cumle.insert(0, c + ".")
             tetik.append("rezerv_swaphar_dusuk")
             yuksek = True
         tarihler.append(("Net rezerv", tarih_tr(sh.get("t"))))
     if brut and brut.get("dh1") is not None and brut["dh1"] <= E["rezerv_brut_hafta"]:
         cumle.append(f"Brüt rezerv {tarih_tr(brut['t'], False)} haftasında {sayi(-brut['dh1'], 1)} milyar dolar geriledi.")
         tetik.append("rezerv_brut_hafta")
+    elif "rezerv_swaphar_dusuk" in tetik and brut and brut.get("t_a1") and (sh.get("da1") or 0) > 0 and (brut.get("da1") or 0) <= E["rezerv_brut_hafta"]:
+        # Swap hariç net artarken brüt belirgin düştüyse yalnız artışı yazmak yanıltır
+        cumle.append(f"Brüt rezerv ise {tarih_tr(brut['t_a1'], False)} ile {tarih_tr(brut['t'], False)} arasında {sayi(-brut['da1'], 1)} milyar dolar geriledi.")
     if brut and brut.get("t"):
         tarihler.append(("Brüt rezerv", f"{tarih_tr(brut['t'])} haftası"))
     if tetik:
-        cumle.append("Rezervdeki hızlı erime, olası bir dış şokta TCMB'nin kullanabileceği tamponu daraltıyor.")
+        # Düzey ile düşüş ayrı anlatılır (2026-12-29): rezerv artarken düşüş dili kullanılmaz
+        if any(k in REZERV_DUSUS for k in tetik):
+            cumle.append("Rezervdeki hızlı düşüş, olası bir dış şokta TCMB'nin kullanabileceği tamponu daraltıyor.")
+        else:
+            cumle.append("Rezerv düzeyi düşük olduğu için, olası bir dış şokta TCMB'nin kullanabileceği tampon sınırlı.")
         out.append({"baslik": "TCMB rezervleri", "metin": " ".join(cumle), "seviye": "yuksek" if yuksek or len(tetik) > 1 else "dikkat",
                     "esikler": tetik})
 
@@ -340,12 +351,13 @@ def gun_ozeti(risk, tr):
         if once and abs(t2["deger"] - once["v"]) * 100 < ESIKLER["tr2y_hafta"]["deger"]:
             sakin.append("tahvil")
     # Gün özetinde tüm risk başlıkları kısa adlarıyla sayılır (tek cümle kalsın diye kısa tutulur)
-    KISA = {"TCMB rezervleri": "rezervlerdeki erime", "TCMB bilançosu": "TCMB bilançosundaki dış varlık kaybı",
+    KISA = {"TCMB bilançosu": "TCMB bilançosundaki dış varlık kaybı",
             "Kısa vadeli dış borç": "kısa vadeli dış borç yükü", "Cari denge": "cari açık",
             "İmalat sanayi (PMI)": "imalat sanayindeki zayıflık", "Risk primi": "risk primindeki artış",
             "Kısa vadeli faizler": "kısa vadeli faizlerdeki sıçrama", "Enflasyon beklentileri": "enflasyon beklentilerindeki bozulma",
             "Reel faiz": "negatif reel faiz"}
-    adlar = [KISA.get(r["baslik"], r["baslik"].lower()) for r in risk]
+    adlar = [KISA.get(r["baslik"], r["baslik"].lower()) if r["baslik"] != "TCMB rezervleri" else
+             "rezervlerdeki düşüş" if any(k in REZERV_DUSUS for k in r["esikler"]) else "düşük rezerv düzeyi" for r in risk]
     bas = ("Türkiye piyasa göstergelerinde (" + " ve ".join(sakin) + ") son bir haftada belirgin bir bozulma görülmüyor"
            if len(sakin) == 2 else "")
     if not adlar:

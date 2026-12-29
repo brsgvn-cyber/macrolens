@@ -47,7 +47,7 @@
   }
 
   function hizala(izgara) {
-    if (!izgara.offsetParent) return;
+    if (!izgara.offsetParent || izgara.querySelector('.buyuk')) return;   // büyütülmüş kart kapanınca yeniden hizalanır
     [...izgara.children].forEach(sifirla);
     for (const kartlar of satirlar(izgara)) {
       const basliklar = kartlar.map(bas).filter(Boolean);

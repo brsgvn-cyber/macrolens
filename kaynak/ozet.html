@@ -203,14 +203,14 @@ function render() {
   // Türkiye reel faiz ve getiri eğrisi (türetilmiş göstergeler)
   let reelG = null, reelB = null, egim = null;
   if (tr.politika_faizi && tr.tufe_yillik) {
-    reelG = tr.politika_faizi.deger - tr.tufe_yillik.deger;
-    setKpi('reel', `${sgnNum(reelG)}<small> puan</small>`, `Politika faizi (${pct(tr.politika_faizi.deger)}) eksi yıllık TÜFE (${pct(tr.tufe_yillik.deger)})`,
+    reelG = SORU.reelOran(tr.politika_faizi.deger, tr.tufe_yillik.deger);
+    setKpi('reel', (reelG < 0 ? '-' : '') + pct(Math.abs(reelG)), `Politika faizi ${pct(tr.politika_faizi.deger)}, yıllık TÜFE ${pct(tr.tufe_yillik.deger)}; fark ${sgnNum(tr.politika_faizi.deger - tr.tufe_yillik.deger)} puan`,
       `MacroLenz hesaplaması &middot; TÜFE ${tr.tufe_yillik.donem ? tr.tufe_yillik.donem + ' ayı' : trDate(tr.tufe_yillik.tarih)}`, 0);
   }
   if (tr.politika_faizi && tr.tufe_beklenti_12ay) {
     const b = tr.tufe_beklenti_12ay;
-    reelB = tr.politika_faizi.deger - b.deger;
-    setKpi('reel-bkl', `${sgnNum(reelB)}<small> puan</small>`, `Politika faizi eksi 12 ay sonrası TÜFE beklentisi (${pct(b.deger)})`,
+    reelB = SORU.reelOran(tr.politika_faizi.deger, b.deger);
+    setKpi('reel-bkl', (reelB < 0 ? '-' : '') + pct(Math.abs(reelB)), `Politika faizi ${pct(tr.politika_faizi.deger)}, 12 ay sonrası TÜFE beklentisi ${pct(b.deger)}; fark ${sgnNum(tr.politika_faizi.deger - b.deger)} puan`,
       `Kaynak: ${link('TCMB Piyasa Katılımcıları Anketi', b.url)} &middot; ${trDate(b.tarih.slice(0, 7))}`, 0);
   }
   const ttS = (tr.tahvil10_tufe?.seri || []).filter(p => p.tahvil != null && p.tufe != null);

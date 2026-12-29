@@ -40,7 +40,26 @@ VERI = KLASOR / "veri"
 # ---------------------------------------------------------------------------
 BASLANGIC = date(2023, 9, 1)        # t = 0, birikmiş getiri sıfır
 BASLANGIC_KUR = 26.61               # görselin metodoloji notundaki başlangıç kuru
-STOPAJ = 0.0875                     # net çarpanda (1 - stopaj)
+# Stopaj (2026-12-29; önce dayanağı bulunamayan sabit 0,0875 idi). Birikim politika faiziyle (ara dönemde AOFM) hesaplandığı için
+# vergi de aynı aracın, yani TL reponun oranıdır: %15 (tam ve dar mükellef). Yalnız TL faizden kesilir; anapara ve kur farkından kesilmez.
+STOPAJ = 0.15
+# Karşılaştırma için: 6 aya kadar vadeli TL mevduat, GVK geçici 67. madde (yürürlük tarihi, oran)
+STOPAJ_MEVDUAT = [
+    (date(2020, 9, 30), 0.05),      # 3032 sayılı Cumhurbaşkanı Kararı ve uzatmaları
+    (date(2024, 5, 1), 0.075),      # 8434
+    (date(2024, 11, 1), 0.10),      # 9075
+    (date(2025, 2, 1), 0.15),       # geçici indirim 31 Ocak 2025'te bitti
+    (date(2025, 7, 9), 0.175),      # 10041
+]
+
+
+def stopaj_orani(g: date, stopaj) -> float:
+    """g gününün oranı. stopaj tek sayı ya da STOPAJ_MEVDUAT gibi (yürürlük, oran) listesidir."""
+    if isinstance(stopaj, (int, float)):
+        return stopaj
+    return [o for d, o in stopaj if d <= g][-1]
+
+
 
 # "Bugün" iki ayrı kesittir:
 #  GORSEL_KESIT: görselin veri kesiti. Görsel tam gün yazmıyor. ÇIKARIM: carry
@@ -179,7 +198,7 @@ def yillik_efektif(r: float) -> float:
     return (1 + r * 7 / 365) ** (365 / 7) - 1
 
 
-def net_carpan(r: float, gun: int, stopaj: float = STOPAJ) -> float:
+def net_carpan(r: float, gun: int, stopaj: float) -> float:
     return 1 + r * gun / 365 * (1 - stopaj)
 
 
@@ -216,21 +235,21 @@ class FaizKaynagi:
         return self.politika_orani(g), "politika"
 
 
-def donem_carpani(gun_orani, bas: date, bit: date, stopaj: float) -> float:
-    """[bas, bit) aralığını oranın sabit kaldığı alt dönemlere böler,
+def donem_carpani(gun_orani, bas: date, bit: date, stopaj) -> float:
+    """[bas, bit) aralığını faizin ve stopajın sabit kaldığı alt dönemlere böler,
     her alt dönemde 1 + r*d/365*(1-stopaj) çarpanını uygular ve çarpar."""
     if bit <= bas:
         return 1.0
     carpan, g = 1.0, bas
-    r0, gun = gun_orani(bas), 0
+    r0, s0, gun = gun_orani(bas), stopaj_orani(bas, stopaj), 0
     while g < bit:
-        r = gun_orani(g)
-        if r != r0:
-            carpan *= net_carpan(r0, gun, stopaj)
-            r0, gun = r, 0
+        r, s = gun_orani(g), stopaj_orani(g, stopaj)
+        if (r, s) != (r0, s0):
+            carpan *= net_carpan(r0, gun, s0)
+            r0, s0, gun = r, s, 0
         gun += 1
         g += timedelta(days=1)
-    return carpan * net_carpan(r0, gun, stopaj)
+    return carpan * net_carpan(r0, gun, s0)
 
 
 def haftalik_kapanislar(kur: dict[date, float], bas: date, bit: date) -> list[tuple[date, float]]:
@@ -245,7 +264,7 @@ def haftalik_kapanislar(kur: dict[date, float], bas: date, bit: date) -> list[tu
 # ---------------------------------------------------------------------------
 # 4) HESAP
 # ---------------------------------------------------------------------------
-def tarihsel_seri(fk: FaizKaynagi, kur: dict[date, float], bugun: date, stopaj: float):
+def tarihsel_seri(fk: FaizKaynagi, kur: dict[date, float], bugun: date, stopaj):
     seri = [(BASLANGIC, 1.0, BASLANGIC_KUR, 0.0)]
     B, onceki = 1.0, BASLANGIC
     for d, fx in haftalik_kapanislar(kur, BASLANGIC, bugun):
@@ -265,7 +284,7 @@ def projeksiyon_faiz_fonksiyonu(yol):
     return f
 
 
-def projeksiyon_seri(son_tarih, son_B, son_fx, secim: date, g_tempo: float, faiz_yolu, stopaj: float):
+def projeksiyon_seri(son_tarih, son_B, son_fx, secim: date, g_tempo: float, faiz_yolu, stopaj):
     """Bugünden seçime haftalık adım; son kısmi dönem gün sayısıyla.
     Kur yolu FX_t = FX_bugün * (1+g)^(gün/365): SENARYO VARSAYIMI, çıktıya yazılmaz."""
     f = projeksiyon_faiz_fonksiyonu(faiz_yolu)
@@ -345,7 +364,7 @@ def main():
     ap.add_argument("--tv-csv", help="TradingView FX_IDC:USDTRY haftalık dışa aktarım CSV")
     ap.add_argument("--bugun", help="güncel veri kesiti YYYY-AA-GG")
     ap.add_argument("--gorsel-kesit", help="görselin veri kesiti YYYY-AA-GG (varsayım)")
-    ap.add_argument("--stopaj", type=float, default=STOPAJ)
+    ap.add_argument("--stopaj", type=float, default=STOPAJ, help="bütün dönem için tek oran")
     ap.add_argument("--carry", type=float, default=CARRY_CUZDANI_MLR_USD, help="carry cüzdanı, milyar USD")
     ap.add_argument("--json", help="site grafiği için seri dosyası")
     ap.add_argument("--site-json", help="site grafiği için kısa seri dosyası (data/carry.json)")
@@ -436,7 +455,7 @@ def main():
           "hedef ya da tahmin vermez.")
 
     if a.site_json:
-        site_json_yaz(a.site_json, senaryolar, [t_gorsel[-1][0], tarihsel[-1][0], tarihsel[-1][0]], a)
+        site_json_yaz(a.site_json, senaryolar, [t_gorsel[-1][0], tarihsel[-1][0], tarihsel[-1][0]], a, karsilastir(fk, kur, bugun))
     if a.json:
         cikti = {
             "uretim": datetime.now().isoformat(timespec="seconds"),
@@ -476,8 +495,13 @@ def guncelle(cikti: Path, politika_ek=()) -> str:
     tarihsel = tarihsel_seri(fk, kur, bugun, STOPAJ)
     a = argparse.Namespace(stopaj=STOPAJ, carry=CARRY_CUZDANI_MLR_USD)
     site_json_yaz(cikti, senaryolari_hesapla(t_gorsel, tarihsel, GORSEL_KESIT, a),
-                  [t_gorsel[-1][0], tarihsel[-1][0], tarihsel[-1][0]], a)
+                  [t_gorsel[-1][0], tarihsel[-1][0], tarihsel[-1][0]], a, karsilastir(fk, kur, bugun))
     return tarihsel[-1][0].isoformat()
+
+
+def karsilastir(fk, kur, bugun):
+    """Kart notu: aynı faiz yolunun vergi öncesi ve mevduat stopajıyla birikmiş USD getirisi (güncel kesit)."""
+    return {ad: round(tarihsel_seri(fk, kur, bugun, s)[-1][3], 5) for ad, s in (("vergi_oncesi", 0.0), ("mevduat_stopaji", STOPAJ_MEVDUAT))}
 
 
 def senaryolari_hesapla(t_gorsel, tarihsel, gorsel_kesit, a):
@@ -492,9 +516,9 @@ def senaryolari_hesapla(t_gorsel, tarihsel, gorsel_kesit, a):
     ]
 
 
-def site_json_yaz(yol, senaryolar, kesitler, a):
+def site_json_yaz(yol, senaryolar, kesitler, a, karsilastirma=None):
     """Site kartı için kısa biçim. Kur seviyesi YAZILMAZ; yalnız yüzde getiriler."""
-    out = {"uretim": date.today().isoformat(), "carry_mlr_usd": a.carry, "stopaj": a.stopaj,
+    out = {"uretim": date.today().isoformat(), "carry_mlr_usd": a.carry, "stopaj": a.stopaj, "karsilastirma": karsilastirma,
            "baslangic": BASLANGIC.isoformat(), "secimler": {k: v.isoformat() for k, v in SECIMLER.items()},
            "faiz_yolu": [[(d.isoformat() if d else "kesit"), r, et] for d, r, et in PROJEKSIYON_FAIZ],
            "senaryolar": []}
