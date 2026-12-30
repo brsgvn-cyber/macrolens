@@ -26596,59 +26596,77 @@
     "kaynak": "TEFAS fon fiyatları; TCMB EVDS gösterge USD/TL (TP.DK.USD.A.YTL/S.YTL ortalaması); MacroLenz hesabı. Stopaj ve kur makası hariç; geçmiş getiridir, tahmin değildir."
    },
    "zimni": {
-    "olusturma_zamani": "2026-12-29T19:08:41+00:00",
+    "olusturma_zamani": "2026-12-30T18:43:14+00:00",
     "baslangic_vadesi": "2026-12-31",
     "baslangic_etiket": "Aralık 2026",
-    "sofr": 4.22,
-    "sofr_tarih": "2026-12-28",
+    "sofr": 4.21,
+    "sofr_tarih": "2026-12-29",
     "noktalar": [
      {
       "vade": "2027-01-29",
       "etiket": "Ocak 2027",
       "gun": 29,
-      "zimni_tl": 34.42
+      "zimni_tl": 33.84
      },
      {
       "vade": "2027-02-26",
       "etiket": "Şubat 2027",
       "gun": 57,
-      "zimni_tl": 33.91
+      "zimni_tl": 34.02
      },
      {
       "vade": "2027-03-31",
       "etiket": "Mart 2027",
       "gun": 90,
-      "zimni_tl": 34.75
+      "zimni_tl": 34.82
      },
      {
       "vade": "2027-04-30",
       "etiket": "Nisan 2027",
       "gun": 120,
-      "zimni_tl": 34.94
+      "zimni_tl": 34.99
      },
      {
       "vade": "2027-05-31",
       "etiket": "Mayıs 2027",
       "gun": 151,
-      "zimni_tl": 35.13
+      "zimni_tl": 35.36
+     },
+     {
+      "vade": "2027-06-30",
+      "etiket": "Haziran 2027",
+      "gun": 181,
+      "zimni_tl": 35.84
+     },
+     {
+      "vade": "2027-07-30",
+      "etiket": "Temmuz 2027",
+      "gun": 211,
+      "zimni_tl": 36.01
+     },
+     {
+      "vade": "2027-09-30",
+      "etiket": "Eylül 2027",
+      "gun": 273,
+      "zimni_tl": 37.09
+     },
+     {
+      "vade": "2027-10-27",
+      "etiket": "Ekim 2027",
+      "gun": 300,
+      "zimni_tl": 38.52
      },
      {
       "vade": "2027-11-30",
       "etiket": "Kasım 2027",
       "gun": 334,
-      "zimni_tl": 38.18
+      "zimni_tl": 38.34
      },
      {
       "vade": "2027-12-31",
       "etiket": "Aralık 2027",
       "gun": 365,
-      "zimni_tl": 38.8
-     },
-     {
-      "vade": "2028-01-31",
-      "etiket": "Ocak 2028",
-      "gun": 396,
-      "zimni_tl": 39.42
+      "zimni_tl": 38.61
      }
     ],
     "kaynak": "VİOP USD/TL vadeli kontratları (Borsa İstanbul; OYAK Yatırım, 15 dakika gecikmeli), SOFR (FRED); MacroLenz hesabı. Kontrat fiyatı yayımlanmaz.",
@@ -26743,6 +26761,24 @@
        "2027-11-30": 38.18,
        "2027-12-31": 38.8,
        "2028-01-31": 39.42
+      }
+     },
+     {
+      "tarih": "2026-12-30",
+      "baslangic_vadesi": "2026-12-31",
+      "sofr": 4.21,
+      "oranlar": {
+       "2027-01-29": 33.84,
+       "2027-02-26": 34.02,
+       "2027-03-31": 34.82,
+       "2027-04-30": 34.99,
+       "2027-05-31": 35.36,
+       "2027-06-30": 35.84,
+       "2027-07-30": 36.01,
+       "2027-09-30": 37.09,
+       "2027-10-27": 38.52,
+       "2027-11-30": 38.34,
+       "2027-12-31": 38.61
       }
      }
     ],
