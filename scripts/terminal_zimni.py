@@ -43,6 +43,9 @@ SOFR_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd={a}"
 AY_SONU_TATIL = {(10, 28), (10, 29)}  # (ay, gün); 28 Ekim yarım gün
 
 
+SABIT_TATIL = {(1, 1), (4, 23), (5, 1), (5, 19), (7, 15), (8, 30), (10, 29)}  # borsa kapalı; sayfa önceki günün fiyatını tutabilir
+
+
 def son_is_gunu(y: int, m: int) -> date:
     d = (date(y + (m == 12), m % 12 + 1, 1)) - timedelta(days=1)
     while d.weekday() >= 5 or (d.month, d.day) in AY_SONU_TATIL:
@@ -83,7 +86,8 @@ def viop_usdtry() -> list[dict]:
 
 
 def kontrat_sec(kontratlar: list[dict], bugun: date) -> list[dict]:
-    k = [x for x in kontratlar if x["vade"] >= bugun]
+    # Vadesi bugün dolan kontrat uzlaşma fiyatına yaklaşır, diğer vadelerle aynı anın fiyatı değildir; başlangıç alınmaz
+    k = [x for x in kontratlar if x["vade"] > bugun]
     return [x for x in k if x["hacim"] >= EN_AZ_HACIM_TL]
 
 
@@ -209,9 +213,16 @@ def main() -> int:
     if any(k["tarih"] == simdi.date().isoformat() for k in (eski or {}).get("gecmis", [])):
         print("Bugünün eğrisi zaten kayıtlı")
         return 0
+    if (simdi.month, simdi.day) in SABIT_TATIL:
+        print("Borsa bugün kapalı; eğri alınmadı")
+        return 0
     z = zimni_faiz()
     if not z:
         return 1
+    # Dinî bayramda sayfa son işlem gününün fiyatlarını tutar: oranlar aynıysa yeni gün diye kaydedilmez
+    if eski and kayit(z)["oranlar"] == kayit(eski)["oranlar"]:
+        print("Oranlar son kayıtla aynı, yeni işlem yok; eğri alınmadı")
+        return 0
     t["zimni"] = gecmis_ekle(z, eski)
     yol.write_text(json.dumps(site, ensure_ascii=False, indent=1) + ("\n" if ham.endswith("\n") else ""), encoding="utf-8")
     print(f"Yazıldı: {len(z['noktalar'])} vade, geçmişte {len(z['gecmis'])} gün")
