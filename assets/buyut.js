@@ -4,6 +4,8 @@
    Bilerek indirme düğmesi yoktur: site veri dağıtıcısı değildir, veriyi isteyen kaynakçadaki kaynağa gider. */
 (function () {
   let acik = null;
+  // Grafik: canvas veya data-buyut işaretli svg (TCMB Ton Monitörü). data-buyut-ac düğmesi kendi kartındaki grafiği büyütür
+  const grafBul = t => t instanceof HTMLCanvasElement ? t : t.closest?.('svg[data-buyut]') || t.closest?.('[data-buyut-ac]')?.closest('.panel')?.querySelector('svg[data-buyut]');
   const kartBul = t => t.closest('.workspace .panel, .workspace .klasik.card');
   // Gösterge adına tıklamak seriyi açıp kapatır; büyütme sayılmaz
   function gostergede(tuval, e) {
@@ -43,12 +45,12 @@
     if (a.don) scrollTo(0, a.y);
     setTimeout(() => { if (!acik) document.documentElement.style.overflowAnchor = ''; }, 600);
   }
-  document.addEventListener('click', e => { if (!acik && e.target instanceof HTMLCanvasElement && kartBul(e.target) && !gostergede(e.target, e)) ac(e.target); });
+  document.addEventListener('click', e => { const g = !acik && grafBul(e.target); if (g && kartBul(g) && !gostergede(g, e)) ac(g); });
   document.addEventListener('keydown', e => {
-    if (!acik) { if (e.key === 'Enter' && e.target instanceof HTMLCanvasElement && kartBul(e.target)) { e.preventDefault(); ac(e.target); } return; }
+    if (!acik) { if (e.key === 'Enter' && e.target.matches?.('canvas, svg[data-buyut]') && kartBul(e.target)) { e.preventDefault(); ac(e.target); } return; }
     if (e.key === 'Escape') { e.preventDefault(); kapat(); return; }
     if (e.key !== 'Tab') return;
-    const o = [...acik.kart.querySelectorAll('button, a[href], input, select, summary, canvas[tabindex]')].filter(x => x.offsetParent !== null || x === acik.dugme);
+    const o = [...acik.kart.querySelectorAll('button, a[href], input, select, summary, canvas[tabindex], svg[tabindex]')].filter(x => x.getClientRects().length || x === acik.dugme);
     const ilk = o[0], son = o[o.length - 1], d = document.activeElement;
     if (!acik.kart.contains(d) || (e.shiftKey ? d === ilk : d === son)) { e.preventDefault(); (e.shiftKey ? son : ilk).focus(); }
   });
