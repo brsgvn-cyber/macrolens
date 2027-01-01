@@ -1,43 +1,3393 @@
 {
  "guncelleme": "2027-01-01",
- "durus": {"ad": "Sıkı", "aciklama": "Bugünkü politika. Metin “sıkı para politikası” diyor"},
+ "kural_surumu": "2.0",
  "baslangic_faizi": 8.5,
+ "model": "Claude (aynı model ailesi; tam sürüm okuma sırasında kaydedilmedi)",
+ "okuma_tarihi": "2027-01-01",
+ "okuma_kurali": "1.0",
+ "fonlama": {
+  "kod": "TP.APIFON4",
+  "ad": "TCMB Ağırlıklı Ortalama Fonlama Maliyeti",
+  "birim": "yüzde",
+  "siklik": "iş günü",
+  "dogrulama": "2027-01-01",
+  "gozlem": 900,
+  "hacim_kodu": "TP.APIFON1.TOP",
+  "hacim_sifir": [
+   "2025-01-23",
+   "2025-03-27",
+   "2026-04-16",
+   "2026-04-17",
+   "2026-04-21",
+   "2026-04-22",
+   "2026-07-20",
+   "2026-07-21",
+   "2026-07-22",
+   "2026-07-23",
+   "2026-07-24",
+   "2026-07-27",
+   "2026-07-28",
+   "2026-07-29",
+   "2026-08-10",
+   "2026-08-11",
+   "2026-08-12",
+   "2026-08-13",
+   "2026-08-14",
+   "2026-08-17",
+   "2026-08-18",
+   "2026-08-19",
+   "2026-08-21"
+  ]
+ },
+ "operasyon": [
+  {
+   "t": "2026-11-27",
+   "metin": "TCMB haftalık repo ihalelerine 27 Kasım 2026’da ara verdi ve bankalara gecelik borç verme faizi olan %39’dan para verdi.",
+   "kaynak": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Duyurular/Basin/2026/DUY2026-55",
+   "kaynak_ad": "TCMB PPK toplantı özeti, 2026-55"
+  }
+ ],
  "metinler": [
-  {"t": "2023-06-22", "iy": 2.0, "karar": 6.5, "faiz": 15.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2023-22", "q": {"ileri": "gerektiği ölçüde kademeli olarak güçlendirilecektir", "enf": "enflasyonun ana eğiliminde yükselişe işaret etmektedir", "talep": "talepteki güçlü seyir", "dis": "metinde yok"}, "ileri": 2.0, "enf": 2.0, "talep": 2.0, "dis": null},
-  {"t": "2023-07-20", "iy": 1.7, "karar": 2.5, "faiz": 17.5, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2023-25", "q": {"ileri": "gerektiği ölçüde kademeli olarak güçlendirilecektir", "enf": "enflasyonun ana eğiliminde yükselişin sürdüğüne", "talep": "talepteki güçlü seyir", "dis": "kur kaynaklı maliyet yönlü baskılar"}, "ileri": 2.0, "enf": 2.0, "talep": 2.0, "dis": 0.0},
-  {"t": "2023-08-24", "iy": 1.7, "karar": 7.5, "faiz": 25.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2023-32", "q": {"ileri": "gerektiği ölçüde kademeli olarak güçlendirilecektir", "enf": "enflasyonun ana eğiliminde yükselişin sürdüğüne", "talep": "talepteki güçlü seyir", "dis": "kur kaynaklı maliyet yönlü baskılar"}, "ileri": 2.0, "enf": 2.0, "talep": 2.0, "dis": 0.0},
-  {"t": "2023-09-21", "iy": 1.7, "karar": 5.0, "faiz": 30.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2023-35", "q": {"ileri": "gerektiği ölçüde kademeli olarak güçlendirilecektir", "enf": "öngörülenin üzerinde gerçekleşmiştir", "talep": "talepteki güçlü seyir", "dis": "kur kaynaklı maliyet yönlü baskılar"}, "ileri": 2.0, "enf": 2.0, "talep": 2.0, "dis": 0.0},
-  {"t": "2023-10-26", "iy": 1.7, "karar": 5.0, "faiz": 35.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2023-39", "q": {"ileri": "gerektiği ölçüde kademeli olarak güçlendirilecektir", "enf": "öngörülenin üzerinde gerçekleşmiştir", "talep": "talepteki güçlü seyir", "dis": "petrol fiyatları kaynaklı risk oluşturmaktadır"}, "ileri": 2.0, "enf": 2.0, "talep": 2.0, "dis": 0.0},
-  {"t": "2023-11-23", "iy": 0.4, "karar": 5.0, "faiz": 40.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2023-45", "q": {"ileri": "sıkılaştırma adımları kısa bir zaman diliminde tamamlanacaktır", "enf": "aylık enflasyonun ana eğiliminde düşüş gözlenmektedir", "talep": "Yurt içi talebin mevcut seviyesi", "dis": "jeopolitik riskler"}, "ileri": 1.0, "enf": 0.0, "talep": 0.0, "dis": 0.0},
-  {"t": "2023-12-21", "iy": 0.4, "karar": 2.5, "faiz": 42.5, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2023-51", "q": {"ileri": "parasal sıkılaştırma adımlarını en kısa zamanda tamamlamayı öngörmektedir", "enf": "aylık enflasyonun ana eğilimindeki düşüş sürmektedir", "talep": "Yurt içi talebin mevcut seviyesi", "dis": "jeopolitik riskler"}, "ileri": 1.0, "enf": 0.0, "talep": 0.0, "dis": 0.0},
-  {"t": "2024-01-25", "iy": 0.4, "karar": 2.5, "faiz": 45.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-01", "q": {"ileri": "parasal sıkılık gözden geçirilecektir", "enf": "aylık enflasyonun ana eğilimindeki düşüş sürmüştür", "talep": "Yurt içi talebin mevcut seviyesi", "dis": "jeopolitik riskler"}, "ileri": 1.0, "enf": 0.0, "talep": 0.0, "dis": 0.0},
-  {"t": "2024-02-22", "iy": 0.65, "karar": 0.0, "faiz": 45.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-09", "q": {"ileri": "para politikası duruşu sıkılaştırılacaktır", "enf": "enflasyon tahmin patikasında öngörülen şekilde yükselmiş", "talep": "talepteki dengelenmenin sürdüğüne", "dis": "jeopolitik riskler"}, "ileri": 1.0, "enf": 1.0, "talep": 0.0, "dis": 0.0},
-  {"t": "2024-03-21", "iy": 1.25, "karar": 5.0, "faiz": 50.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-14", "q": {"ileri": "para politikası duruşu sıkılaştırılacaktır", "enf": "öngörülenden yüksek gerçekleşmiştir", "talep": "talepte dirençli seyrin sürdüğüne", "dis": "jeopolitik riskler"}, "ileri": 1.0, "enf": 2.0, "talep": 1.0, "dis": 1.0},
-  {"t": "2024-04-25", "iy": 1.0, "karar": 0.0, "faiz": 50.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-22", "q": {"ileri": "para politikası duruşu sıkılaştırılacaktır", "enf": "öngörülenden yüksek gerçekleşmiştir", "talep": "talepte direncin sürdüğüne", "dis": "jeopolitik riskler"}, "ileri": 1.0, "enf": 1.0, "talep": 1.0, "dis": 1.0},
-  {"t": "2024-05-23", "iy": 0.55, "karar": 0.0, "faiz": 50.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-28", "q": {"ileri": "para politikası duruşu sıkılaştırılacaktır", "enf": "ana eğilimi sınırlı bir zayıflama kaydetmiştir", "talep": "ilk çeyreğe kıyasla yavaşlamaya", "dis": "jeopolitik riskler"}, "ileri": 1.0, "enf": 0.0, "talep": 0.0, "dis": 1.0},
-  {"t": "2024-06-27", "iy": 1.0, "karar": 0.0, "faiz": 50.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-33", "q": {"ileri": "para politikası duruşu sıkılaştırılacaktır", "enf": "geçici bir kesintiye uğramıştır", "talep": "halen enflasyonist düzeyde olmakla birlikte", "dis": "jeopolitik riskler"}, "ileri": 1.0, "enf": 1.0, "talep": 1.0, "dis": 1.0},
-  {"t": "2024-07-23", "iy": 0.75, "karar": 0.0, "faiz": 50.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-39", "q": {"ileri": "para politikası duruşu sıkılaştırılacaktır", "enf": "belirgin bir zayıflama kaydetmiştir", "talep": "halen enflasyonist düzeyde olmakla birlikte", "dis": "jeopolitik riskler"}, "ileri": 1.0, "enf": 0.0, "talep": 1.0, "dis": 1.0},
-  {"t": "2024-08-20", "iy": 0.8, "karar": 0.0, "faiz": 50.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-45", "q": {"ileri": "para politikası duruşu sıkılaştırılacaktır", "enf": "önceki aya kıyasla sınırlı bir şekilde yükselirken", "talep": "enflasyonist etkisinin azaldığına", "dis": "jeopolitik gelişmeler enflasyonist riskleri"}, "ileri": 1.0, "enf": 1.0, "talep": 0.0, "dis": 1.0},
-  {"t": "2024-09-19", "iy": 0.0, "karar": 0.0, "faiz": 50.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-51", "q": {"ileri": "para politikası araçları etkili şekilde kullanılacaktır", "enf": "ana eğilimin belirgin bir değişim sergilemediği", "talep": "enflasyonist etkisinin azaldığını", "dis": "metinde yok"}, "ileri": 0.0, "enf": 0.0, "talep": 0.0, "dis": null},
-  {"t": "2024-10-17", "iy": 0.29, "karar": 0.0, "faiz": 50.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-56", "q": {"ileri": "para politikası araçları etkili şekilde kullanılacaktır", "enf": "ana eğilimi bir miktar yükselmiştir", "talep": "destekleyici seviyelere yaklaştığını", "dis": "metinde yok"}, "ileri": 0.0, "enf": 1.0, "talep": 0.0, "dis": null},
-  {"t": "2024-11-21", "iy": -0.53, "karar": 0.0, "faiz": 50.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-61", "q": {"ileri": "para politikası araçları etkili şekilde kullanılacaktır", "enf": "ana eğiliminde düşüş gözlenmiştir", "talep": "destekleyici seviyelere geldiğini", "dis": "metinde yok"}, "ileri": 0.0, "enf": -1.0, "talep": -1.0, "dis": null},
-  {"t": "2024-12-26", "iy": -0.24, "karar": -2.5, "faiz": 47.5, "url": "ikincil aktarım: alomaliye.com", "q": {"ileri": "para politikası araçları etkili şekilde kullanılacaktır", "enf": "yataya yakın seyretmiştir", "talep": "destekleyici seviyelerde", "dis": "metinde yok"}, "ileri": 0.0, "enf": 0.0, "talep": -1.0, "dis": null},
-  {"t": "2025-01-23", "iy": -0.24, "karar": -2.5, "faiz": 45.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2025-05", "q": {"ileri": "para politikası araçları etkili şekilde kullanılacaktır", "enf": "enflasyonun ana eğilimi gerilerken", "talep": "destekleyici seviyelerde", "dis": "metinde yok"}, "ileri": 0.0, "enf": 0.0, "talep": -1.0, "dis": null},
-  {"t": "2025-03-06", "iy": -0.53, "karar": -2.5, "faiz": 42.5, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2025-15", "q": {"ileri": "para politikası araçları etkili şekilde kullanılacaktır", "enf": "şubat ayında gerilemiştir", "talep": "destekleyici seviyelerde", "dis": "metinde yok"}, "ileri": 0.0, "enf": -1.0, "talep": -1.0, "dis": null},
-  {"t": "2025-03-20", "iy": null, "karar": 0.0, "faiz": 42.5, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2025-20", "q": {"ileri": "para politikası duruşu sıkılaştırılacaktır", "enf": "metinde yok", "talep": "metinde yok", "dis": "enflasyon görünümü açısından oluşturabileceği riskler"}, "ileri": 1.0, "enf": null, "talep": null, "dis": 1.0},
-  {"t": "2025-04-17", "iy": 0.7, "karar": 3.5, "faiz": 46.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2025-24", "q": {"ileri": "para politikası duruşu sıkılaştırılacaktır", "enf": "nisan ayında bir miktar yükseleceği", "talep": "enflasyonu düşürücü etkisinin azaldığını", "dis": "finansal piyasalardaki gelişmelerin etkisiyle"}, "ileri": 1.0, "enf": 0.0, "talep": 0.0, "dis": 2.0},
-  {"t": "2025-06-19", "iy": -0.45, "karar": 0.0, "faiz": 46.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2025-37", "q": {"ileri": "para politikası araçları etkili şekilde kullanılacaktır", "enf": "ana eğilimdeki düşüşün haziran ayında da sürdüğüne", "talep": "yurt içi talebin yavaşladığını", "dis": "olası etkileri yakından takip edilmektedir"}, "ileri": 0.0, "enf": -1.0, "talep": -1.0, "dis": 0.0},
-  {"t": "2025-07-24", "iy": -0.6, "karar": -3.0, "faiz": 43.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2025-41", "q": {"ileri": "Adımların büyüklüğü", "enf": "haziran ayında yatay seyretmiştir", "talep": "dezenflasyonist etkisinin arttığını", "dis": "olası etkileri yakından takip edilmektedir"}, "ileri": -1.0, "enf": 0.0, "talep": -1.0, "dis": 0.0},
-  {"t": "2025-09-11", "iy": -0.05, "karar": -2.5, "faiz": 40.5, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2025-47", "q": {"ileri": "Adımların büyüklüğü", "enf": "ağustos ayında yavaşlamıştır", "talep": "dezenflasyonist düzeyde olduğu", "dis": "küresel gelişmeler dezenflasyon süreci açısından risk"}, "ileri": 0.0, "enf": 0.0, "talep": -1.0, "dis": 1.0},
-  {"t": "2025-10-23", "iy": 0.06, "karar": -1.0, "faiz": 39.5, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2025-55", "q": {"ileri": "Adımların büyüklüğü", "enf": "eylül ayında yükselmiştir", "talep": "dezenflasyonist düzeyde olduğu", "dis": "metinde yok"}, "ileri": 0.0, "enf": 1.0, "talep": -1.0, "dis": null},
-  {"t": "2025-12-11", "iy": -0.53, "karar": -1.5, "faiz": 38.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2025-63", "q": {"ileri": "Adımların büyüklüğü", "enf": "ekim ve kasım aylarında bir miktar gerilemiştir", "talep": "dezenflasyon sürecine verdiği desteğin sürdüğüne", "dis": "metinde yok"}, "ileri": 0.0, "enf": -1.0, "talep": -1.0, "dis": null},
-  {"t": "2026-01-22", "iy": -0.24, "karar": -1.0, "faiz": 37.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2026-01", "q": {"ileri": "Adımların büyüklüğü", "enf": "ana eğilimdeki artışın ise sınırlı olduğuna", "talep": "desteğin azalmasına karşın sürdüğünü", "dis": "metinde yok"}, "ileri": 0.0, "enf": 0.0, "talep": -1.0, "dis": null},
-  {"t": "2026-03-12", "iy": 0.88, "karar": 0.0, "faiz": 37.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2026-12", "q": {"ileri": "para politikası duruşu sıkılaştırılacaktır", "enf": "yataya yakın seyretmiştir", "talep": "metinde yok", "dis": "riskleri sınırlamak amacıyla sıkı para politikasını destekleyici kararlar"}, "ileri": 1.0, "enf": 0.0, "talep": null, "dis": 2.0},
-  {"t": "2026-04-22", "iy": 0.35, "karar": 0.0, "faiz": 37.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2026-17", "q": {"ileri": "para politikası duruşu sıkılaştırılacaktır", "enf": "ana eğilimin nisan ayında bir miktar yükseleceğine", "talep": "iktisadi faaliyette yavaşlamaya", "dis": "enerji fiyatlarında yüksek seyir ve belirgin oynaklık"}, "ileri": 1.0, "enf": 0.0, "talep": -1.0, "dis": 1.0},
-  {"t": "2026-06-11", "iy": 0.1, "karar": 0.0, "faiz": 37.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2026-23", "q": {"ileri": "para politikası duruşu sıkılaştırılacaktır", "enf": "mayıs ayında bir miktar gerilemiştir", "talep": "iç talepteki zayıf seyrin sürdüğüne", "dis": "oynaklık ve yüksek seyir sürmektedir"}, "ileri": 1.0, "enf": -1.0, "talep": -1.0, "dis": 1.0},
-  {"t": "2026-07-23", "iy": 0.35, "karar": 0.0, "faiz": 37.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2026-28", "q": {"ileri": "para politikası duruşu sıkılaştırılacaktır", "enf": "temmuz ayında geçici olarak yükseleceğini", "talep": "iç talepteki zayıf seyrin belirginleştiği", "dis": "enerji fiyatları yeniden yükselme eğilimine girmiştir"}, "ileri": 1.0, "enf": 0.0, "talep": -1.0, "dis": 1.0},
-  {"t": "2026-09-10", "iy": 0.1, "karar": 0.0, "faiz": 37.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2026-38", "q": {"ileri": "para politikası duruşu sıkılaştırılacaktır", "enf": "ana eğiliminin gerilediğine işaret etmektedir", "talep": "iç talepteki zayıf seyri teyit", "dis": "yukarı yönlü risk oluşturmaktadır"}, "ileri": 1.0, "enf": -1.0, "talep": -1.0, "dis": 1.0},
-  {"t": "2026-10-22", "iy": -0.3, "karar": -1.0, "faiz": 36.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2026-45", "q": {"ileri": "Adımların büyüklüğü", "enf": "ana eğilimdeki gerilemeyi teyit etmektedir", "talep": "iç talepteki zayıf seyrin devam ettiğini", "dis": "yukarı yönlü riskler sürmektedir"}, "ileri": 0.0, "enf": -1.0, "talep": -1.0, "dis": 1.0},
-  {"t": "2026-12-10", "iy": -0.3, "karar": 0.0, "faiz": 36.0, "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2026-53", "q": {"ileri": "Adımların zamanlaması ve büyüklüğü", "enf": "ana eğilimdeki gerilemeyi teyit etmektedir", "talep": "iç talepteki zayıf seyrin belirginleştiği", "dis": "yukarı yönlü riskleri canlı tutmaktadır"}, "ileri": 0.0, "enf": -1.0, "talep": -1.0, "dis": 1.0, "not": {"talep": "Puan aynı, kelime yumuşadı"}}
- ]
+  {
+   "t": "2023-06-22",
+   "sayi": "2023-22",
+   "tur": "olagan",
+   "karar": 6.5,
+   "faiz": 15.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2023-22",
+   "iy": 2.0,
+   "ileri": 2,
+   "enf": 2,
+   "talep": 2,
+   "dis": null,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyon görünümünde belirgin iyileşme sağlanana kadar parasal sıkılaştırma gerektiği zamanda ve gerektiği ölçüde kademeli olarak güçlendirilecektir.",
+     "neden": "Metin koşul koymadan sıkılaştırmanın süreceğini söylüyor."
+    },
+    "enf": {
+     "cumle": "Ülkemizde, yakın döneme ilişkin göstergeler enflasyonun ana eğiliminde yükselişe işaret etmektedir.",
+     "neden": "Ana eğilim yükseliyor ya da enflasyon beklenenden yüksek geldi."
+    },
+    "talep": {
+     "cumle": "Bu gelişmede yurtiçi talepteki güçlü seyir, maliyet yönlü baskılar ve hizmet enflasyonundaki katılık belirleyici olmuştur.",
+     "neden": "Talep güçlü, enflasyonu yukarı itiyor."
+    }
+   },
+   "sinyal": {
+    "A": true,
+    "B": false,
+    "B_genel": false,
+    "C": false,
+    "D": false
+   },
+   "durus": {
+    "ad": "Sıkılaştırılıyor",
+    "neden": "Metin sıkılaştırma sürecinden söz ediyor",
+    "cumle": "Kurul, dezenflasyonun en kısa sürede tesisi, enflasyon beklentilerinin çıpalanması, fiyatlama davranışlarındaki bozulmanın kontrol altına alınması için parasal sıkılaştırma sürecinin başlamasına karar vermiştir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2023-06-22",
+     "v": 8.74
+    },
+    "hafta_sonra": {
+     "hedef": "2023-06-29",
+     "t": "2023-06-27",
+     "v": 12.84
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 2.0,
+    "ileri": 2,
+    "enf": 2,
+    "talep": 2,
+    "dis": null
+   },
+   "okuma": [
+    [
+     2,
+     2,
+     2,
+     null
+    ],
+    [
+     2,
+     2,
+     2,
+     null
+    ],
+    [
+     2,
+     2,
+     2,
+     null
+    ]
+   ],
+   "kelime": {}
+  },
+  {
+   "t": "2023-07-20",
+   "sayi": "2023-25",
+   "tur": "olagan",
+   "karar": 2.5,
+   "faiz": 17.5,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2023-25",
+   "iy": 1.85,
+   "ileri": 2,
+   "enf": 2,
+   "talep": 2,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyon görünümünde belirgin iyileşme sağlanana kadar parasal sıkılaştırma gerektiği zamanda ve gerektiği ölçüde kademeli olarak güçlendirilecektir.",
+     "neden": "Metin koşul koymadan sıkılaştırmanın süreceğini söylüyor."
+    },
+    "enf": {
+     "cumle": "Ülkemizde, yakın döneme ilişkin göstergeler enflasyonun ana eğiliminde yükselişin sürdüğüne işaret etmektedir.",
+     "neden": "Ana eğilim yükseliyor ya da enflasyon beklenenden yüksek geldi."
+    },
+    "talep": {
+     "cumle": "Bu gelişmede yurt içi talepteki güçlü seyir, ücret ve kur kaynaklı maliyet yönlü baskılar ile hizmet enflasyonundaki katılık belirleyici olmaktadır.",
+     "neden": "Talep güçlü, enflasyonu yukarı itiyor."
+    },
+    "dis": {
+     "cumle": "Bu gelişmede yurt içi talepteki güçlü seyir, ücret ve kur kaynaklı maliyet yönlü baskılar ile hizmet enflasyonundaki katılık belirleyici olmaktadır.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": true,
+    "B": false,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkılaştırılıyor",
+    "neden": "Metin sıkılaştırma sürecinden söz ediyor",
+    "cumle": "Kurul, dezenflasyonun en kısa sürede tesisi, enflasyon beklentilerinin çıpalanması, fiyatlama davranışlarındaki bozulmanın kontrol altına alınması için parasal sıkılaştırma sürecinin devamına karar vermiştir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2023-07-20",
+     "v": 15.0
+    },
+    "hafta_sonra": {
+     "hedef": "2023-07-27",
+     "t": "2023-07-27",
+     "v": 17.5
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 1.7,
+    "ileri": 2,
+    "enf": 2,
+    "talep": 2,
+    "dis": 0
+   },
+   "okuma": [
+    [
+     2,
+     2,
+     2,
+     0
+    ],
+    [
+     2,
+     2,
+     2,
+     0
+    ],
+    [
+     2,
+     2,
+     2,
+     0
+    ]
+   ],
+   "karsilastirma": "2023-06-22",
+   "kelime": {}
+  },
+  {
+   "t": "2023-08-24",
+   "sayi": "2023-32",
+   "tur": "olagan",
+   "karar": 7.5,
+   "faiz": 25.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2023-32",
+   "iy": 1.85,
+   "ileri": 2,
+   "enf": 2,
+   "talep": 2,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyon görünümünde belirgin iyileşme sağlanana kadar parasal sıkılaştırma gerektiği zamanda ve gerektiği ölçüde kademeli olarak güçlendirilecektir.",
+     "neden": "Metin koşul koymadan sıkılaştırmanın süreceğini söylüyor."
+    },
+    "enf": {
+     "cumle": "Yakın döneme ilişkin göstergeler enflasyonun ana eğiliminde yükselişin sürdüğüne işaret etmektedir.",
+     "neden": "Ana eğilim yükseliyor ya da enflasyon beklenenden yüksek geldi."
+    },
+    "talep": {
+     "cumle": "Bu gelişmede yurt içi talepteki güçlü seyir, ücret ve kur kaynaklı maliyet yönlü baskılar, hizmet enflasyonundaki katılık ve vergi düzenlemeleri belirleyici olmaktadır.",
+     "neden": "Talep güçlü, enflasyonu yukarı itiyor."
+    },
+    "dis": {
+     "cumle": "Bu gelişmede yurt içi talepteki güçlü seyir, ücret ve kur kaynaklı maliyet yönlü baskılar, hizmet enflasyonundaki katılık ve vergi düzenlemeleri belirleyici olmaktadır.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": true,
+    "B": false,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkılaştırılıyor",
+    "neden": "Metin sıkılaştırma sürecinden söz ediyor",
+    "cumle": "Kurul, dezenflasyonun en kısa sürede tesisi, enflasyon beklentilerinin çıpalanması, fiyatlama davranışlarındaki bozulmanın kontrol altına alınması için parasal sıkılaştırma sürecinin devamına karar vermiştir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2023-08-24",
+     "v": 18.04
+    },
+    "hafta_sonra": {
+     "hedef": "2023-08-31",
+     "t": "2023-08-31",
+     "v": 23.5
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 1.7,
+    "ileri": 2,
+    "enf": 2,
+    "talep": 2,
+    "dis": 0
+   },
+   "okuma": [
+    [
+     2,
+     2,
+     2,
+     0
+    ],
+    [
+     2,
+     2,
+     2,
+     0
+    ],
+    [
+     2,
+     2,
+     2,
+     0
+    ]
+   ],
+   "karsilastirma": "2023-07-20",
+   "kelime": {}
+  },
+  {
+   "t": "2023-09-21",
+   "sayi": "2023-35",
+   "tur": "olagan",
+   "karar": 5.0,
+   "faiz": 30.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2023-35",
+   "iy": 1.85,
+   "ileri": 2,
+   "enf": 2,
+   "talep": 2,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyon görünümünde belirgin iyileşme sağlanana kadar parasal sıkılaştırma gerektiği zamanda ve gerektiği ölçüde kademeli olarak güçlendirilecektir.",
+     "neden": "Metin koşul koymadan sıkılaştırmanın süreceğini söylüyor."
+    },
+    "enf": {
+     "cumle": "Enflasyon temmuz ve ağustos aylarında öngörülenin üzerinde gerçekleşmiştir.",
+     "neden": "Ana eğilim yükseliyor ya da enflasyon beklenenden yüksek geldi."
+    },
+    "talep": {
+     "cumle": "Yurt içi talepteki güçlü seyir ve hizmet fiyatlarındaki katılık devam ederken, petrol fiyatlarındaki artış ve enflasyon beklentilerinde süregelen bozulma enflasyonda ilave yukarı yönlü baskı oluşturmaktadır.",
+     "neden": "Talep güçlü, enflasyonu yukarı itiyor."
+    },
+    "dis": {
+     "cumle": "Yurt içi talepteki güçlü seyir ve hizmet fiyatlarındaki katılık devam ederken, petrol fiyatlarındaki artış ve enflasyon beklentilerinde süregelen bozulma enflasyonda ilave yukarı yönlü baskı oluşturmaktadır.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": true,
+    "B": false,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkılaştırılıyor",
+    "neden": "Metin sıkılaştırma sürecinden söz ediyor",
+    "cumle": "Kurul, dezenflasyonun en kısa sürede tesisi, enflasyon beklentilerinin çıpalanması ve fiyatlama davranışlarındaki bozulmanın kontrol altına alınması için parasal sıkılaştırma sürecinin devamına karar vermiştir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2023-09-21",
+     "v": 26.06
+    },
+    "hafta_sonra": {
+     "hedef": "2023-09-28",
+     "t": "2023-09-28",
+     "v": 30.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 1.7,
+    "ileri": 2,
+    "enf": 2,
+    "talep": 2,
+    "dis": 0
+   },
+   "okuma": [
+    [
+     2,
+     2,
+     2,
+     0
+    ],
+    [
+     2,
+     2,
+     2,
+     0
+    ],
+    [
+     2,
+     2,
+     2,
+     0
+    ]
+   ],
+   "karsilastirma": "2023-08-24",
+   "kelime": {}
+  },
+  {
+   "t": "2023-10-26",
+   "sayi": "2023-39",
+   "tur": "olagan",
+   "karar": 5.0,
+   "faiz": 35.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2023-39",
+   "iy": 1.85,
+   "ileri": 2,
+   "enf": 2,
+   "talep": 2,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyon görünümünde belirgin iyileşme sağlanana kadar parasal sıkılaştırma gerektiği zamanda ve gerektiği ölçüde kademeli olarak güçlendirilecektir.",
+     "neden": "Metin koşul koymadan sıkılaştırmanın süreceğini söylüyor."
+    },
+    "enf": {
+     "cumle": "Enflasyon yılın üçüncü çeyreğinde öngörülenin üzerinde gerçekleşmiştir.",
+     "neden": "Ana eğilim yükseliyor ya da enflasyon beklenenden yüksek geldi."
+    },
+    "talep": {
+     "cumle": "Yurt içi talepteki güçlü seyir, hizmet fiyatlarındaki katılık ve enflasyon beklentilerindeki bozulma ise enflasyonda yukarı yönlü baskı oluşturmaya devam etmektedir.",
+     "neden": "Talep güçlü, enflasyonu yukarı itiyor."
+    },
+    "dis": {
+     "cumle": "Öte yandan, jeopolitik gelişmeler, enflasyon görünümünde petrol fiyatları kaynaklı risk oluşturmaktadır.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": true,
+    "B": false,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkılaştırılıyor",
+    "neden": "Metin sıkılaştırma sürecinden söz ediyor",
+    "cumle": "Kurul, dezenflasyonun en kısa sürede tesisi, enflasyon beklentilerinin çıpalanması ve fiyatlama davranışlarındaki bozulmanın kontrol altına alınması için parasal sıkılaştırma sürecinin devamına karar vermiştir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2023-10-26",
+     "v": 30.0
+    },
+    "hafta_sonra": {
+     "hedef": "2023-11-02",
+     "t": "2023-11-02",
+     "v": 35.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 1.7,
+    "ileri": 2,
+    "enf": 2,
+    "talep": 2,
+    "dis": 0
+   },
+   "okuma": [
+    [
+     2,
+     2,
+     2,
+     0
+    ],
+    [
+     2,
+     2,
+     2,
+     0
+    ],
+    [
+     2,
+     2,
+     2,
+     0
+    ]
+   ],
+   "karsilastirma": "2023-09-21",
+   "kelime": {}
+  },
+  {
+   "t": "2023-11-23",
+   "sayi": "2023-45",
+   "tur": "olagan",
+   "karar": 5.0,
+   "faiz": 40.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2023-45",
+   "iy": 0.5,
+   "ileri": 1,
+   "enf": -1,
+   "talep": 1,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Bu çerçevede, parasal sıkılaştırma hızı yavaşlatılacak ve sıkılaştırma adımları kısa bir zaman diliminde tamamlanacaktır.",
+     "neden": "Sıkılaştırma sürecek, ama metin yakında biteceğini söylüyor."
+    },
+    "enf": {
+     "cumle": "Bu çerçevede, aylık enflasyonun ana eğiliminde düşüş gözlenmektedir.",
+     "neden": "Ana eğilim düşüyor."
+    },
+    "talep": {
+     "cumle": "Yurt içi talebin mevcut seviyesi, hizmet fiyatlarındaki katılık ve jeopolitik riskler enflasyon baskılarını canlı tutmaktadır. Öte yandan, yakın döneme ilişkin göstergeler, parasal sıkılaştırmanın finansal koşullara yansımasıyla yurt içi talepteki dengelenmenin başladığına işaret etmektedir.",
+     "neden": "Dengelenme başladı, ama metin talebin hâlâ baskı yarattığını söylüyor."
+    },
+    "dis": {
+     "cumle": "Yurt içi talebin mevcut seviyesi, hizmet fiyatlarındaki katılık ve jeopolitik riskler enflasyon baskılarını canlı tutmaktadır.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": true,
+    "B": false,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkılaştırılıyor",
+    "neden": "Metin gereken sıkılığa yaklaşıldığını söylüyor",
+    "cumle": "Kurul, dezenflasyonun tesisi için gerekli parasal sıkılık düzeyine önemli ölçüde yaklaşıldığını değerlendirmiştir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2023-11-23",
+     "v": 35.16
+    },
+    "hafta_sonra": {
+     "hedef": "2023-11-30",
+     "t": "2023-11-30",
+     "v": 41.09
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 0.4,
+    "ileri": 1,
+    "enf": 0,
+    "talep": 0,
+    "dis": 0
+   },
+   "okuma": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     1,
+     0
+    ]
+   ],
+   "karsilastirma": "2023-10-26",
+   "kelime": {}
+  },
+  {
+   "t": "2023-12-21",
+   "sayi": "2023-51",
+   "tur": "olagan",
+   "karar": 2.5,
+   "faiz": 42.5,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2023-51",
+   "iy": 0.5,
+   "ileri": 1,
+   "enf": -1,
+   "talep": 1,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Kurul, parasal sıkılaştırma adımlarını en kısa zamanda tamamlamayı öngörmektedir.",
+     "neden": "Sıkılaştırma sürecek, ama metin yakında biteceğini söylüyor."
+    },
+    "enf": {
+     "cumle": "Bu çerçevede, aylık enflasyonun ana eğilimindeki düşüş sürmektedir.",
+     "neden": "Ana eğilim düşüyor."
+    },
+    "talep": {
+     "cumle": "Yurt içi talebin mevcut seviyesi, hizmet fiyatlarındaki katılık ve jeopolitik riskler enflasyon baskılarını canlı tutmaktadır. Öte yandan, yakın döneme ilişkin göstergeler, parasal sıkılaştırmanın finansal koşullara yansımasıyla yurt içi talepteki dengelenmenin devam ettiğine işaret etmektedir.",
+     "neden": "Dengelenme sürüyor, ama metin talebin hâlâ baskı yarattığını söylüyor."
+    },
+    "dis": {
+     "cumle": "Yurt içi talebin mevcut seviyesi, hizmet fiyatlarındaki katılık ve jeopolitik riskler enflasyon baskılarını canlı tutmaktadır.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": true,
+    "B": false,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkılaştırılıyor",
+    "neden": "Metin gereken sıkılığa yaklaşıldığını söylüyor",
+    "cumle": "Kurul, dezenflasyonun tesisi için gerekli parasal sıkılık düzeyine önemli ölçüde yaklaşıldığını değerlendirerek parasal sıkılaştırma hızını yavaşlatmıştır"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2023-12-21",
+     "v": 40.0
+    },
+    "hafta_sonra": {
+     "hedef": "2023-12-28",
+     "t": "2023-12-28",
+     "v": 42.5
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 0.4,
+    "ileri": 1,
+    "enf": 0,
+    "talep": 0,
+    "dis": 0
+   },
+   "okuma": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     1,
+     0
+    ]
+   ],
+   "karsilastirma": "2023-11-23",
+   "kelime": {}
+  },
+  {
+   "t": "2024-01-25",
+   "sayi": "2024-01",
+   "tur": "olagan",
+   "karar": 2.5,
+   "faiz": 45.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-01",
+   "iy": 0.1,
+   "ileri": 0,
+   "enf": -1,
+   "talep": 1,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyon görünümü üzerinde belirgin ve kalıcı riskler oluşması durumunda ise parasal sıkılık gözden geçirilecektir.",
+     "neden": "Sıkılığı gözden geçireceğini söylüyor, yön vermiyor."
+    },
+    "enf": {
+     "cumle": "Bu çerçevede, aylık enflasyonun ana eğilimindeki düşüş sürmüştür.",
+     "neden": "Ana eğilim düşüyor."
+    },
+    "talep": {
+     "cumle": "Yurt içi talebin mevcut seviyesi, hizmet fiyatlarındaki katılık ve jeopolitik riskler enflasyon baskılarını canlı tutmaktadır. Öte yandan, yakın döneme ilişkin göstergeler, parasal sıkılaştırmanın finansal koşullara yansımasıyla yurt içi talepteki dengelenmenin, öngörülen dezenflasyon süreci ile tutarlı seyrettiğine işaret etmektedir.",
+     "neden": "Dengelenme sürüyor, ama metin talebin hâlâ baskı yarattığını söylüyor."
+    },
+    "dis": {
+     "cumle": "Yurt içi talebin mevcut seviyesi, hizmet fiyatlarındaki katılık ve jeopolitik riskler enflasyon baskılarını canlı tutmaktadır.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": false,
+    "B_genel": true,
+    "C": false,
+    "D": false,
+    "eklenen": [
+     "genel “araçlar kullanılacak”"
+    ],
+    "cikan": [
+     "koşulsuz sıkılaştırma"
+    ]
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin gereken sıkılığa ulaşıldığını söylüyor",
+    "cumle": "Kurul, parasal sıkılaştırmanın gecikmeli etkilerini de göz önünde bulundurarak, dezenflasyonun tesisi için gerekli parasal sıkılık düzeyine ulaşıldığını ve bu düzeyin gerektiği müddetçe sürdürüleceğini değerlendirmiştir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2024-01-25",
+     "v": 42.5
+    },
+    "hafta_sonra": {
+     "hedef": "2024-02-01",
+     "t": "2024-02-01",
+     "v": 46.4
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 0.4,
+    "ileri": 1,
+    "enf": 0,
+    "talep": 0,
+    "dis": 0
+   },
+   "okuma": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ],
+   "karsilastirma": "2023-12-21",
+   "kelime": {}
+  },
+  {
+   "t": "2024-02-22",
+   "sayi": "2024-09",
+   "tur": "olagan",
+   "karar": 0.0,
+   "faiz": 45.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-09",
+   "iy": 0.8,
+   "ileri": 1,
+   "enf": 1,
+   "talep": 0,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyon görünümünde belirgin ve kalıcı bir bozulma öngörülmesi durumunda ise para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor."
+    },
+    "enf": {
+     "cumle": "Ocak ayında aylık enflasyonun ana eğilimi yılın ilk ayına özgü zamana-bağlı fiyat ve ücret güncellemeleri sonucunda, enflasyon tahmin patikasında öngörülen şekilde yükselmiş ve manşet enflasyon sınırlı bir artış kaydetmiştir.",
+     "neden": "Artış sınırlı, ya da düşüş kesildi veya beklenenden yavaş."
+    },
+    "talep": {
+     "cumle": "Yakın döneme ilişkin göstergeler, yurt içi talepteki dengelenmenin sürdüğüne işaret etmektedir.",
+     "neden": "Talep yavaşlıyor, ama enflasyonu düşürdüğü söylenmiyor."
+    },
+    "dis": {
+     "cumle": "Buna ek olarak, hizmet fiyatlarındaki katılık, jeopolitik riskler ve gıda fiyatları enflasyon baskılarını canlı tutmaktadır.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [
+     "koşullu sıkılaştırma"
+    ],
+    "cikan": [
+     "genel “araçlar kullanılacak”"
+    ]
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin faizin bu seviyede tutulacağını söylüyor",
+    "cumle": "Kurul, politika faizinin mevcut seviyesinin aylık enflasyonun ana eğiliminde belirgin ve kalıcı bir düşüş sağlanana ve enflasyon beklentileri öngörülen tahmin aralığına yakınsayana kadar sürdürüleceğini değerlendirmiştir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2024-02-22",
+     "v": 46.23
+    },
+    "hafta_sonra": {
+     "hedef": "2024-02-29",
+     "t": "2024-02-29",
+     "v": 45.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 0.65,
+    "ileri": 1,
+    "enf": 1,
+    "talep": 0,
+    "dis": 0
+   },
+   "okuma": [
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ],
+   "karsilastirma": "2024-01-25",
+   "kelime": {}
+  },
+  {
+   "t": "2024-03-21",
+   "sayi": "2024-14",
+   "tur": "olagan",
+   "karar": 5.0,
+   "faiz": 50.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-14",
+   "iy": 1.25,
+   "ileri": 1,
+   "enf": 2,
+   "talep": 1,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyonda belirgin ve kalıcı bir bozulma öngörülmesi durumunda ise para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor."
+    },
+    "enf": {
+     "cumle": "Şubat ayında aylık enflasyonun ana eğilimi, hizmet enflasyonu öncülüğünde, öngörülenden yüksek gerçekleşmiştir.",
+     "neden": "Ana eğilim yükseliyor ya da enflasyon beklenenden yüksek geldi."
+    },
+    "talep": {
+     "cumle": "Tüketim malı ve altın ithalatı yavaşlayarak cari dengedeki iyileşmeye katkı verirken, yakın döneme ilişkin diğer göstergeler yurt içi talepte dirençli seyrin sürdüğüne işaret etmektedir.",
+     "neden": "Talep dirençli ya da hâlâ enflasyonu besliyor."
+    },
+    "dis": {
+     "cumle": "Hizmet enflasyonundaki katılık, enflasyon beklentileri, jeopolitik riskler ve gıda fiyatları enflasyon baskılarını canlı tutmaktadır.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Aylık enflasyonun ana eğiliminde belirgin ve kalıcı bir düşüş sağlanana ve enflasyon beklentileri öngörülen tahmin aralığına yakınsayana kadar sıkı para politikası duruşu sürdürülecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2024-03-21",
+     "v": 46.37
+    },
+    "hafta_sonra": {
+     "hedef": "2024-03-28",
+     "t": "2024-03-28",
+     "v": 51.15
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 1.25,
+    "ileri": 1,
+    "enf": 2,
+    "talep": 1,
+    "dis": 1
+   },
+   "okuma": [
+    [
+     1,
+     2,
+     1,
+     1
+    ],
+    [
+     1,
+     2,
+     1,
+     1
+    ],
+    [
+     1,
+     2,
+     1,
+     1
+    ]
+   ],
+   "karsilastirma": "2024-02-22",
+   "kelime": {}
+  },
+  {
+   "t": "2024-04-25",
+   "sayi": "2024-22",
+   "tur": "olagan",
+   "karar": 0.0,
+   "faiz": 50.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-22",
+   "iy": 1.0,
+   "ileri": 1,
+   "enf": 1,
+   "talep": 1,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyonda belirgin ve kalıcı bir bozulma öngörülmesi durumunda ise para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor."
+    },
+    "enf": {
+     "cumle": "Mart ayında aylık enflasyonun ana eğilimi, devam eden zayıflamaya rağmen öngörülenden yüksek gerçekleşmiştir.",
+     "neden": "Artış sınırlı, ya da düşüş kesildi veya beklenenden yavaş."
+    },
+    "talep": {
+     "cumle": "Tüketim malı ve altın ithalatındaki seyir cari dengedeki iyileşmeye katkı verirken, yakın döneme ilişkin diğer göstergeler yurt içi talepte direncin sürdüğüne işaret etmektedir.",
+     "neden": "Talep dirençli ya da hâlâ enflasyonu besliyor."
+    },
+    "dis": {
+     "cumle": "Hizmet enflasyonundaki yüksek seyir ve katılık, enflasyon beklentileri, jeopolitik riskler ve gıda fiyatları enflasyonist baskıları canlı tutmaktadır.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Aylık enflasyonun ana eğiliminde belirgin ve kalıcı bir düşüş sağlanana ve enflasyon beklentileri öngörülen tahmin aralığına yakınsayana kadar sıkı para politikası duruşu sürdürülecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2024-04-25",
+     "v": 52.4
+    },
+    "hafta_sonra": {
+     "hedef": "2024-05-02",
+     "t": "2024-05-02",
+     "v": 51.84
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 1.0,
+    "ileri": 1,
+    "enf": 1,
+    "talep": 1,
+    "dis": 1
+   },
+   "okuma": [
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     2,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "karsilastirma": "2024-03-21",
+   "kelime": {}
+  },
+  {
+   "t": "2024-05-23",
+   "sayi": "2024-28",
+   "tur": "olagan",
+   "karar": 0.0,
+   "faiz": 50.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-28",
+   "iy": 0.3,
+   "ileri": 1,
+   "enf": -1,
+   "talep": 0,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyonda belirgin ve kalıcı bir bozulma öngörülmesi durumunda ise para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor."
+    },
+    "enf": {
+     "cumle": "Nisan ayında aylık enflasyonun ana eğilimi sınırlı bir zayıflama kaydetmiştir.",
+     "neden": "Ana eğilim düşüyor."
+    },
+    "talep": {
+     "cumle": "Yakın döneme ilişkin göstergeler yurt içi talepte ilk çeyreğe kıyasla yavaşlamaya işaret etmiştir.",
+     "neden": "Talep yavaşlıyor, ama enflasyonu düşürdüğü söylenmiyor."
+    },
+    "dis": {
+     "cumle": "Hizmet enflasyonundaki yüksek seyir ve katılık, enflasyon beklentileri, jeopolitik riskler ve gıda fiyatları enflasyonist baskıları canlı tutmaktadır.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Aylık enflasyonun ana eğiliminde belirgin ve kalıcı bir düşüş sağlanana ve enflasyon beklentileri öngörülen tahmin aralığına yakınsayana kadar sıkı para politikası duruşu sürdürülecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2024-05-23",
+     "v": 50.0
+    },
+    "hafta_sonra": {
+     "hedef": "2024-05-30",
+     "t": "2024-05-30",
+     "v": 50.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 0.55,
+    "ileri": 1,
+    "enf": 0,
+    "talep": 0,
+    "dis": 1
+   },
+   "okuma": [
+    [
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     1
+    ]
+   ],
+   "karsilastirma": "2024-04-25",
+   "kelime": {}
+  },
+  {
+   "t": "2024-06-27",
+   "sayi": "2024-33",
+   "tur": "olagan",
+   "karar": 0.0,
+   "faiz": 50.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-33",
+   "iy": 1.0,
+   "ileri": 1,
+   "enf": 1,
+   "talep": 1,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyonda belirgin ve kalıcı bir bozulma öngörülmesi durumunda ise para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor."
+    },
+    "enf": {
+     "cumle": "Aylık enflasyonun ana eğilimindeki zayıflama mayıs ayında geçici bir kesintiye uğramıştır.",
+     "neden": "Artış sınırlı, ya da düşüş kesildi veya beklenenden yavaş."
+    },
+    "talep": {
+     "cumle": "Yakın döneme ilişkin göstergeler yurt içi talebin, halen enflasyonist düzeyde olmakla birlikte, yavaşladığını teyit etmektedir.",
+     "neden": "Talep dirençli ya da hâlâ enflasyonu besliyor."
+    },
+    "dis": {
+     "cumle": "Hizmet enflasyonundaki yüksek seyir ve katılık, enflasyon beklentileri, jeopolitik riskler ve gıda fiyatları enflasyonist baskıları canlı tutmaktadır.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Aylık enflasyonun ana eğiliminde belirgin ve kalıcı bir düşüş sağlanana ve enflasyon beklentileri öngörülen tahmin aralığına yakınsayana kadar sıkı para politikası duruşu sürdürülecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2024-06-27",
+     "v": 50.0
+    },
+    "hafta_sonra": {
+     "hedef": "2024-07-04",
+     "t": "2024-07-04",
+     "v": 50.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 1.0,
+    "ileri": 1,
+    "enf": 1,
+    "talep": 1,
+    "dis": 1
+   },
+   "okuma": [
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "karsilastirma": "2024-05-23",
+   "kelime": {}
+  },
+  {
+   "t": "2024-07-23",
+   "sayi": "2024-39",
+   "tur": "olagan",
+   "karar": 0.0,
+   "faiz": 50.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-39",
+   "iy": 0.75,
+   "ileri": 1,
+   "enf": 0,
+   "talep": 1,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyonda belirgin ve kalıcı bir bozulma öngörülmesi durumunda ise para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor."
+    },
+    "enf": {
+     "cumle": "Haziran ayında aylık enflasyonun ana eğilimi belirgin bir zayıflama kaydetmiştir. Buna karşın, ana eğilimdeki yükselişin nispeten sınırlı kalacağı öngörülmektedir.",
+     "neden": "Ana eğilim yatay, ya da bir ay düşüş öteki ay artış var."
+    },
+    "talep": {
+     "cumle": "Yakın döneme ilişkin göstergeler yurt içi talebin, halen enflasyonist düzeyde olmakla birlikte, yavaşlamaya devam ettiğini teyit etmektedir.",
+     "neden": "Talep dirençli ya da hâlâ enflasyonu besliyor."
+    },
+    "dis": {
+     "cumle": "Hizmet enflasyonundaki yüksek seyir ve katılık, enflasyon beklentileri, jeopolitik riskler ve gıda fiyatları enflasyonist baskıları canlı tutmaktadır.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Aylık enflasyonun ana eğiliminde belirgin ve kalıcı bir düşüş sağlanana ve enflasyon beklentileri öngörülen tahmin aralığına yakınsayana kadar sıkı para politikası duruşu sürdürülecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2024-07-23",
+     "v": 50.0
+    },
+    "hafta_sonra": {
+     "hedef": "2024-07-30",
+     "t": "2024-07-30",
+     "v": 50.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 0.75,
+    "ileri": 1,
+    "enf": 0,
+    "talep": 1,
+    "dis": 1
+   },
+   "okuma": [
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1
+    ]
+   ],
+   "karsilastirma": "2024-06-27",
+   "kelime": {}
+  },
+  {
+   "t": "2024-08-20",
+   "sayi": "2024-45",
+   "tur": "olagan",
+   "karar": 0.0,
+   "faiz": 50.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-45",
+   "iy": 0.8,
+   "ileri": 1,
+   "enf": 1,
+   "talep": 0,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyonda belirgin ve kalıcı bir bozulma öngörülmesi durumunda ise para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor."
+    },
+    "enf": {
+     "cumle": "Temmuz ayında aylık enflasyonun ana eğilimi, önceki aya kıyasla sınırlı bir şekilde yükselirken ikinci çeyrek ortalamasının altında kalmıştır.",
+     "neden": "Artış sınırlı, ya da düşüş kesildi veya beklenenden yavaş."
+    },
+    "talep": {
+     "cumle": "Üçüncü çeyreğe ilişkin göstergeler yurt içi talebin yavaşlamaya devam ederek enflasyonist etkisinin azaldığına işaret etmektedir.",
+     "neden": "Talep yavaşlıyor, ama enflasyonu düşürdüğü söylenmiyor."
+    },
+    "dis": {
+     "cumle": "Hizmet enflasyonundaki yüksek seyir ve katılık, enflasyon beklentileri ve jeopolitik gelişmeler enflasyonist riskleri canlı tutmaktadır.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Aylık enflasyonun ana eğiliminde belirgin ve kalıcı bir düşüş sağlanana ve enflasyon beklentileri öngörülen tahmin aralığına yakınsayana kadar sıkı para politikası duruşu sürdürülecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2024-08-20",
+     "v": 50.0
+    },
+    "hafta_sonra": {
+     "hedef": "2024-08-27",
+     "t": "2024-08-27",
+     "v": 50.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 0.8,
+    "ileri": 1,
+    "enf": 1,
+    "talep": 0,
+    "dis": 1
+   },
+   "okuma": [
+    [
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1
+    ]
+   ],
+   "karsilastirma": "2024-07-23",
+   "kelime": {}
+  },
+  {
+   "t": "2024-09-19",
+   "sayi": "2024-51",
+   "tur": "olagan",
+   "karar": 0.0,
+   "faiz": 50.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-51",
+   "iy": 0.0,
+   "ileri": 0,
+   "enf": 0,
+   "talep": 0,
+   "dis": null,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyonda belirgin ve kalıcı bir bozulma öngörülmesi durumunda ise para politikası araçları etkili şekilde kullanılacaktır.",
+     "neden": "Enflasyon bozulursa ne yapacağını açıkça söylemiyor, yalnızca araçlarını kullanacağını belirtiyor."
+    },
+    "enf": {
+     "cumle": "Ağustos ayında aylık enflasyona dair göstergeler bir bütün olarak incelendiğinde, ana eğilimin belirgin bir değişim sergilemediği değerlendirilmiştir.",
+     "neden": "Ana eğilim yatay, ya da bir ay düşüş öteki ay artış var."
+    },
+    "talep": {
+     "cumle": "Üçüncü çeyreğe ilişkin göstergeler yurt içi talebin yavaşlamaya devam ederek enflasyonist etkisinin azaldığını teyit etmektedir.",
+     "neden": "Talep yavaşlıyor, ama enflasyonu düşürdüğü söylenmiyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": false,
+    "B_genel": true,
+    "C": false,
+    "D": false,
+    "eklenen": [
+     "genel “araçlar kullanılacak”"
+    ],
+    "cikan": [
+     "koşullu sıkılaştırma"
+    ]
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Aylık enflasyonun ana eğiliminde belirgin ve kalıcı bir düşüş sağlanana ve enflasyon beklentileri öngörülen tahmin aralığına yakınsayana kadar sıkı para politikası duruşu sürdürülecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2024-09-19",
+     "v": 50.0
+    },
+    "hafta_sonra": {
+     "hedef": "2024-09-26",
+     "t": "2024-09-26",
+     "v": 50.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 0.0,
+    "ileri": 0,
+    "enf": 0,
+    "talep": 0,
+    "dis": null
+   },
+   "okuma": [
+    [
+     0,
+     0,
+     0,
+     null
+    ],
+    [
+     0,
+     0,
+     0,
+     null
+    ],
+    [
+     0,
+     0,
+     0,
+     null
+    ]
+   ],
+   "karsilastirma": "2024-08-20",
+   "kelime": {}
+  },
+  {
+   "t": "2024-10-17",
+   "sayi": "2024-56",
+   "tur": "olagan",
+   "karar": 0.0,
+   "faiz": 50.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-56",
+   "iy": 0.29,
+   "ileri": 0,
+   "enf": 1,
+   "talep": 0,
+   "dis": null,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyonda belirgin ve kalıcı bir bozulma öngörülmesi durumunda ise para politikası araçları etkili şekilde kullanılacaktır.",
+     "neden": "Enflasyon bozulursa ne yapacağını açıkça söylemiyor, yalnızca araçlarını kullanacağını belirtiyor."
+    },
+    "enf": {
+     "cumle": "Eylül ayında enflasyonun ana eğilimi bir miktar yükselmiştir.",
+     "neden": "Artış sınırlı, ya da düşüş kesildi veya beklenenden yavaş."
+    },
+    "talep": {
+     "cumle": "Üçüncü çeyreğe ilişkin göstergeler yurt içi talebin yavaşlamaya devam ederek enflasyondaki düşüşü destekleyici seviyelere yaklaştığını ima etmektedir.",
+     "neden": "Talep yavaşlıyor, ama enflasyonu düşürdüğü söylenmiyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": false,
+    "B_genel": true,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Aylık enflasyonun ana eğiliminde belirgin ve kalıcı bir düşüş sağlanana ve enflasyon beklentileri öngörülen tahmin aralığına yakınsayana kadar sıkı para politikası duruşu sürdürülecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2024-10-17",
+     "v": 50.0
+    },
+    "hafta_sonra": {
+     "hedef": "2024-10-24",
+     "t": "2024-10-24",
+     "v": 50.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 0.29,
+    "ileri": 0,
+    "enf": 1,
+    "talep": 0,
+    "dis": null
+   },
+   "okuma": [
+    [
+     0,
+     1,
+     0,
+     null
+    ],
+    [
+     0,
+     1,
+     0,
+     null
+    ],
+    [
+     0,
+     1,
+     0,
+     null
+    ]
+   ],
+   "karsilastirma": "2024-09-19",
+   "kelime": {}
+  },
+  {
+   "t": "2024-11-21",
+   "sayi": "2024-61",
+   "tur": "olagan",
+   "karar": 0.0,
+   "faiz": 50.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2024-61",
+   "iy": -0.53,
+   "ileri": 0,
+   "enf": -1,
+   "talep": -1,
+   "dis": null,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyonda belirgin ve kalıcı bir bozulma öngörülmesi durumunda para politikası araçları etkili şekilde kullanılacaktır.",
+     "neden": "Enflasyon bozulursa ne yapacağını açıkça söylemiyor, yalnızca araçlarını kullanacağını belirtiyor."
+    },
+    "enf": {
+     "cumle": "Ekim ayında enflasyonun ana eğiliminde düşüş gözlenmiştir.",
+     "neden": "Ana eğilim düşüyor."
+    },
+    "talep": {
+     "cumle": "Son çeyreğe ilişkin göstergeler yurt içi talebin yavaşlamaya devam ederek enflasyondaki düşüşü destekleyici seviyelere geldiğini ima etmektedir.",
+     "neden": "Talep zayıf ya da enflasyonun düşmesine yardım ediyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": false,
+    "B_genel": true,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Aylık enflasyonun ana eğiliminde belirgin ve kalıcı bir düşüş sağlanana ve enflasyon beklentileri öngörülen tahmin aralığına yakınsayana kadar sıkı para politikası duruşu sürdürülecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2024-11-21",
+     "v": 50.0
+    },
+    "hafta_sonra": {
+     "hedef": "2024-11-28",
+     "t": "2024-11-28",
+     "v": 50.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": -0.53,
+    "ileri": 0,
+    "enf": -1,
+    "talep": -1,
+    "dis": null
+   },
+   "okuma": [
+    [
+     0,
+     -1,
+     -1,
+     null
+    ],
+    [
+     0,
+     -1,
+     -1,
+     null
+    ],
+    [
+     0,
+     -1,
+     -1,
+     null
+    ]
+   ],
+   "karsilastirma": "2024-10-17",
+   "kelime": {}
+  },
+  {
+   "t": "2024-12-26",
+   "sayi": "2024-70",
+   "tur": "olagan",
+   "karar": -2.5,
+   "faiz": 47.5,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Duyurular/Basin/2024/DUY2024-70",
+   "iy": -0.53,
+   "ileri": 0,
+   "enf": -1,
+   "talep": -1,
+   "dis": null,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyonda belirgin ve kalıcı bir bozulma öngörülmesi durumunda para politikası araçları etkili şekilde kullanılacaktır.",
+     "neden": "Enflasyon bozulursa ne yapacağını açıkça söylemiyor, yalnızca araçlarını kullanacağını belirtiyor."
+    },
+    "enf": {
+     "cumle": "Enflasyonun ana eğilimi kasım ayında yataya yakın seyretmiştir. Öncü veriler aralık ayında ana eğilimde düşüşe işaret etmektedir.",
+     "neden": "Kasım yatay, aralık için düşüş bekleniyor."
+    },
+    "talep": {
+     "cumle": "Son çeyreğe ilişkin göstergeler yurt içi talebin yavaşlamayı sürdürerek enflasyondaki düşüşü destekleyici seviyelerde bulunduğunu göstermektedir.",
+     "neden": "Talep zayıf ya da enflasyonun düşmesine yardım ediyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": false,
+    "B_genel": true,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Aylık enflasyonun ana eğiliminde belirgin ve kalıcı bir düşüş sağlanana ve enflasyon beklentileri öngörülen tahmin aralığına yakınsayana kadar sıkı para politikası duruşu sürdürülecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2024-12-26",
+     "v": 50.0
+    },
+    "hafta_sonra": {
+     "hedef": "2025-01-02",
+     "t": "2025-01-02",
+     "v": 48.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": -0.24,
+    "ileri": 0,
+    "enf": 0,
+    "talep": -1,
+    "dis": null
+   },
+   "okuma": [
+    [
+     0,
+     0,
+     -1,
+     null
+    ]
+   ],
+   "karsilastirma": "2024-11-21",
+   "kelime": {}
+  },
+  {
+   "t": "2025-01-23",
+   "sayi": "2025-05",
+   "tur": "olagan",
+   "karar": -2.5,
+   "faiz": 45.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2025-05",
+   "iy": -0.24,
+   "ileri": 0,
+   "enf": 0,
+   "talep": -1,
+   "dis": null,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyonda belirgin ve kalıcı bir bozulma öngörülmesi durumunda para politikası araçları etkili şekilde kullanılacaktır.",
+     "neden": "Enflasyon bozulursa ne yapacağını açıkça söylemiyor, yalnızca araçlarını kullanacağını belirtiyor."
+    },
+    "enf": {
+     "cumle": "Aralık ayında enflasyonun ana eğilimi gerilerken, öncü veriler ocak ayında öngörülerle uyumlu bir artışa işaret etmektedir.",
+     "neden": "Ana eğilim yatay, ya da bir ay düşüş öteki ay artış var."
+    },
+    "talep": {
+     "cumle": "Son çeyreğe ilişkin göstergeler yurt içi talebin enflasyondaki düşüşü destekleyici seviyelerde bulunduğunu göstermektedir.",
+     "neden": "Talep zayıf ya da enflasyonun düşmesine yardım ediyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": false,
+    "B_genel": true,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Enflasyonda kalıcı düşüş ve fiyat istikrarı sağlanana kadar sıkı para politikası duruşu sürdürülecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2025-01-23",
+     "v": 47.5,
+     "hacim_sifir": true
+    },
+    "hafta_sonra": {
+     "hedef": "2025-01-30",
+     "t": "2025-01-30",
+     "v": 45.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": -0.24,
+    "ileri": 0,
+    "enf": 0,
+    "talep": -1,
+    "dis": null
+   },
+   "okuma": [
+    [
+     0,
+     0,
+     -1,
+     null
+    ],
+    [
+     0,
+     0,
+     -1,
+     null
+    ],
+    [
+     0,
+     0,
+     -1,
+     null
+    ]
+   ],
+   "karsilastirma": "2024-12-26",
+   "kelime": {}
+  },
+  {
+   "t": "2025-03-06",
+   "sayi": "2025-15",
+   "tur": "olagan",
+   "karar": -2.5,
+   "faiz": 42.5,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2025-15",
+   "iy": -0.53,
+   "ileri": 0,
+   "enf": -1,
+   "talep": -1,
+   "dis": null,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyonda belirgin ve kalıcı bir bozulma öngörülmesi durumunda para politikası araçları etkili şekilde kullanılacaktır.",
+     "neden": "Enflasyon bozulursa ne yapacağını açıkça söylemiyor, yalnızca araçlarını kullanacağını belirtiyor."
+    },
+    "enf": {
+     "cumle": "Enflasyonun ana eğilimi ocak ayındaki artış sonrasında şubat ayında gerilemiştir.",
+     "neden": "Ana eğilim düşüyor."
+    },
+    "talep": {
+     "cumle": "Yurt içi talep dördüncü çeyrekte öngörülenin üzerinde olmakla birlikte, enflasyondaki düşüşü destekleyici seviyelerde seyretmiştir.",
+     "neden": "Talep zayıf ya da enflasyonun düşmesine yardım ediyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": false,
+    "B_genel": true,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Enflasyonda kalıcı düşüş ve fiyat istikrarı sağlanana kadar sıkı para politikası duruşu sürdürülecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2025-03-06",
+     "v": 45.0
+    },
+    "hafta_sonra": {
+     "hedef": "2025-03-13",
+     "t": "2025-03-13",
+     "v": 42.5
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": -0.53,
+    "ileri": 0,
+    "enf": -1,
+    "talep": -1,
+    "dis": null
+   },
+   "okuma": [
+    [
+     0,
+     -1,
+     -1,
+     null
+    ],
+    [
+     0,
+     -1,
+     -1,
+     null
+    ],
+    [
+     0,
+     -1,
+     -1,
+     null
+    ]
+   ],
+   "karsilastirma": "2025-01-23",
+   "kelime": {}
+  },
+  {
+   "t": "2025-03-20",
+   "sayi": "2025-20",
+   "tur": "ara",
+   "karar": 0.0,
+   "faiz": 42.5,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2025-20",
+   "iy": null,
+   "ileri": 1,
+   "enf": null,
+   "talep": null,
+   "dis": 2,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyonda belirgin ve kalıcı bir bozulma öngörülmesi durumunda para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor."
+    },
+    "dis": {
+     "cumle": "Söz konusu gelişmelerin enflasyon görünümü açısından oluşturabileceği riskler değerlendirilerek, sıkı parasal duruşu destekleyici tedbirler alınmıştır.",
+     "neden": "Dış şok var ve metin buna karşı önlem alındığını söylüyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [
+     "koşullu sıkılaştırma"
+    ],
+    "cikan": [
+     "genel “araçlar kullanılacak”"
+    ]
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Söz konusu gelişmelerin enflasyon görünümü açısından oluşturabileceği riskler değerlendirilerek, sıkı parasal duruşu destekleyici tedbirler alınmıştır"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2025-03-20",
+     "v": 42.5
+    },
+    "hafta_sonra": {
+     "hedef": "2025-03-27",
+     "t": "2025-03-27",
+     "v": 42.5,
+     "hacim_sifir": true,
+     "not": "Bu tarihte TCMB’nin toplam fonlama tutarı sıfırdı. %42,5 o gün kullandırılan bir fonlamanın maliyeti değildir. Önceki iş günü %45,97, sonraki iş günü %46 idi."
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": null,
+    "ileri": 1,
+    "enf": null,
+    "talep": null,
+    "dis": 1
+   },
+   "okuma": [
+    [
+     1,
+     null,
+     null,
+     1
+    ]
+   ],
+   "karsilastirma": "2025-03-06",
+   "kelime": {},
+   "ara_not": "Bu, takvim dışı bir ara toplantıydı. Politika faizi %42,5’te tutuldu, TCMB’nin bankalara gecelik borç verme faizi %46’ya çıkarıldı."
+  },
+  {
+   "t": "2025-04-17",
+   "sayi": "2025-24",
+   "tur": "olagan",
+   "karar": 3.5,
+   "faiz": 46.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2025-24",
+   "iy": 0.3,
+   "ileri": 1,
+   "enf": -1,
+   "talep": 0,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyonda belirgin ve kalıcı bir bozulma öngörülmesi durumunda para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor."
+    },
+    "enf": {
+     "cumle": "Enflasyonun ana eğilimi mart ayında gerilemiştir.",
+     "neden": "Ana eğilim düşüyor. Nisan artışı finansal gelişmelere bağlandığı için yalnızca dış riskte sayıldı."
+    },
+    "talep": {
+     "cumle": "Öncü veriler yurt içi talebin ilk çeyrekte ivme kaybetmekle birlikte öngörülenin üzerinde seyrettiğini ve enflasyonu düşürücü etkisinin azaldığını ima etmektedir.",
+     "neden": "Talep yavaşlıyor, ama enflasyonu düşürdüğü söylenmiyor."
+    },
+    "dis": {
+     "cumle": "Aylık temel mal enflasyonunun finansal piyasalardaki gelişmelerin etkisiyle nisan ayında bir miktar yükseleceği, hizmet enflasyonunun ise görece yatay seyredeceği öngörülmektedir. Küresel ticarette artan korumacı eğilimlerin küresel iktisadi faaliyet, emtia fiyatları ve sermaye akımları kanalıyla dezenflasyon sürecine olası etkileri yakından takip edilmektedir.",
+     "neden": "Finansal piyasalardaki gelişme fiyatları yukarı itiyor. Küresel ticaret yalnızca izleniyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [
+     "koşullu sıkılaştırma"
+    ],
+    "cikan": [
+     "genel “araçlar kullanılacak”"
+    ]
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Enflasyonda kalıcı düşüş ve fiyat istikrarı sağlanana kadar sıkı para politikası duruşu sürdürülecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2025-04-17",
+     "v": 46.0
+    },
+    "hafta_sonra": {
+     "hedef": "2025-04-24",
+     "t": "2025-04-24",
+     "v": 48.11
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 0.7,
+    "ileri": 1,
+    "enf": 0,
+    "talep": 0,
+    "dis": 2
+   },
+   "okuma": [
+    [
+     1,
+     0,
+     0,
+     2
+    ],
+    [
+     1,
+     0,
+     0,
+     2
+    ],
+    [
+     1,
+     0,
+     0,
+     2
+    ]
+   ],
+   "karsilastirma": "2025-03-06",
+   "kelime": {}
+  },
+  {
+   "t": "2025-06-19",
+   "sayi": "2025-37",
+   "tur": "olagan",
+   "karar": 0.0,
+   "faiz": 46.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2025-37",
+   "iy": -0.25,
+   "ileri": 0,
+   "enf": -1,
+   "talep": 0,
+   "dis": 0,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyonda belirgin ve kalıcı bir bozulma öngörülmesi durumunda tüm para politikası araçları etkili şekilde kullanılacaktır.",
+     "neden": "Enflasyon bozulursa ne yapacağını açıkça söylemiyor, yalnızca araçlarını kullanacağını belirtiyor."
+    },
+    "enf": {
+     "cumle": "Enflasyonun ana eğilimi mayıs ayında gerilemiştir. Öncü veriler ana eğilimdeki düşüşün haziran ayında da sürdüğüne işaret etmektedir.",
+     "neden": "Ana eğilim düşüyor."
+    },
+    "talep": {
+     "cumle": "İkinci çeyreğe ait veriler yurt içi talebin yavaşladığını göstermektedir.",
+     "neden": "Talep yavaşlıyor, ama enflasyonu düşürdüğü söylenmiyor."
+    },
+    "dis": {
+     "cumle": "Jeopolitik gelişmelerin ve küresel ticarette artan korumacılığın dezenflasyon sürecine olası etkileri yakından takip edilmektedir.",
+     "neden": "Dış gelişme yalnızca izleniyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": false,
+    "B_genel": true,
+    "C": false,
+    "D": false,
+    "eklenen": [
+     "genel “araçlar kullanılacak”"
+    ],
+    "cikan": [
+     "koşullu sıkılaştırma"
+    ]
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Enflasyonda kalıcı düşüş ve fiyat istikrarı sağlanana kadar sıkı para politikası duruşu sürdürülecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2025-06-19",
+     "v": 46.0
+    },
+    "hafta_sonra": {
+     "hedef": "2025-06-26",
+     "t": "2025-06-26",
+     "v": 46.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": -0.45,
+    "ileri": 0,
+    "enf": -1,
+    "talep": -1,
+    "dis": 0
+   },
+   "okuma": [
+    [
+     0,
+     -1,
+     -1,
+     0
+    ],
+    [
+     0,
+     -1,
+     -1,
+     0
+    ],
+    [
+     0,
+     -1,
+     -1,
+     0
+    ]
+   ],
+   "karsilastirma": "2025-04-17",
+   "kelime": {}
+  },
+  {
+   "t": "2025-07-24",
+   "sayi": "2025-41",
+   "tur": "olagan",
+   "karar": -3.0,
+   "faiz": 43.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2025-41",
+   "iy": -0.2,
+   "ileri": 0,
+   "enf": 0,
+   "talep": -1,
+   "dis": 0,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyonda belirgin ve kalıcı bir bozulma öngörülmesi durumunda tüm para politikası araçları etkili şekilde kullanılacaktır.",
+     "neden": "Enflasyon bozulursa ne yapacağını açıkça söylemiyor, yalnızca araçlarını kullanacağını belirtiyor."
+    },
+    "enf": {
+     "cumle": "Enflasyonun ana eğilimi haziran ayında yatay seyretmiştir.",
+     "neden": "Ana eğilim yatay, ya da bir ay düşüş öteki ay artış var."
+    },
+    "talep": {
+     "cumle": "Yakın döneme ilişkin veriler, talep koşullarının dezenflasyonist etkisinin arttığını göstermektedir.",
+     "neden": "Talep zayıf ya da enflasyonun düşmesine yardım ediyor."
+    },
+    "dis": {
+     "cumle": "Jeopolitik gelişmelerin ve küresel ticarette artan korumacılığın dezenflasyon sürecine olası etkileri yakından takip edilmektedir.",
+     "neden": "Dış gelişme yalnızca izleniyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": false,
+    "B_genel": true,
+    "C": false,
+    "D": true,
+    "eklenen": [
+     "“adımların büyüklüğü”"
+    ],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Fiyat istikrarı sağlanana kadar sürdürülecek sıkı para politikası duruşu, talepte dengelenme, Türk lirasında reel değerlenme ve enflasyon beklentilerinde düzelme vasıtası ile dezenflasyon sürecini destekleyecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2025-07-24",
+     "v": 46.0
+    },
+    "hafta_sonra": {
+     "hedef": "2025-07-31",
+     "t": "2025-07-31",
+     "v": 43.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": -0.6,
+    "ileri": -1,
+    "enf": 0,
+    "talep": -1,
+    "dis": 0
+   },
+   "okuma": [
+    [
+     -1,
+     0,
+     -1,
+     0
+    ],
+    [
+     -1,
+     0,
+     -1,
+     0
+    ],
+    [
+     -1,
+     0,
+     -1,
+     0
+    ]
+   ],
+   "karsilastirma": "2025-06-19",
+   "kelime": {}
+  },
+  {
+   "t": "2025-09-11",
+   "sayi": "2025-47",
+   "tur": "olagan",
+   "karar": -2.5,
+   "faiz": 40.5,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2025-47",
+   "iy": 0.1,
+   "ileri": 1,
+   "enf": -1,
+   "talep": -1,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyon görünümünün ara hedeflerden belirgin bir biçimde ayrışması durumunda, para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor. “Adımların büyüklüğü” cümlesi ihtiyat bildirir, tek başına puan getirmez."
+    },
+    "enf": {
+     "cumle": "Enflasyonun ana eğilimi ağustos ayında yavaşlamıştır.",
+     "neden": "Ana eğilim düşüyor."
+    },
+    "talep": {
+     "cumle": "Yakın döneme ilişkin veriler, talep koşullarının dezenflasyonist düzeyde olduğunu göstermektedir.",
+     "neden": "Talep zayıf ya da enflasyonun düşmesine yardım ediyor."
+    },
+    "dis": {
+     "cumle": "Enflasyon beklentileri ve fiyatlama davranışları ile küresel gelişmeler dezenflasyon süreci açısından risk unsuru olmaya devam etmektedir.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": true,
+    "eklenen": [
+     "koşullu sıkılaştırma"
+    ],
+    "cikan": [
+     "genel “araçlar kullanılacak”"
+    ]
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Fiyat istikrarı sağlanana kadar sürdürülecek sıkı para politikası duruşu talep, kur ve beklenti kanalları üzerinden dezenflasyon sürecini güçlendirecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2025-09-11",
+     "v": 43.0
+    },
+    "hafta_sonra": {
+     "hedef": "2025-09-18",
+     "t": "2025-09-18",
+     "v": 40.5
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": -0.05,
+    "ileri": 0,
+    "enf": 0,
+    "talep": -1,
+    "dis": 1
+   },
+   "okuma": [
+    [
+     0,
+     0,
+     -1,
+     1
+    ],
+    [
+     0,
+     0,
+     -1,
+     1
+    ],
+    [
+     0,
+     0,
+     -1,
+     1
+    ]
+   ],
+   "karsilastirma": "2025-07-24",
+   "kelime": {}
+  },
+  {
+   "t": "2025-10-23",
+   "sayi": "2025-55",
+   "tur": "olagan",
+   "karar": -1.0,
+   "faiz": 39.5,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2025-55",
+   "iy": 0.53,
+   "ileri": 1,
+   "enf": 1,
+   "talep": -1,
+   "dis": null,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyon görünümünün ara hedeflerden belirgin bir biçimde ayrışması durumunda, para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor. “Adımların büyüklüğü” cümlesi ihtiyat bildirir, tek başına puan getirmez."
+    },
+    "enf": {
+     "cumle": "Enflasyonun ana eğilimi eylül ayında yükselmiştir.",
+     "neden": "Artış sınırlı, ya da düşüş kesildi veya beklenenden yavaş."
+    },
+    "talep": {
+     "cumle": "Son döneme ait veriler talep koşullarının dezenflasyonist düzeyde olduğuna ancak dezenflasyon sürecinin yavaşladığına işaret etmektedir.",
+     "neden": "Talep zayıf ya da enflasyonun düşmesine yardım ediyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": true,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Fiyat istikrarı sağlanana kadar sürdürülecek sıkı para politikası duruşu talep, kur ve beklenti kanalları üzerinden dezenflasyon sürecini güçlendirecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2025-10-23",
+     "v": 40.5
+    },
+    "hafta_sonra": {
+     "hedef": "2025-10-30",
+     "t": "2025-10-30",
+     "v": 39.5
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 0.06,
+    "ileri": 0,
+    "enf": 1,
+    "talep": -1,
+    "dis": null
+   },
+   "okuma": [
+    [
+     0,
+     1,
+     -1,
+     null
+    ],
+    [
+     0,
+     1,
+     -1,
+     null
+    ],
+    [
+     0,
+     1,
+     -1,
+     null
+    ]
+   ],
+   "karsilastirma": "2025-09-11",
+   "kelime": {}
+  },
+  {
+   "t": "2025-12-11",
+   "sayi": "2025-63",
+   "tur": "olagan",
+   "karar": -1.5,
+   "faiz": 38.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2025-63",
+   "iy": -0.06,
+   "ileri": 1,
+   "enf": -1,
+   "talep": -1,
+   "dis": null,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyon görünümünün ara hedeflerden belirgin bir biçimde ayrışması durumunda, para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor. “Adımların büyüklüğü” cümlesi ihtiyat bildirir, tek başına puan getirmez."
+    },
+    "enf": {
+     "cumle": "Enflasyonun ana eğilimi eylül ayındaki artıştan sonra ekim ve kasım aylarında bir miktar gerilemiştir.",
+     "neden": "Ana eğilim düşüyor."
+    },
+    "talep": {
+     "cumle": "Son çeyreğe ilişkin öncü göstergeler talep koşullarının dezenflasyon sürecine verdiği desteğin sürdüğüne işaret etmektedir.",
+     "neden": "Talep zayıf ya da enflasyonun düşmesine yardım ediyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": true,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Fiyat istikrarı sağlanana kadar sürdürülecek sıkı para politikası duruşu talep, kur ve beklenti kanalları üzerinden dezenflasyon sürecini güçlendirecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2025-12-11",
+     "v": 39.5
+    },
+    "hafta_sonra": {
+     "hedef": "2025-12-18",
+     "t": "2025-12-18",
+     "v": 38.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": -0.53,
+    "ileri": 0,
+    "enf": -1,
+    "talep": -1,
+    "dis": null
+   },
+   "okuma": [
+    [
+     0,
+     -1,
+     -1,
+     null
+    ],
+    [
+     0,
+     -1,
+     -1,
+     null
+    ],
+    [
+     0,
+     -1,
+     -1,
+     null
+    ]
+   ],
+   "karsilastirma": "2025-10-23",
+   "kelime": {}
+  },
+  {
+   "t": "2026-01-22",
+   "sayi": "2026-01",
+   "tur": "olagan",
+   "karar": -1.0,
+   "faiz": 37.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2026-01",
+   "iy": 0.24,
+   "ileri": 1,
+   "enf": 0,
+   "talep": -1,
+   "dis": null,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyon görünümünün ara hedeflerden belirgin bir biçimde ayrışması durumunda, para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor. “Adımların büyüklüğü” cümlesi ihtiyat bildirir, tek başına puan getirmez."
+    },
+    "enf": {
+     "cumle": "Enflasyonun ana eğilimi aralık ayında gerilemiştir. Öncü veriler ocak ayında aylık tüketici enflasyonunun gıda öncülüğünde arttığına, ana eğilimdeki artışın ise sınırlı olduğuna işaret etmektedir.",
+     "neden": "Ana eğilim yatay, ya da bir ay düşüş öteki ay artış var."
+    },
+    "talep": {
+     "cumle": "Son çeyreğe ilişkin göstergeler talep koşullarının dezenflasyon sürecine verdiği desteğin azalmasına karşın sürdüğünü ima etmektedir.",
+     "neden": "Talep zayıf ya da enflasyonun düşmesine yardım ediyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": true,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Fiyat istikrarı sağlanana kadar sürdürülecek sıkı para politikası duruşu talep, kur ve beklenti kanalları üzerinden dezenflasyon sürecini güçlendirecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2026-01-22",
+     "v": 38.0
+    },
+    "hafta_sonra": {
+     "hedef": "2026-01-29",
+     "t": "2026-01-29",
+     "v": 37.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": -0.24,
+    "ileri": 0,
+    "enf": 0,
+    "talep": -1,
+    "dis": null
+   },
+   "okuma": [
+    [
+     0,
+     0,
+     -1,
+     null
+    ],
+    [
+     0,
+     0,
+     -1,
+     null
+    ],
+    [
+     0,
+     0,
+     -1,
+     null
+    ]
+   ],
+   "karsilastirma": "2025-12-11",
+   "kelime": {}
+  },
+  {
+   "t": "2026-03-12",
+   "sayi": "2026-12",
+   "tur": "olagan",
+   "karar": 0.0,
+   "faiz": 37.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2026-12",
+   "iy": 0.88,
+   "ileri": 1,
+   "enf": 0,
+   "talep": null,
+   "dis": 2,
+   "q": {
+    "ileri": {
+     "cumle": "Son dönem gelişmelerin de etkisiyle, enflasyon görünümünde belirgin ve kalıcı bir bozulma olması durumunda para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor."
+    },
+    "enf": {
+     "cumle": "Enflasyonun ana eğilimi şubat ayında yataya yakın seyretmiştir.",
+     "neden": "Ana eğilim yatay, ya da bir ay düşüş öteki ay artış var."
+    },
+    "dis": {
+     "cumle": "Jeopolitik gelişmeler neticesinde belirsizlikler artarken, küresel risk iştahında bozulma ve enerji fiyatlarında yükseliş gözlenmiştir. Söz konusu unsurların enflasyon görünümü üzerinde oluşturabileceği riskleri sınırlamak amacıyla sıkı para politikasını destekleyici kararlar ve eşgüdüm dahilinde mali tedbirler alınmıştır.",
+     "neden": "Dış şok var ve metin buna karşı önlem alındığını söylüyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": [
+     "“adımların büyüklüğü”"
+    ]
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Söz konusu unsurların enflasyon görünümü üzerinde oluşturabileceği riskleri sınırlamak amacıyla sıkı para politikasını destekleyici kararlar ve eşgüdüm dahilinde mali tedbirler alınmıştır"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2026-03-12",
+     "v": 40.0
+    },
+    "hafta_sonra": {
+     "hedef": "2026-03-19",
+     "t": "2026-03-19",
+     "v": 40.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 0.88,
+    "ileri": 1,
+    "enf": 0,
+    "talep": null,
+    "dis": 2
+   },
+   "okuma": [
+    [
+     1,
+     0,
+     null,
+     2
+    ],
+    [
+     1,
+     0,
+     null,
+     2
+    ],
+    [
+     1,
+     0,
+     null,
+     2
+    ]
+   ],
+   "karsilastirma": "2026-01-22",
+   "kelime": {}
+  },
+  {
+   "t": "2026-04-22",
+   "sayi": "2026-17",
+   "tur": "olagan",
+   "karar": 0.0,
+   "faiz": 37.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2026-17",
+   "iy": 0.55,
+   "ileri": 1,
+   "enf": 0,
+   "talep": 0,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Son dönem gelişmelerin de etkisiyle, enflasyon görünümünde belirgin ve kalıcı bir bozulma olması durumunda para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor."
+    },
+    "enf": {
+     "cumle": "Enflasyonun ana eğilimi mart ayında gerilemiştir. Öncü veriler ana eğilimin nisan ayında bir miktar yükseleceğine işaret etmektedir.",
+     "neden": "Ana eğilim yatay, ya da bir ay düşüş öteki ay artış var."
+    },
+    "talep": {
+     "cumle": "Göstergeler iktisadi faaliyette yavaşlamaya işaret ederken, yakın dönemdeki gelişmelerin enflasyon görünümü üzerindeki olası ikincil etkileri önem taşıyacaktır.",
+     "neden": "Talep yavaşlıyor, ama enflasyonu düşürdüğü söylenmiyor."
+    },
+    "dis": {
+     "cumle": "Jeopolitik gelişmeler eşliğindeki belirsizlikler neticesinde enerji fiyatlarında yüksek seyir ve belirgin oynaklık gözlenmektedir.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Fiyat istikrarı sağlanana kadar sürdürülecek sıkı para politikası duruşu talep, kur ve beklenti kanalları üzerinden dezenflasyon sürecini güçlendirecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2026-04-22",
+     "v": 40.0,
+     "hacim_sifir": true
+    },
+    "hafta_sonra": {
+     "hedef": "2026-04-29",
+     "t": "2026-04-29",
+     "v": 40.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 0.35,
+    "ileri": 1,
+    "enf": 0,
+    "talep": -1,
+    "dis": 1
+   },
+   "okuma": [
+    [
+     1,
+     0,
+     -1,
+     1
+    ],
+    [
+     1,
+     0,
+     -1,
+     1
+    ],
+    [
+     1,
+     0,
+     -1,
+     1
+    ]
+   ],
+   "karsilastirma": "2026-03-12",
+   "kelime": {}
+  },
+  {
+   "t": "2026-06-11",
+   "sayi": "2026-23",
+   "tur": "olagan",
+   "karar": 0.0,
+   "faiz": 37.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2026-23",
+   "iy": 0.1,
+   "ileri": 1,
+   "enf": -1,
+   "talep": -1,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyon görünümünde belirgin ve kalıcı bir bozulma olması durumunda para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor."
+    },
+    "enf": {
+     "cumle": "Yılın ilk aylarındaki yükselişinin ardından enerji fiyatlarının da etkisiyle nisan ayında artan enflasyonun ana eğilimi, mayıs ayında bir miktar gerilemiştir.",
+     "neden": "Ana eğilim düşüyor."
+    },
+    "talep": {
+     "cumle": "İlk çeyreğe ait veriler iktisadi faaliyetin yavaşlamaya devam ettiğini gösterirken, öncü veriler iç talepteki zayıf seyrin sürdüğüne işaret etmektedir.",
+     "neden": "Talep zayıf ya da enflasyonun düşmesine yardım ediyor."
+    },
+    "dis": {
+     "cumle": "Jeopolitik gelişmeler eşliğindeki belirsizlikler neticesinde enerji fiyatlarında oynaklık ve yüksek seyir sürmektedir.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Fiyat istikrarı sağlanana kadar sürdürülecek sıkı para politikası duruşu talep, kur ve beklenti kanalları üzerinden dezenflasyon sürecini güçlendirecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2026-06-11",
+     "v": 40.0
+    },
+    "hafta_sonra": {
+     "hedef": "2026-06-18",
+     "t": "2026-06-18",
+     "v": 40.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 0.1,
+    "ileri": 1,
+    "enf": -1,
+    "talep": -1,
+    "dis": 1
+   },
+   "okuma": [
+    [
+     1,
+     -1,
+     -1,
+     1
+    ],
+    [
+     1,
+     -1,
+     -1,
+     1
+    ],
+    [
+     1,
+     -1,
+     -1,
+     1
+    ]
+   ],
+   "karsilastirma": "2026-04-22",
+   "kelime": {}
+  },
+  {
+   "t": "2026-07-23",
+   "sayi": "2026-28",
+   "tur": "olagan",
+   "karar": 0.0,
+   "faiz": 37.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2026-28",
+   "iy": 0.35,
+   "ileri": 1,
+   "enf": 0,
+   "talep": -1,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyon görünümünde belirgin ve kalıcı bir bozulma olması durumunda para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor."
+    },
+    "enf": {
+     "cumle": "Enflasyonun ana eğilimi, haziran ayında sınırlı bir miktar gerilemiştir. Öncü veriler ana eğilimin temmuz ayında geçici olarak yükseleceğini ima etmektedir.",
+     "neden": "Ana eğilim yatay, ya da bir ay düşüş öteki ay artış var."
+    },
+    "talep": {
+     "cumle": "Yakın döneme ilişkin veriler iç talepteki zayıf seyrin belirginleştiğine işaret etmektedir.",
+     "neden": "Talep zayıf ya da enflasyonun düşmesine yardım ediyor."
+    },
+    "dis": {
+     "cumle": "Jeopolitik gelişmeler eşliğinde artan belirsizlikler neticesinde enerji fiyatları yeniden yükselme eğilimine girmiştir.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Fiyat istikrarı sağlanana kadar sürdürülecek sıkı para politikası duruşu talep, kur ve beklenti kanalları üzerinden dezenflasyon sürecini güçlendirecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2026-07-23",
+     "v": 40.0,
+     "hacim_sifir": true
+    },
+    "hafta_sonra": {
+     "hedef": "2026-07-30",
+     "t": "2026-07-30",
+     "v": 40.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 0.35,
+    "ileri": 1,
+    "enf": 0,
+    "talep": -1,
+    "dis": 1
+   },
+   "okuma": [
+    [
+     1,
+     0,
+     -1,
+     1
+    ],
+    [
+     1,
+     0,
+     -1,
+     1
+    ],
+    [
+     1,
+     0,
+     -1,
+     1
+    ]
+   ],
+   "karsilastirma": "2026-06-11",
+   "kelime": {}
+  },
+  {
+   "t": "2026-09-10",
+   "sayi": "2026-38",
+   "tur": "olagan",
+   "karar": 0.0,
+   "faiz": 37.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2026-38",
+   "iy": 0.1,
+   "ileri": 1,
+   "enf": -1,
+   "talep": -1,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyon görünümünde belirgin ve kalıcı bir bozulma olması durumunda para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor."
+    },
+    "enf": {
+     "cumle": "Aylık dalgalanmalara karşın, son dönem enflasyon gerçekleşmeleri ve öncü göstergeler enflasyonun ana eğiliminin gerilediğine işaret etmektedir.",
+     "neden": "Ana eğilim düşüyor."
+    },
+    "talep": {
+     "cumle": "İktisadi faaliyete ilişkin veriler ve arz şoklarının yurt içi fiyatlara yansımasının sınırlı kalması iç talepteki zayıf seyri teyit etmektedir.",
+     "neden": "Talep zayıf ya da enflasyonun düşmesine yardım ediyor."
+    },
+    "dis": {
+     "cumle": "Diğer taraftan, jeopolitik gelişmeler neticesinde yüksek seyreden enerji fiyatları enflasyon görünümü üzerinde yukarı yönlü risk oluşturmaktadır.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": false,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Fiyat istikrarı sağlanana kadar sürdürülecek sıkı para politikası duruşu talep, kur ve beklenti kanalları üzerinden dezenflasyon sürecini güçlendirecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2026-09-10",
+     "v": 37.09
+    },
+    "hafta_sonra": {
+     "hedef": "2026-09-17",
+     "t": "2026-09-17",
+     "v": 37.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": 0.1,
+    "ileri": 1,
+    "enf": -1,
+    "talep": -1,
+    "dis": 1
+   },
+   "okuma": [
+    [
+     1,
+     -1,
+     -1,
+     1
+    ],
+    [
+     1,
+     -1,
+     -1,
+     1
+    ],
+    [
+     1,
+     -1,
+     -1,
+     1
+    ]
+   ],
+   "karsilastirma": "2026-07-23",
+   "kelime": {}
+  },
+  {
+   "t": "2026-10-22",
+   "sayi": "2026-45",
+   "tur": "olagan",
+   "karar": -1.0,
+   "faiz": 36.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2026-45",
+   "iy": 0.1,
+   "ileri": 1,
+   "enf": -1,
+   "talep": -1,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyon görünümünde belirgin ve kalıcı bir bozulma olması durumunda para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor. “Adımların büyüklüğü” cümlesi ihtiyat bildirir, tek başına puan getirmez."
+    },
+    "enf": {
+     "cumle": "Aylık dalgalanmalara karşın, son dönem enflasyon gerçekleşmeleri ve öncü göstergeler ana eğilimdeki gerilemeyi teyit etmektedir.",
+     "neden": "Ana eğilim düşüyor."
+    },
+    "talep": {
+     "cumle": "İktisadi faaliyete ilişkin veriler ve arz şoklarının yurt içi fiyatlara yansımasının sınırlı kalması, iç talepteki zayıf seyrin devam ettiğini göstermektedir.",
+     "neden": "Talep zayıf ya da enflasyonun düşmesine yardım ediyor."
+    },
+    "dis": {
+     "cumle": "Diğer taraftan, canlılığını koruyan jeopolitik gerilimler neticesinde yüksek seyreden enerji fiyatlarının enflasyon görünümü üzerinde oluşturduğu yukarı yönlü riskler sürmektedir.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": true,
+    "eklenen": [
+     "“adımların büyüklüğü”"
+    ],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Fiyat istikrarı sağlanana kadar sürdürülecek sıkı para politikası duruşu talep, kur ve beklenti kanalları üzerinden dezenflasyon sürecini güçlendirecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2026-10-22",
+     "v": 37.0
+    },
+    "hafta_sonra": {
+     "hedef": "2026-10-29",
+     "t": "2026-10-28",
+     "v": 36.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": -0.3,
+    "ileri": 0,
+    "enf": -1,
+    "talep": -1,
+    "dis": 1
+   },
+   "okuma": [
+    [
+     0,
+     -1,
+     -1,
+     1
+    ],
+    [
+     0,
+     -1,
+     -1,
+     1
+    ],
+    [
+     0,
+     -1,
+     -1,
+     1
+    ]
+   ],
+   "karsilastirma": "2026-09-10",
+   "kelime": {
+    "ileri": {
+     "ad": "Puan aynı, ihtiyat cümlesi eklendi",
+     "neden": "Faiz artırma şartı aynı. “Adımların büyüklüğü ve zamanlaması” cümlesi eklendi, tek başına puan getirmez."
+    }
+   }
+  },
+  {
+   "t": "2026-12-10",
+   "sayi": "2026-53",
+   "tur": "olagan",
+   "karar": 0.0,
+   "faiz": 36.0,
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2026-53",
+   "iy": 0.1,
+   "ileri": 1,
+   "enf": -1,
+   "talep": -1,
+   "dis": 1,
+   "q": {
+    "ileri": {
+     "cumle": "Enflasyon görünümünde belirgin ve kalıcı bir bozulma olması durumunda para politikası duruşu sıkılaştırılacaktır.",
+     "neden": "Enflasyon bozulursa faizi artıracağını açıkça söylüyor. “Adımların büyüklüğü” cümlesi ihtiyat bildirir, tek başına puan getirmez."
+    },
+    "enf": {
+     "cumle": "Aylık dalgalanmalara karşın, son dönem enflasyon gerçekleşmeleri ana eğilimdeki gerilemeyi teyit etmektedir.",
+     "neden": "Ana eğilim düşüyor."
+    },
+    "talep": {
+     "cumle": "İktisadi faaliyete ilişkin veriler ve arz şoklarının yurt içi fiyatlara yansımasının sınırlı kalması, iç talepteki zayıf seyrin belirginleştiğini göstermektedir.",
+     "neden": "Talep zayıf ya da enflasyonun düşmesine yardım ediyor."
+    },
+    "dis": {
+     "cumle": "Enerji fiyatları kısmen gerilemekle birlikte, süregelen jeopolitik gerilimler enflasyon görünümü üzerinde yukarı yönlü riskleri canlı tutmaktadır.",
+     "neden": "Kur, enerji, jeopolitik veya küresel gelişme enflasyon için risk sayılıyor."
+    }
+   },
+   "sinyal": {
+    "A": false,
+    "B": true,
+    "B_genel": false,
+    "C": false,
+    "D": true,
+    "eklenen": [],
+    "cikan": []
+   },
+   "durus": {
+    "ad": "Sıkı",
+    "neden": "Metin “sıkı para politikası” diyor",
+    "cumle": "Fiyat istikrarı sağlanana kadar sürdürülecek sıkı para politikası duruşu talep, kur ve beklenti kanalları üzerinden dezenflasyon sürecini güçlendirecektir"
+   },
+   "fon": {
+    "karar_gunu": {
+     "t": "2026-12-10",
+     "v": 39.0
+    },
+    "hafta_sonra": {
+     "hedef": "2026-12-17",
+     "t": "2026-12-17",
+     "v": 39.0
+    }
+   },
+   "onceki_surum": {
+    "surum": "1.0",
+    "iy": -0.3,
+    "ileri": 0,
+    "enf": -1,
+    "talep": -1,
+    "dis": 1
+   },
+   "okuma": [
+    [
+     0,
+     -1,
+     -1,
+     1
+    ],
+    [
+     0,
+     -1,
+     -1,
+     1
+    ],
+    [
+     0,
+     -1,
+     -1,
+     1
+    ]
+   ],
+   "karsilastirma": "2026-10-22",
+   "kelime": {
+    "talep": {
+     "ad": "Puan aynı, ifade yumuşadı",
+     "neden": "Ekimde “zayıf seyrin devam ettiği”, aralıkta “zayıf seyrin belirginleştiği” yazıyor."
+    },
+    "dis": {
+     "ad": "Puan aynı, ifade biraz yumuşadı",
+     "neden": "Enerji fiyatlarının kısmen gerilediği eklendi. Yukarı yönlü risk ifadesi duruyor."
+    },
+    "ileri": {
+     "ad": "Puan aynı, ifade aynı",
+     "neden": "Faiz artırma şartı aynı. “Adımların” cümlesinde yalnızca kelime sırası değişti."
+    }
+   }
+  }
+ ],
+ "test": {
+  "ton": {
+   "dogru": 19,
+   "n": 34,
+   "oran": 55.9,
+   "tablo": {
+    "artış": {
+     "artış": 8,
+     "sabit": 0,
+     "indirim": 1
+    },
+    "sabit": {
+     "artış": 7,
+     "sabit": 9,
+     "indirim": 0
+    },
+    "indirim": {
+     "artış": 1,
+     "sabit": 6,
+     "indirim": 2
+    }
+   },
+   "sinif": {
+    "artış": [
+     8,
+     9
+    ],
+    "sabit": [
+     9,
+     16
+    ],
+    "indirim": [
+     2,
+     9
+    ]
+   },
+   "dengeli": 55.8
+  },
+  "sabit": {
+   "dogru": 16,
+   "n": 34,
+   "oran": 47.1,
+   "tablo": {
+    "artış": {
+     "artış": 0,
+     "sabit": 9,
+     "indirim": 0
+    },
+    "sabit": {
+     "artış": 0,
+     "sabit": 16,
+     "indirim": 0
+    },
+    "indirim": {
+     "artış": 0,
+     "sabit": 9,
+     "indirim": 0
+    }
+   },
+   "sinif": {
+    "artış": [
+     0,
+     9
+    ],
+    "sabit": [
+     16,
+     16
+    ],
+    "indirim": [
+     0,
+     9
+    ]
+   },
+   "dengeli": 33.3
+  },
+  "tekrar": {
+   "dogru": 24,
+   "n": 34,
+   "oran": 70.6,
+   "tablo": {
+    "artış": {
+     "artış": 7,
+     "sabit": 1,
+     "indirim": 1
+    },
+    "sabit": {
+     "artış": 3,
+     "sabit": 11,
+     "indirim": 2
+    },
+    "indirim": {
+     "artış": 0,
+     "sabit": 3,
+     "indirim": 6
+    }
+   },
+   "sinif": {
+    "artış": [
+     7,
+     9
+    ],
+    "sabit": [
+     11,
+     16
+    ],
+    "indirim": [
+     6,
+     9
+    ]
+   },
+   "dengeli": 71.1
+  },
+  "auc": 0.893,
+  "yuruyen": {
+   "ton": {
+    "dogru": 14,
+    "n": 22,
+    "oran": 63.6,
+    "tablo": {
+     "artış": {
+      "artış": 0,
+      "sabit": 0,
+      "indirim": 1
+     },
+     "sabit": {
+      "artış": 2,
+      "sabit": 10,
+      "indirim": 0
+     },
+     "indirim": {
+      "artış": 0,
+      "sabit": 5,
+      "indirim": 4
+     }
+    },
+    "sinif": {
+     "artış": [
+      0,
+      1
+     ],
+     "sabit": [
+      10,
+      12
+     ],
+     "indirim": [
+      4,
+      9
+     ]
+    },
+    "dengeli": 42.6
+   },
+   "sabit": {
+    "dogru": 12,
+    "n": 22,
+    "oran": 54.5,
+    "tablo": {
+     "artış": {
+      "artış": 0,
+      "sabit": 1,
+      "indirim": 0
+     },
+     "sabit": {
+      "artış": 0,
+      "sabit": 12,
+      "indirim": 0
+     },
+     "indirim": {
+      "artış": 0,
+      "sabit": 9,
+      "indirim": 0
+     }
+    },
+    "sinif": {
+     "artış": [
+      0,
+      1
+     ],
+     "sabit": [
+      12,
+      12
+     ],
+     "indirim": [
+      0,
+      9
+     ]
+    },
+    "dengeli": 33.3
+   },
+   "tekrar": {
+    "dogru": 15,
+    "n": 22,
+    "oran": 68.2,
+    "tablo": {
+     "artış": {
+      "artış": 0,
+      "sabit": 0,
+      "indirim": 1
+     },
+     "sabit": {
+      "artış": 1,
+      "sabit": 9,
+      "indirim": 2
+     },
+     "indirim": {
+      "artış": 0,
+      "sabit": 3,
+      "indirim": 6
+     }
+    },
+    "sinif": {
+     "artış": [
+      0,
+      1
+     ],
+     "sabit": [
+      9,
+      12
+     ],
+     "indirim": [
+      6,
+      9
+     ]
+    },
+    "dengeli": 47.2
+   }
+  },
+  "herhangi": {
+   "ton": {
+    "dogru": 19,
+    "n": 34,
+    "oran": 55.9,
+    "tablo": {
+     "artış": {
+      "artış": 8,
+      "sabit": 0,
+      "indirim": 0
+     },
+     "sabit": {
+      "artış": 7,
+      "sabit": 9,
+      "indirim": 1
+     },
+     "indirim": {
+      "artış": 1,
+      "sabit": 6,
+      "indirim": 2
+     }
+    },
+    "sinif": {
+     "artış": [
+      8,
+      8
+     ],
+     "sabit": [
+      9,
+      17
+     ],
+     "indirim": [
+      2,
+      9
+     ]
+    },
+    "dengeli": 58.4
+   }
+  }
+ }
 }
