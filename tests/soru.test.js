@@ -54,3 +54,11 @@ test('reel faiz: tek yöntem (Fisher), veri yoksa boş', () => {
   assert.equal(S.reelOran(36, 24.11).toFixed(2), '9.58'); assert.equal(S.reelOran(36, 30.08).toFixed(2), '4.55');
   assert.equal(S.reelOran(null, 24), null); assert.equal(S.reelOran(36, undefined), null);
 });
+test('bütçe ve işsizlik: cevap 2020 öncesi ve sonrası korelasyona göre kurulur, kısa seride soru yok', () => {
+  const s = (yon1, yon2) => Array.from({ length: 96 }, (_, i) => { const u = 9 + Math.sin(i / 5); return { t: `${2016 + Math.floor(i / 12)}-${String(i % 12 + 1).padStart(2, '0')}`, u, b: -2 - (i < 48 ? yon1 : yon2) * (u - 9) }; });
+  assert.ok(Math.abs(S.butceIliski(s(1, -1)).once - 1) < 1e-9); assert.ok(Math.abs(S.butceIliski(s(1, -1)).sonra + 1) < 1e-9);
+  assert.match(S.butceIssizlik(s(1, -1)).cevap, /^2020 öncesinde çoğunlukla evet\. 2020 sonrasında bu birliktelik görülmüyor/);
+  assert.match(S.butceIssizlik(s(1, 1)).cevap, /^Çoğunlukla evet/);
+  assert.match(S.butceIssizlik(s(-1, -1)).cevap, /belirgin bir birliktelik yok/);
+  assert.equal(S.butceIssizlik(s(1, 1).slice(0, 50)), null); assert.equal(S.butceIssizlik(undefined), null);
+});

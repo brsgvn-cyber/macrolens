@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Türkiye Detay makro yapı grafikleri verisi (2026-12-14): Barro sefalet endeksi + REDK, ikiz açık, işsizlik-istihdam yörüngesi, sanayi üretimi;
-konut kredisi ve bireysel kredi kartı bakiyesi (haftalık, 2026-12-25); 12 ay önce beklenen ve gerçekleşen (beklenti_gercek.py, 2026-12-27);
+bütçe dengesi ve işsizlik (aylık, 2027-01-01); konut kredisi ve bireysel kredi kartı bakiyesi (haftalık, 2026-12-25); 12 ay önce beklenen ve gerçekleşen (beklenti_gercek.py, 2026-12-27);
 tahvillerin dediği enflasyon ve anket (tahvil_anket.py, günlük, 2026-12-27).
 
 Veri doğrudan EVDS'den çekilir (2026-12-23); build_site_data.py her sabah çağırır. Çıktı: data/makro_seriler.json.
@@ -110,6 +110,16 @@ def hesapla(g, usd_ay):
           rec[ad]={'cari':sum(c)/G*100,'butce':sum(b)/G*100}
         if rec: ik.append(rec)
     out['ikiz']=ik
+    # ---- Bütçe dengesi (son 12 ay / aynı 12 ayın GSYH'si) ve işsizlik. GSYH çeyreği aylara eşit bölünür: çeyrek sonunda son 4 çeyreğin toplamına eşittir.
+    # Merkezi yönetim tanımıyla ilk 12 ay Aralık 2006'da dolar. GSYH'si açıklanmayan ayda bütçe oranı boş kalır, tahmin edilmez.
+    gel,gid,un=g['TP.KB.GEL001'],g['TP.KB.GID001'],g['TP.MEA.TOPLAM.TIG08']
+    bi=[]
+    for t in sorted(un):
+      if t<'2006-12': continue
+      a=aylar(int(t[:4]),int(t[5:7]),12); G=[gdpn.get(ym(y,(m-1)//3*3+1)) for y,m in a]
+      tam=None not in G and all(ym(*x) in gel and ym(*x) in gid for x in a)
+      bi.append({'t':t[:7],'b':sum(gel[ym(*x)]-gid[ym(*x)] for x in a)/(sum(G)/3)*100 if tam else None,'u':un[t]})
+    out['butce_issizlik']=bi
     # ---- Grafik 6
     iss=g['TP.MEA.TOPLAM.TIG08']; ist=g['TP.MEA.TOPLAM.TIG07']
     yr=[{'t':t[:7],'x':ist[t],'y':iss[t]} for t in sorted(iss) if t>='2020-01' and t in ist]
@@ -197,8 +207,10 @@ def guncelle(tr=None):
     out = json.loads(json.dumps(hesapla(*cek())))
     out.update(ek)
     if eski:
-        for ad, alan in (("barro", "c"), ("ikiz", "d"), ("yorunge", "t")):
-            if not out[ad] or out[ad][-1][alan] < eski[ad][-1][alan]:
+        for ad, alan in (("barro", "c"), ("ikiz", "d"), ("yorunge", "t"), ("butce_issizlik", "t")):
+            if not eski.get(ad):   # seri bu sürümde eklendi
+                continue
+            if not out.get(ad) or out[ad][-1][alan] < eski[ad][-1][alan]:
                 raise RuntimeError(f"{ad}: yeni veri öncekinden eski")
     yaz(out)
     print("yazıldı data/makro_seriler.json", out["barro"][-1]["c"], out["ikiz"][-1]["d"], out["yorunge"][-1]["t"])

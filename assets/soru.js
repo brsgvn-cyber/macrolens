@@ -78,6 +78,21 @@
       return { soru: `${i < 0 ? 'İşsizlik düşerken istihdam' : i > 0 ? 'İşsizlik artarken istihdam' : 'İstihdam'} oranı artıyor mu?`,
         cevap: `${e > 0 ? 'Evet' : 'Hayır'}. Son bir yılda ${i && i === e ? `ikisi de ${i > 0 ? 'arttı' : 'düştü'}: işsizlik oranı ${p(dy)}, istihdam oranı ${p(dx)}` : `işsizlik oranı ${fiil(dy, i)}, istihdam oranı ${fiil(dx, e)}`}.` };
     },
+    // Bütçe açığı ve işsizlik (butce_issizlik): iki serinin korelasyonu, 2020 öncesi ve sonrası. Artı değer açık ile işsizliğin birlikte büyüdüğünü gösterir
+    butceIliski(d) {
+      const r = (d || []).filter(o => dolu(o.b, o.u)), kor = s => {
+        if (s.length < 36) return null;
+        const mb = ort(s.map(o => -o.b)), mu = ort(s.map(o => o.u)), top = f => s.reduce((a, o) => a + f(-o.b - mb, o.u - mu), 0);
+        return top((x, y) => x * y) / Math.sqrt(top(x => x * x) * top((x, y) => y * y));
+      };
+      return { once: kor(r.filter(o => o.t < '2020')), sonra: kor(r.filter(o => o.t >= '2020')) };
+    },
+    butceIssizlik(d) {
+      const { once, sonra } = S.butceIliski(d); if (!dolu(once, sonra)) return null;
+      const duzey = k => k >= 0.7 ? 2 : k >= 0.3 ? 1 : 0, o = duzey(once), n = duzey(sonra), SOZ = ['hayır', 'kısmen evet', 'çoğunlukla evet'];
+      return { soru: 'İşsizlik artınca bütçe açığı da büyüyor mu?', cevap: o === n ? (o ? `${o > 1 ? 'Çoğunlukla' : 'Kısmen'} evet, 2020 öncesinde de sonrasında da.` : 'Veride belirgin bir birliktelik yok.')
+        : `2020 öncesinde ${SOZ[o]}. ${n ? `2020 sonrasında ${SOZ[n]}.` : '2020 sonrasında bu birliktelik görülmüyor.'}` };
+    },
     // Hanehalkının bankalara borcu (konut_kart.borc): son 52 haftadaki artışın türlere dağılımı
     hanehalki(b) {
       const TUR = { kart: ['kredi kartı', 'kredi kartına'], ihtiyac: ['ihtiyaç kredisi', 'ihtiyaç kredisine'], konut: ['konut kredisi', 'konut kredisine'], tasit: ['taşıt kredisi', 'taşıt kredisine'] };

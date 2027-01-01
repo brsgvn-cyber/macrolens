@@ -74,6 +74,7 @@
     // Üç panelli tek kart: çizgi uçlarında yalnız değer yazar, sağ boşluk üç panelde eşittir (aylar alt alta gelsin)
     ...Object.fromEntries([['ch-bg-enf', yuzde(2)], ['ch-bg-faiz', v => '%' + Number(v).toLocaleString('tr-TR')], ['ch-bg-reel', yuzde(1)]].map(([k, yaz]) =>
       [k, { seriler: [['Gerçekleşen', 'ana'], [null, 'kesik']], yaz, dolgu: true, yalnizDeger: true, sag: 44 }])),
+    'ch-butceissizlik': { seriler: [['Bütçe dengesi', 'ana'], ['İşsizlik (sağ, ters)', 'kesik']], yaz: yuzde(1) },
     'ch-konutkart': { seriler: [['Kredi kartı', 'ana'], ['Konut kredisi', 'kesik']], yaz: birim(2, ' trn TL') },
     'ch-reelkur': { seriler: [['Karşılama oranı', 'ana'], ['Reel kur, TÜFE', 'kesik'], ['Reel kur, İTO', 'nokta']], yaz: (v, n) => n ? sayi(v, 1) : yuzde(1)(v) },
     'ch-birimdeger': { seriler: ds => ds.length === 3 ? [['İhracat', 'ana'], ['İthalat', 'kesik'], ['Hadler (sağ)', 'nokta']] : [['İhracat', 'ana'], ['İthalat', 'kesik']], yaz: birim(1) },
