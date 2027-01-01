@@ -560,17 +560,17 @@ function besle(src) {
    ========================================================= */
 const KAYNAK = { site: '/data/site.json', market: '/api/market', abd: '/api/abd_egri', fred: '/api/fred', enfl: '/api/enflasyon', fed10y: '/api/fed10y',
   carry: '/data/carry.json', ppf: '/data/ppf.json', makro: '/data/makro_seriler.json', pmi: '/data/pmi.json', gelir: '/data/gelir.json', tuik: '/data/tuik.json',
-  reelkur: '/data/reelkur_ticaret.json', navlun: '/data/navlun.json', rejim: '/data/fx_regime_signal.json' };
+  reelkur: '/data/reelkur_ticaret.json', navlun: '/data/navlun.json', rejim: '/data/fx_regime_signal.json', ton: '/data/tcmb_ton.json' };
 const KAYNAK_AD = { site: 'Türkiye verileri', market: 'Kur ve piyasa fiyatları', abd: 'ABD Hazine eğrisi', fred: 'ABD ve Euro Bölgesi faizleri (FRED, ECB)', enfl: 'İngiltere ve Japonya enflasyonu',
   fed10y: 'Fed faizi ve ABD 10Y', carry: 'Carry getirisi', ppf: 'Para piyasası fonları', makro: 'Makro seriler', pmi: 'Sektörel PMI', gelir: 'Gelirler ve açlık sınırı', tuik: 'TÜİK serileri',
-  reelkur: 'Reel kur ve dış ticaret', navlun: 'Navlun', rejim: 'Rejim sinyali' };
+  reelkur: 'Reel kur ve dış ticaret', navlun: 'Navlun', rejim: 'Rejim sinyali', ton: 'TCMB ton puanları' };
 // Masa: kaynak = istenen veriler, sayfa = kartları içeren kaynak sayfalar (assets/klasik.js), modul = masanın kendi kodu
 const MASA = {
   alm: { kaynak: ['site', 'market', 'abd'], sayfa: ['ozet.html'] },
   faiz: { kaynak: ['site', 'fred', 'abd', 'enfl', 'fed10y'], sayfa: ['ana.html'] },
   fx: { kaynak: ['site', 'market', 'abd', 'carry'], sayfa: ['ana.html'], modul: ['/assets/masa-kur.js'] },
   macro: { kaynak: ['site', 'makro', 'pmi', 'gelir', 'tuik', 'reelkur', 'navlun'], sayfa: ['ana.html', 'turkiye.html'], modul: ['/assets/masa-makro.js'] },
-  tcmb: { kaynak: ['site'], sayfa: ['ana.html', 'turkiye.html'] },
+  tcmb: { kaynak: ['site', 'ton'], sayfa: ['ana.html', 'turkiye.html'], modul: ['/assets/masa-tcmb.js'] },
   odemeler: { kaynak: ['site'], modul: ['/assets/masa-odemeler.js'], hazir: () => { const s = bopSnapshotOku(); if (s && bekliyor('site')) bopCiz(s.veri, { tip: 'onbellek', alinma: s.alinma }); } },
   likidite: { kaynak: ['makro'], modul: ['/assets/masa-likidite.js'] },
   corp: { kaynak: ['site'], sayfa: ['ana.html', 'kurumsal.html'] },
@@ -596,6 +596,7 @@ const PANELLER = [
   { masa: 'macro', p: 'ipgdp', gerek: ['makro', 'tuik'], ciz: () => ipCiz() },
   { masa: 'macro', p: 'pmi', gerek: [], ciz: () => pmiCiz() },
   { masa: 'macro', p: 'pmiSektor', gerek: ['pmi'], ciz: () => pmiSektorCiz() },
+  { masa: 'tcmb', p: 'tcmbTon', gerek: ['site', 'ton'], ciz: () => tonCiz(SRC.ton, SRC.site) },
   { masa: 'odemeler', p: 'bop', gerek: ['site'], ciz: () => bopYukle(SRC) },
   { masa: 'likidite', p: 'likidite', gerek: ['makro'], ciz: () => likiditeCiz(SRC.makro?.likidite) },
   { masa: 'zihnisinir', p: 'fxRejim', gerek: ['rejim'], ciz: () => zsYukle(SRC.rejim) }
