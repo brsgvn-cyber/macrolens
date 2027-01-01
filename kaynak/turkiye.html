@@ -822,11 +822,10 @@ function butceIssizlikCiz(d) {
   });
   SORU.yaz(document.getElementById('card-butceissizlik'), SORU.butceIssizlik(d));
   const once = t => d.find(x => x.t === `${+t.slice(0, 4) - 1}${t.slice(4)}`), eb = once(sb.t), eu = once(su.t);
-  const enB = dolu.reduce((a, x) => x.b < a.b ? x : a), enU = d.reduce((a, x) => x.u > a.u ? x : a), k = SORU.butceIliski(d);
+  const enB = dolu.reduce((a, x) => x.b < a.b ? x : a), enU = d.reduce((a, x) => x.u > a.u ? x : a);
   document.getElementById('butceissizlik-yorum').innerHTML = '<b>Kısa değerlendirme.</b> ' +
     `Bütçe dengesinin GSYH'ye oranı ${AY_TAM(sb.t)} itibarıyla ${yz1(sb.b)}${eb?.b != null ? `, bir yıl önce ${yz1(eb.b)} idi` : ''}. İşsizlik oranı ${AY_TAM(su.t)} itibarıyla ${yz1(su.u)}${eu ? `, bir yıl önce ${yz1(eu.u)} idi` : ''}. ` +
-    `Dönemin en yüksek bütçe açığı ${AY_TAM(enB.t)} (${yz1(enB.b)}), en yüksek işsizlik oranı ${AY_TAM(enU.t)} (${yz1(enU.u)}).` +
-    (k.once != null && k.sonra != null ? ` Açık ile işsizlik arasındaki korelasyon 2020 öncesinde ${sayi(k.once, 2)}, 2020 ve sonrasında ${sayi(k.sonra, 2)} (1 tam birliktelik, 0 ilişki yok, eksi değer ters yön).` : '');
+    `Dönemin en yüksek bütçe açığı ${AY_TAM(enB.t)} (${yz1(enB.b)}), en yüksek işsizlik oranı ${AY_TAM(enU.t)} (${yz1(enU.u)}).`;
 }
 // ---- Anket ve tahvil enflasyonu (data/makro_seriler.json tahvil_anket; her iş günü) ----
 function anketTahvilCiz(d) {
