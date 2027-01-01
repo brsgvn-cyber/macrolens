@@ -72,6 +72,7 @@ KARTLAR = {
     "ch-tahvilanket": [("Tahvil değerleri", "TP.TRT020529T18", K), ("Enflasyon beklentisi", "TP.PKAUO.S01.E.U", K)],
     "ch-konutkart": [("", "TP.HPBITABLO6.3", K)],
     "ch-yorunge": [("", "TP.MEA.TOPLAM.TIG08", KT)],
+    "ch-butceissizlik": [("Bütçe", "TP.KB.GEL001", "Hazine ve Maliye Bakanlığı (TCMB EVDS)"), ("GSYH", "TP.GSYIH20.BY.B1GQ", KT), ("İşsizlik", "TP.MEA.TOPLAM.TIG08", KT)],
     "ch-reelkur": [("İTO endeksi", "TP.FG.B01.95", "İTO (TCMB EVDS)"), TUFE, ("Dış ticaret ve reel kur", "@reelkur", "OECD ve BIS (FRED)")],
     "ch-tcmb-selale": [("", "TP.AB.A02", K)], "ch-tcmb-ndv": [("", "TP.AB.A02", K)],
     "ch-tcmb-nur": [("Analitik bilanço", "TP.AB.A02", K), ("Swap stoku", "TP.SWAPTEKTAR.TOTALSTOKALIMYONLU", K)],

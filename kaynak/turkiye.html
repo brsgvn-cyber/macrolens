@@ -418,6 +418,13 @@
     <div class="chart-wrap" style="height:460px"><canvas id="ch-yorunge"></canvas></div>
     <div class="src">Kaynak: TÜİK Temel İşgücü Göstergeleri (15+ yaş, mevsim etkisinden arındırılmış), EVDS bie_tisguc. Başlıktaki karşılaştırma son üç ayın ortalamasını bir yıl önceki aynı üç ayla yapar; 0,2 puandan küçük değişim yatay sayılır.</div>
   </div>
+  <div class="card" id="card-butceissizlik">
+    <div class="card-title">Bütçe Dengesi ve İşsizlik Oranı</div>
+    <div class="card-sub">Aylık. Bütçe dengesi son 12 ayın toplamıdır ve GSYH'ye oranlanır (sol eksen); sıfırın altı açık demektir. İşsizlik oranı sağ eksendedir ve ekseni terstir: çizgi aşağı indikçe işsizlik artar.</div>
+    <div class="chart-wrap" style="height:420px"><canvas id="ch-butceissizlik"></canvas></div>
+    <div class="yorum" id="butceissizlik-yorum"></div>
+    <div class="src">Kaynak: Hazine ve Maliye Bakanlığı merkezi yönetim bütçe gerçekleşmeleri (TP.KB.GEL001, TP.KB.GID001), TÜİK cari fiyatlarla GSYH (TP.GSYIH20.BY.B1GQ) ve mevsim etkisinden arındırılmış işsizlik oranı, 15+ yaş (TP.MEA.TOPLAM.TIG08); tümü TCMB EVDS üzerinden. Merkezi yönetim bütçe verisi Ocak 2006'da başladığı için ilk 12 aylık toplam Aralık 2006'dır. Çeyreklik GSYH aylara eşit bölünür; GSYH'si henüz açıklanmayan aylarda bütçe oranı hesaplanmaz, bu yüzden bütçe çizgisi işsizlikten önce biter. İki eksenin ölçeği farklıdır; çizgilerin kesişmesi özel bir anlam taşımaz. Birlikte hareket, birinin diğerine yol açtığını göstermez.</div>
+  </div>
   <div class="card" id="card-tahvilanket">
     <div class="card-title">Tahviller TCMB anketinden ne zaman koptu?</div>
     <div class="card-sub">Anket, TCMB Piyasa Katılımcıları Anketi'ndeki 12 ve 24 ay sonrası yıllık enflasyon (TÜFE) beklentisidir. Anketi Ocak 2023'ten, tahvilleri kâğıdın ihraç edildiği Mayıs 2024'ten bu yana izliyoruz. Ocak 2025'te tahvillerin dediği enflasyon anketin yaklaşık 6 puan üstündeydi; Mart 2025'te tahviller %33'e çıktı, anket %19'da kaldı.<span id="ta-ara"></span></div>
@@ -793,6 +800,34 @@ function yorungeCiz(n) {
     plugins: [etiket]
   });
 }
+// ---- Bütçe dengesi ve işsizlik (data/makro_seriler.json butce_issizlik; 2027-01-01) ----
+function butceIssizlikCiz(d) {
+  const dolu = d.filter(x => x.b != null), sb = dolu[dolu.length - 1], su = d[d.length - 1], yz1 = v => (v < 0 ? '-%' : '%') + sayi(Math.abs(v), 1);
+  // Sol ve sağ eksen aynı sayıda aralığa bölünür: ızgara çizgileri ikisinde de etiketli değere denk gelir
+  const bMin = Math.floor(Math.min(...dolu.map(x => x.b)) - 0.2), bMax = Math.max(0, Math.ceil(Math.max(...dolu.map(x => x.b)))), n = bMax - bMin;
+  const uMin = Math.floor(Math.min(...d.map(x => x.u))), uAdim = Math.ceil((Math.max(...d.map(x => x.u)) - uMin) / n * 2) / 2;
+  const ocak = d.map((x, i) => x.t.endsWith('-01') ? i : -1).filter(i => i >= 0);
+  new Chart(document.getElementById('ch-butceissizlik'), {
+    type: 'line',
+    data: { labels: d.map(x => x.t), datasets: [
+      { label: "Bütçe dengesi / GSYH", data: d.map(x => x.b), borderColor: '#0B1C3F', backgroundColor: '#0B1C3F', borderWidth: 2.4, pointRadius: 0, pointHoverRadius: 4, yAxisID: 'y' },
+      { label: 'İşsizlik oranı (sağ eksen, ters)', data: d.map(x => x.u), borderColor: '#C9A84C', backgroundColor: '#C9A84C', borderWidth: 2.4, pointRadius: 0, pointHoverRadius: 4, yAxisID: 'y2' } ] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, devicePixelRatio: KESKINLIK, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { boxWidth: 12, color: '#5E6678' } },
+        tooltip: { filter: c => c.raw != null, callbacks: { title: c => AY_TAM(d[c[0].dataIndex].t), label: c => c.datasetIndex ? `İşsizlik oranı: ${yz1(c.raw)}` : `Bütçe dengesi, son 12 ay / GSYH: ${yz1(c.raw)}` } } },
+      scales: {
+        x: { grid: { display: false }, afterBuildTicks: x => { const k = x.chart.width < 600 ? 4 : 2; x.ticks = ocak.filter(i => +d[i].t.slice(0, 4) % k === (k === 4 ? 3 : 1)).map(value => ({ value })); }, ticks: { color: '#5E6678', maxRotation: 0, autoSkip: false, callback: v => d[v].t.slice(0, 4) } },
+        y: { min: bMin, max: bMax, grid: { color: '#EEEBE3' }, ticks: { color: '#5E6678', stepSize: 1, callback: v => (v < 0 ? '-%' : '%') + Math.abs(v) }, title: { display: innerWidth >= 700, text: "Bütçe dengesi / GSYH", color: '#5E6678' } },
+        y2: { position: 'right', reverse: true, min: uMin, max: uMin + n * uAdim, grid: { display: false }, ticks: { color: '#5E6678', stepSize: uAdim, callback: v => '%' + sayi(v, uAdim % 1 ? 1 : 0) }, title: { display: innerWidth >= 700, text: 'İşsizlik oranı (ters eksen)', color: '#5E6678' } } } }
+  });
+  SORU.yaz(document.getElementById('card-butceissizlik'), SORU.butceIssizlik(d));
+  const once = t => d.find(x => x.t === `${+t.slice(0, 4) - 1}${t.slice(4)}`), eb = once(sb.t), eu = once(su.t);
+  const enB = dolu.reduce((a, x) => x.b < a.b ? x : a), enU = d.reduce((a, x) => x.u > a.u ? x : a), k = SORU.butceIliski(d);
+  document.getElementById('butceissizlik-yorum').innerHTML = '<b>Kısa değerlendirme.</b> ' +
+    `Bütçe dengesinin GSYH'ye oranı ${AY_TAM(sb.t)} itibarıyla ${yz1(sb.b)}${eb?.b != null ? `, bir yıl önce ${yz1(eb.b)} idi` : ''}. İşsizlik oranı ${AY_TAM(su.t)} itibarıyla ${yz1(su.u)}${eu ? `, bir yıl önce ${yz1(eu.u)} idi` : ''}. ` +
+    `Dönemin en yüksek bütçe açığı ${AY_TAM(enB.t)} (${yz1(enB.b)}), en yüksek işsizlik oranı ${AY_TAM(enU.t)} (${yz1(enU.u)}).` +
+    (k.once != null && k.sonra != null ? ` Açık ile işsizlik arasındaki korelasyon 2020 öncesinde ${sayi(k.once, 2)}, 2020 ve sonrasında ${sayi(k.sonra, 2)} (1 tam birliktelik, 0 ilişki yok, eksi değer ters yön).` : '');
+}
 // ---- Anket ve tahvil enflasyonu (data/makro_seriler.json tahvil_anket; her iş günü) ----
 function anketTahvilCiz(d) {
   const fark = i => d.tahvil[i] - d.anket[i], BUGUN = 1;
@@ -990,10 +1025,11 @@ fetch('/data/makro_seriler.json', { cache: 'no-store' }).then(r => r.json()).the
   try { tahvilAnketKur(m.tahvil_anket); } catch (e) { console.warn(e); document.getElementById('card-tahvilanket').hidden = true; }
   try { konutKartCiz(m.konut_kart); } catch (e) { console.warn(e); document.getElementById('card-konutkart').hidden = true; }
   try { beklentiGercekCiz(m.beklenti_gercek, m.likidite?.aylik); } catch (e) { console.warn(e); document.getElementById('card-bg').hidden = true; }
+  try { butceIssizlikCiz(m.butce_issizlik); } catch (e) { console.warn(e); document.getElementById('card-butceissizlik').hidden = true; }
   SORU.yaz(document.getElementById('card-yorunge'), SORU.istihdam(m.yorunge));
   barroCiz(m.barro); IKIZ = m.ikiz; ikizCiz('k12'); yorungeCiz(m.yorunge);
   document.getElementById('makro-meta').textContent = `Son gözlemler: ${m.barro[m.barro.length - 1].c.replace('-Ç', ' Ç')}, ${AY_TAM(m.yorunge[m.yorunge.length - 1].t)}`;
-}).catch(() => { document.getElementById('makro').hidden = true; ['card-barro', 'card-ikiz', 'card-yorunge', 'card-konutkart', 'card-bg', 'card-tahvilanket', 'card-anket-tahvil'].forEach(i => document.getElementById(i).hidden = true); });
+}).catch(() => { document.getElementById('makro').hidden = true; ['card-barro', 'card-ikiz', 'card-yorunge', 'card-butceissizlik', 'card-konutkart', 'card-bg', 'card-tahvilanket', 'card-anket-tahvil'].forEach(i => document.getElementById(i).hidden = true); });
 document.getElementById('ikiz-sec').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('#ikiz-sec button').forEach(x => x.classList.toggle('on', x === b)); ikizCiz(b.dataset.k);
