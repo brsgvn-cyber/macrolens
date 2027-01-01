@@ -1049,8 +1049,9 @@ fetch('/data/reelkur_ticaret.json', { cache: 'no-store' }).then(r => r.json()).t
 
 function navlunCiz(d) {
   const H = d.haftalar, son = H[H.length - 1], onc = H[H.length - 2];
-  // 2 haftalık değişim: tam 14 gün önceki kayıt varsa ikinci sütun olarak görünür (Baris, 2026-12-23)
-  const gun14 = new Date(Date.parse(son.hafta) - 14 * 864e5).toISOString().slice(0, 10), onc2 = H.find(h => h.hafta === gun14);
+  // 2 haftalık değişim: iki yayın önceki kayıt 12-16 gün eskiyse ikinci sütun olarak görünür (tatilde yayın günü kayabilir, ör. 31 Aralık 2026 Perşembe)
+  const aday = H[H.length - 3], gunFark = aday ? (Date.parse(son.hafta) - Date.parse(aday.hafta)) / 864e5 : 0;
+  const onc2 = gunFark >= 12 && gunFark <= 16 ? aday : undefined;
   const E = son.ccfi, degisim = o => { const s = {}; d.rotalar.forEach(x => { if (o?.ccfi?.[x.k]) s[x.k] = (E[x.k] / o.ccfi[x.k] - 1) * 100; }); return s; };
   const dg = degisim(onc), dg2 = degisim(onc2), dar = window.innerWidth < 700;
   const SUTUN = [{ ad: '1 hafta', v: dg }, ...(onc2 ? [{ ad: '2 hafta', v: dg2 }] : [])], sutunG = dar ? 50 : 76;
