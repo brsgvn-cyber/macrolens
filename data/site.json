@@ -1,6 +1,6 @@
 {
- "olusturma_zamani": "2026-12-31T20:55:28+00:00",
- "kaynak_donem": "2026-12-31",
+ "olusturma_zamani": "2027-01-01T05:46:31+00:00",
+ "kaynak_donem": "2027-01-01",
  "turkiye": {
   "politika_faizi": {
    "deger": 36.0,
@@ -28,27 +28,27 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "cds_5y": {
-   "deger": 277.9,
-   "tarih": "2026-12-30",
-   "onceki": 278.57,
+   "deger": 278.45,
+   "tarih": "2026-12-31",
+   "onceki": 277.9,
    "kaynak": "worldgovernmentbonds.com",
    "url": "https://www.worldgovernmentbonds.com/cds-historical-data/turkey/5-year/",
-   "degisim_1_hafta": -0.62,
-   "hafta_once_tarih": "2026-12-23",
-   "hafta_once_deger": 278.52
+   "degisim_1_hafta": 1.02,
+   "hafta_once_tarih": "2026-12-24",
+   "hafta_once_deger": 277.43
   },
   "tr_2y": {
-   "deger": 41.78,
-   "tarih": "2026-12-30",
-   "onceki": 41.65,
+   "deger": 41.59,
+   "tarih": "2026-12-31",
+   "onceki": 41.78,
    "ad": "Türkiye 2 Yıllık Tahvil Faizi",
    "kaynak": "doviz.com",
    "url": "https://www.doviz.com/tahvil/tr-2-yillik-tahvil/tarihsel-veri"
   },
   "tr_10y": {
-   "deger": 37.62,
-   "tarih": "2026-12-30",
-   "onceki": 37.59,
+   "deger": 37.57,
+   "tarih": "2026-12-31",
+   "onceki": 37.62,
    "ad": "Türkiye 10 Yıllık Tahvil Faizi",
    "kaynak": "doviz.com",
    "url": "https://www.doviz.com/tahvil/tr-10-yillik-tahvil/tarihsel-veri"
@@ -998,6 +998,10 @@
     {
      "t": "2026-12-30",
      "v": 41.78
+    },
+    {
+     "t": "2026-12-31",
+     "v": 41.59
     }
    ],
    "kaynak": "doviz.com",
@@ -3545,8 +3549,8 @@
      "v": 41.61
     },
     {
-     "t": "2026-12-30",
-     "v": 41.78
+     "t": "2026-12-31",
+     "v": 41.59
     }
    ],
    "kaynak": "doviz.com",
@@ -4183,8 +4187,8 @@
      "v": 278.27
     },
     {
-     "t": "2026-12-30",
-     "v": 277.9
+     "t": "2026-12-31",
+     "v": 278.45
     }
    ],
    "kaynak": "worldgovernmentbonds.com",
@@ -5095,7 +5099,7 @@
     },
     {
      "t": "2026-12",
-     "tahvil": 37.62,
+     "tahvil": 37.57,
      "tufe": null
     }
    ],
@@ -7714,12 +7718,6 @@
   "rezerv_ithalat": {
    "seri": [
     {
-     "t": "2016-12",
-     "v": 6.79,
-     "rezerv": 106.1,
-     "ithalat_ort": 15.62
-    },
-    {
      "t": "2017-01",
      "v": 6.8,
      "rezerv": 107.83,
@@ -10038,6 +10036,10 @@
      {
       "t": "2026-12",
       "v": 51.1476
+     },
+     {
+      "t": "2027-01",
+      "v": 51.5993
      }
     ]
    },
@@ -25544,7 +25546,7 @@
     "kaynak": "TÜİK TÜFE (TCMB EVDS TP.FG.J0, TP.TUKFIY2025.GENEL), TCMB Piyasa Katılımcıları Anketi (TP.PKAUO.S01.A.U); MacroLenz hesabı"
    },
    "ppf": {
-    "olusturma_zamani": "2026-12-31T05:53:26+00:00",
+    "olusturma_zamani": "2027-01-01T05:46:57+00:00",
     "son_tarih": "2026-12-31",
     "baslangic_52h": "2025-12-31",
     "kur_son": 51.6545,
@@ -26865,7 +26867,7 @@
    }
   },
   "tcmb_bilanco": {
-   "guncelleme": "2026-12-31T20:58:31+00:00",
+   "guncelleme": "2027-01-01T05:46:58+00:00",
    "birim": "milyar TL",
    "son": {
     "t": "2026-12-30",
@@ -27723,7 +27725,7 @@
    "url": "https://evds3.tcmb.gov.tr"
   },
   "odemeler_dengesi": {
-   "guncelleme": "2026-12-31T20:58:35+00:00",
+   "guncelleme": "2027-01-01T05:46:59+00:00",
    "birim": "milyar ABD doları",
    "kaynak_url": "https://evds3.tcmb.gov.tr",
    "eksik": [],
@@ -28538,7 +28540,7 @@
   },
   "hazine_ozeti": {
    "tarih": "2027-01-01",
-   "uretim": "2026-12-31T21:00:16+00:00",
+   "uretim": "2027-01-01T05:47:23+00:00",
    "gun_ozeti": "Türkiye piyasa göstergelerinde (CDS ve tahvil) son bir haftada belirgin bir bozulma görülmüyor; buna karşın düşük rezerv düzeyi, kısa vadeli dış borç yükü, cari açık ve imalat sanayindeki zayıflık dikkat gerektiriyor.",
    "ne_oldu": [
     {
@@ -28547,11 +28549,11 @@
     },
     {
      "baslik": "Tahvil faizleri ve getiri eğrisi",
-     "metin": "2 yıllık tahvil faizi %41,78, 10 yıllık %37,62. Getiri eğrisi ters: kısa vade, uzun vadenin 416 baz puan üzerinde; kısa vadeli borçlanma maliyeti uzun vadeye göre yüksek. 2 yıllık faiz bir haftada 16 baz puan geriledi."
+     "metin": "2 yıllık tahvil faizi %41,59, 10 yıllık %37,57. Getiri eğrisi ters: kısa vade, uzun vadenin 402 baz puan üzerinde; kısa vadeli borçlanma maliyeti uzun vadeye göre yüksek. 2 yıllık faiz bir haftada 6 baz puan geriledi."
     },
     {
      "baslik": "Risk primi ve küresel piyasalar",
-     "metin": "Türkiye 5 yıllık CDS primi 277,90 baz puan; bir haftada 0,62 baz puan azaldı.",
+     "metin": "Türkiye 5 yıllık CDS primi 278,45 baz puan; bir haftada 1,02 baz puan arttı.",
      "canli_ek": true
     }
    ],
@@ -28596,25 +28598,25 @@
     },
     {
      "tarih": null,
-     "metin": "İstanbul Sanayi Odası Türkiye İmalat PMI, Aralık 2026 verisi (ayın ilk iş günü)"
+     "metin": "TCMB haftalık rezerv verisi (her perşembe)"
     },
     {
      "tarih": null,
-     "metin": "TCMB haftalık rezerv verisi (her perşembe)"
+     "metin": "İstanbul Sanayi Odası Türkiye İmalat PMI, Aralık 2026 verisi (ayın ilk iş günü)"
     }
    ],
    "riskometre": [
     {
      "ad": "Türkiye 5 yıllık CDS",
-     "degisim": "-0,62 baz puan",
+     "degisim": "+1,02 baz puan",
      "yon_risk": 0,
-     "tarih": "30 Aralık"
+     "tarih": "31 Aralık"
     },
     {
      "ad": "2 yıllık tahvil faizi",
-     "degisim": "-16 baz puan",
+     "degisim": "-6 baz puan",
      "yon_risk": 0,
-     "tarih": "30 Aralık"
+     "tarih": "31 Aralık"
     },
     {
      "ad": "Swap hariç net rezerv",
@@ -28660,11 +28662,11 @@
     },
     {
      "ad": "Tahvil",
-     "tarih": "30 Aralık 2026 kapanışı"
+     "tarih": "31 Aralık 2026 kapanışı"
     },
     {
      "ad": "CDS",
-     "tarih": "30 Aralık 2026 kapanışı"
+     "tarih": "31 Aralık 2026 kapanışı"
     },
     {
      "ad": "Net rezerv",
@@ -28874,9 +28876,9 @@
   }
  },
  "tazelik": {
-  "uretim": "2026-12-31T21:00:25+00:00",
+  "uretim": "2027-01-01T05:47:25+00:00",
   "takvim_kaynak": "TCMB EVDS Veri Yayımlama Takvimi",
-  "takvim_cekildi": "2026-12-31T21:00:25+00:00",
+  "takvim_cekildi": "2027-01-01T05:47:25+00:00",
   "takvim": {
    "bie_abres2": [
     [
@@ -29304,655 +29306,655 @@
   "seriler": {
    "TP.AB.A02": {
     "son": "2026-12-30",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.AB.A03": {
     "son": "2026-12-30",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.AB.A05": {
     "son": "2026-12-30",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.AB.A06": {
     "son": "2026-12-30",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.AB.A061": {
     "son": "2026-12-30",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.AB.A07": {
     "son": "2026-12-30",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.AB.A08": {
     "son": "2026-12-30",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.AB.A10": {
     "son": "2026-12-30",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.AB.A11": {
     "son": "2026-12-30",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.AB.A14": {
     "son": "2026-12-30",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.AB.A16": {
     "son": "2026-12-30",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.AB.A24": {
     "son": "2026-12-30",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.AB.A25": {
     "son": "2026-12-30",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.AB.B4": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.AB.C1": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.AB.C2": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.AB.TOPLAM": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.APIFON4": {
     "son": "2026-12-31",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BISPOLFAIZ.TUR": {
     "son": "2026-11-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BISTTLREF.ORAN": {
     "son": "2026-12-30",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G1": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G10": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G11": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G12": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G13": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G14": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G15": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G16": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G17": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G18": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G19": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G2": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G20": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G21": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G3": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G4": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G5": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G6": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G7": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G8": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.BRUTDBDOVKOMP.G9": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.DK.USD.A.YTL": {
     "son": "2026-12-31",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ENFBEK.HBA12ENF": {
     "son": "2026-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ENFBEK.IYA12ENF": {
     "son": "2026-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ENFBEK.PKA12ENF": {
     "son": "2026-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.FDVY01": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.FDVY12": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.FDVY37": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.FDVY40": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.FDVY47": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.FDVY50": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.FG.B01.95": {
     "son": "2026-11-01",
-    "cekildi": "2026-12-31T05:53:52+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.GENENDEKS.T1": {
     "son": "2026-11-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.GSYIH20.BY.B1GQ": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.GSYIH20.CY.B1GQ": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HARICCARIACIK.K1": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HARICCARIACIK.K10": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HARICCARIACIK.K4": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HARICCARIACIK.K7": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO1.11": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO1.18": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO1.2": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO2.16": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO2.2": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO2.24": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO2.28": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO2.33": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO2.34": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO2.36": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO2.37": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO3.6": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO4.8": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO6.11": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO6.16": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO6.19": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO6.2": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO6.3": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO6.50": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO6.55": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.HPBITABLO6.7": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ITHALATBEC.9999": {
     "son": "2026-11-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.KALANVADE.K20": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.KB.GEL001": {
     "son": "2026-11-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.KB.GEL003": {
     "son": "2026-11-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.KB.GID001": {
     "son": "2026-11-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.KB.GID002": {
     "son": "2026-11-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.KB.K01": {
     "son": "2003-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.KB.K10": {
     "son": "2003-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.KB.Y01": {
     "son": "2005-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.KB.Y11": {
     "son": "2005-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.KTF17.EUR": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.KTF17.USD": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.KTF18": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.MEA.TOPLAM.TIG07": {
     "son": "2026-11-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.MEA.TOPLAM.TIG08": {
     "son": "2026-11-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.MKNETHAR.M7": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.MKNETHAR.M8": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q01": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q04": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q07": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q10": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q11": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q12": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q14": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q15": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q16": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q17": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q18": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q19": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q20": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q21": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q22": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q23": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q24": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q25": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q26": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q27": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q28": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q29": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q31": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q34": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q37": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODANA6.Q38": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODEROLL.K1": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODEROLL.K2": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODEROLL.K3": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.ODEROLL.K4": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.PBD.H09": {
     "son": "2026-11-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.PKAUO.S01.A.U": {
     "son": "2026-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.PKAUO.S01.D.U": {
     "son": "2026-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.PKAUO.S01.E.U": {
     "son": "2026-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.PKAUO.S01.F.U": {
     "son": "2026-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.PKAUO.S01.I.U": {
     "son": "2026-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.PKAUO.S04.D.U": {
     "son": "2026-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.PKAUO.S04.H.U": {
     "son": "2026-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.PKAUO.S05.B.U": {
     "son": "2026-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.PKAUO.S05.C.U": {
     "son": "2026-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.PKAUO.S06.A.U": {
     "son": "2026-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.PKAUO.S06.B.U": {
     "son": "2026-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.PKAUO.S07.A.U": {
     "son": "2026-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.PKAUO.S07.B.U": {
     "son": "2026-12-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.RK.T1.Y": {
     "son": "2026-11-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.RK.U01.Y": {
     "son": "2026-11-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.SWAPTEKTAR.TOTALSTOKALIMYONLU": {
     "son": "2026-12-31",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.SWAPTEKTAR.TOTALSTOKSATIMYONLU": {
     "son": "2026-12-31",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.TRT020529T18": {
-    "son": "2026-12-31",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "son": "2027-01-01",
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.TRT020529T18.ORAN": {
-    "son": "2026-12-31",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "son": "2027-01-01",
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.TRY.MT01": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.TRY.MT02": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.TRY.MT03": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.TRY.MT04": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.TRY.MT05": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.TRY.MT06": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.TSANAYTKVM2021.BCD": {
     "son": "2026-10-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.TUKFIY2025.GENEL": {
     "son": "2026-11-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.USD.MT01": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.USD.MT02": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.USD.MT03": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.USD.MT04": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.USD.MT05": {
     "son": "2026-12-25",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.UYPUCAY.K1": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.UYPUCAY.K2": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    },
    "TP.UYPUCAY.K40": {
     "son": "2026-07-01",
-    "cekildi": "2026-12-31T21:00:25+00:00"
+    "cekildi": "2027-01-01T05:47:25+00:00"
    }
   },
   "kartlar": {
@@ -29961,7 +29963,7 @@
      "ad": "Ticari TL kredi faizi",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-25",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-07",
      "tur": "tahmini",
      "siklik": "haftalik"
@@ -29977,7 +29979,7 @@
     {
      "ad": "2 yıllık tahvil",
      "kaynak": "doviz.com",
-     "son": "2026-12-30",
+     "son": "2026-12-31",
      "tur": "gunluk",
      "siklik": "gunluk",
      "sonraki": "2027-01-04"
@@ -29988,7 +29990,7 @@
      "ad": "USD kredi faizi",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-25",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-07",
      "tur": "tahmini",
      "siklik": "haftalik"
@@ -30005,7 +30007,7 @@
      "ad": "EUR kredi faizi",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-25",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-07",
      "tur": "tahmini",
      "siklik": "haftalik"
@@ -30028,7 +30030,7 @@
      "ad": "AOFM",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-31",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-04",
      "tur": "gunluk",
      "siklik": "gunluk"
@@ -30037,7 +30039,7 @@
      "ad": "TÜFE",
      "kaynak": "TÜİK (TCMB EVDS)",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30056,7 +30058,7 @@
      "ad": "TÜFE",
      "kaynak": "TÜİK (TCMB EVDS)",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30064,7 +30066,7 @@
     {
      "ad": "10 yıllık tahvil",
      "kaynak": "doviz.com",
-     "son": "2026-12-30",
+     "son": "2026-12-31",
      "tur": "gunluk",
      "siklik": "gunluk",
      "sonraki": "2027-01-04"
@@ -30075,7 +30077,7 @@
      "ad": "",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-25",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-07",
      "tur": "tahmini",
      "siklik": "haftalik"
@@ -30086,7 +30088,7 @@
      "ad": "Reel efektif döviz kuru",
      "kaynak": "TCMB EVDS",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30095,7 +30097,7 @@
      "ad": "USD/TL",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-31",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-04",
      "tur": "gunluk",
      "siklik": "gunluk"
@@ -30106,7 +30108,7 @@
      "ad": "",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-25",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-07",
      "tur": "tahmini",
      "siklik": "haftalik"
@@ -30117,7 +30119,7 @@
      "ad": "İthalat",
      "kaynak": "TÜİK (TCMB EVDS)",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "tur": "yok",
      "siklik": "aylik"
     },
@@ -30125,7 +30127,7 @@
      "ad": "Brüt rezerv",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-25",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-07",
      "tur": "tahmini",
      "siklik": "haftalik"
@@ -30136,7 +30138,7 @@
      "ad": "Bütçe faiz ve vergi",
      "kaynak": "Hazine ve Maliye Bakanlığı (TCMB EVDS)",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30145,7 +30147,7 @@
      "ad": "GSYH",
      "kaynak": "TÜİK (TCMB EVDS)",
      "son": "2026-07-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "tur": "yok",
      "siklik": "ceyreklik"
     }
@@ -30155,7 +30157,7 @@
      "ad": "Beklentiler",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30164,7 +30166,7 @@
      "ad": "Piyasa Katılımcıları Anketi",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30173,7 +30175,7 @@
      "ad": "TÜFE",
      "kaynak": "TÜİK (TCMB EVDS)",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30184,7 +30186,7 @@
      "ad": "M2",
      "kaynak": "TCMB EVDS",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30193,7 +30195,7 @@
      "ad": "TÜFE",
      "kaynak": "TÜİK (TCMB EVDS)",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30212,7 +30214,7 @@
      "ad": "",
      "kaynak": "TCMB EVDS",
      "son": "2026-10-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30223,7 +30225,7 @@
      "ad": "Enflasyon",
      "kaynak": "TÜİK (TCMB EVDS)",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30232,7 +30234,7 @@
      "ad": "Anket",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30251,7 +30253,7 @@
      "ad": "",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30261,8 +30263,8 @@
     {
      "ad": "Tahvil değerleri",
      "kaynak": "TCMB EVDS",
-     "son": "2026-12-31",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "son": "2027-01-01",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-04",
      "tur": "gunluk",
      "siklik": "gunluk"
@@ -30271,7 +30273,7 @@
      "ad": "Enflasyon beklentisi",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30280,7 +30282,7 @@
      "ad": "TÜFE",
      "kaynak": "TÜİK (TCMB EVDS)",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30290,8 +30292,8 @@
     {
      "ad": "Tahvil değerleri",
      "kaynak": "TCMB EVDS",
-     "son": "2026-12-31",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "son": "2027-01-01",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-04",
      "tur": "gunluk",
      "siklik": "gunluk"
@@ -30300,7 +30302,7 @@
      "ad": "Enflasyon beklentisi",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30311,7 +30313,7 @@
      "ad": "",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-25",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-07",
      "tur": "tahmini",
      "siklik": "haftalik"
@@ -30322,7 +30324,7 @@
      "ad": "",
      "kaynak": "TÜİK (TCMB EVDS)",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "tur": "yok",
      "siklik": "aylik"
     }
@@ -30332,7 +30334,7 @@
      "ad": "İTO endeksi",
      "kaynak": "İTO (TCMB EVDS)",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T05:53:52+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "tur": "yok",
      "siklik": "aylik"
     },
@@ -30340,7 +30342,7 @@
      "ad": "TÜFE",
      "kaynak": "TÜİK (TCMB EVDS)",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30357,7 +30359,7 @@
      "ad": "",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-30",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-04",
      "tur": "gunluk",
      "siklik": "gunluk"
@@ -30368,7 +30370,7 @@
      "ad": "",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-30",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-04",
      "tur": "gunluk",
      "siklik": "gunluk"
@@ -30379,7 +30381,7 @@
      "ad": "Analitik bilanço",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-30",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-04",
      "tur": "gunluk",
      "siklik": "gunluk"
@@ -30388,7 +30390,7 @@
      "ad": "Swap stoku",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-31",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-04",
      "tur": "gunluk",
      "siklik": "gunluk"
@@ -30399,7 +30401,7 @@
      "ad": "Analitik bilanço",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-30",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-04",
      "tur": "gunluk",
      "siklik": "gunluk"
@@ -30408,7 +30410,7 @@
      "ad": "Brüt rezerv",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-25",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-07",
      "tur": "tahmini",
      "siklik": "haftalik"
@@ -30417,7 +30419,7 @@
      "ad": "Swap stoku",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-31",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-04",
      "tur": "gunluk",
      "siklik": "gunluk"
@@ -30428,7 +30430,7 @@
      "ad": "",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-25",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-07",
      "tur": "tahmini",
      "siklik": "haftalik"
@@ -30439,7 +30441,7 @@
      "ad": "Ticari TL kredi faizi",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-25",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-07",
      "tur": "tahmini",
      "siklik": "haftalik"
@@ -30448,7 +30450,7 @@
      "ad": "TÜFE",
      "kaynak": "TÜİK (TCMB EVDS)",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30457,7 +30459,7 @@
      "ad": "Beklenti",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30468,7 +30470,7 @@
      "ad": "",
      "kaynak": "TCMB EVDS",
      "son": "2026-10-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30479,7 +30481,7 @@
      "ad": "Kredi faizleri",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-25",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-07",
      "tur": "tahmini",
      "siklik": "haftalik"
@@ -30488,7 +30490,7 @@
      "ad": "USD/TL",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-31",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-04",
      "tur": "gunluk",
      "siklik": "gunluk"
@@ -30499,7 +30501,7 @@
      "ad": "Firma mevduatı",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-25",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-07",
      "tur": "tahmini",
      "siklik": "haftalik"
@@ -30508,7 +30510,7 @@
      "ad": "USD/TL",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-31",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-04",
      "tur": "gunluk",
      "siklik": "gunluk"
@@ -30519,7 +30521,7 @@
      "ad": "TÜFE",
      "kaynak": "TÜİK (TCMB EVDS)",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30527,7 +30529,7 @@
     {
      "ad": "10 yıllık tahvil",
      "kaynak": "doviz.com",
-     "son": "2026-12-30",
+     "son": "2026-12-31",
      "tur": "gunluk",
      "siklik": "gunluk",
      "sonraki": "2027-01-04"
@@ -30538,7 +30540,7 @@
      "ad": "Mevduat faizleri",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-25",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-07",
      "tur": "tahmini",
      "siklik": "haftalik"
@@ -30547,7 +30549,7 @@
      "ad": "TLREF",
      "kaynak": "Borsa İstanbul (TCMB EVDS)",
      "son": "2026-12-30",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-04",
      "tur": "gunluk",
      "siklik": "gunluk"
@@ -30558,7 +30560,7 @@
      "ad": "TÜFE",
      "kaynak": "TÜİK (TCMB EVDS)",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30567,7 +30569,7 @@
      "ad": "Anket beklentisi",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30578,7 +30580,7 @@
      "ad": "USD/TL",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-31",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-04",
      "tur": "gunluk",
      "siklik": "gunluk"
@@ -30587,7 +30589,7 @@
      "ad": "AOFM",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-31",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-04",
      "tur": "gunluk",
      "siklik": "gunluk"
@@ -30598,7 +30600,7 @@
      "ad": "TÜFE",
      "kaynak": "TÜİK (TCMB EVDS)",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30607,7 +30609,7 @@
      "ad": "İşsizlik",
      "kaynak": "TÜİK (TCMB EVDS)",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "tur": "yok",
      "siklik": "aylik"
     },
@@ -30615,7 +30617,7 @@
      "ad": "GSYH",
      "kaynak": "TÜİK (TCMB EVDS)",
      "son": "2026-07-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "tur": "yok",
      "siklik": "ceyreklik"
     },
@@ -30623,7 +30625,7 @@
      "ad": "Reel efektif döviz kuru",
      "kaynak": "TCMB EVDS",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30634,7 +30636,7 @@
      "ad": "Ödemeler dengesi",
      "kaynak": "TCMB EVDS",
      "son": "2026-10-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30643,7 +30645,7 @@
      "ad": "Bütçe",
      "kaynak": "Hazine ve Maliye Bakanlığı (TCMB EVDS)",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30652,7 +30654,7 @@
      "ad": "GSYH",
      "kaynak": "TÜİK (TCMB EVDS)",
      "son": "2026-07-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "tur": "yok",
      "siklik": "ceyreklik"
     }
@@ -30662,7 +30664,7 @@
      "ad": "Sanayi üretimi",
      "kaynak": "TÜİK (TCMB EVDS)",
      "son": "2026-10-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30673,7 +30675,7 @@
      "ad": "USD/TL",
      "kaynak": "TCMB EVDS",
      "son": "2026-12-31",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01-04",
      "tur": "gunluk",
      "siklik": "gunluk"
@@ -30682,7 +30684,7 @@
      "ad": "TÜFE",
      "kaynak": "TÜİK (TCMB EVDS)",
      "son": "2026-11-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30701,7 +30703,7 @@
      "ad": "Ödemeler dengesi",
      "kaynak": "TCMB EVDS",
      "son": "2026-10-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30710,7 +30712,7 @@
      "ad": "Altın ve enerji hariç cari denge",
      "kaynak": "TCMB EVDS",
      "son": "2026-10-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30721,7 +30723,7 @@
      "ad": "",
      "kaynak": "TCMB EVDS",
      "son": "2026-10-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30732,7 +30734,7 @@
      "ad": "",
      "kaynak": "TCMB EVDS",
      "son": "2026-10-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-01",
      "tur": "tahmini",
      "siklik": "aylik"
@@ -30743,7 +30745,7 @@
      "ad": "Dış borç çevirme oranı",
      "kaynak": "TCMB EVDS",
      "son": "2026-10-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "tur": "yok",
      "siklik": "aylik"
     }
@@ -30753,7 +30755,7 @@
      "ad": "Dış borcun döviz dağılımı",
      "kaynak": "TCMB EVDS",
      "son": "2026-07-01",
-     "cekildi": "2026-12-31T21:00:25+00:00",
+     "cekildi": "2027-01-01T05:47:25+00:00",
      "sonraki": "2027-02",
      "tur": "tahmini",
      "siklik": "ceyreklik"
