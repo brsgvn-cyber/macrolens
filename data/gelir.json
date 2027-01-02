@@ -20,7 +20,8 @@
   "2025-01",
   "2025-07",
   "2026-01",
-  "2026-07"
+  "2026-07",
+  "2027-01"
  ],
  "aclik": [
   1479.18,
@@ -42,7 +43,8 @@
   22131.06,
   26413.17,
   31223.88,
-  36939.87
+  36939.87,
+  null
  ],
  "asgari": [
   1404.06,
@@ -64,7 +66,8 @@
   22104.67,
   22104.67,
   28075.5,
-  28075.5
+  28075.5,
+  36521.1
  ],
  "emekli": [
   null,
@@ -86,7 +89,8 @@
   14469,
   16881,
   20000,
-  23552
+  23552,
+  null
  ],
  "memur": [
   2558,
@@ -108,11 +112,12 @@
   43726,
   50503,
   61890,
-  70224
+  70224,
+  null
  ],
  "son_aclik": {
-  "ay": "2026-11",
-  "v": 39507.96,
-  "kaynak": "https://www.dunya.com/ekonomi/turk-is-acikladi-aclik-ve-yoksulluk-siniri-belli-oldu-haberi-849326"
+  "ay": "2026-12",
+  "v": 39801.34,
+  "kaynak": "https://www.ekonomim.com/ekonomi/aclik-siniri-40-bin-yoksulluk-siniri-130-bin-liraya-dayandi-haberi-940651"
  }
 }
